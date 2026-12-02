@@ -36,6 +36,15 @@ Every dex entry already records its period ("Late Jurassic, ~155–145 million y
 - Fossil dig sites per period, for reviving creatures from fossils.
 - Dex filters and completion rewards per period.
 
+## Professions and crafting
+
+Gathering and crafting professions, like the trades of a large online RPG.
+
+- Gathering: herb picking (ferns, cycads, horsetails), mining (amber, flint, ore), fishing, fossil digging.
+- Crafting: healing potions and salves from herbs, lures from amber, tools and gear.
+- Leatherworking clashes with befriending creatures. A softer version could use shed scales, molted feathers or eggshell fragments instead.
+- Recipes could unlock with profession level, giving progression outside battles. Fern Salve and Cycad Nut become craftable rather than only bought.
+
 ## Multiplayer
 
 Trading and battles between players. The architecture leaves room for a separate realtime service. Creatures already have unique IDs and original-trainer IDs.
