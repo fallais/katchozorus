@@ -1,0 +1,26 @@
+import { SPECIES } from "@/content/species";
+
+const BASE = "/assets";
+
+export const MAP_IDS = ["fernhollow", "route-1"] as const;
+export type MapId = (typeof MAP_IDS)[number];
+
+export const ASSETS = {
+  tileset: { key: "tileset-overworld", url: `${BASE}/tilesets/overworld.png` },
+  font: { key: "font-pixel-texture", url: `${BASE}/fonts/pixel.png` },
+  player: { key: "player", url: `${BASE}/sprites/player.png` },
+  maps: MAP_IDS.map((id) => ({ id, key: mapKey(id), url: `${BASE}/maps/${id}.tmj` })),
+  creatures: SPECIES.map((species) => ({
+    id: species.id,
+    key: creatureKey(species.id),
+    url: `${BASE}/sprites/creatures/${species.id}.png`,
+  })),
+} as const;
+
+export function mapKey(id: string): string {
+  return `map-${id}`;
+}
+
+export function creatureKey(speciesId: string): string {
+  return `creature-${speciesId}`;
+}

@@ -71,7 +71,7 @@ const eslintConfig = defineConfig([
     frameworks,
   ),
   restrict(["src/infrastructure/**"], ["presentation", "composition", "app"]),
-  restrict(["src/presentation/**"], ["infrastructure", "app"]),
+  restrict(["src/presentation/**"], ["infrastructure", "composition", "app"]),
   globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", "public/**", "drizzle/**"]),
 ]);
 
