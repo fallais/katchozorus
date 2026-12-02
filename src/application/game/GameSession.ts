@@ -15,8 +15,11 @@ import type { Result } from "@/domain/shared/result";
 import type { Rng } from "@/domain/shared/random";
 import { rollEncounter } from "@/domain/world/encounter";
 import type { PlayerLocation } from "@/domain/world/location";
+import { applyFieldItem, type FieldItemError } from "@/domain/item/fieldItems";
+import { err, ok } from "@/domain/shared/result";
 import type { Clock } from "../ports/Clock";
 import type { IdGenerator } from "../ports/IdGenerator";
+import type { SaveLoadError, SaveRepository, SaveWriteError } from "../ports/SaveRepository";
 
 export interface GameRules {
   readonly starterLevel: number;
@@ -32,6 +35,7 @@ export interface GameSessionDependencies {
   readonly rng: Rng;
   readonly ids: IdGenerator;
   readonly clock: Clock;
+  readonly saves: SaveRepository;
   readonly rules: GameRules;
 }
 
@@ -42,10 +46,24 @@ export interface NewGame {
 
 /** The running game: owns the player's progress and exposes every gameplay use case to the UI. */
 export class GameSession {
+  /** Kept outside the immutable save data because it changes every frame. */
+  private playtime: number;
+
   private constructor(
     private readonly deps: GameSessionDependencies,
     private current: SaveData,
-  ) {}
+  ) {
+    this.playtime = current.playtimeMs;
+  }
+
+  /** Resumes the stored game, or `null` when nothing has been saved yet. */
+  static async load(
+    deps: GameSessionDependencies,
+  ): Promise<Result<GameSession | null, SaveLoadError>> {
+    const loaded = await deps.saves.load();
+    if (!loaded.ok) return loaded;
+    return ok(loaded.value === null ? null : new GameSession(deps, loaded.value));
+  }
 
   static startNew(
     deps: GameSessionDependencies,
@@ -79,6 +97,35 @@ export class GameSession {
 
   get data(): SaveData {
     return this.current;
+  }
+
+  get playtimeMs(): number {
+    return Math.floor(this.playtime);
+  }
+
+  addPlaytime(ms: number): void {
+    if (Number.isFinite(ms) && ms > 0) this.playtime += ms;
+  }
+
+  /** Writes the current progress; on failure the session is unchanged and can try again. */
+  async save(): Promise<Result<SaveData, SaveWriteError>> {
+    const snapshot: SaveData = {
+      ...this.current,
+      playtimeMs: this.playtimeMs,
+      savedAt: this.deps.clock.now(),
+    };
+    const written = await this.deps.saves.save(snapshot);
+    if (!written.ok) return err(written.error);
+    this.current = snapshot;
+    return ok(snapshot);
+  }
+
+  /** Uses a bag item on a party member outside of battle. Returns the amount restored. */
+  useItem(itemId: string, partyIndex: number): Result<number, FieldItemError> {
+    const used = applyFieldItem(this.current, itemId, partyIndex, this.deps.catalog);
+    if (!used.ok) return used;
+    this.current = used.value.data;
+    return ok(used.value.amount);
   }
 
   moveTo(location: PlayerLocation): void {

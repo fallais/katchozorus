@@ -13,7 +13,7 @@ export interface FieldItemUse {
 }
 
 /** Uses an item from the bag outside of battle. Lures only make sense against a wild creature. */
-export function useFieldItem(
+export function applyFieldItem(
   data: SaveData,
   itemId: string,
   partyIndex: number,

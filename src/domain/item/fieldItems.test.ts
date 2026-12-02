@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createCreature, statsOf } from "../creature/creature";
 import type { SaveData } from "../save/saveData";
 import { makeCatalog, makeMove, makeSpecies } from "../testing/fixtures";
-import { useFieldItem } from "./fieldItems";
+import { applyFieldItem } from "./fieldItems";
 import type { Item } from "./item";
 
 const species = makeSpecies({ id: "dino" });
@@ -39,9 +39,9 @@ const save = (overrides: Partial<SaveData> = {}): SaveData => ({
   ...overrides,
 });
 
-describe("useFieldItem", () => {
+describe("applyFieldItem", () => {
   it("heals a party member and spends the item", () => {
-    const result = useFieldItem(
+    const result = applyFieldItem(
       save({ party: [{ ...member, hp: max.hp - 4 }] }),
       "salve",
       0,
@@ -53,22 +53,22 @@ describe("useFieldItem", () => {
   });
 
   it("restores stamina", () => {
-    const result = useFieldItem(save({ party: [{ ...member, stamina: 0 }] }), "nut", 0, catalog);
+    const result = applyFieldItem(save({ party: [{ ...member, stamina: 0 }] }), "nut", 0, catalog);
     expect(result.ok && result.value.data.party[0]?.stamina).toBe(4);
   });
 
   it("explains why an item cannot be used", () => {
-    expect(useFieldItem(save(), "salve", 0, catalog)).toEqual({ ok: false, error: "noEffect" });
-    expect(useFieldItem(save(), "lure", 0, catalog)).toEqual({ ok: false, error: "notUsableHere" });
-    expect(useFieldItem(save({ inventory: {} }), "salve", 0, catalog)).toEqual({
+    expect(applyFieldItem(save(), "salve", 0, catalog)).toEqual({ ok: false, error: "noEffect" });
+    expect(applyFieldItem(save(), "lure", 0, catalog)).toEqual({ ok: false, error: "notUsableHere" });
+    expect(applyFieldItem(save({ inventory: {} }), "salve", 0, catalog)).toEqual({
       ok: false,
       error: "notOwned",
     });
-    expect(useFieldItem(save(), "salve", 3, catalog)).toEqual({
+    expect(applyFieldItem(save(), "salve", 3, catalog)).toEqual({
       ok: false,
       error: "invalidTarget",
     });
     const collapsed = save({ party: [{ ...member, hp: 0 }] });
-    expect(useFieldItem(collapsed, "salve", 0, catalog)).toEqual({ ok: false, error: "collapsed" });
+    expect(applyFieldItem(collapsed, "salve", 0, catalog)).toEqual({ ok: false, error: "collapsed" });
   });
 });

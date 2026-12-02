@@ -30,6 +30,7 @@ export const getItem = (id: string): Item => orThrow(findItem(id), "item", id);
 
 export const catalog: Catalog = {
   species: getSpecies,
+  allSpecies: SPECIES,
   move: getMove,
   item: getItem,
   encounterTable: (id) =>

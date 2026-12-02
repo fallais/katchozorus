@@ -103,6 +103,7 @@ export function makeCatalog(contents: CatalogContents = {}): Catalog {
   const tables = contents.encounterTables ?? {};
   return {
     species: byId("species", contents.species ?? []),
+    allSpecies: contents.species ?? [],
     move: byId("move", [...(contents.moves ?? []), EXHAUSTED_MOVE]),
     item: byId("item", contents.items ?? []),
     encounterTable: (id) => (Object.hasOwn(tables, id) ? tables[id] : undefined),
