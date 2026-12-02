@@ -13,7 +13,7 @@ import {
 } from "@/domain/save/saveData";
 import { DIRECTIONS } from "@/domain/world/direction";
 
-export const CURRENT_SAVE_VERSION = 1;
+export const CURRENT_SAVE_VERSION = 2;
 
 const id = z.string().min(1).max(64);
 const count = z.int().min(0);

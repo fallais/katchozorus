@@ -1,0 +1,199 @@
+import { outline, Painter, shadeVolume, speckle } from "../painter";
+import { INK, PALETTE, WHITE } from "../palette";
+import { mix, PixelImage, type Rgba } from "../pixelImage";
+import { ROW_BASELINES, S, wrapped, type PlantRow } from "./common";
+import { grass } from "./ground";
+
+interface FrondColors {
+  readonly stem: Rgba;
+  readonly leaf: Rgba;
+}
+
+/** A fan of fronds from one root, each with leaflets that shorten towards the tip. */
+function fernClump(
+  image: PixelImage,
+  x: number,
+  y: number,
+  fronds: readonly (readonly [number, number])[],
+  colors: FrondColors,
+): void {
+  const p = new Painter(image);
+  for (const [dx, dy] of fronds) {
+    p.line([x, y], [x + dx, y + dy], 1.2, colors.stem);
+    const length = Math.hypot(dx, dy);
+    const [nx, ny] = [-dy / length, dx / length];
+    for (let t = 0.25; t < 0.95; t += 0.18) {
+      const reach = 3 * (1 - t) + 1;
+      const [px, py] = [x + dx * t, y + dy * t];
+      p.line([px, py], [px + nx * reach, py + ny * reach - 1], 1, colors.leaf);
+      p.line([px, py], [px - nx * reach, py - ny * reach - 1], 1, colors.stem);
+    }
+  }
+}
+
+const LOW_FRONDS = [
+  [-10, -5],
+  [-6, -11],
+  [0, -13],
+  [6, -11],
+  [10, -5],
+] as const;
+
+/** Decorative ferns on open ground; walkable. */
+export function ferns(tile: PixelImage): void {
+  grass(tile);
+  const clumps = [
+    [9, 27],
+    [23, 15],
+  ] as const;
+  const shadow = new Painter(tile);
+  for (const [x, y] of clumps) shadow.ellipse([x, y], 9, 2.5, mix(PALETTE.grass, INK, 0.3));
+  const fronds = new PixelImage(S, S);
+  for (const [x, y] of clumps) {
+    fernClump(fronds, x, y, LOW_FRONDS, { stem: PALETTE.fern, leaf: PALETTE.fernLight });
+  }
+  outline(fronds, PALETTE.fernDark);
+  tile.blit(fronds, 0, 0);
+}
+
+/** Waist-high fern undergrowth where wild creatures hide; same row scheme as the other wading tiles. */
+export function fernThicket(tile: PixelImage, rows: readonly PlantRow[]): void {
+  const fronds = new PixelImage(S, S);
+  for (const row of rows) {
+    const base = ROW_BASELINES[row];
+    const offset = row === "back" ? 8 : 0;
+    const clump = wrapped(S, (x) =>
+      fernClump(fronds, x, base, LOW_FRONDS, { stem: PALETTE.fern, leaf: PALETTE.fernLight }),
+    );
+    for (let x = offset; x < S; x += 16) clump(x);
+  }
+  outline(fronds, PALETTE.fernDark);
+  tile.blit(fronds, 0, 0);
+}
+
+export function fernThicketGround(tile: PixelImage): void {
+  tile.fillRect(0, 0, S, S, mix(PALETTE.grassDark, PALETTE.fernDark, 0.5));
+  fernThicket(tile, ["back", "front"]);
+}
+
+/** Jointed horsetail stems in small clumps. */
+export function horsetails(tile: PixelImage): void {
+  grass(tile);
+  for (const [x, y] of [
+    [7, 12],
+    [22, 7],
+    [15, 26],
+    [27, 22],
+  ] as const) {
+    for (const [dx, height] of [
+      [-2, 7],
+      [0, 10],
+      [2, 8],
+    ] as const) {
+      const stemX = x + dx;
+      tile.fillRect(stemX, y - height, 1, height, PALETTE.horsetail);
+      for (let joint = y - 2; joint > y - height; joint -= 3) {
+        tile.set(stemX, joint, PALETTE.horsetailDark);
+        tile.set(stemX - 1, joint - 1, PALETTE.horsetailDark);
+        tile.set(stemX + 1, joint - 1, PALETTE.horsetailDark);
+      }
+      tile.set(stemX, y - height, mix(PALETTE.cattail, WHITE, 0.2));
+    }
+    tile.fillRect(x - 3, y, 7, 1, PALETTE.grassDark);
+  }
+}
+
+/** Dense upright reed stalks, some topped with a cattail. */
+export function reedStalks(tile: PixelImage, rows: readonly PlantRow[]): void {
+  const heights = [13, 16, 14, 15] as const;
+  for (const row of rows) {
+    const base = ROW_BASELINES[row];
+    const offset = row === "back" ? 1 : 3;
+    for (let cx = offset, n = 0; cx < S; cx += 4, n += 1) {
+      const height = heights[n % heights.length] ?? heights[0];
+      const top = base - height;
+      tile.fillRect(cx, top, 1, height, PALETTE.reed);
+      tile.fillRect(cx + 1, top + 2, 1, height - 2, PALETTE.reedDark);
+      tile.set(cx, top, PALETTE.reedLight);
+      tile.set(cx, top + 1, PALETTE.reedLight);
+      if (n % 3 === 1) {
+        tile.fillRect(cx, top + 2, 2, 4, PALETTE.cattail);
+        tile.set(cx, top + 2, mix(PALETTE.cattail, WHITE, 0.3));
+      }
+    }
+  }
+}
+
+export function reedsGround(tile: PixelImage): void {
+  const murk = mix(PALETTE.waterDeep, PALETTE.reedDark, 0.55);
+  for (let y = 0; y < S; y += 1) {
+    tile.fillRect(0, y, S, 1, y % 8 < 4 ? murk : mix(murk, PALETTE.mud, 0.25));
+  }
+  reedStalks(tile, ["back", "front"]);
+}
+
+interface ShrubColors {
+  readonly body: Rgba;
+  readonly twig: Rgba;
+}
+
+/** Dry, thorny bushes. */
+export function shrubs(tile: PixelImage, rows: readonly PlantRow[], colors: ShrubColors): void {
+  const shrub = new PixelImage(S, S);
+  const p = new Painter(shrub);
+  for (const row of rows) {
+    const base = ROW_BASELINES[row];
+    const offset = row === "back" ? 8 : 0;
+    const bush = wrapped(S, (cx) => {
+      for (const [dx, dy, rx, ry] of [
+        [-4, -4, 5, 4],
+        [4, -4, 5, 4],
+        [0, -7, 5, 5],
+      ] as const) {
+        p.ellipse([cx + dx, base + dy], rx, ry, colors.body);
+      }
+      for (const [fromX, fromY, toX, toY] of [
+        [-6, -6, -9, -11],
+        [-2, -10, -4, -14],
+        [2, -10, 3, -15],
+        [5, -7, 9, -12],
+        [7, -4, 10, -6],
+      ] as const) {
+        p.line([cx + fromX, base + fromY], [cx + toX, base + toY], 1, colors.twig);
+      }
+    });
+    for (let cx = offset; cx < S; cx += 16) bush(cx);
+  }
+  speckle(shrub, 137, 0.15, 0.3);
+  shadeVolume(shrub, { highlightDepth: 2, shadowDepth: 2 });
+  outline(shrub);
+  tile.blit(shrub, 0, 0);
+}
+
+export const ASH_SCRUB: ShrubColors = { body: PALETTE.scrub, twig: PALETTE.scrubDark };
+export const DRY_BRUSH: ShrubColors = { body: PALETTE.brush, twig: PALETTE.brushDark };
+
+/** A squat cycad: a scaly trunk crowned with stiff, palm-like fronds. Blocks movement. */
+export function cycad(tile: PixelImage): void {
+  grass(tile);
+  new Painter(tile).ellipse([16, 28], 10, 3, mix(PALETTE.grass, INK, 0.35));
+  const plant = new PixelImage(S, S);
+  const p = new Painter(plant);
+  p.ellipse([16, 22], 5, 7, PALETTE.cycadTrunk);
+  for (let y = 16; y < 29; y += 3) {
+    for (let x = 12; x < 21; x += 3) plant.set(x + ((y / 3) % 2), y, PALETTE.trunkDark);
+  }
+  for (const [dx, dy] of [
+    [-13, 2],
+    [-11, -6],
+    [-5, -12],
+    [3, -13],
+    [10, -8],
+    [13, 1],
+  ] as const) {
+    p.line([16, 15], [16 + dx, 15 + dy], 2.2, PALETTE.fern);
+    p.line([16, 15], [16 + dx * 0.8, 15 + dy * 0.8 - 1], 1, PALETTE.fernLight);
+  }
+  outline(plant, PALETTE.fernDark);
+  tile.blit(plant, 0, 0);
+}

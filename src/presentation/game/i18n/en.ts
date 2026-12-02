@@ -88,24 +88,32 @@ export const en = {
   overworld: {
     rested: "Your team is fully rested!",
     signs: {
-      "fernhollow.town": "FERNHOLLOW\nA quiet town where fossils sleep under every fern.",
-      "fernhollow.home": "Home sweet home. Your team curls up for a nap...",
-      "route-1.north": "ROUTE 1\nNorth: Mossbank, through the marsh. South: Fernhollow.",
-      "route-2.marsh": "ROUTE 2\nMind your step: the reeds hide deep mud and things that bite.",
-      "mossbank.town": "MOSSBANK\nWhere every trail meets, sooner or later.",
-      "mossbank.crossroads":
-        "West: Route 3, the shore. East: Route 4, the ash fields. South: Route 2.",
-      "mossbank.house": "The door is locked. Someone inside is snoring loudly.",
+      "fernhollow.camp": "FERNHOLLOW\nA camp at the jungle's edge. Fossils sleep under every fern.",
+      "fernhollow.home": "Your hut. Your team curls up on the furs for a nap...",
+      "fernhollow.elder":
+        "The elder is out tracking. Claw marks on the doorpost say she left before dawn.",
+      "fernhollow.hut": "Drying herbs hang from the rafters. It smells of smoke and resin.",
+      "fernhollow.fire":
+        "The campfire crackles. Someone left a half-carved bone flute by the stones.",
+      "mossbank.camp":
+        "MOSSBANK\nA stilt-dry camp in the heart of the fen, where every trail meets.",
       "mossbank.shelter":
         "A ranger's shelter, open to all travellers. Your team rests by the fire...",
-      "mossbank.rockslide":
+      "mossbank.house": "The door flap is tied shut. Someone inside is snoring loudly.",
+      "mossbank.trader": "A trader's hut. Shells, amber and dried fish hang in neat rows.",
+      "mossbank.fire": "Reed smoke keeps the biting flies away. Mostly.",
+      "mirefen.rockslide":
         "A rockslide buries the trail north. Nobody is getting through here yet.",
-      "route-3.shore":
-        "ROUTE 3\nCareful in the shallows: some of what swims there is older than the sea.",
-      "route-3.rock": "Tiny spiral shells are pressed into this rock, like a frozen whirlpool.",
-      "route-4.marker":
-        "Words are scratched into the stone: ROUTE 4. The ground is warm. Keep moving.",
-      "route-4.vent": "Hot smoke pours from a crack in the earth. It's far too dangerous to go on.",
+      "saltreef.shore":
+        "SALTREEF COAST\nCareful in the shallows: some of what swims there is older than the sea.",
+      "saltreef.rock": "Tiny spiral shells are pressed into this rock, like a frozen whirlpool.",
+      "redcrag.gate": "REDCRAG\nHunters of the red canyons. Leave your quarrels at the gate.",
+      "redcrag.lodge": "The hunters' lodge. You and your team sleep on warm stones...",
+      "redcrag.elder":
+        "Horns and skulls line the walls. The chieftain will see you when you're ready.",
+      "redcrag.hut": "Spears are being sharpened inside. Nobody looks up.",
+      "redcrag.fire": "Meat sizzles on the fire. A hunter waves you away from her share.",
+      "redcrag.rift": "Hot smoke pours from cracks in the earth. It's far too dangerous to go on.",
     },
   },
   battle: {

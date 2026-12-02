@@ -84,28 +84,36 @@ export const fr: Messages = {
   overworld: {
     rested: "Ton équipe est en pleine forme !",
     signs: {
-      "fernhollow.town":
-        "FERNHOLLOW\nUn village paisible où des fossiles dorment sous chaque fougère.",
-      "fernhollow.home": "Rien ne vaut la maison. Ton équipe se pelotonne pour une sieste...",
-      "route-1.north": "ROUTE 1\nNord : Mossbank, par le marais. Sud : Fernhollow.",
-      "route-2.marsh":
-        "ROUTE 2\nAttention où tu marches : les roseaux cachent une boue profonde et des bestioles qui mordent.",
-      "mossbank.town": "MOSSBANK\nTous les sentiers finissent par s'y croiser.",
-      "mossbank.crossroads":
-        "Ouest : Route 3, le rivage. Est : Route 4, les champs de cendres. Sud : Route 2.",
-      "mossbank.house": "La porte est fermée à clé. Quelqu'un ronfle bruyamment à l'intérieur.",
+      "fernhollow.camp":
+        "FERNHOLLOW\nUn camp à l'orée de la jungle. Des fossiles dorment sous chaque fougère.",
+      "fernhollow.home": "Ta hutte. Ton équipe se pelotonne sur les fourrures pour une sieste...",
+      "fernhollow.elder":
+        "L'ancienne est partie pister. Des traces de griffes sur le montant disent qu'elle est sortie avant l'aube.",
+      "fernhollow.hut": "Des herbes sèchent sous le toit. Ça sent la fumée et la résine.",
+      "fernhollow.fire":
+        "Le feu crépite. Quelqu'un a laissé une flûte en os à moitié taillée près des pierres.",
+      "mossbank.camp":
+        "MOSSBANK\nUn camp au sec au cœur du marais, là où tous les sentiers se croisent.",
       "mossbank.shelter":
         "Un refuge de garde, ouvert à tous les voyageurs. Ton équipe se repose près du feu...",
-      "mossbank.rockslide":
+      "mossbank.house": "Le rabat de la porte est noué. Quelqu'un ronfle bruyamment à l'intérieur.",
+      "mossbank.trader":
+        "La hutte d'un marchand. Coquillages, ambre et poissons séchés pendent en rangs bien droits.",
+      "mossbank.fire": "La fumée des roseaux éloigne les mouches qui piquent. Enfin, presque.",
+      "mirefen.rockslide":
         "Un éboulement ensevelit le sentier du nord. Personne ne passera par ici pour l'instant.",
-      "route-3.shore":
-        "ROUTE 3\nPrudence dans les hauts-fonds : certaines choses qui y nagent sont plus vieilles que la mer.",
-      "route-3.rock":
+      "saltreef.shore":
+        "CÔTE DE SALTREEF\nPrudence dans les hauts-fonds : certaines choses qui y nagent sont plus vieilles que la mer.",
+      "saltreef.rock":
         "De minuscules coquilles en spirale sont prises dans cette roche, comme un tourbillon figé.",
-      "route-4.marker":
-        "Des mots sont gravés dans la pierre : ROUTE 4. Le sol est chaud. Ne traîne pas.",
-      "route-4.vent":
-        "Une fumée brûlante s'échappe d'une fissure dans le sol. Impossible d'aller plus loin.",
+      "redcrag.gate": "REDCRAG\nChasseurs des canyons rouges. Laisse tes querelles à l'entrée.",
+      "redcrag.lodge": "La loge des chasseurs. Ton équipe et toi dormez sur des pierres chaudes...",
+      "redcrag.elder":
+        "Cornes et crânes couvrent les murs. La cheffe te recevra quand tu le voudras.",
+      "redcrag.hut": "On aiguise des lances à l'intérieur. Personne ne lève les yeux.",
+      "redcrag.fire": "De la viande grésille sur le feu. Une chasseuse t'écarte de sa part.",
+      "redcrag.rift":
+        "Une fumée brûlante s'échappe des fissures du sol. Impossible d'aller plus loin.",
     },
   },
   battle: {

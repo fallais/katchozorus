@@ -1,10 +1,11 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { NEW_GAME } from "@/content/newGame";
 import { DIRECTIONS } from "@/domain/world/direction";
 import { neighbor, planStep } from "@/domain/world/movement";
 import type { TilePosition, WorldMap } from "@/domain/world/worldMap";
-import { terrainAt, warpAt } from "@/domain/world/worldMap";
+import { areaAt, terrainAt, warpAt } from "@/domain/world/worldMap";
 import { tiledMapDecoder } from "./tiledMapDecoder";
 
 const prop = (name: string, value: string | boolean) => ({ name, value });
@@ -17,7 +18,7 @@ const fixture = (overrides: Record<string, unknown> = {}) => ({
   height: 2,
   tilewidth: 16,
   tileheight: 16,
-  properties: [prop("name", "Test Map"), prop("encounterTable", "route-1")],
+  properties: [prop("name", "Test Map"), prop("encounterTable", "verdant-hollow")],
   tilesets: [
     {
       firstgid: 1,
@@ -53,6 +54,7 @@ const fixture = (overrides: Record<string, unknown> = {}) => ({
         },
         { id: 3, type: "sign", x: 24, y: 8, properties: [prop("textKey", "town.hello")] },
         { id: 5, type: "rest", x: 40, y: 24, properties: [prop("textKey", "town.home")] },
+        { id: 6, name: "Camp", type: "area", x: 16, y: 0, width: 32, height: 32 },
       ],
     },
   ],
@@ -107,13 +109,15 @@ describe("tiledMapDecoder", () => {
   it("reads spawns, warps, interactions and map properties in tile units", () => {
     const map = decodeOk(fixture());
     expect(map.name).toBe("Test Map");
-    expect(map.encounterTableId).toBe("route-1");
+    expect(map.encounterTableId).toBe("verdant-hollow");
     expect(map.spawns.get("start")).toEqual({ x: 0, y: 1, facing: "up" });
     expect(warpAt(map, 0, 0)).toMatchObject({ targetMapId: "elsewhere", targetSpawn: "door" });
     expect(map.interactions).toEqual([
       { x: 1, y: 0, textKey: "town.hello", effect: "read" },
       { x: 2, y: 1, textKey: "town.home", effect: "rest" },
     ]);
+    expect(areaAt(map, 2, 1)).toEqual({ x: 1, y: 0, width: 2, height: 2, name: "Camp" });
+    expect(areaAt(map, 0, 0)).toBeUndefined();
   });
 
   it("rejects maps missing a name or using unknown encounter tables", () => {
@@ -131,13 +135,15 @@ describe("tiledMapDecoder", () => {
       { id: 2, type: "spawn", x: 0, y: 0, properties: [prop("facing", "north")], name: "a" },
       { id: 3, type: "warp", x: 0, y: 0, width: 16, height: 16 },
       { id: 4, type: "sign", x: 99, y: 0 },
+      { id: 5, type: "area", x: 0, y: 0, width: 16, height: 16 },
+      { id: 6, name: "Flat", type: "area", x: 0, y: 0, width: 16, height: 0 },
     ];
     const errors = decodeErrors(
       fixture({
         layers: [...fixture().layers.slice(0, 2), { type: "objectgroup", name: "o", objects }],
       }),
     );
-    expect(errors).toHaveLength(4);
+    expect(errors).toHaveLength(6);
   });
 
   it("rejects layers that do not match the map size", () => {
@@ -194,6 +200,15 @@ describe("shipped maps", () => {
       expect(target?.spawns.has(warp.targetSpawn), `spawn ${warp.targetSpawn}`).toBe(true);
       expect(terrainAt(map, warp.x, warp.y)).not.toBe("blocked");
     }
+  });
+
+  it.each([
+    ["start", NEW_GAME.startLocation],
+    ["home", NEW_GAME.home],
+  ] as const)("puts the new-game %s on open ground", (_, location) => {
+    const map = maps.get(location.mapId);
+    expect(map, location.mapId).toBeDefined();
+    if (map) expect(terrainAt(map, location.x, location.y)).not.toBe("blocked");
   });
 
   it.each([...maps.keys()])("%s lets every spawn reach every exit and interaction", (id) => {

@@ -34,7 +34,7 @@ export class BootScene extends Scene {
     this.load.image(ASSETS.font.key, ASSETS.font.url);
     this.load.image(ASSETS.shadow.key, ASSETS.shadow.url);
     this.load.image(ASSETS.lure.key, ASSETS.lure.url);
-    this.load.image(ASSETS.battleMeadow.key, ASSETS.battleMeadow.url);
+    for (const backdrop of ASSETS.backdrops) this.load.image(backdrop.key, backdrop.url);
     this.load.spritesheet(ASSETS.tileFrames.key, ASSETS.tileFrames.url, {
       frameWidth: TILESET.tileSize,
       frameHeight: TILESET.tileSize,

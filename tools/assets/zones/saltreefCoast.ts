@@ -1,0 +1,68 @@
+import { link, type ZoneBlueprint } from "./zone";
+import { ZoneBuilder } from "./ZoneBuilder";
+
+const WIDTH = 56;
+const HEIGHT = 44;
+
+/** A palm-lined beach where the jungle meets a warm, shallow sea. */
+export function saltreefCoast(): ZoneBlueprint {
+  const zone = new ZoneBuilder(WIDTH, HEIGHT, "grass", 3)
+    .border("tree-base", 2, 3)
+    .blob([-6, 22], [39, 41], "palm-base", { only: ["tree-base"], roughness: 0.15 })
+    .blob([-6, 22], [36, 38], "sand-tufts", { roughness: 0.15 })
+    .blob([-6, 22], [33, 36], "sand", { roughness: 0.15 })
+    .blob([-6, 22], [25, 32], "shallows", { roughness: 0.2 })
+    .blob([-6, 22], [21, 30], "water", { roughness: 0.25 })
+    .blob([10, 9], [3, 2], "sand", { only: ["water"], roughness: 0.2 })
+    .blob([25, 37], [4, 3], "shallows", { only: ["sand"], roughness: 0.3 })
+    .blob([41, 10], [6, 3], "fern-thicket", { only: ["grass"] })
+    .blob([43, 34], [5, 4], "fern-thicket", { only: ["grass"] })
+    .trail(
+      [
+        [57, 22],
+        [47, 23],
+        [39, 19],
+        [31, 22],
+        [25, 24],
+      ],
+      {
+        tile: "path",
+        radius: 0.9,
+        fray: { tile: "trail-fray", on: ["grass", "fern-thicket"] },
+        keep: ["sand", "sand-tufts"],
+      },
+    )
+    .put("palm-base", [10, 9])
+    .put("sand-boulder", [27, 15])
+    .reserve([26, 14], [3, 3])
+    .put("sign", [34, 20])
+    .reserve([33, 19], [3, 3]);
+
+  zone
+    .scatter("palm-base", { on: ["sand"], density: 0.06 })
+    .scatter("sand-boulder", { on: ["sand"], density: 0.008 })
+    .scatter("tree-base", { on: ["grass"], density: 0.05 })
+    .scatter("tree-fern-base", { on: ["grass"], density: 0.02 })
+    .scatter("cycad", { on: ["grass"], density: 0.02 })
+    .scatter("ferns", { on: ["grass"], density: 0.05, clearance: 0 });
+
+  const east = link(zone.exit("east", "path", 22), "from-mirefen", {
+    map: "mirefen",
+    spawn: "from-saltreef-coast",
+  });
+  return {
+    id: "saltreef-coast",
+    name: "Saltreef Coast",
+    encounterTable: "saltreef-coast",
+    ground: "grass",
+    tiles: zone.rows(),
+    spawns: [east.spawn],
+    warps: [east.warp],
+    signs: [
+      { x: 34, y: 20, textKey: "saltreef.shore" },
+      { x: 27, y: 15, textKey: "saltreef.rock" },
+    ],
+    rests: [],
+    areas: [],
+  };
+}

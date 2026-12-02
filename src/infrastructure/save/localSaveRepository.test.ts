@@ -12,7 +12,7 @@ import { CURRENT_SAVE_VERSION } from "./saveSchema";
 const save: SaveData = {
   savedAt: 1_764_000_000_000,
   playtimeMs: 60_000,
-  player: { name: "Ari", trainerId: "t-1", mapId: "fernhollow", x: 7, y: 5, facing: "down" },
+  player: { name: "Ari", trainerId: "t-1", mapId: "verdant-hollow", x: 28, y: 31, facing: "down" },
   party: [
     createCreature({
       uid: "c-1",

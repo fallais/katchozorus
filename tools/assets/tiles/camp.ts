@@ -1,0 +1,160 @@
+import { noise, outline, Painter, shadeVolume } from "../painter";
+import { INK, PALETTE } from "../palette";
+import { mix, PixelImage, type Rgba } from "../pixelImage";
+import { box, S, type Draw } from "./common";
+import { path } from "./ground";
+
+/** One tier of a thatched roof; stacked tiers overlap like real thatch. */
+export function thatch(edge: "left" | "middle" | "right"): Draw {
+  return (tile) => {
+    for (let y = 0; y < S; y += 1) {
+      for (let x = 0; x < S; x += 1) {
+        const strand = noise(x, 0, 151);
+        const base =
+          strand < 0.3 ? PALETTE.thatchDark : strand > 0.8 ? PALETTE.thatchLight : PALETTE.thatch;
+        tile.set(x, y, noise(x, y, 157) < 0.06 ? PALETTE.thatchDark : base);
+      }
+    }
+    tile.fillRect(0, 0, S, 1, PALETTE.thatchLight);
+    tile.fillRect(0, 9, S, 1, PALETTE.thatchDark);
+    for (let x = 0; x < S; x += 1) {
+      const fringe = 2 + Math.floor(noise(x, 1, 163) * 4);
+      tile.fillRect(x, S - fringe, 1, fringe, mix(PALETTE.thatchDark, INK, 0.35));
+    }
+    tile.fillRect(0, S - 1, S, 1, INK);
+    if (edge === "left") {
+      tile.fillRect(0, 0, 3, S, PALETTE.thatchDark);
+      tile.fillRect(0, 0, 1, S, INK);
+    }
+    if (edge === "right") {
+      tile.fillRect(S - 3, 0, 3, S, PALETTE.thatchDark);
+      tile.fillRect(S - 1, 0, 1, S, INK);
+    }
+  };
+}
+
+/** Horizontal logs over a footing of stones. */
+export function logWall(tile: PixelImage): void {
+  for (let top = 0; top < 26; top += 6) {
+    tile.fillRect(0, top, S, 6, PALETTE.log);
+    tile.fillRect(0, top, S, 1, PALETTE.logLight);
+    tile.fillRect(0, top + 5, S, 1, PALETTE.logDark);
+    for (let x = (top * 3) % 11; x < S; x += 11) tile.set(x, top + 2, PALETTE.logDark);
+  }
+  for (let x = 0; x < S; x += 1) {
+    for (let y = 26; y < S - 1; y += 1) {
+      const joint = (x + Math.floor((y - 26) / 3) * 4) % 8 === 0 || y === 28;
+      tile.set(x, y, joint ? PALETTE.stoneDark : PALETTE.stone);
+    }
+  }
+  tile.fillRect(0, S - 1, S, 1, INK);
+}
+
+/** A square opening in the logs, with a hide flap rolled up above it. */
+export function hutWindow(tile: PixelImage): void {
+  logWall(tile);
+  box(tile, 7, 5, 18, 15, PALETTE.logDark, PALETTE.logLight, INK);
+  tile.fillRect(9, 7, 14, 11, mix(INK, PALETTE.logDark, 0.4));
+  tile.fillRect(9, 7, 14, 2, PALETTE.hideDark);
+  box(tile, 6, 2, 20, 5, PALETTE.hide, PALETTE.hideDark, PALETTE.hideDark);
+}
+
+/** A doorway hung with a hide curtain. */
+export function hutDoor(tile: PixelImage): void {
+  logWall(tile);
+  tile.fillRect(7, 3, 18, 29, INK);
+  tile.fillRect(8, 5, 16, 26, PALETTE.hide);
+  for (const x of [11, 15, 19]) tile.fillRect(x, 5, 1, 24, PALETTE.hideDark);
+  for (let x = 8; x < 24; x += 2) tile.set(x, 30, PALETTE.hideDark);
+  box(tile, 5, 1, 22, 5, PALETTE.log, PALETTE.logLight, PALETTE.logDark);
+}
+
+/** Sharpened stakes lashed together. */
+export function palisade(drawGround: Draw, groundColor: Rgba): Draw {
+  return (tile) => {
+    drawGround(tile);
+    tile.fillRect(0, 27, S, 3, mix(groundColor, INK, 0.3));
+    const stakes = new PixelImage(S, S);
+    const p = new Painter(stakes);
+    for (let x = 1; x < S; x += 6) {
+      const top = 3 + (x % 3);
+      p.polygon(
+        [
+          [x, top + 5],
+          [x + 2.5, top],
+          [x + 5, top + 5],
+          [x + 5, 29],
+          [x, 29],
+        ],
+        PALETTE.log,
+      );
+    }
+    shadeVolume(stakes, { highlightDepth: 1, shadowDepth: 2 });
+    for (const y of [13, 22]) {
+      for (let x = 0; x < S; x += 1) if (stakes.get(x, y)) stakes.set(x, y, PALETTE.hideDark);
+    }
+    outline(stakes);
+    tile.blit(stakes, 0, 0);
+  };
+}
+
+export function sign(drawGround: Draw, groundColor: Rgba): Draw {
+  return (tile) => {
+    drawGround(tile);
+    new Painter(tile).ellipse([16, 29], 9, 2.5, mix(groundColor, INK, 0.35));
+    box(tile, 14, 16, 5, 14, PALETTE.wood, PALETTE.woodLight, PALETTE.woodDark);
+    box(tile, 3, 5, 26, 13, PALETTE.wood, PALETTE.woodLight, PALETTE.woodDark);
+    tile.fillRect(3, 10, 26, 1, INK);
+    for (const [x, y, w] of [
+      [7, 8, 15],
+      [7, 13, 11],
+    ] as const) {
+      tile.fillRect(x, y, w, 1, PALETTE.woodDark);
+    }
+    for (const y of [7, 15]) tile.fillRect(14, y, 5, 1, PALETTE.hideDark);
+  };
+}
+
+/** A ring of stones round crossed logs and a fire. Blocks movement; used as a resting spot. */
+export function campfire(tile: PixelImage): void {
+  path(tile);
+  const p = new Painter(tile);
+  p.ellipse([16, 24], 13, 6, mix(PALETTE.path, INK, 0.3));
+  const fire = new PixelImage(S, S);
+  const f = new Painter(fire);
+  f.line([7, 26], [25, 20], 3, PALETTE.log);
+  f.line([7, 20], [25, 26], 3, PALETTE.logDark);
+  f.polygon(
+    [
+      [10, 23],
+      [12, 14],
+      [15, 17],
+      [17, 6],
+      [20, 15],
+      [22, 12],
+      [23, 23],
+    ],
+    PALETTE.flame,
+  );
+  f.polygon(
+    [
+      [13, 23],
+      [15, 16],
+      [17, 12],
+      [19, 17],
+      [20, 23],
+    ],
+    PALETTE.flameLight,
+  );
+  outline(fire);
+  tile.blit(fire, 0, 0);
+  const stones = new PixelImage(S, S);
+  const s = new Painter(stones);
+  for (let i = 0; i < 9; i += 1) {
+    const angle = Math.PI * (0.05 + (i / 8) * 0.9);
+    s.ellipse([16 + Math.cos(angle) * 12, 25 + Math.sin(angle) * 5], 2.6, 2, PALETTE.stone);
+  }
+  shadeVolume(stones, { highlightDepth: 1, shadowDepth: 1 });
+  outline(stones);
+  tile.blit(stones, 0, 0);
+}

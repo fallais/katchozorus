@@ -6,7 +6,7 @@ interface ContentEncounterTable extends EncounterTable {
 }
 
 export const ENCOUNTER_TABLES = {
-  "route-1": {
+  "verdant-hollow": {
     rate: 0.12,
     slots: [
       { speciesId: "compsognathus", minLevel: 2, maxLevel: 4, weight: 40 },
@@ -17,7 +17,7 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "ankylosaurus", minLevel: 5, maxLevel: 5, weight: 3 },
     ],
   },
-  "route-2": {
+  mirefen: {
     rate: 0.12,
     slots: [
       { speciesId: "lystrosaurus", minLevel: 5, maxLevel: 7, weight: 28 },
@@ -29,7 +29,7 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "eryops", minLevel: 8, maxLevel: 9, weight: 5 },
     ],
   },
-  "route-3": {
+  "saltreef-coast": {
     rate: 0.12,
     slots: [
       { speciesId: "pikaia", minLevel: 8, maxLevel: 10, weight: 24 },
@@ -41,7 +41,7 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "nothosaurus", minLevel: 11, maxLevel: 12, weight: 5 },
     ],
   },
-  "route-4": {
+  "redcrag-badlands": {
     rate: 0.12,
     slots: [
       { speciesId: "coelurosauravus", minLevel: 11, maxLevel: 13, weight: 24 },

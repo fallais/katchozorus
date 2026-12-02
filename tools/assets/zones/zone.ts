@@ -1,0 +1,64 @@
+import type { Direction } from "../../../src/domain/world/direction";
+import type { TileName } from "../tileset";
+import type { Exit } from "./ZoneBuilder";
+
+export interface ZoneSpawn {
+  readonly name: string;
+  readonly x: number;
+  readonly y: number;
+  readonly facing: Direction;
+}
+
+export interface ZoneWarp {
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+  readonly targetMap: string;
+  readonly targetSpawn: string;
+}
+
+/** Something the player faces and presses A on; its text is looked up by key in each language. */
+export interface ZoneInteraction {
+  readonly x: number;
+  readonly y: number;
+  readonly textKey: string;
+}
+
+/** A named part of a zone, announced when the player walks into it. */
+export interface ZoneArea {
+  readonly name: string;
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+}
+
+export interface ZoneBlueprint {
+  readonly id: string;
+  readonly name: string;
+  readonly encounterTable?: string;
+  /** Ground drawn under the overhead parts of roofs. */
+  readonly ground: TileName;
+  readonly tiles: readonly (readonly TileName[])[];
+  readonly spawns: readonly ZoneSpawn[];
+  readonly warps: readonly ZoneWarp[];
+  readonly signs: readonly ZoneInteraction[];
+  readonly rests: readonly ZoneInteraction[];
+  readonly areas: readonly ZoneArea[];
+}
+
+/**
+ * Turns an exit into the warp that leaves through it and the spawn that arrives by it. The spawn is
+ * named after the map on the other side, which is how that map's warp refers to it.
+ */
+export function link(
+  exit: Exit,
+  from: string,
+  to: { readonly map: string; readonly spawn: string },
+): { readonly spawn: ZoneSpawn; readonly warp: ZoneWarp } {
+  return {
+    spawn: { name: from, ...exit.arrival },
+    warp: { ...exit.warp, targetMap: to.map, targetSpawn: to.spawn },
+  };
+}

@@ -9,25 +9,25 @@ const grid = (rows: readonly (readonly number[])[]): TileGrid =>
   rows.map((row) => row.map((index) => ({ index })));
 
 describe("legCoversFor", () => {
-  const grass = gid(TILESET.frames["tall-grass"]);
+  const thicket = gid(TILESET.frames["fern-thicket"]);
   const shallows = gid(TILESET.frames.shallows);
   const plain = gid(0);
 
   it("covers legs on wading tiles with their matching front frame", () => {
-    const covers = legCoversFor([grid([[grass, plain, shallows]])], FIRST_GID, 3, 1);
-    expect(covers.frameAt(0, 0)).toBe(TILESET.frames["tall-grass-front"]);
+    const covers = legCoversFor([grid([[thicket, plain, shallows]])], FIRST_GID, 3, 1);
+    expect(covers.frameAt(0, 0)).toBe(TILESET.frames["fern-thicket-front"]);
     expect(covers.frameAt(1, 0)).toBeNull();
     expect(covers.frameAt(2, 0)).toBe(TILESET.frames["shallows-front"]);
   });
 
   it("lets a later layer's cover win and ignores empty tiles", () => {
     const covers = legCoversFor(
-      [grid([[grass, grass]]), grid([[EMPTY, shallows]])],
+      [grid([[thicket, thicket]]), grid([[EMPTY, shallows]])],
       FIRST_GID,
       2,
       1,
     );
-    expect(covers.frameAt(0, 0)).toBe(TILESET.frames["tall-grass-front"]);
+    expect(covers.frameAt(0, 0)).toBe(TILESET.frames["fern-thicket-front"]);
     expect(covers.frameAt(1, 0)).toBe(TILESET.frames["shallows-front"]);
   });
 
@@ -37,7 +37,7 @@ describe("legCoversFor", () => {
   });
 
   it("has no cover outside the map or between tiles", () => {
-    const covers = legCoversFor([grid([[grass]])], FIRST_GID, 1, 1);
+    const covers = legCoversFor([grid([[thicket]])], FIRST_GID, 1, 1);
     expect(covers.frameAt(-1, 0)).toBeNull();
     expect(covers.frameAt(1, 0)).toBeNull();
     expect(covers.frameAt(0, 1)).toBeNull();

@@ -1,0 +1,143 @@
+import { HUT, PREFAB_LEGEND } from "./prefabs";
+import { link, type ZoneBlueprint } from "./zone";
+import { ZoneBuilder, type Point } from "./ZoneBuilder";
+
+const WIDTH = 60;
+const HEIGHT = 44;
+
+/** Top-left corner of the Mossbank palisade, which has a gate on every side. */
+const CAMP: Point = [21, 16];
+const at = (dx: number, dy: number): Point => [CAMP[0] + dx, CAMP[1] + dy];
+
+const MOSSBANK = [
+  "#######   #######",
+  "#===============#",
+  "#===============#",
+  "#===============#",
+  "#===============#",
+  "=================",
+  "=================",
+  "=================",
+  "#===============#",
+  "#===============#",
+  "#===============#",
+  "#===============#",
+  "#######   #######",
+];
+
+/** A fen of reed beds and still lakes, with Mossbank at the crossing of its trails. */
+export function mirefen(): ZoneBlueprint {
+  const zone = new ZoneBuilder(WIDTH, HEIGHT, "grass", 2)
+    .border("tree-base", 2, 3)
+    .blob([14, 11], [11, 7], "reeds", { only: ["grass"] })
+    .blob([14, 11], [8, 5], "water")
+    .blob([46, 33], [10, 7], "reeds", { only: ["grass"] })
+    .blob([46, 33], [7, 4], "water")
+    .blob([48, 10], [6, 4], "reeds", { only: ["grass"] })
+    .blob([12, 34], [6, 4], "reeds", { only: ["grass"] })
+    .blob([9, 37], [4, 3], "mud", { only: ["grass"] })
+    .blob([40, 8], [4, 3], "mud", { only: ["grass"] })
+    .blob([24, 37], [5, 3], "fern-thicket", { only: ["grass"] });
+
+  const trail = {
+    tile: "path",
+    radius: 1,
+    fray: { tile: "trail-fray", on: ["grass", "reeds", "fern-thicket", "mud"] },
+  } as const;
+  zone
+    .trail(
+      [
+        [29, 17],
+        [29, 11],
+        [31, 6],
+        [30, -1],
+      ],
+      trail,
+    )
+    .trail(
+      [
+        [29, 28],
+        [29, 33],
+        [26, 38],
+        [30, 44],
+      ],
+      trail,
+    )
+    .trail(
+      [
+        [21, 22],
+        [14, 22],
+        [8, 19],
+        [-1, 21],
+      ],
+      trail,
+    )
+    .trail(
+      [
+        [37, 22],
+        [44, 22],
+        [52, 18],
+        [60, 21],
+      ],
+      trail,
+    )
+    .reserve([26, 0], [8, 3]);
+
+  // The north trail is buried under fallen rock where it would have left the fen.
+  const blocked = zone.exit("north", "path", 30).warp;
+  const rockslide = Array.from({ length: blocked.width }, (_, i) => blocked.x + i);
+  zone.put(
+    "boulder",
+    ...rockslide.flatMap((x): Point[] => [
+      [x, 0],
+      [x, 1],
+    ]),
+  );
+
+  zone
+    .stamp(CAMP, MOSSBANK, PREFAB_LEGEND)
+    .stamp(at(2, 1), HUT, PREFAB_LEGEND)
+    .stamp(at(10, 1), HUT, PREFAB_LEGEND)
+    .stamp(at(2, 8), HUT, PREFAB_LEGEND)
+    .put("campfire", at(12, 9))
+    .put("sign", [26, 30])
+    .reserve([25, 29], [3, 3]);
+
+  zone
+    .scatter("tree-fern-base", { on: ["grass"], density: 0.05 })
+    .scatter("tree-base", { on: ["grass"], density: 0.03 })
+    .scatter("cycad", { on: ["grass"], density: 0.01 })
+    .scatter("horsetails", { on: ["grass"], density: 0.08, clearance: 0 })
+    .scatter("ferns", { on: ["grass"], density: 0.04, clearance: 0 });
+
+  const south = link(zone.exit("south", "path", 30), "from-verdant-hollow", {
+    map: "verdant-hollow",
+    spawn: "from-mirefen",
+  });
+  const west = link(zone.exit("west", "path", 21), "from-saltreef-coast", {
+    map: "saltreef-coast",
+    spawn: "from-mirefen",
+  });
+  const east = link(zone.exit("east", "path", 21), "from-redcrag-badlands", {
+    map: "redcrag-badlands",
+    spawn: "from-mirefen",
+  });
+  return {
+    id: "mirefen",
+    name: "Mirefen",
+    encounterTable: "mirefen",
+    ground: "grass",
+    tiles: zone.rows(),
+    spawns: [south.spawn, west.spawn, east.spawn],
+    warps: [south.warp, west.warp, east.warp],
+    signs: [
+      { x: 26, y: 30, textKey: "mossbank.camp" },
+      { x: at(12, 3)[0], y: at(12, 3)[1], textKey: "mossbank.house" },
+      { x: at(4, 10)[0], y: at(4, 10)[1], textKey: "mossbank.trader" },
+      { x: at(12, 9)[0], y: at(12, 9)[1], textKey: "mossbank.fire" },
+      ...rockslide.map((x) => ({ x, y: 1, textKey: "mirefen.rockslide" })),
+    ],
+    rests: [{ x: at(4, 3)[0], y: at(4, 3)[1], textKey: "mossbank.shelter" }],
+    areas: [{ name: "Mossbank", x: CAMP[0] - 1, y: CAMP[1] - 1, width: 19, height: 15 }],
+  };
+}

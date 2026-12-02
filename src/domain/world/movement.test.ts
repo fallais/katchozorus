@@ -11,6 +11,7 @@ const map: WorldMap = {
   spawns: new Map(),
   warps: [],
   interactions: [{ x: 1, y: 0, textKey: "hi", effect: "read" }],
+  areas: [],
   encounterTableId: null,
 };
 

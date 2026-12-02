@@ -24,7 +24,7 @@ export const ACTOR_DEPTH = { shadow: 5, body: 10, legCover: 15 } as const;
 export interface ActorRig {
   readonly body: GameObjects.Sprite;
   readonly shadow: GameObjects.Image;
-  /** Hides the actor's legs while it wades through grass, reeds, scrub or shallow water. */
+  /** Hides the actor's legs while it wades through ferns, reeds, brush or shallow water. */
   readonly legCover: GameObjects.Image;
 }
 

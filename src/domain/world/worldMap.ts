@@ -28,6 +28,13 @@ export interface Interaction extends TilePosition {
   readonly effect: InteractionEffect;
 }
 
+/** A named part of a map, such as a camp, announced when the player walks into it. */
+export interface Area extends TilePosition {
+  readonly name: string;
+  readonly width: number;
+  readonly height: number;
+}
+
 /** Gameplay view of a map in tile units, independent of how it is stored or rendered. */
 export interface WorldMap {
   readonly id: string;
@@ -39,6 +46,8 @@ export interface WorldMap {
   readonly spawns: ReadonlyMap<string, Spawn>;
   readonly warps: readonly Warp[];
   readonly interactions: readonly Interaction[];
+  /** Checked in order; the first area containing a tile is the one it belongs to. */
+  readonly areas: readonly Area[];
   readonly encounterTableId: string | null;
 }
 
@@ -58,11 +67,23 @@ export function terrainAt(map: WorldMap, x: number, y: number): Terrain {
   return map.terrain[y * map.width + x] ?? "blocked";
 }
 
-const covers = (warp: Warp, x: number, y: number): boolean =>
-  x >= warp.x && y >= warp.y && x < warp.x + warp.width && y < warp.y + warp.height;
+interface Rectangle extends TilePosition {
+  readonly width: number;
+  readonly height: number;
+}
+
+const covers = (rectangle: Rectangle, x: number, y: number): boolean =>
+  x >= rectangle.x &&
+  y >= rectangle.y &&
+  x < rectangle.x + rectangle.width &&
+  y < rectangle.y + rectangle.height;
 
 export function warpAt(map: WorldMap, x: number, y: number): Warp | undefined {
   return map.warps.find((warp) => covers(warp, x, y));
+}
+
+export function areaAt(map: WorldMap, x: number, y: number): Area | undefined {
+  return map.areas.find((area) => covers(area, x, y));
 }
 
 export function interactionAt(map: WorldMap, x: number, y: number): Interaction | undefined {

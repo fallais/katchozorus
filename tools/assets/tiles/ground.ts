@@ -1,0 +1,187 @@
+import { noise, Painter } from "../painter";
+import { PALETTE } from "../palette";
+import type { PixelImage, Rgba } from "../pixelImage";
+import { arcs, S, speckledGround } from "./common";
+
+export function grass(tile: PixelImage): void {
+  speckledGround(tile, 11, PALETTE.grass, PALETTE.grassDark, PALETTE.grassLight);
+  for (const [x, y] of [
+    [5, 7],
+    [20, 4],
+    [12, 18],
+    [27, 15],
+    [3, 26],
+    [22, 27],
+  ] as const) {
+    tile.set(x, y, PALETTE.grassDark);
+    tile.set(x + 2, y, PALETTE.grassDark);
+    tile.set(x + 1, y + 1, PALETTE.grassDark);
+    tile.set(x + 1, y - 1, PALETTE.grassLight);
+  }
+}
+
+function pebbles(
+  tile: PixelImage,
+  spots: readonly (readonly [number, number])[],
+  dark: Rgba,
+  light: Rgba,
+): void {
+  for (const [x, y] of spots) {
+    tile.fillRect(x, y, 3, 2, dark);
+    tile.fillRect(x, y, 2, 1, light);
+  }
+}
+
+const TRAIL_PEBBLES = [
+  [6, 5],
+  [22, 9],
+  [13, 21],
+  [27, 26],
+  [3, 28],
+] as const;
+
+/** Packed dirt worn into the ground by feet and claws. */
+export function path(tile: PixelImage): void {
+  speckledGround(tile, 23, PALETTE.path, PALETTE.pathDark, PALETTE.pathLight);
+  pebbles(tile, TRAIL_PEBBLES, PALETTE.pathDark, PALETTE.pathLight);
+}
+
+/**
+ * Where a trail frays into the undergrowth: blotches of dirt through the ground cover, so trails get
+ * soft, irregular edges instead of straight borders.
+ */
+export function fray(drawGround: (tile: PixelImage) => void, seed: number) {
+  return (tile: PixelImage): void => {
+    drawGround(tile);
+    const blotches = [
+      [8, 9, 6, 4],
+      [24, 6, 4, 3],
+      [18, 21, 7, 4],
+      [5, 26, 4, 3],
+    ] as const;
+    for (let y = 0; y < S; y += 1) {
+      for (let x = 0; x < S; x += 1) {
+        const wobble = (noise(x, y, seed) - 0.5) * 0.6;
+        const dirt = blotches.some(
+          ([cx, cy, rx, ry]) =>
+            ((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2 <= 1 + wobble,
+        );
+        if (dirt) tile.set(x, y, noise(x, y, seed + 1) < 0.1 ? PALETTE.pathDark : PALETTE.path);
+      }
+    }
+  };
+}
+
+export function sand(tile: PixelImage): void {
+  speckledGround(tile, 71, PALETTE.sand, PALETTE.sandDark, PALETTE.sandLight);
+  arcs(
+    tile,
+    [
+      [3, 7],
+      [18, 4],
+      [9, 19],
+      [22, 25],
+    ],
+    7,
+    PALETTE.sandDark,
+  );
+  tile.fillRect(25, 12, 3, 2, PALETTE.shell);
+  tile.set(25, 12, PALETTE.sandLight);
+  tile.set(5, 27, PALETTE.sandLight);
+  tile.set(6, 27, PALETTE.sandDark);
+}
+
+/** Sand giving way to ground cover, with tufts poking through: the soft edge of a beach. */
+export function sandTufts(tile: PixelImage): void {
+  sand(tile);
+  for (const [x, y] of [
+    [6, 8],
+    [20, 5],
+    [13, 17],
+    [26, 21],
+    [4, 26],
+    [17, 28],
+  ] as const) {
+    for (const [dx, h] of [
+      [-2, 3],
+      [0, 5],
+      [2, 3],
+    ] as const) {
+      for (let i = 0; i < h; i += 1)
+        tile.set(x + dx + (i > 2 ? Math.sign(dx) : 0), y - i, PALETTE.grass);
+    }
+    tile.set(x, y - 5, PALETTE.grassLight);
+    tile.fillRect(x - 2, y + 1, 5, 1, PALETTE.sandDark);
+  }
+}
+
+export function mud(tile: PixelImage): void {
+  speckledGround(tile, 83, PALETTE.mud, PALETTE.mudDark, PALETTE.mudLight);
+  const p = new Painter(tile);
+  for (const [x, y, r] of [
+    [9, 9, 5],
+    [23, 22, 4],
+  ] as const) {
+    p.ellipse([x, y], r, r / 2, PALETTE.mudDark);
+    tile.fillRect(x - 2, y - 1, 2, 1, PALETTE.shallowsLight);
+  }
+}
+
+export function ash(tile: PixelImage): void {
+  speckledGround(tile, 101, PALETTE.ash, PALETTE.ashDark, PALETTE.ashLight);
+  for (const [x, y] of [
+    [7, 6],
+    [24, 18],
+    [13, 27],
+  ] as const) {
+    tile.set(x, y, PALETTE.ember);
+  }
+  new Painter(tile).line([4, 15], [12, 18], 1, PALETTE.ashDark);
+  tile.set(13, 19, PALETTE.ashDark);
+}
+
+export function cinder(tile: PixelImage): void {
+  speckledGround(tile, 109, PALETTE.cinder, PALETTE.cinderDark, PALETTE.cinderLight);
+  pebbles(tile, TRAIL_PEBBLES, PALETTE.cinderDark, PALETTE.cinderLight);
+}
+
+/** Sun-baked badlands earth, split by dry cracks. */
+export function redEarth(tile: PixelImage): void {
+  speckledGround(tile, 163, PALETTE.redEarth, PALETTE.redEarthDark, PALETTE.redEarthLight);
+  const cracks = new Painter(tile);
+  for (const [from, to] of [
+    [
+      [3, 9],
+      [10, 12],
+    ],
+    [
+      [10, 12],
+      [13, 18],
+    ],
+    [
+      [10, 12],
+      [17, 10],
+    ],
+    [
+      [21, 24],
+      [28, 27],
+    ],
+  ] as const) {
+    cracks.line(from, to, 1, PALETTE.redEarthDark);
+  }
+  pebbles(
+    tile,
+    [
+      [24, 6],
+      [6, 25],
+    ],
+    PALETTE.mesaDark,
+    PALETTE.redEarthLight,
+  );
+}
+
+/** A pale trail of packed earth across the badlands. */
+export function redTrail(tile: PixelImage): void {
+  speckledGround(tile, 167, PALETTE.mesaPale, PALETTE.redEarthLight, PALETTE.sandLight);
+  pebbles(tile, TRAIL_PEBBLES, PALETTE.redEarthDark, PALETTE.sandLight);
+}

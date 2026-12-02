@@ -15,7 +15,8 @@ import {
 import { MAX_MOVES, statsOf, type Creature } from "@/domain/creature/creature";
 import { xpForLevel } from "@/domain/creature/experience";
 import type { SessionStore } from "../SessionStore";
-import { ASSETS, creatureKey } from "../assets";
+import { ASSETS, backdropKey, creatureKey } from "../assets";
+import type { Backdrop } from "../battle/backdrops";
 import { BATTLE_LAYOUT } from "../battle/battleLayout";
 import { CreatureHud } from "../battle/CreatureHud";
 import { SCREEN_WIDTH } from "../display";
@@ -35,6 +36,7 @@ import { FADE_MS, MAX_FRAME_DELTA_MS, SCENE_KEYS } from "./sceneKeys";
 
 export interface BattleData {
   readonly battle: BattleState;
+  readonly backdrop: Backdrop;
 }
 
 export interface BattleReturn {
@@ -84,7 +86,7 @@ export class BattleScene extends Scene {
     this.state = data.battle;
     this.shownIndex = data.battle.activeIndex;
 
-    this.add.image(0, 0, ASSETS.battleMeadow.key).setOrigin(0, 0);
+    this.add.image(0, 0, backdropKey(data.backdrop)).setOrigin(0, 0);
     this.createSprites();
     this.huds = {
       wild: new CreatureHud(this, BATTLE_LAYOUT.wild.hud.x, BATTLE_LAYOUT.wild.hud.y, "wild"),

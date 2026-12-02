@@ -1,0 +1,120 @@
+import { HUT, PREFAB_LEGEND } from "./prefabs";
+import { link, type ZoneBlueprint } from "./zone";
+import { ZoneBuilder, type Point } from "./ZoneBuilder";
+
+const WIDTH = 68;
+const HEIGHT = 48;
+
+/** Top-left corner of the Redcrag stockade; its gate faces west. */
+const CAMP: Point = [50, 17];
+const at = (dx: number, dy: number): Point => [CAMP[0] + dx, CAMP[1] + dy];
+
+const REDCRAG = [
+  "%%%%%%%%%%%%%%%",
+  "%_____________%",
+  "%_____________%",
+  "%_____________%",
+  "%_____________%",
+  "%_____________%",
+  "______________%",
+  "______________%",
+  "______________%",
+  "%_____________%",
+  "%_____________%",
+  "%_____________%",
+  "%%%%%%%%%%%%%%%",
+];
+
+/** Red canyons and mesas under a hard sun, with a smoking rift in the north-east. */
+export function redcragBadlands(): ZoneBlueprint {
+  const zone = new ZoneBuilder(WIDTH, HEIGHT, "red-earth", 4)
+    .border("mesa", 2, 4)
+    .blob([20, 11], [7, 5], "mesa")
+    .blob([38, 33], [6, 6], "mesa")
+    .blob([12, 37], [6, 4], "mesa")
+    .blob([36, 8], [4, 3], "mesa")
+    .blob([30, 13], [6, 4], "dry-brush", { only: ["red-earth"] })
+    .blob([22, 30], [6, 4], "dry-brush", { only: ["red-earth"] })
+    .blob([50, 39], [7, 4], "dry-brush", { only: ["red-earth"] })
+    .blob([8, 20], [4, 3], "dry-brush", { only: ["red-earth"] })
+    .blob([58, 6], [10, 6], "ash", { only: ["red-earth", "mesa", "dry-brush"] })
+    .blob([62, 4], [4, 2], "lava", { only: ["ash"] })
+    .blob([54, 9], [3, 2], "ash-scrub", { only: ["ash"] });
+
+  const trail = { tile: "red-trail", radius: 1, keep: ["ash"] } as const;
+  zone
+    .trail(
+      [
+        [-1, 24],
+        [8, 24],
+        [16, 22],
+        [26, 21],
+        [34, 23],
+        [44, 22],
+        [50, 24],
+      ],
+      trail,
+    )
+    .trail(
+      [
+        [34, 22],
+        [40, 15],
+        [47, 11],
+        [55, 8],
+      ],
+      { ...trail, radius: 0.8 },
+    )
+    .trail(
+      [
+        [26, 22],
+        [27, 30],
+        [24, 38],
+        [28, 42],
+      ],
+      { ...trail, radius: 0.8 },
+    );
+
+  zone
+    .stamp(CAMP, REDCRAG, PREFAB_LEGEND)
+    .stamp(at(2, 1), HUT, PREFAB_LEGEND)
+    .stamp(at(8, 1), HUT, PREFAB_LEGEND)
+    .stamp(at(8, 8), HUT, PREFAB_LEGEND)
+    .put("campfire", at(4, 10))
+    .put("skull", [48, 20], [48, 28])
+    .put("red-sign", [47, 21])
+    .reserve([46, 19], [3, 11])
+    .put("ash-boulder", [56, 6])
+    .reserve([55, 5], [3, 3]);
+
+  zone
+    .scatter("red-boulder", { on: ["red-earth"], density: 0.025 })
+    .scatter("skull", { on: ["red-earth"], density: 0.004, clearance: 2 })
+    .scatter("ribs", { on: ["red-earth"], density: 0.006, clearance: 2 })
+    .scatter("ash-boulder", { on: ["ash"], density: 0.04 });
+
+  const west = link(zone.exit("west", "red-trail", 24), "from-mirefen", {
+    map: "mirefen",
+    spawn: "from-redcrag-badlands",
+  });
+  return {
+    id: "redcrag-badlands",
+    name: "Redcrag Badlands",
+    encounterTable: "redcrag-badlands",
+    ground: "red-earth",
+    tiles: zone.rows(),
+    spawns: [west.spawn],
+    warps: [west.warp],
+    signs: [
+      { x: 47, y: 21, textKey: "redcrag.gate" },
+      { x: 56, y: 6, textKey: "redcrag.rift" },
+      { x: at(10, 3)[0], y: at(10, 3)[1], textKey: "redcrag.elder" },
+      { x: at(10, 10)[0], y: at(10, 10)[1], textKey: "redcrag.hut" },
+      { x: at(4, 10)[0], y: at(4, 10)[1], textKey: "redcrag.fire" },
+    ],
+    rests: [{ x: at(4, 3)[0], y: at(4, 3)[1], textKey: "redcrag.lodge" }],
+    areas: [
+      { name: "Redcrag", x: CAMP[0] - 3, y: CAMP[1] - 1, width: 19, height: 15 },
+      { name: "Smoking Rift", x: 48, y: 0, width: 20, height: 13 },
+    ],
+  };
+}

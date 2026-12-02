@@ -4,11 +4,18 @@ import type { BattleState } from "@/domain/battle/battle";
 import type { Direction } from "@/domain/world/direction";
 import type { PlayerLocation } from "@/domain/world/location";
 import { facedInteraction } from "@/domain/world/movement";
-import { warpAt, type Terrain, type TilePosition, type WorldMap } from "@/domain/world/worldMap";
+import {
+  areaAt,
+  warpAt,
+  type Area,
+  type Terrain,
+  type TilePosition,
+  type WorldMap,
+} from "@/domain/world/worldMap";
 import type { GameServices } from "../GameServices";
 import type { SessionStore } from "../SessionStore";
 import type { InputController } from "../input/InputController";
-import { ASSETS, mapKey } from "../assets";
+import { ASSETS, backdropFor, mapKey } from "../assets";
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from "../display";
 import {
   FEET_IN_TILE,
@@ -57,6 +64,7 @@ export class OverworldScene extends Scene implements StepListener {
   private dialog!: DialogBox;
   private transitioning = false;
   private banner: GameObjects.Container | null = null;
+  private area: Area | undefined;
 
   constructor(
     private readonly services: GameServices,
@@ -76,6 +84,7 @@ export class OverworldScene extends Scene implements StepListener {
     }
     this.world = decoded.value;
     const start = this.resolveEntry(data);
+    this.area = areaAt(this.world, start.x, start.y);
 
     const tilemap = this.make.tilemap({ key });
     const legCovers = this.createLayers(tilemap);
@@ -90,7 +99,7 @@ export class OverworldScene extends Scene implements StepListener {
     this.recordLocation(start);
 
     this.setUpCamera(tilemap, rig.body);
-    this.showMapName();
+    this.showBanner(this.world.name);
     this.cameras.main.fadeIn(FADE_MS);
   }
 
@@ -119,6 +128,7 @@ export class OverworldScene extends Scene implements StepListener {
 
   onStepFinished(position: TilePosition, terrain: Terrain): void {
     this.recordLocation({ ...position, facing: this.walker.facing });
+    this.announceArea(position);
     const warp = warpAt(this.world, position.x, position.y);
     if (warp) {
       this.fadeOutThen(() =>
@@ -159,7 +169,7 @@ export class OverworldScene extends Scene implements StepListener {
     this.cameras.main.flash(ENCOUNTER_FLASH_MS, 255, 255, 255);
     this.time.delayedCall(ENCOUNTER_FLASH_MS, () =>
       this.fadeOutThen(() => {
-        const data: BattleData = { battle };
+        const data: BattleData = { battle, backdrop: backdropFor(this.world.id) };
         this.scene.launch(SCENE_KEYS.battle, data);
         this.scene.sleep();
       }),
@@ -183,7 +193,7 @@ export class OverworldScene extends Scene implements StepListener {
 
   private openMenu(): void {
     // Pausing would freeze the banner's fade halfway, so drop it instead.
-    this.hideMapName();
+    this.hideBanner();
     this.scene.launch(SCENE_KEYS.menu);
     this.scene.pause();
   }
@@ -237,8 +247,17 @@ export class OverworldScene extends Scene implements StepListener {
       .setFollowOffset(0, feetBelowTileCentre);
   }
 
-  private showMapName(): void {
-    const label = addText(this, 18, 16, this.world.name);
+  /** Like crossing into a named place in a big world: announce it once, on the way in. */
+  private announceArea(position: TilePosition): void {
+    const area = areaAt(this.world, position.x, position.y);
+    if (area === this.area) return;
+    this.area = area;
+    if (area) this.showBanner(area.name);
+  }
+
+  private showBanner(text: string): void {
+    this.hideBanner();
+    const label = addText(this, 18, 16, text);
     const panel = addWindow(this, 6, 6, Math.ceil(label.width) + 24, 32);
     const banner = this.add
       .container(0, 0, [panel, label])
@@ -250,11 +269,11 @@ export class OverworldScene extends Scene implements StepListener {
       alpha: 0,
       delay: BANNER_DURATION_MS,
       duration: BANNER_FADE_MS,
-      onComplete: () => this.hideMapName(),
+      onComplete: () => this.hideBanner(),
     });
   }
 
-  private hideMapName(): void {
+  private hideBanner(): void {
     if (this.banner === null) return;
     this.tweens.killTweensOf(this.banner);
     this.banner.destroy();

@@ -1,0 +1,126 @@
+import { HUT, PREFAB_LEGEND } from "./prefabs";
+import { link, type ZoneBlueprint } from "./zone";
+import { ZoneBuilder, type Point } from "./ZoneBuilder";
+
+const WIDTH = 64;
+const HEIGHT = 44;
+
+/** Top-left corner of the Fernhollow palisade. */
+const CAMP: Point = [23, 26];
+const at = (dx: number, dy: number): Point => [CAMP[0] + dx, CAMP[1] + dy];
+
+const FERNHOLLOW = [
+  "#######   #########",
+  "#=================#",
+  "#=================#",
+  "#=================#",
+  "#=================#",
+  "#=================#",
+  "#=======F=========#",
+  "#=================#",
+  "#=================#",
+  "#=================#",
+  "#=================#",
+  "#=================#",
+  "###################",
+];
+
+const GROUND_COVER = ["grass", "ferns", "horsetails"] as const;
+
+/** The jungle around the player's home camp, where the journey starts. */
+export function verdantHollow(): ZoneBlueprint {
+  const zone = new ZoneBuilder(WIDTH, HEIGHT, "grass", 1)
+    .border("tree-base", 2, 3)
+    .blob([54, 8], [7, 5], "tree-base", { only: ["grass"] })
+    .blob([6, 6], [5, 4], "conifer-base", { only: ["grass"] })
+    .blob([14, 9], [7, 4], "fern-thicket", { only: ["grass"] })
+    .blob([50, 19], [6, 4], "fern-thicket", { only: ["grass"] })
+    .blob([44, 32], [5, 3], "fern-thicket", { only: ["grass"] })
+    .blob([12, 34], [5, 4], "fern-thicket", { only: ["grass"] })
+    .blob([55, 37], [3, 2], "water", { only: ["grass"] })
+    .trail(
+      [
+        [46, -2],
+        [44, 6],
+        [36, 12],
+        [24, 15],
+        [14, 22],
+        [-2, 26],
+      ],
+      { tile: "water", radius: 1.3, fray: { tile: "sand-tufts", on: ["grass", "fern-thicket"] } },
+    )
+    .blob([32, 13], [3, 2], "shallows", { only: ["water"], roughness: 0.2 });
+
+  const trailFray = { tile: "trail-fray", on: [...GROUND_COVER, "fern-thicket"] } as const;
+  zone
+    .trail(
+      [
+        [31, 27],
+        [31, 22],
+        [34, 17],
+        [32, 12],
+        [27, 7],
+        [30, 3],
+        [32, -1],
+      ],
+      { tile: "path", radius: 1.1, fray: trailFray, keep: ["shallows"] },
+    )
+    .trail(
+      [
+        [33, 20],
+        [42, 22],
+        [50, 27],
+        [54, 33],
+      ],
+      { tile: "path", radius: 0.8, fray: trailFray },
+    )
+    .trail(
+      [
+        [29, 21],
+        [20, 27],
+        [12, 31],
+        [8, 37],
+      ],
+      { tile: "path", radius: 0.8, fray: trailFray },
+    );
+
+  zone
+    .stamp(CAMP, FERNHOLLOW, PREFAB_LEGEND)
+    .stamp(at(3, 2), HUT, PREFAB_LEGEND)
+    .stamp(at(11, 2), HUT, PREFAB_LEGEND)
+    .stamp(at(3, 8), HUT, PREFAB_LEGEND)
+    .put("sign", at(5, -2))
+    .reserve(at(4, -3), [3, 3]);
+
+  zone
+    .scatter("tree-base", { on: ["grass"], density: 0.05, clearance: 1 })
+    .scatter("tree-fern-base", { on: ["grass"], density: 0.03 })
+    .scatter("conifer-base", { on: ["grass"], density: 0.012 })
+    .scatter("cycad", { on: ["grass"], density: 0.02 })
+    .scatter("boulder", { on: ["grass"], density: 0.006 })
+    .scatter("ferns", { on: ["grass"], density: 0.07, clearance: 0 })
+    .scatter("horsetails", { on: ["grass"], density: 0.05, clearance: 0 });
+
+  const home = at(5, 4);
+  const north = link(zone.exit("north", "path", 32), "from-mirefen", {
+    map: "mirefen",
+    spawn: "from-verdant-hollow",
+  });
+  return {
+    id: "verdant-hollow",
+    name: "Verdant Hollow",
+    encounterTable: "verdant-hollow",
+    ground: "grass",
+    tiles: zone.rows(),
+    spawns: [{ name: "start", x: home[0], y: home[1] + 1, facing: "down" }, north.spawn],
+    warps: [north.warp],
+    signs: [
+      { x: at(5, -2)[0], y: at(5, -2)[1], textKey: "fernhollow.camp" },
+      { x: at(13, 4)[0], y: at(13, 4)[1], textKey: "fernhollow.elder" },
+      { x: at(5, 10)[0], y: at(5, 10)[1], textKey: "fernhollow.hut" },
+      { x: at(8, 6)[0], y: at(8, 6)[1], textKey: "fernhollow.fire" },
+    ],
+    rests: [{ x: home[0], y: home[1], textKey: "fernhollow.home" }],
+    areas: [{ name: "Fernhollow", x: CAMP[0] - 1, y: CAMP[1] - 3, width: 21, height: 17 }],
+  };
+}

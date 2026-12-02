@@ -1,7 +1,6 @@
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { OVERHEAD_LAYER_PROPERTY } from "../../src/application/ports/WorldMapDecoder";
-import type { Direction } from "../../src/domain/world/direction";
 import { TILESET } from "../../src/presentation/game/sprites/sheetLayouts";
 import {
   TILE_SIZE,
@@ -11,280 +10,20 @@ import {
   tileIndex,
   type TileName,
 } from "./tileset";
+import { ZONES } from "./zones";
+import type { ZoneBlueprint } from "./zones/zone";
 
-const LEGEND: Readonly<Record<string, TileName>> = {
-  ".": "grass",
-  "*": "flowers",
-  g: "tall-grass",
-  "=": "path",
-  T: "tree-base",
-  "~": "water",
-  "#": "fence",
-  S: "sign",
-  "<": "roof-left",
-  "^": "roof",
-  ">": "roof-right",
-  W: "wall",
-  o: "window",
-  D: "door",
-  s: "sand",
-  w: "shallows",
-  m: "mud",
-  r: "reeds",
-  f: "ferns",
-  a: "ash",
-  x: "ash-scrub",
-  L: "lava",
-  R: "rock-wall",
-  B: "boulder",
-  Q: "ash-boulder",
-  q: "sand-boulder",
-  c: "cinder",
-};
-
-const ROOF_CHARS = new Set(["<", "^", ">"]);
 const EMPTY_GID = 0;
 
-interface MapBlueprint {
-  readonly id: string;
-  readonly name: string;
-  readonly encounterTable?: string;
-  readonly layout: readonly string[];
-  readonly spawns: readonly { name: string; x: number; y: number; facing: Direction }[];
-  readonly warps: readonly {
-    x: number;
-    y: number;
-    width: number;
-    height: number;
-    targetMap: string;
-    targetSpawn: string;
-  }[];
-  readonly signs: readonly { x: number; y: number; textKey: string }[];
-  readonly rests?: readonly { x: number; y: number; textKey: string }[];
-}
+const ROOF_TILES: ReadonlySet<TileName> = new Set(["thatch-left", "thatch", "thatch-right"]);
 
-const BLUEPRINTS: readonly MapBlueprint[] = [
-  {
-    id: "fernhollow",
-    name: "Fernhollow",
-    layout: [
-      "TTTTTTTTTTTT==TTTTTTTTTTTT",
-      "TTTT........==........TTTT",
-      "TTTT.<^^>...==..<^^^>.TTTT",
-      "TTTT.<^^>...==..<^^^>.TTTT",
-      "TTTT.WoDW...==..WoDoW.TTTT",
-      "TTTT...=....==....=...TTTT",
-      "TTTT...============...TTTT",
-      "TTTT*.......==.......*TTTT",
-      "TTTT**......==S.....**TTTT",
-      "TTTT........==........TTTT",
-      "TTTT.#####..==..#####.TTTT",
-      "TTTT.#***#..==..#~~~#.TTTT",
-      "TTTT.#***#..==..#~~~#.TTTT",
-      "TTTT.#####..==..#####.TTTT",
-      "TTTT........==........TTTT",
-      "TTTT*.......==.......*TTTT",
-      "TTTT........==........TTTT",
-      "TTTTTTTTTTTTTTTTTTTTTTTTTT",
-    ],
-    spawns: [
-      { name: "start", x: 7, y: 5, facing: "down" },
-      { name: "from-route-1", x: 12, y: 1, facing: "down" },
-    ],
-    warps: [
-      { x: 12, y: 0, width: 2, height: 1, targetMap: "route-1", targetSpawn: "from-fernhollow" },
-    ],
-    signs: [{ x: 14, y: 8, textKey: "fernhollow.town" }],
-    rests: [{ x: 7, y: 4, textKey: "fernhollow.home" }],
-  },
-  {
-    id: "route-1",
-    name: "Route 1",
-    encounterTable: "route-1",
-    layout: [
-      "TTTTTTTTTTTT==TTTTTTTTTTTT",
-      "TTTTTTTTTTTT==TTTTTTTTTTTT",
-      "TTTT.......S==.......TTTTT",
-      "TTTT..gggg..==..gggg..TTTT",
-      "TTTT..gggg..==..gggg..TTTT",
-      "TTTT..gggg..==..gggg..TTTT",
-      "TTTT........==........TTTT",
-      "TTTTTTT.....==.....TTTTTTT",
-      "TTTT~~~T....=======..TTTTT",
-      "TTTT~~~T.........==..TTTTT",
-      "TTTT~~~...gggggg.==...TTTT",
-      "TTTTT~....gggggg.==...TTTT",
-      "TTTT......gggggg.==..*TTTT",
-      "TTTT......gggggg.==.**TTTT",
-      "TTTT.............==...TTTT",
-      "TTTT##########...==...TTTT",
-      "TTTT........======....TTTT",
-      "TTTT........==........TTTT",
-      "TTTTgggggg..==..ggggggTTTT",
-      "TTTTgggggg..==..ggggggTTTT",
-      "TTTTgggggg..==..ggggggTTTT",
-      "TTTT........==........TTTT",
-      "TTTT*.......==.......*TTTT",
-      "TTTTTTTTTTTT==TTTTTTTTTTTT",
-    ],
-    spawns: [
-      { name: "from-fernhollow", x: 12, y: 22, facing: "up" },
-      { name: "from-route-2", x: 12, y: 1, facing: "down" },
-    ],
-    warps: [
-      { x: 12, y: 23, width: 2, height: 1, targetMap: "fernhollow", targetSpawn: "from-route-1" },
-      { x: 12, y: 0, width: 2, height: 1, targetMap: "route-2", targetSpawn: "from-route-1" },
-    ],
-    signs: [{ x: 11, y: 2, textKey: "route-1.north" }],
-  },
-  {
-    id: "route-2",
-    name: "Route 2",
-    encounterTable: "route-2",
-    layout: [
-      "TTTTTTTTTTTT==TTTTTTTTTTTT",
-      "TTTTf.......==.....f..TTTT",
-      "TTTT.rrrr..S==..rrrrr.TTTT",
-      "TTTT.rrrr...==..rrrrr.TTTT",
-      "TTTT.mmmm...==..mmmmm.TTTT",
-      "TTTTf.......==........TTTT",
-      "TTTTTTTTT...==...TTTTTTTTT",
-      "TTTT~~~~T...==...T~~~~TTTT",
-      "TTTT~~~~rr..==..rr~~~~TTTT",
-      "TTTT~~~rrr..==..rrr~~~TTTT",
-      "TTTT~~rrrr..==..rrrr~~TTTT",
-      "TTTTmmmmmm..==..mmmmmmTTTT",
-      "TTTT........==.....f..TTTT",
-      "TTTT..========........TTTT",
-      "TTTT..==......gggg....TTTT",
-      "TTTT..==..ff..gggg....TTTT",
-      "TTTT..==..ff..gggg....TTTT",
-      "TTTT..==..............TTTT",
-      "TTTT..========..rrrr..TTTT",
-      "TTTT........==..rrrr..TTTT",
-      "TTTTggggg...==..mmmm..TTTT",
-      "TTTTggggg...==........TTTT",
-      "TTTTf.......==.......fTTTT",
-      "TTTTTTTTTTTT==TTTTTTTTTTTT",
-    ],
-    spawns: [
-      { name: "from-route-1", x: 12, y: 22, facing: "up" },
-      { name: "from-mossbank", x: 12, y: 1, facing: "down" },
-    ],
-    warps: [
-      { x: 12, y: 23, width: 2, height: 1, targetMap: "route-1", targetSpawn: "from-route-2" },
-      { x: 12, y: 0, width: 2, height: 1, targetMap: "mossbank", targetSpawn: "from-route-2" },
-    ],
-    signs: [{ x: 11, y: 2, textKey: "route-2.marsh" }],
-  },
-  {
-    id: "mossbank",
-    name: "Mossbank",
-    layout: [
-      "TTTTTTTTTTTRBBRTTTTTTTTTTT",
-      "TTTTTTTTTTTRBBRTTTTTTTTTTT",
-      "TTTTf.....S.==......f.TTTT",
-      "TTTT.<^^^>..==..<^^^>.TTTT",
-      "TTTT.<^^^>..==..<^^^>.TTTT",
-      "TTTT.WoDoW..==..WoDoW.TTTT",
-      "TTTT...=....==....=...TTTT",
-      "==========================",
-      "==========================",
-      "TTTT........==........TTTT",
-      "TTTT*.......==S......*TTTT",
-      "TTTT.......f==f.......TTTT",
-      "TTTT..#####.==.~~~~~..TTTT",
-      "TTTT..#***#.==.~~~~~..TTTT",
-      "TTTT..#####.==........TTTT",
-      "TTTT*.......==.......*TTTT",
-      "TTTTTTTTTTTT==TTTTTTTTTTTT",
-    ],
-    spawns: [
-      { name: "from-route-2", x: 12, y: 15, facing: "up" },
-      { name: "from-route-3", x: 1, y: 7, facing: "right" },
-      { name: "from-route-4", x: 24, y: 7, facing: "left" },
-    ],
-    warps: [
-      { x: 12, y: 16, width: 2, height: 1, targetMap: "route-2", targetSpawn: "from-mossbank" },
-      { x: 0, y: 7, width: 1, height: 2, targetMap: "route-3", targetSpawn: "from-mossbank" },
-      { x: 25, y: 7, width: 1, height: 2, targetMap: "route-4", targetSpawn: "from-mossbank" },
-    ],
-    signs: [
-      { x: 10, y: 2, textKey: "mossbank.town" },
-      { x: 14, y: 10, textKey: "mossbank.crossroads" },
-      { x: 18, y: 5, textKey: "mossbank.house" },
-      { x: 12, y: 1, textKey: "mossbank.rockslide" },
-      { x: 13, y: 1, textKey: "mossbank.rockslide" },
-    ],
-    rests: [{ x: 7, y: 5, textKey: "mossbank.shelter" }],
-  },
-  {
-    id: "route-3",
-    name: "Route 3",
-    encounterTable: "route-3",
-    layout: [
-      "~~~~~~~wwsssssTTTTTTTTTTTTTT",
-      "~~~~~~~wwssssss.TTTTTTTTTTTT",
-      "~~~~~~wwwsssqsss..gg..TTTTTT",
-      "~~~~~~wwwsssssss..ggg..TTTTT",
-      "~~~~~~wwssssssss..ggg...TTTT",
-      "~~~~~~~wwsssqsss........TTTT",
-      "~~~~~~wwwsssssss.S..f...TTTT",
-      "~~~~~~wwwsssss==============",
-      "~~~~~wwwwsssss==============",
-      "~~~~~~wwwsssssss.......f.TTT",
-      "~~~~~~~wwwssssss..ggg....TTT",
-      "~~~~~~~~wwssqssss.ggg....TTT",
-      "~~~~~~~wwwsssssss.ggg...TTTT",
-      "~~~~~~wwwsssssss......TTTTTT",
-      "~~~~~~wwwwsssssss..TTTTTTTTT",
-      "~~~~~~~wwwssssss.TTTTTTTTTTT",
-      "~~~~~~~~wwsssss.TTTTTTTTTTTT",
-      "~~~~~~~~wwssssTTTTTTTTTTTTTT",
-    ],
-    spawns: [{ name: "from-mossbank", x: 26, y: 7, facing: "left" }],
-    warps: [
-      { x: 27, y: 7, width: 1, height: 2, targetMap: "mossbank", targetSpawn: "from-route-3" },
-    ],
-    signs: [
-      { x: 17, y: 6, textKey: "route-3.shore" },
-      { x: 12, y: 11, textKey: "route-3.rock" },
-    ],
-  },
-  {
-    id: "route-4",
-    name: "Route 4",
-    encounterTable: "route-4",
-    layout: [
-      "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-      "RRRRRRRRRRaaaxxxxaaaRRRRRRRRRR",
-      "RRRRaaaaaaaaaxxxxaaaaLLLaaRRRR",
-      "RRRRaxxxxaaaQaaaaaaaLLLLaaRRRR",
-      "RRRRaxxxxaaaaaaaQaaaaLLaaaRRRR",
-      "RRRRaxxxxaaaaaaaaaaaaaaaaaRRRR",
-      "RRRRaaaaaaaQccccccccccaaaaRRRR",
-      "ccccccccccccccccccaaccaaaaRRRR",
-      "ccccccccccccccccccaaccaxxxaRRR",
-      "RRRRaaaaQaaaaaaaaaaccaxxxaaRRR",
-      "RRRRaLLLaaaxxxxxaaaccaaxxxaRRR",
-      "RRRRLLLLaaaxxxxxaQaccaaaaaaRRR",
-      "RRRRaLLaaaaxxxxxaaaccaaaQaaRRR",
-      "RRRRaaaaaaaaaaaaaaaccccccaaRRR",
-      "RRRRRaaxxxaaaQaaaaaaaaacaaaRRR",
-      "RRRRRaaxxxaaaaaLLLaaaaacaaaRRR",
-      "RRRRRRaaaaaaaaLLLLLaaaaLLRRRRR",
-      "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-    ],
-    spawns: [{ name: "from-mossbank", x: 1, y: 7, facing: "right" }],
-    warps: [
-      { x: 0, y: 7, width: 1, height: 2, targetMap: "mossbank", targetSpawn: "from-route-4" },
-    ],
-    signs: [
-      { x: 11, y: 6, textKey: "route-4.marker" },
-      { x: 23, y: 16, textKey: "route-4.vent" },
-    ],
-  },
-];
+/** Plants two tiles tall: the base blocks on the ground, the top is drawn overhead on the tile above. */
+const TALL_PLANT_TOPS: Readonly<Partial<Record<TileName, TileName>>> = {
+  "tree-base": "tree-top",
+  "palm-base": "palm-top",
+  "tree-fern-base": "tree-fern-top",
+  "conifer-base": "conifer-top",
+};
 
 const property = (name: string, value: string | boolean) => ({
   name,
@@ -295,37 +34,36 @@ const property = (name: string, value: string | boolean) => ({
 const gid = (name: string): number => tileIndex(name) + 1;
 
 /**
- * Trees span two tiles: the solid base on the ground and the canopy on the overhead layer above it.
- * The top row of each roof also moves to the overhead layer, so the player can walk behind houses.
+ * Tall plants put their top on the overhead layer above their base. The top row of each roof also
+ * moves overhead, over the zone's ground, so the player can walk behind huts.
  */
-function buildLayers(blueprint: MapBlueprint, width: number) {
-  const { layout } = blueprint;
+function buildLayers(zone: ZoneBlueprint, width: number) {
+  const { tiles } = zone;
   const ground: number[] = [];
-  const overhead = new Array<number>(width * layout.length).fill(EMPTY_GID);
+  const overhead = new Array<number>(width * tiles.length).fill(EMPTY_GID);
 
-  layout.forEach((row, y) => {
+  tiles.forEach((row, y) => {
     if (row.length !== width) {
-      throw new Error(`${blueprint.id}: row ${y} is ${row.length} wide, expected ${width}`);
+      throw new Error(`${zone.id}: row ${y} is ${row.length} wide, expected ${width}`);
     }
-    [...row].forEach((char, x) => {
-      const name = LEGEND[char];
-      if (!name) throw new Error(`${blueprint.id}: unknown map character "${char}"`);
+    row.forEach((name, x) => {
       const index = y * width + x;
-      const isTopRoofRow = ROOF_CHARS.has(char) && !ROOF_CHARS.has(layout[y - 1]?.[x] ?? "");
-      if (isTopRoofRow) {
-        ground.push(gid("grass"));
+      const above = tiles[y - 1]?.[x];
+      if (ROOF_TILES.has(name) && (above === undefined || !ROOF_TILES.has(above))) {
+        ground.push(gid(zone.ground));
         overhead[index] = gid(name);
         return;
       }
       ground.push(gid(name));
-      // On the top row the canopy would sit above the map, where the camera never looks.
-      if (name === "tree-base" && y > 0) overhead[index - width] = gid("tree-top");
+      const top = TALL_PLANT_TOPS[name];
+      // On the top row the top would sit above the map, where the camera never looks.
+      if (top && y > 0) overhead[index - width] = gid(top);
     });
   });
   return { ground, overhead };
 }
 
-function buildObjects(blueprint: MapBlueprint) {
+function buildObjects(zone: ZoneBlueprint) {
   let nextObjectId = 1;
   const tileCenter = (value: number) => value * TILE_SIZE + TILE_SIZE / 2;
   const point = (name: string, type: string, x: number, y: number, properties: object[]) => ({
@@ -342,24 +80,30 @@ function buildObjects(blueprint: MapBlueprint) {
     properties,
   });
 
+  const rectangle = (x: number, y: number, width: number, height: number) => ({
+    id: nextObjectId++,
+    x: x * TILE_SIZE,
+    y: y * TILE_SIZE,
+    width: width * TILE_SIZE,
+    height: height * TILE_SIZE,
+    rotation: 0,
+    visible: true,
+  });
+
   const objects = [
-    ...blueprint.spawns.map((s) =>
-      point(s.name, "spawn", s.x, s.y, [property("facing", s.facing)]),
-    ),
-    ...blueprint.signs.map((s) => point("", "sign", s.x, s.y, [property("textKey", s.textKey)])),
-    ...(blueprint.rests ?? []).map((r) =>
-      point("", "rest", r.x, r.y, [property("textKey", r.textKey)]),
-    ),
-    ...blueprint.warps.map((w) => ({
-      id: nextObjectId++,
+    ...zone.spawns.map((s) => point(s.name, "spawn", s.x, s.y, [property("facing", s.facing)])),
+    ...zone.signs.map((s) => point("", "sign", s.x, s.y, [property("textKey", s.textKey)])),
+    ...zone.rests.map((r) => point("", "rest", r.x, r.y, [property("textKey", r.textKey)])),
+    ...zone.areas.map((a) => ({
+      ...rectangle(a.x, a.y, a.width, a.height),
+      name: a.name,
+      type: "area",
+      properties: [],
+    })),
+    ...zone.warps.map((w) => ({
+      ...rectangle(w.x, w.y, w.width, w.height),
       name: "",
       type: "warp",
-      x: w.x * TILE_SIZE,
-      y: w.y * TILE_SIZE,
-      width: w.width * TILE_SIZE,
-      height: w.height * TILE_SIZE,
-      rotation: 0,
-      visible: true,
       properties: [property("targetMap", w.targetMap), property("targetSpawn", w.targetSpawn)],
     })),
   ];
@@ -401,11 +145,11 @@ function buildTileset() {
   };
 }
 
-function toTiledMap(blueprint: MapBlueprint): object {
-  const width = blueprint.layout[0]?.length ?? 0;
-  const height = blueprint.layout.length;
-  const { ground, overhead } = buildLayers(blueprint, width);
-  const { objects, nextObjectId } = buildObjects(blueprint);
+function toTiledMap(zone: ZoneBlueprint): object {
+  const width = zone.tiles[0]?.length ?? 0;
+  const height = zone.tiles.length;
+  const { ground, overhead } = buildLayers(zone, width);
+  const { objects, nextObjectId } = buildObjects(zone);
   const tileLayer = (id: number, name: string, data: number[], properties: object[] = []) => ({
     id,
     name,
@@ -435,8 +179,8 @@ function toTiledMap(blueprint: MapBlueprint): object {
     nextlayerid: 4,
     nextobjectid: nextObjectId,
     properties: [
-      property("name", blueprint.name),
-      ...(blueprint.encounterTable ? [property("encounterTable", blueprint.encounterTable)] : []),
+      property("name", zone.name),
+      ...(zone.encounterTable ? [property("encounterTable", zone.encounterTable)] : []),
     ],
     layers: [
       tileLayer(1, "ground", ground),
@@ -457,14 +201,14 @@ function toTiledMap(blueprint: MapBlueprint): object {
   };
 }
 
-/** Maps are only scaffolded once; afterwards Tiled is the source of truth. */
+/** Maps are only written when missing unless `overwrite` is set, so edits made in Tiled survive. */
 export function writeMaps(directory: string, overwrite: boolean): readonly string[] {
   mkdirSync(directory, { recursive: true });
   const written: string[] = [];
-  for (const blueprint of BLUEPRINTS) {
-    const path = join(directory, `${blueprint.id}.tmj`);
+  for (const zone of ZONES) {
+    const path = join(directory, `${zone.id}.tmj`);
     if (existsSync(path) && !overwrite) continue;
-    writeFileSync(path, `${JSON.stringify(toTiledMap(blueprint), null, 2)}\n`);
+    writeFileSync(path, `${JSON.stringify(toTiledMap(zone), null, 2)}\n`);
     written.push(path);
   }
   return written;

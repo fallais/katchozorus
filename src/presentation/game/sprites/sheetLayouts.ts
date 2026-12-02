@@ -16,14 +16,16 @@ export const CREATURE_SHEET = {
 
 /** Tile indices the game looks up by name; the generator verifies them against its tile order. */
 const TILE_FRAMES = {
-  "tall-grass": 2,
-  "tall-grass-front": 18,
+  "fern-thicket": 2,
+  "fern-thicket-front": 18,
   shallows: 20,
   "shallows-front": 21,
   reeds: 23,
   "reeds-front": 24,
   "ash-scrub": 27,
   "ash-scrub-front": 28,
+  "dry-brush": 36,
+  "dry-brush-front": 37,
 } as const;
 
 export type TileFrameName = keyof typeof TILE_FRAMES;
@@ -35,9 +37,10 @@ export const TILESET = {
   frames: TILE_FRAMES,
   /** Ground tiles an actor wades into, and the tile drawn over its legs while it stands there. */
   legCovers: [
-    { ground: "tall-grass", cover: "tall-grass-front" },
+    { ground: "fern-thicket", cover: "fern-thicket-front" },
     { ground: "shallows", cover: "shallows-front" },
     { ground: "reeds", cover: "reeds-front" },
     { ground: "ash-scrub", cover: "ash-scrub-front" },
+    { ground: "dry-brush", cover: "dry-brush-front" },
   ] satisfies readonly { ground: TileFrameName; cover: TileFrameName }[],
 } as const;

@@ -1,0 +1,155 @@
+import { noise, outline, Painter, shadeVolume, speckle } from "../painter";
+import { INK, PALETTE } from "../palette";
+import { mix, PixelImage, type Rgba } from "../pixelImage";
+import { cellsAt, S, type Draw } from "./common";
+import { redEarth } from "./ground";
+
+const ROCK_STONES: readonly (readonly [number, number])[] = [
+  [5, 5],
+  [19, 3],
+  [28, 14],
+  [12, 16],
+  [4, 26],
+  [20, 26],
+];
+
+/** Grey, blocky cliff stone. */
+export function rockWall(tile: PixelImage): void {
+  for (let y = 0; y < S; y += 1) {
+    for (let x = 0; x < S; x += 1) {
+      const { nearest, offsetX, offsetY, edge } = cellsAt(x, y, ROCK_STONES);
+      const face = nearest % 3 === 0 ? mix(PALETTE.rock, PALETTE.rockDark, 0.3) : PALETTE.rock;
+      const litSide = offsetX + offsetY < 0;
+      const color =
+        edge < 1.2
+          ? mix(PALETTE.rockDark, INK, 0.5)
+          : edge < 2.6
+            ? litSide
+              ? PALETTE.rockLight
+              : PALETTE.rockDark
+            : noise(x, y, 113) < 0.08
+              ? PALETTE.rockDark
+              : face;
+      tile.set(x, y, color);
+    }
+  }
+}
+
+/** Strata of the red sandstone mesas, each four pixels deep so the pattern repeats every tile. */
+const STRATA = [
+  PALETTE.mesaLight,
+  PALETTE.mesa,
+  PALETTE.mesa,
+  PALETTE.mesaDark,
+  PALETTE.mesaPale,
+  PALETTE.mesaLight,
+  PALETTE.mesa,
+  PALETTE.mesaDark,
+] as const;
+
+/** Layered red cliff face, with wavy strata and a few vertical cracks. */
+export function mesa(tile: PixelImage): void {
+  const turn = (value: number) => (2 * Math.PI * value) / S;
+  for (let y = 0; y < S; y += 1) {
+    for (let x = 0; x < S; x += 1) {
+      const shifted = y + Math.round(1.5 * Math.sin(turn(x)) + Math.sin(turn(2 * x + 7)));
+      const stratum = ((Math.floor(shifted / 4) % STRATA.length) + STRATA.length) % STRATA.length;
+      const band = STRATA[stratum] ?? PALETTE.mesa;
+      const grain = noise(x, y, 173);
+      tile.set(x, y, grain < 0.08 ? mix(band, INK, 0.2) : grain > 0.96 ? PALETTE.mesaPale : band);
+    }
+  }
+  const cracks = new Painter(tile);
+  cracks.line([7, 0], [9, 14], 1, mix(PALETTE.mesaDark, INK, 0.4));
+  cracks.line([9, 14], [7, 22], 1, mix(PALETTE.mesaDark, INK, 0.4));
+  cracks.line([24, 12], [25, 31], 1, mix(PALETTE.mesaDark, INK, 0.4));
+}
+
+interface StoneColors {
+  readonly face: Rgba;
+  readonly crack: Rgba;
+}
+
+export const GREY_STONE: StoneColors = { face: PALETTE.rock, crack: PALETTE.rockDark };
+export const RED_STONE: StoneColors = { face: PALETTE.mesa, crack: PALETTE.mesaDark };
+
+export function boulder(drawGround: Draw, groundColor: Rgba, stone: StoneColors): Draw {
+  return (tile) => {
+    drawGround(tile);
+    new Painter(tile).ellipse([17, 27], 13, 4, mix(groundColor, INK, 0.35));
+    const rock = new PixelImage(S, S);
+    new Painter(rock).polygon(
+      [
+        [5, 27],
+        [3, 19],
+        [7, 10],
+        [15, 5],
+        [24, 7],
+        [29, 15],
+        [29, 24],
+        [25, 28],
+      ],
+      stone.face,
+    );
+    speckle(rock, 127, 0.1, 0.2);
+    shadeVolume(rock, { highlightDepth: 3, shadowDepth: 4 });
+    new Painter(rock).line([18, 11], [21, 18], 1, stone.crack);
+    rock.set(22, 19, stone.crack);
+    outline(rock);
+    tile.blit(rock, 0, 0);
+  };
+}
+
+function bones(draw: (painter: Painter, image: PixelImage) => void): Draw {
+  return (tile) => {
+    redEarth(tile);
+    new Painter(tile).ellipse([16, 27], 14, 4, mix(PALETTE.redEarth, INK, 0.3));
+    const image = new PixelImage(S, S);
+    draw(new Painter(image), image);
+    shadeVolume(image, { highlightDepth: 1, shadowDepth: 2, shadow: 0.2 });
+    outline(image);
+    tile.blit(image, 0, 0);
+  };
+}
+
+/** The bleached skull of a big predator, jaws half buried. */
+export const skull = bones((p, image) => {
+  p.polygon(
+    [
+      [2, 20],
+      [6, 13],
+      [14, 9],
+      [24, 8],
+      [30, 12],
+      [30, 22],
+      [24, 27],
+      [4, 25],
+    ],
+    PALETTE.bone,
+  );
+  p.ellipse([22, 14], 3.5, 3, INK);
+  p.ellipse([14, 16], 2.5, 3, mix(PALETTE.boneDark, INK, 0.5));
+  p.ellipse([27, 19], 2, 2.5, mix(PALETTE.boneDark, INK, 0.5));
+  for (let x = 4; x < 22; x += 3) {
+    image.set(x, 23, PALETTE.bone);
+    image.set(x, 24, PALETTE.boneDark);
+    image.set(x + 1, 22, INK);
+  }
+  p.line([3, 21], [22, 21], 1, PALETTE.boneDark);
+});
+
+/** A ribcage arching out of the dust. */
+export const ribs = bones((p) => {
+  p.line([2, 26], [30, 24], 2, PALETTE.boneDark);
+  for (const [x, h] of [
+    [5, 10],
+    [10, 15],
+    [15, 18],
+    [20, 17],
+    [25, 13],
+  ] as const) {
+    const top = 26 - h;
+    p.line([x, 26], [x - 3, top + 4], 2, PALETTE.bone);
+    p.line([x - 3, top + 4], [x + 1, top], 2, PALETTE.bone);
+  }
+});

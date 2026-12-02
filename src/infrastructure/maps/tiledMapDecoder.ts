@@ -3,7 +3,7 @@ import { OVERHEAD_LAYER_PROPERTY, type WorldMapDecoder } from "@/application/por
 import { ENCOUNTER_TABLES } from "@/content/encounters";
 import { err, ok } from "@/domain/shared/result";
 import { DIRECTIONS } from "@/domain/world/direction";
-import type { Interaction, Spawn, Terrain, Warp, WorldMap } from "@/domain/world/worldMap";
+import type { Area, Interaction, Spawn, Terrain, Warp, WorldMap } from "@/domain/world/worldMap";
 
 /** Tiled stores flip/rotation flags in the top four bits of each GID. */
 const GID_MASK = 0x0fffffff;
@@ -145,6 +145,7 @@ export const tiledMapDecoder: WorldMapDecoder = {
     const spawns = new Map<string, Spawn>();
     const warps: Warp[] = [];
     const interactions: Interaction[] = [];
+    const areas: Area[] = [];
 
     for (const layer of map.layers) {
       if (layer.type !== "objectgroup") continue;
@@ -187,6 +188,14 @@ export const tiledMapDecoder: WorldMapDecoder = {
             }
             break;
           }
+          case "area": {
+            const width = Math.round(object.width / map.tilewidth);
+            const height = Math.round(object.height / map.tileheight);
+            if (object.name.trim() === "") fail(`${where}: area needs a name`);
+            else if (width < 1 || height < 1) fail(`${where}: area needs a size`);
+            else areas.push({ ...position, width, height, name: object.name });
+            break;
+          }
           default:
             fail(`${where}: unknown object type "${object.type}"`);
         }
@@ -213,6 +222,7 @@ export const tiledMapDecoder: WorldMapDecoder = {
       spawns,
       warps,
       interactions,
+      areas,
       encounterTableId,
     };
     return ok(worldMap);

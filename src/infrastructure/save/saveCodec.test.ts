@@ -45,6 +45,22 @@ describe("save codec", () => {
     expect(encodeSave(save).version).toBe(CURRENT_SAVE_VERSION);
   });
 
+  it("moves version-1 saves to the new home camp, since the old maps are gone", () => {
+    const legacy = {
+      ...encodeSave(save),
+      version: 1,
+      player: { ...save.player, mapId: "route-1", x: 12, y: 3, facing: "up" },
+    };
+    const result = roundTrip(legacy);
+    expect(result.ok && result.value.player).toEqual({
+      ...save.player,
+      mapId: "verdant-hollow",
+      x: 28,
+      y: 31,
+      facing: "down",
+    });
+  });
+
   it("round-trips through JSON", () => {
     expect(roundTrip(encodeSave(save))).toEqual({ ok: true, value: save });
   });
