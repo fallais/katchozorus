@@ -1,7 +1,10 @@
+import { readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { CREATURE_TYPES, typeMultiplier } from "@/domain/creature/creatureType";
 import { latestMovesAt } from "@/domain/creature/creature";
+import { isValidSpan } from "@/domain/creature/geologicTime";
 import { MAX_LEVEL } from "@/domain/creature/stats";
+import { LANGUAGES } from "@/domain/shared/language";
 import { findSpecies } from "./catalog";
 import { ENCOUNTER_TABLES } from "./encounters";
 import { ITEMS } from "./items";
@@ -14,6 +17,13 @@ describe("species", () => {
   it("have unique ids and contiguous dex numbers", () => {
     expect(unique(SPECIES.map((s) => s.id))).toBe(true);
     expect(SPECIES.map((s) => s.dexNumber)).toEqual(SPECIES.map((_, index) => index + 1));
+  });
+
+  it("are each registered from a file of the same name", () => {
+    const files = readdirSync(new URL("./species", import.meta.url))
+      .filter((file) => file.endsWith(".ts") && !["define.ts", "index.ts"].includes(file))
+      .map((file) => file.replace(/\.ts$/, ""));
+    expect(files.sort()).toEqual(SPECIES.map((s) => s.id).sort());
   });
 
   it.each(SPECIES)("$name has ordered growth stages", (species) => {
@@ -29,6 +39,26 @@ describe("species", () => {
     expect(levels).toEqual([...levels].sort((a, b) => a - b));
     expect(latestMovesAt(species, 1).length).toBeGreaterThan(0);
     expect(unique(species.learnset.map((entry) => entry.moveId))).toBe(true);
+  });
+
+  it.each(SPECIES)("$name only learns known moves, never the exhausted fallback", (species) => {
+    const known = new Set<string>(MOVES.map((m) => m.id));
+    for (const { moveId } of species.learnset) {
+      expect(known.has(moveId)).toBe(true);
+      expect(moveId).not.toBe(EXHAUSTED_MOVE_ID);
+    }
+  });
+
+  it.each(SPECIES)("$name has a valid dex entry and text in every language", (species) => {
+    expect(isValidSpan(species.dex.period)).toBe(true);
+    expect(species.dex.size.meters).toBeGreaterThan(0);
+    expect(species.dex.weightKg).toBeGreaterThan(0);
+    for (const language of LANGUAGES) {
+      const text = species.text[language];
+      expect(text.meaning.trim()).not.toBe("");
+      expect(text.description.trim()).not.toBe("");
+      expect(text.funFact.trim()).not.toBe("");
+    }
   });
 
   it.each(SPECIES)("$name has sane catch rate, XP yield and types", (species) => {
@@ -53,12 +83,14 @@ describe("species", () => {
 });
 
 describe("moves", () => {
-  it("have unique ids and names", () => {
+  it("have unique ids, and unique names in every language", () => {
     expect(unique(MOVES.map((m) => m.id))).toBe(true);
-    expect(unique(MOVES.map((m) => m.name))).toBe(true);
+    for (const language of LANGUAGES) {
+      expect(unique(MOVES.map((m) => m.name[language]))).toBe(true);
+    }
   });
 
-  it.each(MOVES)("$name has valid accuracy, power and cost", (move) => {
+  it.each(MOVES)("$id has valid accuracy, power and cost", (move) => {
     expect(move.accuracy).toBeGreaterThanOrEqual(1);
     expect(move.accuracy).toBeLessThanOrEqual(100);
     expect(move.power).toBeGreaterThanOrEqual(0);
