@@ -1,0 +1,14 @@
+.host {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.host canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}

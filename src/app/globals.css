@@ -1,0 +1,15 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: #0b0f0b;
+  color: #e0f8d0;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+}
