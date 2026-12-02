@@ -1,6 +1,6 @@
 import { join, resolve } from "node:path";
 import { drawBattleMeadow, drawLure } from "./battle";
-import { drawCreatureSheets } from "./creatures";
+import { drawCreatureSheets } from "./creatures/sheets";
 import { drawFont } from "./font";
 import { writeMaps } from "./maps";
 import { drawPlayerSheet, drawShadow } from "./player";
