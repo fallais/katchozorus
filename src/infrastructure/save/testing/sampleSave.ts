@@ -1,0 +1,27 @@
+import { getSpecies } from "@/content/catalog";
+import { createCreature } from "@/domain/creature/creature";
+import type { SaveData } from "@/domain/save/saveData";
+
+/** A save that passes every check of the save codec. */
+export function sampleSave(overrides: Partial<SaveData> = {}): SaveData {
+  return {
+    savedAt: 1_764_000_000_000,
+    playtimeMs: 60_000,
+    player: { name: "Ari", trainerId: "t-1", mapId: "fernhollow", x: 7, y: 5, facing: "down" },
+    party: [
+      createCreature({
+        uid: "c-1",
+        species: getSpecies("baryonyx"),
+        level: 5,
+        originalTrainerId: "t-1",
+      }),
+    ],
+    storage: [],
+    dex: { seen: ["baryonyx"], caught: ["baryonyx"] },
+    inventory: { "amber-lure": 5 },
+    money: 500,
+    badges: [],
+    flags: {},
+    ...overrides,
+  };
+}

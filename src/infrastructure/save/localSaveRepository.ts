@@ -5,7 +5,7 @@ import type {
 } from "@/application/ports/SaveRepository";
 import type { SaveData } from "@/domain/save/saveData";
 import { err, ok, type Result } from "@/domain/shared/result";
-import { decodeSave, encodeSave, type SaveDecodeError } from "./saveCodec";
+import { decodeSave, describeDecodeError, encodeSave } from "./saveCodec";
 
 export const LOCAL_SAVE_KEY = "saurix.save";
 
@@ -16,17 +16,6 @@ export type StorageProvider = () => KeyValueStorage;
 
 const describe = (error: unknown): string =>
   error instanceof Error ? error.message : String(error);
-
-function describeDecodeError(error: SaveDecodeError): string {
-  switch (error.kind) {
-    case "malformed":
-      return "The save is not a valid save file";
-    case "unsupportedVersion":
-      return `Save version ${error.version} is not supported by this build`;
-    case "invalid":
-      return error.issues.join("; ");
-  }
-}
 
 export function createLocalSaveRepository(
   storage: StorageProvider,

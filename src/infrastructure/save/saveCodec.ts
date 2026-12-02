@@ -34,3 +34,14 @@ export function decodeSave(
   const { version: _version, ...data } = parsed.data;
   return ok(data);
 }
+
+export function describeDecodeError(error: SaveDecodeError): string {
+  switch (error.kind) {
+    case "malformed":
+      return "The save is not a valid save file";
+    case "unsupportedVersion":
+      return `Save version ${error.version} is not supported by this build`;
+    case "invalid":
+      return error.issues.join("; ");
+  }
+}
