@@ -3,8 +3,11 @@ import type { GameServices } from "./GameServices";
 import { integerZoom, SCREEN_HEIGHT, SCREEN_WIDTH } from "./display";
 import type { InputController } from "./input/InputController";
 import { bindKeyboard } from "./input/keyboard";
+import { SessionStore } from "./SessionStore";
+import { BattleScene } from "./scenes/BattleScene";
 import { BootScene } from "./scenes/BootScene";
 import { OverworldScene } from "./scenes/OverworldScene";
+import { StarterScene } from "./scenes/StarterScene";
 import { TitleScene } from "./scenes/TitleScene";
 import { UI_COLORS } from "./ui/colors";
 import { watchViewport } from "./watchViewport";
@@ -18,6 +21,7 @@ export function createGame(
   services: GameServices,
   input: InputController,
 ): GameHandle {
+  const sessions = new SessionStore();
   const game = new Game({
     type: AUTO,
     parent,
@@ -29,7 +33,13 @@ export function createGame(
     disableContextMenu: true,
     audio: { noAudio: true },
     scale: { mode: Scale.NONE, autoCenter: Scale.NO_CENTER },
-    scene: [new BootScene(), new TitleScene(input), new OverworldScene(services, input)],
+    scene: [
+      new BootScene(),
+      new TitleScene(input),
+      new StarterScene(services, input, sessions),
+      new OverworldScene(services, input, sessions),
+      new BattleScene(input, sessions),
+    ],
   });
 
   game.events.on(Core.Events.PRE_STEP, input.update, input);

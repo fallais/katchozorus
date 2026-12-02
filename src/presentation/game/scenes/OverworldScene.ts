@@ -1,8 +1,12 @@
-import { Scene, type GameObjects, type Tilemaps } from "phaser";
+import { Cameras, Scene, Scenes, type GameObjects, type Tilemaps } from "phaser";
 import { OVERHEAD_LAYER_PROPERTY } from "@/application/ports/WorldMapDecoder";
-import { facedSign } from "@/domain/world/movement";
+import type { BattleState } from "@/domain/battle/battle";
+import type { Direction } from "@/domain/world/direction";
+import type { PlayerLocation } from "@/domain/world/location";
+import { facedInteraction } from "@/domain/world/movement";
 import { warpAt, type Terrain, type TilePosition, type WorldMap } from "@/domain/world/worldMap";
 import type { GameServices } from "../GameServices";
+import type { SessionStore } from "../SessionStore";
 import type { InputController } from "../input/InputController";
 import { ASSETS, mapKey } from "../assets";
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from "../display";
@@ -17,17 +21,33 @@ import { TILESET } from "../sprites/sheetLayouts";
 import { addText } from "../text/pixelFont";
 import { DialogBox } from "../ui/DialogBox";
 import { addWindow } from "../ui/window";
+import type { BattleData, BattleReturn } from "./BattleScene";
 import { FADE_MS, MAX_FRAME_DELTA_MS, SCENE_KEYS } from "./sceneKeys";
+
+export type OverworldEntry =
+  | { readonly kind: "spawn"; readonly spawn: string }
+  | {
+      readonly kind: "position";
+      readonly x: number;
+      readonly y: number;
+      readonly facing: Direction;
+    };
 
 export interface OverworldData {
   readonly mapId: string;
-  readonly spawn: string;
+  readonly entry: OverworldEntry;
+}
+
+export function enterAt(location: PlayerLocation): OverworldData {
+  return { mapId: location.mapId, entry: { kind: "position", ...location } };
 }
 
 const LAYER_DEPTH = { ground: 0, overhead: 20 } as const;
 const BANNER_DEPTH = 900;
 const BANNER_DURATION_MS = 2000;
 const BANNER_FADE_MS = 300;
+const ENCOUNTER_FLASH_MS = 250;
+const REST_FADE_MS = 400;
 
 export class OverworldScene extends Scene implements StepListener {
   private world!: WorldMap;
@@ -38,6 +58,7 @@ export class OverworldScene extends Scene implements StepListener {
   constructor(
     private readonly services: GameServices,
     private readonly controls: InputController,
+    private readonly sessions: SessionStore,
   ) {
     super(SCENE_KEYS.overworld);
   }
@@ -50,20 +71,19 @@ export class OverworldScene extends Scene implements StepListener {
       throw new Error(`Cannot load map "${data.mapId}":\n${decoded.error.join("\n")}`);
     }
     this.world = decoded.value;
-
-    const spawn = this.world.spawns.get(data.spawn);
-    if (!spawn) throw new Error(`Map "${data.mapId}" has no spawn "${data.spawn}"`);
+    const start = this.resolveEntry(data);
 
     const tilemap = this.make.tilemap({ key });
     this.createLayers(tilemap);
 
     const rig: ActorRig = {
       shadow: this.add.image(0, 0, ASSETS.shadow.key),
-      body: this.add.sprite(0, 0, ASSETS.player.key, playerFrame(spawn.facing)),
+      body: this.add.sprite(0, 0, ASSETS.player.key, playerFrame(start.facing)),
       grass: this.add.image(0, 0, ASSETS.tileFrames.key, TILESET.frames.tallGrassFront),
     };
-    this.walker = new GridWalker(rig, this.world, spawn, spawn.facing, this);
+    this.walker = new GridWalker(rig, this.world, start, start.facing, this);
     this.dialog = new DialogBox(this);
+    this.recordLocation(start);
 
     this.setUpCamera(tilemap, rig.body);
     this.showMapName();
@@ -80,19 +100,88 @@ export class OverworldScene extends Scene implements StepListener {
     this.walker.update(delta, this.controls, this.transitioning);
     if (this.transitioning || this.walker.isMoving || !this.controls.justPressed("a")) return;
 
-    const sign = facedSign(this.world, this.walker.position, this.walker.facing);
-    if (sign) this.dialog.open(sign.text);
+    const interaction = facedInteraction(this.world, this.walker.position, this.walker.facing);
+    if (!interaction) return;
+    this.dialog.open(
+      interaction.text,
+      interaction.effect === "rest" ? () => this.rest() : undefined,
+    );
   }
 
-  onStepFinished(position: TilePosition, _terrain: Terrain): void {
+  onStepFinished(position: TilePosition, terrain: Terrain): void {
+    this.recordLocation({ ...position, facing: this.walker.facing });
     const warp = warpAt(this.world, position.x, position.y);
-    if (!warp) return;
+    if (warp) {
+      this.fadeOutThen(() =>
+        this.scene.restart({
+          mapId: warp.targetMapId,
+          entry: { kind: "spawn", spawn: warp.targetSpawn },
+        } satisfies OverworldData),
+      );
+      return;
+    }
+
+    if (terrain !== "encounter" || this.world.encounterTableId === null) return;
+    const battle = this.sessions.current.encounter(this.world.encounterTableId);
+    if (battle) this.startBattle(battle);
+  }
+
+  private resolveEntry({ mapId, entry }: OverworldData): TilePosition & { facing: Direction } {
+    if (entry.kind === "position") return entry;
+    const spawn = this.world.spawns.get(entry.spawn);
+    if (!spawn) throw new Error(`Map "${mapId}" has no spawn "${entry.spawn}"`);
+    return spawn;
+  }
+
+  private recordLocation(position: TilePosition & { facing: Direction }): void {
+    this.sessions.current.moveTo({
+      mapId: this.world.id,
+      x: position.x,
+      y: position.y,
+      facing: position.facing,
+    });
+  }
+
+  private startBattle(battle: BattleState): void {
+    this.transitioning = true;
+    this.events.once(Scenes.Events.WAKE, (_systems: unknown, result: BattleReturn) =>
+      this.returnFromBattle(result),
+    );
+    this.cameras.main.flash(ENCOUNTER_FLASH_MS, 255, 255, 255);
+    this.time.delayedCall(ENCOUNTER_FLASH_MS, () =>
+      this.fadeOutThen(() => {
+        const data: BattleData = { battle };
+        this.scene.launch(SCENE_KEYS.battle, data);
+        this.scene.sleep();
+      }),
+    );
+  }
+
+  private returnFromBattle(result: BattleReturn): void {
+    if (result.returnHome) {
+      this.scene.restart(enterAt(this.sessions.current.data.player));
+      return;
+    }
+    this.transitioning = false;
+    this.cameras.main.fadeIn(FADE_MS);
+  }
+
+  private rest(): void {
+    this.transitioning = true;
+    this.cameras.main.fadeOut(REST_FADE_MS);
+    this.cameras.main.once(Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
+      this.sessions.current.restParty();
+      this.cameras.main.fadeIn(REST_FADE_MS);
+      this.dialog.open("Your team is fully rested!", () => {
+        this.transitioning = false;
+      });
+    });
+  }
+
+  private fadeOutThen(next: () => void): void {
     this.transitioning = true;
     this.cameras.main.fadeOut(FADE_MS);
-    this.cameras.main.once("camerafadeoutcomplete", () => {
-      const next: OverworldData = { mapId: warp.targetMapId, spawn: warp.targetSpawn };
-      this.scene.restart(next);
-    });
+    this.cameras.main.once(Cameras.Scene2D.Events.FADE_OUT_COMPLETE, next);
   }
 
   private createLayers(tilemap: Tilemaps.Tilemap): void {

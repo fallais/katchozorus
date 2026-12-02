@@ -6,13 +6,11 @@ import { SCREEN_WIDTH } from "../display";
 import { CREATURE_SHEET } from "../sprites/sheetLayouts";
 import { addText } from "../text/pixelFont";
 import { UI_COLORS } from "../ui/colors";
-import type { OverworldData } from "./OverworldScene";
 import { FADE_MS, SCENE_KEYS } from "./sceneKeys";
 
 const LOGO_SCALE = 4;
 const BLINK_MS = 500;
 const ADULT_FRAME = CREATURE_SHEET.stages.indexOf("adult");
-const NEW_GAME: OverworldData = { mapId: "fernhollow", spawn: "start" };
 
 export class TitleScene extends Scene {
   private prompt!: GameObjects.BitmapText;
@@ -55,8 +53,6 @@ export class TitleScene extends Scene {
     if (this.leaving) return;
     this.leaving = true;
     this.cameras.main.fadeOut(FADE_MS);
-    this.cameras.main.once("camerafadeoutcomplete", () =>
-      this.scene.start(SCENE_KEYS.overworld, NEW_GAME),
-    );
+    this.cameras.main.once("camerafadeoutcomplete", () => this.scene.start(SCENE_KEYS.starter));
   }
 }

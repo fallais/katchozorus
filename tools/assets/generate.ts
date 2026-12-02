@@ -1,4 +1,5 @@
 import { join, resolve } from "node:path";
+import { drawBattleMeadow, drawLure } from "./battle";
 import { drawCreatureSheets } from "./creatures";
 import { drawFont } from "./font";
 import { writeMaps } from "./maps";
@@ -12,6 +13,8 @@ drawTileset().save(join(root, "tilesets/overworld.png"));
 drawFont().save(join(root, "fonts/pixel.png"));
 drawPlayerSheet().save(join(root, "sprites/player.png"));
 drawShadow().save(join(root, "sprites/shadow.png"));
+drawLure().save(join(root, "sprites/lure.png"));
+drawBattleMeadow().save(join(root, "backgrounds/battle-meadow.png"));
 for (const [id, sheet] of drawCreatureSheets())
   sheet.save(join(root, `sprites/creatures/${id}.png`));
 

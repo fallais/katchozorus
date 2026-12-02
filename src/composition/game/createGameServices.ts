@@ -1,6 +1,21 @@
+import { GameSession, type GameSessionDependencies } from "@/application/game/GameSession";
+import { catalog } from "@/content/catalog";
+import { NEW_GAME } from "@/content/newGame";
 import { tiledMapDecoder } from "@/infrastructure/maps/tiledMapDecoder";
+import { createRuntimeRng, cryptoIdGenerator, systemClock } from "@/infrastructure/runtime/runtime";
 import type { GameServices } from "@/presentation/game/GameServices";
 
 export function createGameServices(): GameServices {
-  return { worldMaps: tiledMapDecoder };
+  const dependencies: GameSessionDependencies = {
+    catalog,
+    rng: createRuntimeRng(),
+    ids: cryptoIdGenerator,
+    clock: systemClock,
+    rules: NEW_GAME,
+  };
+  return {
+    worldMaps: tiledMapDecoder,
+    startNewGame: (starterSpeciesId) =>
+      GameSession.startNew(dependencies, { playerName: NEW_GAME.playerName, starterSpeciesId }),
+  };
 }

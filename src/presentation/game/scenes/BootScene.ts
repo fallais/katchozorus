@@ -33,6 +33,8 @@ export class BootScene extends Scene {
     this.load.image(ASSETS.tileset.key, ASSETS.tileset.url);
     this.load.image(ASSETS.font.key, ASSETS.font.url);
     this.load.image(ASSETS.shadow.key, ASSETS.shadow.url);
+    this.load.image(ASSETS.lure.key, ASSETS.lure.url);
+    this.load.image(ASSETS.battleMeadow.key, ASSETS.battleMeadow.url);
     this.load.spritesheet(ASSETS.tileFrames.key, ASSETS.tileFrames.url, {
       frameWidth: TILESET.tileSize,
       frameHeight: TILESET.tileSize,
