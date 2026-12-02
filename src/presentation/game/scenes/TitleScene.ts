@@ -26,7 +26,9 @@ import { FADE_MS, MAX_FRAME_DELTA_MS, SCENE_KEYS } from "./sceneKeys";
 import { centreStage } from "../ui/stage";
 
 const LOGO_SCALE = 4;
-const BLINK_MS = 500;
+const PROMPT_SCALE = 2;
+/** The prompt pulses rather than vanishing, so it can always be read. */
+const PROMPT_BLINK = { shownMs: 800, dimmedMs: 400, dimmedAlpha: 0.35 } as const;
 const ADULT_FRAME = stageFrame("adult");
 const MESSAGE = { x: 6, y: 270, width: 628, height: 84 } as const;
 const CHOICES = { x: 110, y: 240, width: 420, rowHeight: 28, padding: 18 } as const;
@@ -72,7 +74,9 @@ export class TitleScene extends Scene {
       this.add.image(gap + index * (size + gap), 104, creatureKey(id), ADULT_FRAME).setOrigin(0, 0);
     });
 
-    this.prompt = addText(this, 0, 300, t().title.pressStart, UI_COLORS.paper);
+    this.prompt = addText(this, 0, 296, t().title.pressStart, UI_COLORS.paper).setScale(
+      PROMPT_SCALE,
+    );
     this.centre(this.prompt);
 
     this.message = addMessageBox(this, MESSAGE);
@@ -91,7 +95,8 @@ export class TitleScene extends Scene {
   override update(_time: number, rawDelta: number): void {
     this.elapsed += rawDelta;
     if (this.prompt.visible) {
-      this.prompt.setAlpha(Math.floor(this.elapsed / BLINK_MS) % 2 === 0 ? 1 : 0);
+      const { shownMs, dimmedMs, dimmedAlpha } = PROMPT_BLINK;
+      this.prompt.setAlpha(this.elapsed % (shownMs + dimmedMs) < shownMs ? 1 : dimmedAlpha);
     }
     this.flow.update(Math.min(rawDelta, MAX_FRAME_DELTA_MS));
   }
