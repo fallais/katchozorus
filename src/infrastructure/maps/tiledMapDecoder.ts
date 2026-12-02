@@ -1,0 +1,211 @@
+import { z } from "zod";
+import type { WorldMapDecoder } from "@/application/ports/WorldMapDecoder";
+import { ENCOUNTER_TABLES } from "@/content/encounters";
+import { err, ok } from "@/domain/shared/result";
+import { DIRECTIONS } from "@/domain/world/direction";
+import type { Sign, Spawn, Terrain, Warp, WorldMap } from "@/domain/world/worldMap";
+
+/** Tiled stores flip/rotation flags in the top four bits of each GID. */
+const GID_MASK = 0x0fffffff;
+
+const propertySchema = z.object({
+  name: z.string(),
+  value: z.union([z.string(), z.number(), z.boolean()]),
+});
+const properties = z.array(propertySchema).default([]);
+const int = z.int().min(0);
+
+const tileLayerSchema = z.object({
+  type: z.literal("tilelayer"),
+  name: z.string(),
+  width: int,
+  height: int,
+  data: z.array(int),
+});
+
+const objectSchema = z.object({
+  id: int,
+  name: z.string().default(""),
+  type: z.string().default(""),
+  x: z.number(),
+  y: z.number(),
+  width: z.number().min(0).default(0),
+  height: z.number().min(0).default(0),
+  properties,
+});
+
+const objectLayerSchema = z.object({
+  type: z.literal("objectgroup"),
+  name: z.string(),
+  objects: z.array(objectSchema),
+});
+
+const tiledMapSchema = z.object({
+  orientation: z.literal("orthogonal"),
+  infinite: z.literal(false),
+  width: z.int().min(1),
+  height: z.int().min(1),
+  tilewidth: z.int().min(1),
+  tileheight: z.int().min(1),
+  properties,
+  layers: z.array(
+    z.discriminatedUnion("type", [
+      tileLayerSchema,
+      objectLayerSchema,
+      z.object({ type: z.literal("imagelayer") }),
+    ]),
+  ),
+  tilesets: z.array(
+    z.object({
+      firstgid: z.int().min(1),
+      tilecount: z.int().min(0),
+      tiles: z.array(z.object({ id: int, properties })).default([]),
+    }),
+  ),
+});
+
+type TiledMap = z.infer<typeof tiledMapSchema>;
+type TiledObject = z.infer<typeof objectSchema>;
+type Properties = z.infer<typeof properties>;
+
+const findProperty = (list: Properties, name: string) => list.find((p) => p.name === name)?.value;
+
+function stringProperty(list: Properties, name: string): string | undefined {
+  const value = findProperty(list, name);
+  return typeof value === "string" && value.trim() !== "" ? value : undefined;
+}
+
+interface TileFlags {
+  readonly collides: boolean;
+  readonly encounter: boolean;
+}
+
+function tileFlagsByGid(map: TiledMap): ReadonlyMap<number, TileFlags> {
+  const flags = new Map<number, TileFlags>();
+  for (const tileset of map.tilesets) {
+    for (const tile of tileset.tiles) {
+      flags.set(tileset.firstgid + tile.id, {
+        collides: findProperty(tile.properties, "collides") === true,
+        encounter: findProperty(tile.properties, "encounter") === true,
+      });
+    }
+  }
+  return flags;
+}
+
+function buildTerrain(map: TiledMap, fail: (message: string) => void): Terrain[] {
+  const flags = tileFlagsByGid(map);
+  const size = map.width * map.height;
+  const blocked = new Array<boolean>(size).fill(false);
+  const encounter = new Array<boolean>(size).fill(false);
+
+  for (const layer of map.layers) {
+    if (layer.type !== "tilelayer") continue;
+    if (layer.width !== map.width || layer.height !== map.height || layer.data.length !== size) {
+      fail(`layer "${layer.name}" does not match the map size`);
+      continue;
+    }
+    layer.data.forEach((rawGid, index) => {
+      const tile = flags.get(rawGid & GID_MASK);
+      if (tile?.collides) blocked[index] = true;
+      if (tile?.encounter) encounter[index] = true;
+    });
+  }
+
+  return blocked.map((isBlocked, index) => {
+    if (isBlocked) return "blocked";
+    return encounter[index] ? "encounter" : "walkable";
+  });
+}
+
+export const tiledMapDecoder: WorldMapDecoder = {
+  decode(mapId, raw) {
+    const parsed = tiledMapSchema.safeParse(raw);
+    if (!parsed.success) {
+      return err(
+        parsed.error.issues.map((issue) => `${mapId}: ${issue.path.join(".")}: ${issue.message}`),
+      );
+    }
+    const map = parsed.data;
+    const errors: string[] = [];
+    const fail = (message: string) => errors.push(`${mapId}: ${message}`);
+
+    const toTile = (object: TiledObject) => ({
+      x: Math.floor(object.x / map.tilewidth),
+      y: Math.floor(object.y / map.tileheight),
+    });
+    const inBounds = ({ x, y }: { x: number; y: number }) =>
+      x >= 0 && y >= 0 && x < map.width && y < map.height;
+
+    const spawns = new Map<string, Spawn>();
+    const warps: Warp[] = [];
+    const signs: Sign[] = [];
+
+    for (const layer of map.layers) {
+      if (layer.type !== "objectgroup") continue;
+      for (const object of layer.objects) {
+        const where = `object ${object.id}`;
+        const position = toTile(object);
+        if (!inBounds(position)) {
+          fail(`${where} is outside the map`);
+          continue;
+        }
+        switch (object.type) {
+          case "spawn": {
+            const facing = findProperty(object.properties, "facing");
+            const direction = DIRECTIONS.find((d) => d === facing);
+            if (object.name === "" || spawns.has(object.name))
+              fail(`${where}: spawn needs a unique name`);
+            else if (!direction) fail(`${where}: spawn needs a valid "facing"`);
+            else spawns.set(object.name, { ...position, facing: direction });
+            break;
+          }
+          case "warp": {
+            const targetMapId = stringProperty(object.properties, "targetMap");
+            const targetSpawn = stringProperty(object.properties, "targetSpawn");
+            const width = Math.max(1, Math.round(object.width / map.tilewidth));
+            const height = Math.max(1, Math.round(object.height / map.tileheight));
+            if (!targetMapId || !targetSpawn)
+              fail(`${where}: warp needs "targetMap" and "targetSpawn"`);
+            else if (position.x + width > map.width || position.y + height > map.height) {
+              fail(`${where}: warp extends outside the map`);
+            } else warps.push({ ...position, width, height, targetMapId, targetSpawn });
+            break;
+          }
+          case "sign": {
+            const text = stringProperty(object.properties, "text");
+            if (!text) fail(`${where}: sign needs "text"`);
+            else signs.push({ ...position, text });
+            break;
+          }
+          default:
+            fail(`${where}: unknown object type "${object.type}"`);
+        }
+      }
+    }
+
+    const name = stringProperty(map.properties, "name");
+    if (!name) fail(`map needs a "name" property`);
+
+    const encounterTableId = stringProperty(map.properties, "encounterTable") ?? null;
+    if (encounterTableId !== null && !Object.hasOwn(ENCOUNTER_TABLES, encounterTableId)) {
+      fail(`unknown encounter table "${encounterTableId}"`);
+    }
+
+    const terrain = buildTerrain(map, fail);
+    if (errors.length > 0 || !name) return err(errors);
+
+    const worldMap: WorldMap = {
+      id: mapId,
+      name,
+      width: map.width,
+      height: map.height,
+      terrain,
+      spawns,
+      warps,
+      signs,
+      encounterTableId,
+    };
+    return ok(worldMap);
+  },
+};

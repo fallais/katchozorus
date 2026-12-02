@@ -1,0 +1,155 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import type { WorldMap } from "@/domain/world/worldMap";
+import { terrainAt, warpAt } from "@/domain/world/worldMap";
+import { tiledMapDecoder } from "./tiledMapDecoder";
+
+const prop = (name: string, value: string | boolean) => ({ name, value });
+
+// 3×2 map. GID 1 = plain, 2 = collides, 3 = encounter. Second layer blocks (2,1).
+const fixture = (overrides: Record<string, unknown> = {}) => ({
+  orientation: "orthogonal",
+  infinite: false,
+  width: 3,
+  height: 2,
+  tilewidth: 16,
+  tileheight: 16,
+  properties: [prop("name", "Test Map"), prop("encounterTable", "route-1")],
+  tilesets: [
+    {
+      firstgid: 1,
+      tilecount: 3,
+      tiles: [
+        { id: 1, properties: [prop("collides", true)] },
+        { id: 2, properties: [prop("encounter", true)] },
+      ],
+    },
+  ],
+  layers: [
+    {
+      type: "tilelayer",
+      name: "ground",
+      width: 3,
+      height: 2,
+      data: [1, 2, 3, 1, 1, 0x80000000 + 3],
+    },
+    { type: "tilelayer", name: "over", width: 3, height: 2, data: [0, 0, 0, 0, 0, 2] },
+    {
+      type: "objectgroup",
+      name: "objects",
+      objects: [
+        { id: 1, name: "start", type: "spawn", x: 8, y: 24, properties: [prop("facing", "up")] },
+        {
+          id: 2,
+          type: "warp",
+          x: 0,
+          y: 0,
+          width: 16,
+          height: 16,
+          properties: [prop("targetMap", "elsewhere"), prop("targetSpawn", "door")],
+        },
+        { id: 3, type: "sign", x: 24, y: 8, properties: [prop("text", "Hello")] },
+      ],
+    },
+  ],
+  ...overrides,
+});
+
+const decodeOk = (raw: unknown): WorldMap => {
+  const result = tiledMapDecoder.decode("test", raw);
+  if (!result.ok) throw new Error(result.error.join("\n"));
+  return result.value;
+};
+
+const decodeErrors = (raw: unknown): readonly string[] => {
+  const result = tiledMapDecoder.decode("test", raw);
+  return result.ok ? [] : result.error;
+};
+
+describe("tiledMapDecoder", () => {
+  it("derives terrain from tile properties across layers, ignoring flip flags", () => {
+    const map = decodeOk(fixture());
+    expect(map.terrain).toEqual([
+      "walkable",
+      "blocked",
+      "encounter",
+      "walkable",
+      "walkable",
+      "blocked",
+    ]);
+    expect(terrainAt(map, -1, 0)).toBe("blocked");
+  });
+
+  it("reads spawns, warps, signs and map properties in tile units", () => {
+    const map = decodeOk(fixture());
+    expect(map.name).toBe("Test Map");
+    expect(map.encounterTableId).toBe("route-1");
+    expect(map.spawns.get("start")).toEqual({ x: 0, y: 1, facing: "up" });
+    expect(warpAt(map, 0, 0)).toMatchObject({ targetMapId: "elsewhere", targetSpawn: "door" });
+    expect(map.signs).toEqual([{ x: 1, y: 0, text: "Hello" }]);
+  });
+
+  it("rejects maps missing a name or using unknown encounter tables", () => {
+    expect(decodeErrors(fixture({ properties: [] }))).toContainEqual(
+      expect.stringContaining('"name"'),
+    );
+    expect(
+      decodeErrors(fixture({ properties: [prop("name", "X"), prop("encounterTable", "nope")] })),
+    ).toContainEqual(expect.stringContaining('unknown encounter table "nope"'));
+  });
+
+  it("rejects unknown object types and incomplete objects", () => {
+    const objects = [
+      { id: 1, type: "npc", x: 0, y: 0 },
+      { id: 2, type: "spawn", x: 0, y: 0, properties: [prop("facing", "north")], name: "a" },
+      { id: 3, type: "warp", x: 0, y: 0, width: 16, height: 16 },
+      { id: 4, type: "sign", x: 99, y: 0 },
+    ];
+    const errors = decodeErrors(
+      fixture({
+        layers: [...fixture().layers.slice(0, 2), { type: "objectgroup", name: "o", objects }],
+      }),
+    );
+    expect(errors).toHaveLength(4);
+  });
+
+  it("rejects layers that do not match the map size", () => {
+    const layers = [{ type: "tilelayer", name: "ground", width: 3, height: 2, data: [1, 1] }];
+    expect(decodeErrors(fixture({ layers }))).toContainEqual(expect.stringContaining("map size"));
+  });
+
+  it("rejects non-Tiled payloads", () => {
+    expect(decodeErrors({ hello: "world" }).length).toBeGreaterThan(0);
+    expect(decodeErrors(fixture({ infinite: true })).length).toBeGreaterThan(0);
+  });
+});
+
+describe("shipped maps", () => {
+  const directory = join(process.cwd(), "public/assets/maps");
+  const maps = new Map(
+    readdirSync(directory)
+      .filter((file) => file.endsWith(".tmj"))
+      .map((file) => {
+        const id = file.replace(/\.tmj$/, "");
+        return [id, decodeOk(JSON.parse(readFileSync(join(directory, file), "utf8")))] as const;
+      }),
+  );
+
+  it("exist", () => {
+    expect(maps.size).toBeGreaterThan(0);
+  });
+
+  it.each([...maps.keys()])("%s has reachable spawns and valid warps", (id) => {
+    const map = maps.get(id) as WorldMap;
+    for (const [name, spawn] of map.spawns) {
+      expect(terrainAt(map, spawn.x, spawn.y), `spawn ${name}`).not.toBe("blocked");
+    }
+    for (const warp of map.warps) {
+      const target = maps.get(warp.targetMapId);
+      expect(target, `warp to ${warp.targetMapId}`).toBeDefined();
+      expect(target?.spawns.has(warp.targetSpawn), `spawn ${warp.targetSpawn}`).toBe(true);
+      expect(terrainAt(map, warp.x, warp.y)).not.toBe("blocked");
+    }
+  });
+});
