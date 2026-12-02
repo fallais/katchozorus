@@ -1,0 +1,101 @@
+import { describe, expect, it } from "vitest";
+import { makeSpecies } from "../testing/fixtures";
+import { createCreature, gainExperience, latestMovesAt, replaceMove, statsOf } from "./creature";
+import { MAX_XP, levelForXp, xpForLevel } from "./experience";
+import { computeStats } from "./stats";
+
+const species = makeSpecies();
+const create = (level: number) =>
+  createCreature({ uid: "c1", species, level, originalTrainerId: "t1" });
+
+describe("computeStats", () => {
+  it("grows with level", () => {
+    const base = { hp: 80, attack: 80, defense: 80, speed: 80, stamina: 80 };
+    const low = computeStats(base, 5);
+    const high = computeStats(base, 50);
+    expect(high.hp).toBeGreaterThan(low.hp);
+    expect(high.attack).toBeGreaterThan(low.attack);
+  });
+});
+
+describe("createCreature", () => {
+  it("starts at full health and stamina with the XP floor of its level", () => {
+    const creature = create(6);
+    const stats = statsOf(creature, species);
+    expect(creature.hp).toBe(stats.hp);
+    expect(creature.stamina).toBe(stats.stamina);
+    expect(creature.xp).toBe(xpForLevel(6));
+    expect(creature.moves).toEqual(["a", "b", "c"]);
+  });
+
+  it("keeps only the four most recent moves", () => {
+    expect(latestMovesAt(species, 15)).toEqual(["b", "c", "d", "e"]);
+  });
+
+  it("rejects out-of-range levels", () => {
+    expect(() => create(0)).toThrow(RangeError);
+    expect(() => create(101)).toThrow(RangeError);
+  });
+});
+
+describe("experience curve", () => {
+  it("round-trips level and XP", () => {
+    for (const level of [1, 2, 10, 57, 100]) expect(levelForXp(xpForLevel(level))).toBe(level);
+    expect(levelForXp(xpForLevel(10) - 1)).toBe(9);
+    expect(levelForXp(MAX_XP * 2)).toBe(100);
+  });
+});
+
+describe("gainExperience", () => {
+  it("levels up multiple times, keeps damage taken and learns new moves", () => {
+    const hurt = { ...create(4), hp: 5 };
+    const before = statsOf(hurt, species);
+    const { creature, events } = gainExperience(hurt, species, xpForLevel(6) - hurt.xp);
+    const after = statsOf(creature, species);
+
+    expect(creature.level).toBe(6);
+    expect(creature.hp).toBe(5 + after.hp - before.hp);
+    expect(creature.moves).toEqual(["a", "b", "c"]);
+    expect(events).toEqual([
+      { kind: "levelUp", level: 5 },
+      { kind: "moveLearned", moveId: "c" },
+      { kind: "levelUp", level: 6 },
+    ]);
+  });
+
+  it("reports growth stage changes", () => {
+    const { events } = gainExperience(create(9), species, xpForLevel(10) - xpForLevel(9));
+    expect(events).toContainEqual({ kind: "stageChanged", stage: "juvenile" });
+  });
+
+  it("offers instead of learning when all slots are full", () => {
+    const full = { ...create(11), moves: ["a", "b", "c", "d"] };
+    const { creature, events } = gainExperience(full, species, xpForLevel(12) - full.xp);
+    expect(creature.moves).toEqual(["a", "b", "c", "d"]);
+    expect(events).toContainEqual({ kind: "moveOffered", moveId: "e" });
+  });
+
+  it("caps at the maximum level", () => {
+    const { creature } = gainExperience(create(99), species, MAX_XP);
+    expect(creature.level).toBe(100);
+    expect(creature.xp).toBe(MAX_XP);
+  });
+
+  it("rejects negative or fractional amounts", () => {
+    expect(() => gainExperience(create(5), species, -1)).toThrow(RangeError);
+    expect(() => gainExperience(create(5), species, 1.5)).toThrow(RangeError);
+  });
+});
+
+describe("replaceMove", () => {
+  it("swaps the move in the chosen slot", () => {
+    const creature = { ...create(11), moves: ["a", "b", "c", "d"] };
+    expect(replaceMove(creature, 1, "e").moves).toEqual(["a", "e", "c", "d"]);
+  });
+
+  it("rejects invalid slots and already-known moves", () => {
+    const creature = create(6);
+    expect(() => replaceMove(creature, 5, "e")).toThrow(RangeError);
+    expect(() => replaceMove(creature, 0, "b")).toThrow();
+  });
+});
