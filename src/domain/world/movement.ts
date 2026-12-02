@@ -1,8 +1,8 @@
 import type { Direction } from "./direction";
 import {
-  signAt,
+  interactionAt,
   terrainAt,
-  type Sign,
+  type Interaction,
   type Terrain,
   type TilePosition,
   type WorldMap,
@@ -30,11 +30,11 @@ export function planStep(map: WorldMap, from: TilePosition, direction: Direction
   return terrain === "blocked" ? { kind: "blocked" } : { kind: "walk", to, terrain };
 }
 
-export function facedSign(
+export function facedInteraction(
   map: WorldMap,
   from: TilePosition,
   direction: Direction,
-): Sign | undefined {
+): Interaction | undefined {
   const target = neighbor(from, direction);
-  return signAt(map, target.x, target.y);
+  return interactionAt(map, target.x, target.y);
 }

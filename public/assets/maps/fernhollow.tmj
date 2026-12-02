@@ -11,7 +11,7 @@
   "tileheight": 32,
   "compressionlevel": -1,
   "nextlayerid": 4,
-  "nextobjectid": 5,
+  "nextobjectid": 6,
   "properties": [
     {
       "name": "name",
@@ -570,6 +570,25 @@
         },
         {
           "id": 4,
+          "name": "",
+          "type": "rest",
+          "point": true,
+          "x": 240,
+          "y": 144,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "text",
+              "type": "string",
+              "value": "Home sweet home. Your team curls up for a nap..."
+            }
+          ]
+        },
+        {
+          "id": 5,
           "name": "",
           "type": "warp",
           "x": 384,

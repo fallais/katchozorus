@@ -47,6 +47,7 @@ interface MapBlueprint {
     targetSpawn: string;
   }[];
   readonly signs: readonly { x: number; y: number; text: string }[];
+  readonly rests?: readonly { x: number; y: number; text: string }[];
 }
 
 const BLUEPRINTS: readonly MapBlueprint[] = [
@@ -83,6 +84,7 @@ const BLUEPRINTS: readonly MapBlueprint[] = [
     signs: [
       { x: 14, y: 8, text: "FERNHOLLOW\nA quiet town where fossils sleep under every fern." },
     ],
+    rests: [{ x: 7, y: 4, text: "Home sweet home. Your team curls up for a nap..." }],
   },
   {
     id: "route-1",
@@ -183,6 +185,7 @@ function buildObjects(blueprint: MapBlueprint) {
       point(s.name, "spawn", s.x, s.y, [property("facing", s.facing)]),
     ),
     ...blueprint.signs.map((s) => point("", "sign", s.x, s.y, [property("text", s.text)])),
+    ...(blueprint.rests ?? []).map((r) => point("", "rest", r.x, r.y, [property("text", r.text)])),
     ...blueprint.warps.map((w) => ({
       id: nextObjectId++,
       name: "",

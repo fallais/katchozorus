@@ -18,8 +18,13 @@ export interface Warp extends TilePosition {
   readonly targetSpawn: string;
 }
 
-export interface Sign extends TilePosition {
+/** `read` only shows the text; `rest` shows it and then lets the team recover. */
+export type InteractionEffect = "read" | "rest";
+
+/** Something on a tile that the player can face and press A on. */
+export interface Interaction extends TilePosition {
   readonly text: string;
+  readonly effect: InteractionEffect;
 }
 
 /** Gameplay view of a map in tile units, independent of how it is stored or rendered. */
@@ -32,7 +37,7 @@ export interface WorldMap {
   readonly terrain: readonly Terrain[];
   readonly spawns: ReadonlyMap<string, Spawn>;
   readonly warps: readonly Warp[];
-  readonly signs: readonly Sign[];
+  readonly interactions: readonly Interaction[];
   readonly encounterTableId: string | null;
 }
 
@@ -59,6 +64,6 @@ export function warpAt(map: WorldMap, x: number, y: number): Warp | undefined {
   return map.warps.find((warp) => covers(warp, x, y));
 }
 
-export function signAt(map: WorldMap, x: number, y: number): Sign | undefined {
-  return map.signs.find((sign) => sign.x === x && sign.y === y);
+export function interactionAt(map: WorldMap, x: number, y: number): Interaction | undefined {
+  return map.interactions.find((interaction) => interaction.x === x && interaction.y === y);
 }

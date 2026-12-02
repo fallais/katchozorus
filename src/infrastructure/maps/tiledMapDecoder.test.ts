@@ -50,6 +50,7 @@ const fixture = (overrides: Record<string, unknown> = {}) => ({
           properties: [prop("targetMap", "elsewhere"), prop("targetSpawn", "door")],
         },
         { id: 3, type: "sign", x: 24, y: 8, properties: [prop("text", "Hello")] },
+        { id: 5, type: "rest", x: 40, y: 24, properties: [prop("text", "Home")] },
       ],
     },
   ],
@@ -101,13 +102,16 @@ describe("tiledMapDecoder", () => {
     ]);
   });
 
-  it("reads spawns, warps, signs and map properties in tile units", () => {
+  it("reads spawns, warps, interactions and map properties in tile units", () => {
     const map = decodeOk(fixture());
     expect(map.name).toBe("Test Map");
     expect(map.encounterTableId).toBe("route-1");
     expect(map.spawns.get("start")).toEqual({ x: 0, y: 1, facing: "up" });
     expect(warpAt(map, 0, 0)).toMatchObject({ targetMapId: "elsewhere", targetSpawn: "door" });
-    expect(map.signs).toEqual([{ x: 1, y: 0, text: "Hello" }]);
+    expect(map.interactions).toEqual([
+      { x: 1, y: 0, text: "Hello", effect: "read" },
+      { x: 2, y: 1, text: "Home", effect: "rest" },
+    ]);
   });
 
   it("rejects maps missing a name or using unknown encounter tables", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { facedSign, neighbor, planStep } from "./movement";
+import { facedInteraction, neighbor, planStep } from "./movement";
 import type { WorldMap } from "./worldMap";
 
 const map: WorldMap = {
@@ -10,7 +10,7 @@ const map: WorldMap = {
   terrain: ["walkable", "blocked", "encounter", "walkable", "walkable", "walkable"],
   spawns: new Map(),
   warps: [],
-  signs: [{ x: 1, y: 0, text: "Hi" }],
+  interactions: [{ x: 1, y: 0, text: "Hi", effect: "read" }],
   encounterTableId: null,
 };
 
@@ -42,10 +42,10 @@ describe("planStep", () => {
   });
 });
 
-describe("facedSign", () => {
-  it("finds the sign in front of the player", () => {
-    expect(facedSign(map, { x: 1, y: 1 }, "up")?.text).toBe("Hi");
-    expect(facedSign(map, { x: 0, y: 0 }, "right")?.text).toBe("Hi");
-    expect(facedSign(map, { x: 1, y: 1 }, "down")).toBeUndefined();
+describe("facedInteraction", () => {
+  it("finds what is in front of the player", () => {
+    expect(facedInteraction(map, { x: 1, y: 1 }, "up")?.text).toBe("Hi");
+    expect(facedInteraction(map, { x: 0, y: 0 }, "right")?.text).toBe("Hi");
+    expect(facedInteraction(map, { x: 1, y: 1 }, "down")).toBeUndefined();
   });
 });

@@ -3,7 +3,7 @@ import { OVERHEAD_LAYER_PROPERTY, type WorldMapDecoder } from "@/application/por
 import { ENCOUNTER_TABLES } from "@/content/encounters";
 import { err, ok } from "@/domain/shared/result";
 import { DIRECTIONS } from "@/domain/world/direction";
-import type { Sign, Spawn, Terrain, Warp, WorldMap } from "@/domain/world/worldMap";
+import type { Interaction, Spawn, Terrain, Warp, WorldMap } from "@/domain/world/worldMap";
 
 /** Tiled stores flip/rotation flags in the top four bits of each GID. */
 const GID_MASK = 0x0fffffff;
@@ -144,7 +144,7 @@ export const tiledMapDecoder: WorldMapDecoder = {
 
     const spawns = new Map<string, Spawn>();
     const warps: Warp[] = [];
-    const signs: Sign[] = [];
+    const interactions: Interaction[] = [];
 
     for (const layer of map.layers) {
       if (layer.type !== "objectgroup") continue;
@@ -177,10 +177,14 @@ export const tiledMapDecoder: WorldMapDecoder = {
             } else warps.push({ ...position, width, height, targetMapId, targetSpawn });
             break;
           }
-          case "sign": {
+          case "sign":
+          case "rest": {
             const text = stringProperty(object.properties, "text");
-            if (!text) fail(`${where}: sign needs "text"`);
-            else signs.push({ ...position, text });
+            if (!text) fail(`${where}: ${object.type} needs "text"`);
+            else {
+              const effect = object.type === "rest" ? "rest" : "read";
+              interactions.push({ ...position, text, effect });
+            }
             break;
           }
           default:
@@ -208,7 +212,7 @@ export const tiledMapDecoder: WorldMapDecoder = {
       terrain,
       spawns,
       warps,
-      signs,
+      interactions,
       encounterTableId,
     };
     return ok(worldMap);
