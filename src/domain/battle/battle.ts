@@ -1,0 +1,171 @@
+import type { Catalog } from "../catalog";
+import {
+  isFainted,
+  replaceMove,
+  statsOf,
+  type Creature,
+  type GrowthEvent,
+} from "../creature/creature";
+import type { Move } from "../creature/move";
+
+export type BattleSide = "player" | "wild";
+
+/** `replace`: the active creature collapsed and the player must send out another before the battle goes on. */
+export type BattlePhase = "choose" | "replace" | "ended";
+
+export type BattleOutcome = "won" | "lost" | "fled" | "caught";
+
+export interface BattleState {
+  readonly trainerId: string;
+  readonly party: readonly Creature[];
+  readonly activeIndex: number;
+  readonly wild: Creature;
+  readonly inventory: Readonly<Record<string, number>>;
+  /** Party uids that faced the wild creature; those still standing share the experience reward. */
+  readonly participants: readonly string[];
+  readonly failedFlees: number;
+  readonly phase: BattlePhase;
+  readonly outcome: BattleOutcome | null;
+}
+
+export type BattleAction =
+  | { readonly kind: "fight"; readonly moveId: string }
+  | { readonly kind: "item"; readonly itemId: string; readonly targetIndex: number | null }
+  | { readonly kind: "switch"; readonly partyIndex: number }
+  | { readonly kind: "run" };
+
+export type BattleActionError =
+  | "battleOver"
+  | "mustReplace"
+  | "unknownMove"
+  | "notEnoughStamina"
+  | "invalidSwitch"
+  | "itemNotOwned"
+  | "invalidTarget"
+  | "noEffect";
+
+export type BattleEvent =
+  | { readonly kind: "switched"; readonly partyIndex: number }
+  | {
+      readonly kind: "moveUsed";
+      readonly side: BattleSide;
+      readonly moveId: string;
+      readonly exhausted: boolean;
+      readonly stamina: number;
+    }
+  | { readonly kind: "missed"; readonly side: BattleSide }
+  | {
+      readonly kind: "damaged";
+      /** The side that took the hit. */
+      readonly side: BattleSide;
+      readonly amount: number;
+      readonly hp: number;
+      readonly effectiveness: number;
+      readonly critical: boolean;
+    }
+  | { readonly kind: "collapsed"; readonly side: BattleSide }
+  | { readonly kind: "staminaRecovered"; readonly side: BattleSide; readonly stamina: number }
+  | { readonly kind: "itemUsed"; readonly itemId: string; readonly targetIndex: number | null }
+  | {
+      readonly kind: "healed";
+      readonly partyIndex: number;
+      readonly amount: number;
+      readonly hp: number;
+    }
+  | {
+      readonly kind: "staminaRestored";
+      readonly partyIndex: number;
+      readonly amount: number;
+      readonly stamina: number;
+    }
+  | { readonly kind: "catchAttempt"; readonly wobbles: number; readonly caught: boolean }
+  | { readonly kind: "fleeAttempt"; readonly escaped: boolean }
+  | {
+      readonly kind: "experience";
+      readonly partyIndex: number;
+      readonly amount: number;
+      readonly before: Creature;
+      readonly after: Creature;
+      readonly growth: readonly GrowthEvent[];
+    }
+  | { readonly kind: "ended"; readonly outcome: BattleOutcome };
+
+export interface TurnResult {
+  readonly state: BattleState;
+  readonly events: readonly BattleEvent[];
+}
+
+export interface NewWildBattle {
+  readonly trainerId: string;
+  readonly party: readonly Creature[];
+  readonly inventory: Readonly<Record<string, number>>;
+  readonly wild: Creature;
+}
+
+export function startWildBattle({ trainerId, party, inventory, wild }: NewWildBattle): BattleState {
+  const activeIndex = party.findIndex((creature) => !isFainted(creature));
+  const active = party[activeIndex];
+  if (active === undefined)
+    throw new Error("Cannot start a battle without a creature able to fight");
+  return {
+    trainerId,
+    party,
+    activeIndex,
+    wild,
+    inventory,
+    participants: [active.uid],
+    failedFlees: 0,
+    phase: "choose",
+    outcome: null,
+  };
+}
+
+export function activeCreature(state: BattleState): Creature {
+  const creature = state.party[state.activeIndex];
+  if (creature === undefined) throw new Error(`No party member at index ${state.activeIndex}`);
+  return creature;
+}
+
+/** Moves the creature knows and has enough stamina for. When empty, it falls back to the exhausted move. */
+export function affordableMoves(creature: Creature, catalog: Catalog): readonly Move[] {
+  return creature.moves
+    .map((id) => catalog.move(id))
+    .filter((move) => move.staminaCost <= creature.stamina);
+}
+
+export function canSwitchTo(state: BattleState, partyIndex: number): boolean {
+  const target = state.party[partyIndex];
+  return target !== undefined && partyIndex !== state.activeIndex && !isFainted(target);
+}
+
+/** Why an item would be wasted on this target, or `null` when it can be used. */
+export function itemUseError(
+  state: BattleState,
+  itemId: string,
+  targetIndex: number | null,
+  catalog: Catalog,
+): BattleActionError | null {
+  if ((state.inventory[itemId] ?? 0) <= 0) return "itemNotOwned";
+  const { effect } = catalog.item(itemId);
+  if (effect.kind === "lure") return targetIndex === null ? null : "invalidTarget";
+
+  const target = targetIndex === null ? undefined : state.party[targetIndex];
+  if (target === undefined || isFainted(target)) return "invalidTarget";
+  const stats = statsOf(target, catalog.species(target.speciesId));
+  const missing =
+    effect.kind === "restoreHp" ? stats.hp - target.hp : stats.stamina - target.stamina;
+  return missing > 0 ? null : "noEffect";
+}
+
+/** Answers a `moveOffered` growth event by replacing the move in `slot`. */
+export function teachMove(
+  state: BattleState,
+  partyIndex: number,
+  slot: number,
+  moveId: string,
+): BattleState {
+  const creature = state.party[partyIndex];
+  if (creature === undefined) throw new Error(`No party member at index ${partyIndex}`);
+  const taught = replaceMove(creature, slot, moveId);
+  return { ...state, party: state.party.map((member, i) => (i === partyIndex ? taught : member)) };
+}

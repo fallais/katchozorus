@@ -1,7 +1,10 @@
+import type { Catalog } from "../catalog";
 import type { Move } from "../creature/move";
 import type { Species } from "../creature/species";
 import type { Stats } from "../creature/stats";
+import type { Item } from "../item/item";
 import type { Rng } from "../shared/random";
+import type { EncounterTable } from "../world/encounter";
 
 /** Replays the given values in order; fails loudly if a test consumes more rolls than expected. */
 export function sequenceRng(...values: readonly number[]): Rng {
@@ -68,5 +71,41 @@ export function makeMove(overrides: Partial<Move> = {}): Move {
     accuracy: 100,
     staminaCost: 5,
     ...overrides,
+  };
+}
+
+export const EXHAUSTED_MOVE = makeMove({
+  id: "flail",
+  name: "Flail",
+  type: null,
+  power: 20,
+  accuracy: 100,
+  staminaCost: 0,
+});
+
+export interface CatalogContents {
+  readonly species?: readonly Species[];
+  readonly moves?: readonly Move[];
+  readonly items?: readonly Item[];
+  readonly encounterTables?: Readonly<Record<string, EncounterTable>>;
+}
+
+/** In-memory catalog; the exhausted move is always included. */
+export function makeCatalog(contents: CatalogContents = {}): Catalog {
+  const byId = <T extends { readonly id: string }>(kind: string, entries: readonly T[]) => {
+    const map = new Map(entries.map((entry) => [entry.id, entry]));
+    return (id: string): T => {
+      const entry = map.get(id);
+      if (entry === undefined) throw new Error(`Unknown ${kind}: ${id}`);
+      return entry;
+    };
+  };
+  const tables = contents.encounterTables ?? {};
+  return {
+    species: byId("species", contents.species ?? []),
+    move: byId("move", [...(contents.moves ?? []), EXHAUSTED_MOVE]),
+    item: byId("item", contents.items ?? []),
+    encounterTable: (id) => (Object.hasOwn(tables, id) ? tables[id] : undefined),
+    exhaustedMoveId: EXHAUSTED_MOVE.id,
   };
 }

@@ -1,8 +1,10 @@
+import type { Catalog } from "@/domain/catalog";
 import type { Move } from "@/domain/creature/move";
 import type { Species } from "@/domain/creature/species";
 import type { Item } from "@/domain/item/item";
+import { ENCOUNTER_TABLES, type EncounterTableId } from "./encounters";
 import { ITEMS } from "./items";
-import { MOVES } from "./moves";
+import { EXHAUSTED_MOVE_ID, MOVES } from "./moves";
 import { SPECIES } from "./species";
 
 const indexById = <T extends { readonly id: string }>(
@@ -25,3 +27,12 @@ function orThrow<T>(value: T | undefined, kind: string, id: string): T {
 export const getSpecies = (id: string): Species => orThrow(findSpecies(id), "species", id);
 export const getMove = (id: string): Move => orThrow(findMove(id), "move", id);
 export const getItem = (id: string): Item => orThrow(findItem(id), "item", id);
+
+export const catalog: Catalog = {
+  species: getSpecies,
+  move: getMove,
+  item: getItem,
+  encounterTable: (id) =>
+    Object.hasOwn(ENCOUNTER_TABLES, id) ? ENCOUNTER_TABLES[id as EncounterTableId] : undefined,
+  exhaustedMoveId: EXHAUSTED_MOVE_ID,
+};
