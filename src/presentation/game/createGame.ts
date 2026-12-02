@@ -12,6 +12,7 @@ import { StartMenuScene } from "./scenes/menu/StartMenuScene";
 import { OverworldScene } from "./scenes/OverworldScene";
 import { StarterScene } from "./scenes/StarterScene";
 import { TitleScene } from "./scenes/TitleScene";
+import { WorldMapScene } from "./scenes/WorldMapScene";
 import { UI_COLORS } from "./ui/colors";
 import type { TextEntry } from "./ui/TextEntry";
 import { watchViewport } from "./watchViewport";
@@ -50,6 +51,7 @@ export function createGame(
       new OverworldScene(services, input, sessions),
       new BattleScene(input, sessions),
       new StartMenuScene(services, input, sessions, textEntry),
+      new WorldMapScene(input, sessions),
     ],
   });
 

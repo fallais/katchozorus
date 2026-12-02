@@ -1,6 +1,6 @@
 import { DIRECTIONS, type Direction } from "@/domain/world/direction";
 
-export const BUTTONS = ["up", "down", "left", "right", "a", "b", "start"] as const;
+export const BUTTONS = ["up", "down", "left", "right", "a", "b", "start", "map"] as const;
 export type Button = (typeof BUTTONS)[number];
 export type InputSource = "keyboard" | "touch";
 

@@ -15,6 +15,7 @@ const KEY_BINDINGS: Readonly<Record<string, Button>> = {
   Escape: "b",
   Backspace: "b",
   Enter: "start",
+  KeyM: "map",
 };
 
 const isEditable = (target: EventTarget | null): boolean =>

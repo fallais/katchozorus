@@ -175,6 +175,7 @@ export const en = {
       team: "Team",
       dex: "Dino-Dex",
       bag: "Bag",
+      map: "Map",
       save: "Save",
       options: "Options",
       close: "Close",
@@ -263,6 +264,11 @@ export const en = {
         rejected: "The server refused the online backup of this save.",
       },
     },
+  },
+  worldMap: {
+    title: "World map",
+    youAreHere: (name: string): string => `You are here: ${name}`,
+    levels: (min: number, max: number): string => (min === max ? `Lv ${min}` : `Lv ${min}–${max}`),
   },
   account: {
     deviceOnly: "Your game is saved on this device only.",

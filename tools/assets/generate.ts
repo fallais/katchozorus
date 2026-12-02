@@ -6,6 +6,7 @@ import { drawFont } from "./font";
 import { writeMaps } from "./maps";
 import { drawPlayerSheet, drawShadow } from "./player";
 import { drawTileset } from "./tileset";
+import { drawWorldMap } from "./worldMap";
 
 const root = resolve(process.cwd(), "public/assets");
 const overwriteMaps = process.argv.includes("--overwrite-maps");
@@ -25,3 +26,6 @@ const maps = writeMaps(join(root, "maps"), overwriteMaps);
 console.warn(
   maps.length > 0 ? `Wrote maps:\n  ${maps.join("\n  ")}` : "Maps exist; left untouched.",
 );
+
+// Painted from the maps on disk, so it is drawn after they are written.
+drawWorldMap(join(root, "maps")).save(join(root, "ui/world-map.png"));

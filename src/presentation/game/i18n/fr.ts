@@ -172,6 +172,7 @@ export const fr: Messages = {
       team: "Équipe",
       dex: "Dino-Dex",
       bag: "Sac",
+      map: "Carte",
       save: "Sauver",
       options: "Options",
       close: "Fermer",
@@ -256,6 +257,11 @@ export const fr: Messages = {
         rejected: "Le serveur a refusé la sauvegarde en ligne de cette partie.",
       },
     },
+  },
+  worldMap: {
+    title: "Carte du monde",
+    youAreHere: (name) => `Tu es ici : ${name}`,
+    levels: (min, max) => (min === max ? `Nv ${min}` : `Nv ${min}–${max}`),
   },
   account: {
     deviceOnly: "Ta partie n'est sauvegardée que sur cet appareil.",

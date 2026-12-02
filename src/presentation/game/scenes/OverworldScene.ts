@@ -29,6 +29,7 @@ import { signText, t } from "../i18n/language";
 import { addText } from "../text/pixelFont";
 import { DialogBox } from "../ui/DialogBox";
 import { onViewResize } from "../ui/stage";
+import type { WorldMapData } from "./WorldMapScene";
 import { addWindow } from "../ui/window";
 import type { BattleData, BattleReturn } from "./BattleScene";
 import { FADE_MS, MAX_FRAME_DELTA_MS, SCENE_KEYS } from "./sceneKeys";
@@ -117,6 +118,10 @@ export class OverworldScene extends Scene implements StepListener {
       this.openMenu();
       return;
     }
+    if (this.controls.justPressed("map")) {
+      this.openWorldMap();
+      return;
+    }
     if (!this.controls.justPressed("a")) return;
 
     const interaction = facedInteraction(this.world, this.walker.position, this.walker.facing);
@@ -196,6 +201,13 @@ export class OverworldScene extends Scene implements StepListener {
     // Pausing would freeze the banner's fade halfway, so drop it instead.
     this.hideBanner();
     this.scene.launch(SCENE_KEYS.menu);
+    this.scene.pause();
+  }
+
+  private openWorldMap(): void {
+    this.hideBanner();
+    const data: WorldMapData = { returnTo: "overworld" };
+    this.scene.launch(SCENE_KEYS.worldMap, data);
     this.scene.pause();
   }
 

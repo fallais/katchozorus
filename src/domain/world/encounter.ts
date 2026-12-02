@@ -18,6 +18,17 @@ export interface WildEncounter {
   readonly level: number;
 }
 
+/** The lowest and highest level a wild creature can have here, or `null` if nothing lives here. */
+export function levelRange(
+  table: EncounterTable,
+): { readonly min: number; readonly max: number } | null {
+  if (table.slots.length === 0) return null;
+  return {
+    min: Math.min(...table.slots.map((slot) => slot.minLevel)),
+    max: Math.max(...table.slots.map((slot) => slot.maxLevel)),
+  };
+}
+
 export function rollEncounter(table: EncounterTable, rng: Rng): WildEncounter | null {
   if (table.slots.length === 0 || !chance(rng, table.rate)) return null;
   const slot = pickWeighted(rng, table.slots);

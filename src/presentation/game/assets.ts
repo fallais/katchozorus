@@ -31,6 +31,7 @@ export const ASSETS = {
     key: backdropKey(backdrop),
     url: `${BASE}/backgrounds/battle-${backdrop}.png`,
   })),
+  worldMap: { key: "world-map", url: `${BASE}/ui/world-map.png` },
   font: { key: "font-pixel-texture", url: `${BASE}/fonts/pixel.png` },
   player: { key: "player", url: `${BASE}/sprites/player.png` },
   maps: MAP_IDS.map((id) => ({ id, key: mapKey(id), url: `${BASE}/maps/${id}.tmj` })),

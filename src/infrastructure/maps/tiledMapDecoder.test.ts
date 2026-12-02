@@ -2,6 +2,8 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { NEW_GAME } from "@/content/newGame";
+import { WORLD_ATLAS } from "@/content/worldAtlas";
+import { atlasZone, onAtlas } from "@/domain/world/atlas";
 import { DIRECTIONS } from "@/domain/world/direction";
 import { neighbor, planStep } from "@/domain/world/movement";
 import type { TilePosition, WorldMap } from "@/domain/world/worldMap";
@@ -199,6 +201,36 @@ describe("shipped maps", () => {
       expect(target, `warp to ${warp.targetMapId}`).toBeDefined();
       expect(target?.spawns.has(warp.targetSpawn), `spawn ${warp.targetSpawn}`).toBe(true);
       expect(terrainAt(map, warp.x, warp.y)).not.toBe("blocked");
+    }
+  });
+
+  it.each(WORLD_ATLAS.zones.map((zone) => [zone.mapId, zone] as const))(
+    "%s is on the world atlas at its real size and name",
+    (id, zone) => {
+      const map = maps.get(id);
+      expect(map, `map ${id}`).toBeDefined();
+      expect([map?.width, map?.height]).toEqual([zone.width, zone.height]);
+      expect(map?.name).toBe(zone.name);
+    },
+  );
+
+  it("places every map on the world atlas", () => {
+    for (const id of maps.keys()) expect(atlasZone(WORLD_ATLAS, id), id).toBeDefined();
+  });
+
+  it("lays the world atlas out so each exit meets the trail it leads to", () => {
+    for (const [id, map] of maps) {
+      for (const warp of map.warps) {
+        const target = maps.get(warp.targetMapId)?.spawns.get(warp.targetSpawn);
+        const from = onAtlas(WORLD_ATLAS, id, warp);
+        const to = target && onAtlas(WORLD_ATLAS, warp.targetMapId, target);
+        expect(from && to, `${id} → ${warp.targetMapId}`).toBeTruthy();
+        if (!from || !to) continue;
+        // The arrival spot is one step inside the next map, just across the shared edge.
+        const dx = Math.max(from.x - to.x, 0, to.x - (from.x + warp.width - 1));
+        const dy = Math.max(from.y - to.y, 0, to.y - (from.y + warp.height - 1));
+        expect(dx + dy, `${id} → ${warp.targetMapId}`).toBeLessThanOrEqual(2);
+      }
     }
   });
 

@@ -11,6 +11,7 @@ import type { TextEntry } from "../../ui/TextEntry";
 import { addWindow } from "../../ui/window";
 import { YES_NO_SIZE, YesNoPanel } from "../../ui/YesNoPanel";
 import { MAX_FRAME_DELTA_MS, SCENE_KEYS } from "../sceneKeys";
+import type { WorldMapData } from "../WorldMapScene";
 import { BagScreen } from "./BagScreen";
 import { DexEntryScreen } from "./DexEntryScreen";
 import { DexScreen } from "./DexScreen";
@@ -22,7 +23,8 @@ import { SummaryScreen } from "./SummaryScreen";
 import { TeamScreen } from "./TeamScreen";
 import { centreStage } from "../../ui/stage";
 
-const ENTRIES = ["team", "dex", "bag", "save", "options", "close"] as const;
+const ENTRIES = ["team", "dex", "bag", "map", "save", "options", "close"] as const;
+type Entry = (typeof ENTRIES)[number];
 const ROOT = { width: 160, rowHeight: 28, padding: 18 } as const;
 
 interface Screen {
@@ -35,7 +37,7 @@ export class StartMenuScene extends Scene {
   private root!: Menu;
   private rootPanel!: GameObjects.Container;
   private message!: GameObjects.Container;
-  private screens!: Readonly<Record<Exclude<(typeof ENTRIES)[number], "close">, Screen>>;
+  private screens!: Readonly<Record<Exclude<Entry, "map" | "close">, Screen>>;
 
   constructor(
     private readonly services: GameServices,
@@ -97,6 +99,12 @@ export class StartMenuScene extends Scene {
       this.rootPanel.setVisible(true);
       const entry = await this.chooseEntry();
       if (entry === "close") break;
+      if (entry === "map") {
+        const data: WorldMapData = { returnTo: "menu" };
+        this.scene.launch(SCENE_KEYS.worldMap, data);
+        this.scene.stop();
+        return;
+      }
       this.rootPanel.setVisible(false);
       this.message.setVisible(true);
       await this.screens[entry].open();
@@ -107,8 +115,8 @@ export class StartMenuScene extends Scene {
   }
 
   /** Start closes the menu as well as B, so it toggles like it opened. */
-  private async chooseEntry(): Promise<(typeof ENTRIES)[number]> {
-    let chosen: (typeof ENTRIES)[number] = "close";
+  private async chooseEntry(): Promise<Entry> {
+    let chosen: Entry = "close";
     await this.flow.until(() => {
       if (this.controls.justPressed("start")) return true;
       const event = this.root.update(this.controls, true);

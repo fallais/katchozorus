@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { sequenceRng } from "../testing/fixtures";
-import { rollEncounter, type EncounterTable } from "./encounter";
+import { levelRange, rollEncounter, type EncounterTable } from "./encounter";
 
 const table: EncounterTable = {
   rate: 0.1,
@@ -28,5 +28,23 @@ describe("rollEncounter", () => {
 
   it("returns nothing for empty tables", () => {
     expect(rollEncounter({ rate: 1, slots: [] }, sequenceRng())).toBeNull();
+  });
+});
+
+describe("levelRange", () => {
+  it("spans the lowest and highest levels of all slots", () => {
+    expect(
+      levelRange({
+        rate: 0.1,
+        slots: [
+          { speciesId: "a", minLevel: 4, maxLevel: 6, weight: 1 },
+          { speciesId: "b", minLevel: 2, maxLevel: 5, weight: 1 },
+        ],
+      }),
+    ).toEqual({ min: 2, max: 6 });
+  });
+
+  it("is null when nothing lives here", () => {
+    expect(levelRange({ rate: 0.1, slots: [] })).toBeNull();
   });
 });
