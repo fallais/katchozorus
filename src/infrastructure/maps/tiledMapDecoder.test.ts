@@ -81,6 +81,26 @@ describe("tiledMapDecoder", () => {
     expect(terrainAt(map, -1, 0)).toBe("blocked");
   });
 
+  it("ignores collision on overhead layers", () => {
+    const overhead = {
+      type: "tilelayer",
+      name: "above",
+      width: 3,
+      height: 2,
+      data: [2, 2, 2, 2, 2, 2],
+      properties: [prop("overhead", true)],
+    };
+    const map = decodeOk(fixture({ layers: [...fixture().layers, overhead] }));
+    expect(map.terrain).toEqual([
+      "walkable",
+      "blocked",
+      "encounter",
+      "walkable",
+      "walkable",
+      "blocked",
+    ]);
+  });
+
   it("reads spawns, warps, signs and map properties in tile units", () => {
     const map = decodeOk(fixture());
     expect(map.name).toBe("Test Map");

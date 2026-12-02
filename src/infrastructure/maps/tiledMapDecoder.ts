@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { WorldMapDecoder } from "@/application/ports/WorldMapDecoder";
+import { OVERHEAD_LAYER_PROPERTY, type WorldMapDecoder } from "@/application/ports/WorldMapDecoder";
 import { ENCOUNTER_TABLES } from "@/content/encounters";
 import { err, ok } from "@/domain/shared/result";
 import { DIRECTIONS } from "@/domain/world/direction";
@@ -18,6 +18,7 @@ const int = z.int().min(0);
 const tileLayerSchema = z.object({
   type: z.literal("tilelayer"),
   name: z.string(),
+  properties,
   width: int,
   height: int,
   data: z.array(int),
@@ -100,7 +101,11 @@ function buildTerrain(map: TiledMap, fail: (message: string) => void): Terrain[]
   const encounter = new Array<boolean>(size).fill(false);
 
   for (const layer of map.layers) {
-    if (layer.type !== "tilelayer") continue;
+    if (
+      layer.type !== "tilelayer" ||
+      findProperty(layer.properties, OVERHEAD_LAYER_PROPERTY) === true
+    )
+      continue;
     if (layer.width !== map.width || layer.height !== map.height || layer.data.length !== size) {
       fail(`layer "${layer.name}" does not match the map size`);
       continue;
