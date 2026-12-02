@@ -10,7 +10,7 @@ const map: WorldMap = {
   terrain: ["walkable", "blocked", "encounter", "walkable", "walkable", "walkable"],
   spawns: new Map(),
   warps: [],
-  interactions: [{ x: 1, y: 0, text: "Hi", effect: "read" }],
+  interactions: [{ x: 1, y: 0, textKey: "hi", effect: "read" }],
   encounterTableId: null,
 };
 
@@ -44,8 +44,8 @@ describe("planStep", () => {
 
 describe("facedInteraction", () => {
   it("finds what is in front of the player", () => {
-    expect(facedInteraction(map, { x: 1, y: 1 }, "up")?.text).toBe("Hi");
-    expect(facedInteraction(map, { x: 0, y: 0 }, "right")?.text).toBe("Hi");
+    expect(facedInteraction(map, { x: 1, y: 1 }, "up")?.textKey).toBe("hi");
+    expect(facedInteraction(map, { x: 0, y: 0 }, "right")?.textKey).toBe("hi");
     expect(facedInteraction(map, { x: 1, y: 1 }, "down")).toBeUndefined();
   });
 });

@@ -3,6 +3,7 @@ import { getSpecies } from "@/content/catalog";
 import { statsOf, type Creature } from "@/domain/creature/creature";
 import { xpForLevel } from "@/domain/creature/experience";
 import { MAX_LEVEL, type Stats } from "@/domain/creature/stats";
+import { t } from "../i18n/language";
 import { creatureName } from "../text/names";
 import { addText } from "../text/pixelFont";
 import { Bar, HP_COLOR } from "../ui/Bar";
@@ -38,7 +39,7 @@ export class CreatureHud {
       addWindow(scene, 0, 0, WIDTH, HEIGHT[variant]),
       this.name,
       this.level,
-      label("HP", 36),
+      label(t().common.hp, 36),
       this.hpBar.graphics,
     ];
 
@@ -48,9 +49,9 @@ export class CreatureHud {
       this.xpBar = new Bar(scene, BAR_X, 84, BAR_WIDTH, 3, () => UI_COLORS.xp);
       parts.push(
         this.hpText,
-        label("SP", 68),
+        label(t().common.sp, 68),
         this.staminaBar.graphics,
-        label("XP", 84),
+        label(t().common.xp, 84),
         this.xpBar.graphics,
       );
     } else {
@@ -70,7 +71,7 @@ export class CreatureHud {
     this.creature = creature;
     this.max = statsOf(creature, getSpecies(creature.speciesId));
     this.name.setText(creatureName(creature));
-    this.level.setText(`Lv${creature.level}`);
+    this.level.setText(t().common.level(creature.level));
     this.level.setX(WIDTH - PAD - Math.ceil(this.level.width));
     this.setHp(creature.hp);
     this.setStamina(creature.stamina);
@@ -82,7 +83,7 @@ export class CreatureHud {
     const { creature } = this.require();
     this.creature = { ...creature, level };
     this.max = statsOf(this.creature, getSpecies(creature.speciesId));
-    this.level.setText(`Lv${level}`);
+    this.level.setText(t().common.level(level));
     this.level.setX(WIDTH - PAD - Math.ceil(this.level.width));
     this.setHp(Math.min(creature.hp, this.max.hp));
     this.setXp(xpForLevel(level));

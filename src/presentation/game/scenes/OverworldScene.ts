@@ -18,6 +18,7 @@ import {
   type StepListener,
 } from "../overworld/GridWalker";
 import { TILESET } from "../sprites/sheetLayouts";
+import { signText, t } from "../i18n/language";
 import { addText } from "../text/pixelFont";
 import { DialogBox } from "../ui/DialogBox";
 import { addWindow } from "../ui/window";
@@ -110,7 +111,7 @@ export class OverworldScene extends Scene implements StepListener {
     const interaction = facedInteraction(this.world, this.walker.position, this.walker.facing);
     if (!interaction) return;
     this.dialog.open(
-      interaction.text,
+      this.interactionText(interaction.textKey),
       interaction.effect === "rest" ? () => this.rest() : undefined,
     );
   }
@@ -173,6 +174,12 @@ export class OverworldScene extends Scene implements StepListener {
     this.cameras.main.fadeIn(FADE_MS);
   }
 
+  private interactionText(key: string): string {
+    const text = signText(key);
+    if (text === undefined) throw new Error(`Map "${this.world.id}" uses unknown text "${key}"`);
+    return text;
+  }
+
   private openMenu(): void {
     // Pausing would freeze the banner's fade halfway, so drop it instead.
     this.hideMapName();
@@ -186,7 +193,7 @@ export class OverworldScene extends Scene implements StepListener {
     this.cameras.main.once(Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
       this.sessions.current.restParty();
       this.cameras.main.fadeIn(REST_FADE_MS);
-      this.dialog.open("Your team is fully rested!", () => {
+      this.dialog.open(t().overworld.rested, () => {
         this.transitioning = false;
       });
     });

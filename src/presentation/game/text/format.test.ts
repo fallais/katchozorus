@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatDexNumber, formatInteger, formatPlaytime } from "./format";
+import { formatDexNumber, formatPlaytime } from "./format";
 
 describe("formatPlaytime", () => {
   it("shows hours and zero-padded minutes", () => {
@@ -12,15 +12,6 @@ describe("formatPlaytime", () => {
 
   it("never goes negative", () => {
     expect(formatPlaytime(-1)).toBe("0:00");
-  });
-});
-
-describe("formatInteger", () => {
-  it("groups thousands", () => {
-    expect(formatInteger(5)).toBe("5");
-    expect(formatInteger(1500)).toBe("1,500");
-    expect(formatInteger(999_999)).toBe("999,999");
-    expect(formatInteger(1_234_567)).toBe("1,234,567");
   });
 });
 

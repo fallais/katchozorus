@@ -1,4 +1,5 @@
 import type { GameObjects, Scene } from "phaser";
+import { t } from "../i18n/language";
 import { Menu } from "./Menu";
 import type { SceneFlow } from "./SceneFlow";
 import { addWindow } from "./window";
@@ -19,7 +20,7 @@ export class YesNoPanel {
       rowHeight: 24,
       capacity: 2,
     });
-    this.menu.setItems(["Yes", "No"]);
+    this.menu.setItems([t().common.yes, t().common.no]);
     this.container = scene.add
       .container(0, 0, [
         addWindow(scene, x, y, YES_NO_SIZE.width, YES_NO_SIZE.height),

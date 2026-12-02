@@ -2,6 +2,7 @@ import type { GameObjects, Scene } from "phaser";
 import { MAX_PARTY_SIZE } from "@/domain/save/saveData";
 import type { Creature } from "@/domain/creature/creature";
 import { CURSOR_GLYPH } from "../text/fontLayout";
+import { t } from "../i18n/language";
 import { creatureName } from "../text/names";
 import { addText } from "../text/pixelFont";
 import { Bar, HP_COLOR } from "./Bar";
@@ -56,7 +57,9 @@ export class PartyList {
   }
 
   show(party: readonly Creature[], maxHp: (creature: Creature) => number): void {
-    this.menu.setItems(party.map((c) => `${creatureName(c).padEnd(16)}Lv${c.level}`));
+    this.menu.setItems(
+      party.map((c) => `${creatureName(c).padEnd(16)}${t().common.level(c.level)}`),
+    );
     for (let i = 0; i < MAX_PARTY_SIZE; i += 1) {
       const creature = party[i];
       const bar = this.bars[i];

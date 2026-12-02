@@ -1,0 +1,222 @@
+import type { GeologicPart, GeologicUnit } from "@/domain/creature/geologicTime";
+import type { GrowthStage } from "@/domain/creature/species";
+
+const groupThousands = (digits: string, separator: string): string =>
+  digits.replace(/\B(?=(\d{3})+(?!\d))/g, separator);
+
+/** Formats numbers the English way: 1,500 and 8.5. */
+export function englishNumber(value: number): string {
+  const [whole = "0", fraction] = String(value).split(".");
+  return fraction === undefined
+    ? groupThousands(whole, ",")
+    : `${groupThousands(whole, ",")}.${fraction}`;
+}
+
+const UNITS: Readonly<Record<GeologicUnit, string>> = {
+  cambrian: "Cambrian",
+  ordovician: "Ordovician",
+  silurian: "Silurian",
+  devonian: "Devonian",
+  carboniferous: "Carboniferous",
+  permian: "Permian",
+  triassic: "Triassic",
+  jurassic: "Jurassic",
+  cretaceous: "Cretaceous",
+  paleocene: "Paleocene",
+  eocene: "Eocene",
+  oligocene: "Oligocene",
+  miocene: "Miocene",
+  pliocene: "Pliocene",
+  pleistocene: "Pleistocene",
+};
+
+const PARTS: Readonly<Record<GeologicPart, string>> = {
+  early: "Early",
+  middle: "Middle",
+  late: "Late",
+};
+
+const STAGES: Readonly<Record<GrowthStage, string>> = {
+  hatchling: "Hatchling",
+  juvenile: "Juvenile",
+  adult: "Adult",
+};
+
+const STAGES_WITH_ARTICLE: Readonly<Record<GrowthStage, string>> = {
+  hatchling: "a hatchling",
+  juvenile: "a juvenile",
+  adult: "an adult",
+};
+
+export const en = {
+  languageName: "English",
+  number: englishNumber,
+  geologicUnit: (unit: GeologicUnit, part: GeologicPart | null): string =>
+    part === null ? UNITS[unit] : `${PARTS[part]} ${UNITS[unit]}`,
+  millionYearsAgo: (from: string, to: string): string =>
+    from === to ? `~${from} million years ago` : `~${from}–${to} million years ago`,
+  stage: (stage: GrowthStage): string => STAGES[stage],
+  common: {
+    yes: "Yes",
+    no: "No",
+    back: "Back",
+    level: (level: number): string => `Lv${level}`,
+    hp: "HP",
+    sp: "SP",
+    xp: "XP",
+    noEffect: "It won't have any effect.",
+    unknown: "???",
+  },
+  title: {
+    pressStart: "PRESS START",
+    continue: "Continue",
+    newGame: "New Game",
+    language: (name: string): string => `Language: ${name}`,
+    saveSummary: (player: string, dexCount: number, time: string): string =>
+      `${player}   Dex ${dexCount}   ${time}`,
+    unreadableSave:
+      "Your saved game could not be read, so a new game will begin. Saving will replace the damaged save.",
+    storageBlocked:
+      "This browser is blocking storage for this site, so your progress cannot be saved.",
+    confirmNewGame: "Start a new game? Your saved game stays until you save the new one over it.",
+  },
+  starter: {
+    heading: "Choose a hatchling to raise as your partner.",
+    controls: "◀▶ Browse   A Choose",
+    confirm: (species: string): string => `Raise ${species} as your partner?`,
+  },
+  overworld: {
+    rested: "Your team is fully rested!",
+    signs: {
+      "fernhollow.town": "FERNHOLLOW\nA quiet town where fossils sleep under every fern.",
+      "fernhollow.home": "Home sweet home. Your team curls up for a nap...",
+      "route-1.north": "ROUTE 1\nNorth: the trail is blocked by a rockslide.",
+    },
+  },
+  battle: {
+    commands: { fight: "Fight", bag: "Bag", team: "Team", run: "Run" },
+    wildAppears: (name: string): string => `A wild ${name} leaps out of the grass!`,
+    wildName: (name: string): string => `Wild ${name}`,
+    goOut: (name: string): string => `Go, ${name}!`,
+    comeBack: (name: string): string => `Come back, ${name}!`,
+    whatWillDo: (name: string): string => `What will ${name} do?`,
+    tooTiredForMoves: (name: string): string => `${name} is too tired for any of its moves!`,
+    moveInfo: (cost: number, stamina: number, type: string, power: number): string =>
+      `SP ${cost}/${stamina}\n${type}\nPower ${power}`,
+    typeless: "None",
+    notEnoughStamina: "Not enough\nstamina!",
+    bagEmpty: "Your bag is empty.",
+    bagTitle: "BAG",
+    whoNext: "Who goes out next?",
+    whoStepsIn: "Who should step in?",
+    useOnWhom: (item: string): string => `Use the ${item} on whom?`,
+    nobodyThere: "Nobody is there.",
+    alreadyOut: (name: string): string => `${name} is already out there!`,
+    tooWornOut: (name: string): string => `${name} is too worn out to fight.`,
+    outOfStamina: (name: string): string => `${name} is out of stamina!`,
+    usedMove: (name: string, move: string): string => `${name} used ${move}!`,
+    missed: "The attack missed!",
+    critical: "A lucky strike!",
+    superEffective: "It hits a weak spot!",
+    notVeryEffective: "It barely leaves a mark...",
+    collapsed: (name: string): string => `${name} collapsed!`,
+    threwLure: (item: string): string => `You threw an ${item}!`,
+    usedItem: (item: string): string => `You used a ${item}.`,
+    recoveredHp: (name: string, amount: number): string => `${name} recovered ${amount} HP.`,
+    regainedSp: (name: string, amount: number): string => `${name} regained ${amount} SP.`,
+    escaped: "You slipped away safely!",
+    noEscape: "No escape this time!",
+    gainedXp: (name: string, amount: number): string => `${name} gained ${amount} XP.`,
+    levelUp: (name: string, level: number): string => `${name} reached Lv${level}!`,
+    grewInto: (name: string, stage: GrowthStage): string =>
+      `${name} grew into ${STAGES_WITH_ARTICLE[stage]}!`,
+    learned: (name: string, move: string): string => `${name} learned ${move}!`,
+    wantsToLearn: (name: string, move: string, max: number): string =>
+      `${name} wants to learn ${move}, but it already knows ${max} moves.`,
+    forgetPrompt: (move: string): string => `Forget a move to make room for ${move}?`,
+    didNotLearn: (name: string, move: string): string => `${name} did not learn ${move}.`,
+    forgetWhich: (move: string): string => `Forget which\nmove for\n${move}?`,
+    forgotAndLearned: (name: string, forgotten: string, move: string): string =>
+      `${name} forgot ${forgotten} and learned ${move}!`,
+    tamed: (name: string): string => `${name} was tamed!`,
+    shookOff: (name: string): string => `${name} shook off the lure at once!`,
+    brokeFree: "So close! It broke free.",
+    joinedTeam: (name: string): string => `${name} joined your team!`,
+    sentToStorage: (name: string): string => `Your team is full, so ${name} was sent to storage.`,
+    released: (name: string): string => `There is no room left, so ${name} returned to the wild.`,
+    teamWornOut: "Your team is worn out...",
+    hurryHome: "You hurry home, where everyone gets some rest.",
+  },
+  menu: {
+    entries: { team: "Team", dex: "Dino-Dex", bag: "Bag", save: "Save", close: "Close" },
+    team: {
+      choose: "Choose a team member.",
+      options: { summary: "Summary", move: "Move", back: "Back" },
+      whatAbout: (name: string): string => `What about ${name}?`,
+      moveWhere: (name: string): string => `Move ${name} where?`,
+    },
+    summary: {
+      stageAndSpecies: (stage: string, species: string): string => `${stage} ${species}`,
+      stats: (
+        hp: string,
+        stamina: string,
+        attack: number,
+        defense: number,
+        speed: number,
+      ): string =>
+        [
+          `HP       ${hp}`,
+          `Stamina  ${stamina}`,
+          `Attack   ${attack}`,
+          `Defense  ${defense}`,
+          `Speed    ${speed}`,
+        ].join("\n"),
+      growth: (xp: number, toNext: string): string => `Exp      ${xp}\nNext Lv  ${toNext}`,
+      moves: "MOVES",
+      move: (name: string, type: string, power: number, cost: number): string =>
+        `${name.padEnd(20)}${type.padEnd(12)}Pow ${String(power).padEnd(5)}SP ${cost}`,
+      controls: "▲▼ Team   B Back",
+    },
+    dex: {
+      title: "DINO-DEX",
+      totals: (seen: number, caught: number): string => `Seen ${seen}   Caught ${caught}`,
+      caught: (name: string, types: string): string => `${name}: ${types}. Tamed!`,
+      seen: (name: string): string => `${name} has been seen, but not tamed yet.`,
+      unknown: "Not discovered yet.",
+      number: (number: string): string => `No.${number}`,
+      facts: (types: string, sizeLabel: string, size: string, weight: string): string =>
+        [`Type     ${types}`, `${sizeLabel.padEnd(9)}${size}`, `Weight   ${weight}`].join("\n"),
+      period: "Period",
+      length: "Length",
+      wingspan: "Wingspan",
+      meters: (value: string): string => `${value} m`,
+      kilograms: (value: string): string => `${value} kg`,
+      tameToLearn: "Tame one to learn more about it.",
+      controls: "B Back",
+    },
+    bag: {
+      money: "Money",
+      empty: "Your bag is empty.",
+      lureHint: "Save it for when a wild creature shows up.",
+      useOnWhom: (item: string): string => `Use the ${item} on whom?`,
+      recovered: (name: string, amount: number, stat: string): string =>
+        `${name} recovered ${amount} ${stat}.`,
+      collapsed: (name: string): string => `${name} is too worn out. Rest at home to recover.`,
+    },
+    save: {
+      summary: (player: string, dex: number, team: number, time: string): string =>
+        [
+          `Player      ${player}`,
+          `Dino-Dex    ${dex}`,
+          `Team        ${team}`,
+          `Time        ${time}`,
+        ].join("\n"),
+      question: "Save your progress?",
+      saving: "Saving...",
+      saved: (player: string): string => `${player} saved the game.`,
+      failed: "The game could not be saved. Your browser may be blocking storage for this site.",
+    },
+  },
+};
+
+export type Messages = typeof en;

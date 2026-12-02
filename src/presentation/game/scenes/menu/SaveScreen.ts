@@ -1,4 +1,5 @@
 import type { GameObjects } from "phaser";
+import { t } from "../../i18n/language";
 import { formatPlaytime } from "../../text/format";
 import { addText } from "../../text/pixelFont";
 import { addWindow } from "../../ui/window";
@@ -29,25 +30,20 @@ export class SaveScreen {
     const { flow, session, yesNo } = this.context;
     const { player, dex, party } = session.data;
     this.info.setText(
-      [
-        `Player      ${player.name}`,
-        `Dino-Dex    ${dex.caught.length}`,
-        `Team        ${party.length}`,
-        `Time        ${formatPlaytime(session.playtimeMs)}`,
-      ].join("\n"),
+      t().menu.save.summary(
+        player.name,
+        dex.caught.length,
+        party.length,
+        formatPlaytime(session.playtimeMs),
+      ),
     );
     this.container.setVisible(true);
     try {
-      prompt(this.context, "Save your progress?");
+      prompt(this.context, t().menu.save.question);
       if (!(await yesNo.ask(flow))) return;
-      prompt(this.context, "Saving...");
+      prompt(this.context, t().menu.save.saving);
       const [saved] = await Promise.all([session.save(), flow.wait(MIN_SAVING_MS)]);
-      await say(
-        this.context,
-        saved.ok
-          ? `${player.name} saved the game.`
-          : "The game could not be saved. Your browser may be blocking storage for this site.",
-      );
+      await say(this.context, saved.ok ? t().menu.save.saved(player.name) : t().menu.save.failed);
     } finally {
       this.container.setVisible(false);
     }

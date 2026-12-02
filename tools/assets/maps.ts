@@ -46,8 +46,8 @@ interface MapBlueprint {
     targetMap: string;
     targetSpawn: string;
   }[];
-  readonly signs: readonly { x: number; y: number; text: string }[];
-  readonly rests?: readonly { x: number; y: number; text: string }[];
+  readonly signs: readonly { x: number; y: number; textKey: string }[];
+  readonly rests?: readonly { x: number; y: number; textKey: string }[];
 }
 
 const BLUEPRINTS: readonly MapBlueprint[] = [
@@ -81,10 +81,8 @@ const BLUEPRINTS: readonly MapBlueprint[] = [
     warps: [
       { x: 12, y: 0, width: 2, height: 1, targetMap: "route-1", targetSpawn: "from-fernhollow" },
     ],
-    signs: [
-      { x: 14, y: 8, text: "FERNHOLLOW\nA quiet town where fossils sleep under every fern." },
-    ],
-    rests: [{ x: 7, y: 4, text: "Home sweet home. Your team curls up for a nap..." }],
+    signs: [{ x: 14, y: 8, textKey: "fernhollow.town" }],
+    rests: [{ x: 7, y: 4, textKey: "fernhollow.home" }],
   },
   {
     id: "route-1",
@@ -120,7 +118,7 @@ const BLUEPRINTS: readonly MapBlueprint[] = [
     warps: [
       { x: 12, y: 23, width: 2, height: 1, targetMap: "fernhollow", targetSpawn: "from-route-1" },
     ],
-    signs: [{ x: 11, y: 2, text: "ROUTE 1\nNorth: the trail is blocked by a rockslide." }],
+    signs: [{ x: 11, y: 2, textKey: "route-1.north" }],
   },
 ];
 
@@ -184,8 +182,10 @@ function buildObjects(blueprint: MapBlueprint) {
     ...blueprint.spawns.map((s) =>
       point(s.name, "spawn", s.x, s.y, [property("facing", s.facing)]),
     ),
-    ...blueprint.signs.map((s) => point("", "sign", s.x, s.y, [property("text", s.text)])),
-    ...(blueprint.rests ?? []).map((r) => point("", "rest", r.x, r.y, [property("text", r.text)])),
+    ...blueprint.signs.map((s) => point("", "sign", s.x, s.y, [property("textKey", s.textKey)])),
+    ...(blueprint.rests ?? []).map((r) =>
+      point("", "rest", r.x, r.y, [property("textKey", r.textKey)]),
+    ),
     ...blueprint.warps.map((w) => ({
       id: nextObjectId++,
       name: "",

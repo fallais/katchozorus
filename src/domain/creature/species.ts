@@ -1,4 +1,5 @@
 import type { CreatureType } from "./creatureType";
+import type { GeologicSpan } from "./geologicTime";
 import type { Stats } from "./stats";
 
 export const GROWTH_STAGES = ["hatchling", "juvenile", "adult"] as const;
@@ -15,18 +16,17 @@ export interface LearnsetEntry {
   readonly moveId: string;
 }
 
+/** Measurable facts for the Dino-Dex. Descriptive text is content, kept per language. */
 export interface DexEntry {
-  readonly meaning: string;
-  readonly period: string;
+  readonly period: GeologicSpan;
   readonly size: { readonly kind: "length" | "wingspan"; readonly meters: number };
   readonly weightKg: number;
-  readonly description: string;
-  readonly funFact: string;
 }
 
 export interface Species {
   readonly id: string;
   readonly dexNumber: number;
+  /** Scientific name, the same in every language. */
   readonly name: string;
   readonly types: readonly [CreatureType] | readonly [CreatureType, CreatureType];
   readonly stages: readonly [StageDefinition, StageDefinition, StageDefinition];

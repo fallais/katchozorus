@@ -2,6 +2,7 @@ import { Cameras, Scene, type GameObjects } from "phaser";
 import type { GameSession } from "@/application/game/GameSession";
 import type { SaveLoadError } from "@/application/ports/SaveRepository";
 import { STARTER_SPECIES_IDS } from "@/content/species";
+import { LANGUAGES } from "@/domain/shared/language";
 import type { Result } from "@/domain/shared/result";
 import type { GameServices } from "../GameServices";
 import type { InputController } from "../input/InputController";
@@ -10,6 +11,8 @@ import { creatureKey } from "../assets";
 import { SCREEN_WIDTH } from "../display";
 import { stageFrame } from "../sprites/creatureFrame";
 import { CREATURE_SHEET } from "../sprites/sheetLayouts";
+import { currentLanguage, setLanguage, t } from "../i18n/language";
+import { FONT_LAYOUT } from "../text/fontLayout";
 import { formatPlaytime } from "../text/format";
 import { addText } from "../text/pixelFont";
 import { UI_COLORS } from "../ui/colors";
@@ -25,7 +28,9 @@ const LOGO_SCALE = 4;
 const BLINK_MS = 500;
 const ADULT_FRAME = stageFrame("adult");
 const MESSAGE = { x: 6, y: 270, width: 628, height: 84 } as const;
-const CHOICES = { x: 150, y: 236, width: 340, height: 118, rowHeight: 40 } as const;
+const CHOICES = { x: 110, y: 240, width: 420, rowHeight: 28, padding: 18 } as const;
+const TITLE_OPTIONS = ["continue", "newGame", "language"] as const;
+type TitleOption = (typeof TITLE_OPTIONS)[number];
 
 type SavedGame = Result<GameSession | null, SaveLoadError>;
 
@@ -36,6 +41,7 @@ export class TitleScene extends Scene {
   private yesNo!: YesNoPanel;
   private choices!: Menu;
   private choicesPanel!: GameObjects.Container;
+  private choicesWindow!: GameObjects.Graphics;
   private details!: GameObjects.BitmapText;
   private savedGame!: Promise<SavedGame>;
   private elapsed = 0;
@@ -64,8 +70,8 @@ export class TitleScene extends Scene {
       this.add.image(gap + index * (size + gap), 104, creatureKey(id), ADULT_FRAME).setOrigin(0, 0);
     });
 
-    this.prompt = addText(this, 0, 300, "PRESS START", UI_COLORS.paper);
-    this.prompt.setX(Math.floor((SCREEN_WIDTH - this.prompt.width) / 2));
+    this.prompt = addText(this, 0, 300, t().title.pressStart, UI_COLORS.paper);
+    this.centre(this.prompt);
 
     this.message = addMessageBox(this, MESSAGE);
     this.message.container.setVisible(false);
@@ -92,26 +98,35 @@ export class TitleScene extends Scene {
     await this.waitForStart();
     this.prompt.setVisible(false);
     const saved = await this.savedGame;
-
     if (!saved.ok) {
       await this.tell(
-        saved.error.kind === "unreadable"
-          ? "Your saved game could not be read, so a new game will begin. Saving will replace the damaged save."
-          : "This browser is blocking storage for this site, so your progress cannot be saved.",
+        saved.error.kind === "unreadable" ? t().title.unreadableSave : t().title.storageBlocked,
       );
-      return this.leave(SCENE_KEYS.starter);
     }
-    const session = saved.value;
-    if (session === null) return this.leave(SCENE_KEYS.starter);
+    const session = saved.ok ? saved.value : null;
 
     for (;;) {
-      const choice = await this.chooseContinueOrNew(session);
-      if (choice === "continue") {
+      const choice = await this.chooseOption(session);
+      if (choice === "continue" && session !== null) {
         this.sessions.set(session);
         return this.leave(SCENE_KEYS.overworld, enterAt(session.data.player));
       }
-      if (await this.confirmNewGame()) return this.leave(SCENE_KEYS.starter);
+      if (choice === "newGame" && (session === null || (await this.confirmNewGame()))) {
+        return this.leave(SCENE_KEYS.starter);
+      }
+      if (choice === "language") await this.switchLanguage();
     }
+  }
+
+  /** Cycles to the next language; the title redraws so the change shows at once. */
+  private async switchLanguage(): Promise<void> {
+    const next = LANGUAGES[(LANGUAGES.indexOf(currentLanguage()) + 1) % LANGUAGES.length];
+    if (next === undefined) return;
+    setLanguage(next);
+    this.prompt.setText(t().title.pressStart);
+    this.centre(this.prompt);
+    // A failed write only means the choice is not remembered next time; the switch still applies.
+    await this.services.saveSettings({ language: next });
   }
 
   private waitForStart(): Promise<void> {
@@ -124,24 +139,43 @@ export class TitleScene extends Scene {
     );
   }
 
-  private async chooseContinueOrNew(session: GameSession): Promise<"continue" | "new"> {
-    const { player, dex } = session.data;
-    this.details.setText(
-      `${player.name}   Dex ${dex.caught.length}   ${formatPlaytime(session.playtimeMs)}`,
+  private async chooseOption(session: GameSession | null): Promise<TitleOption> {
+    const options: TitleOption[] = session === null ? [] : ["continue"];
+    options.push("newGame", "language");
+    const messages = t().title;
+    this.choices.setItems(
+      options.map((option) =>
+        option === "language" ? messages.language(t().languageName) : messages[option],
+      ),
     );
-    this.choices.select(0);
+    this.details.setText(
+      session === null
+        ? ""
+        : messages.saveSummary(
+            session.data.player.name,
+            session.data.dex.caught.length,
+            formatPlaytime(session.playtimeMs),
+          ),
+    );
+    this.choicesWindow.destroy();
+    this.choicesWindow = addWindow(
+      this,
+      CHOICES.x,
+      CHOICES.y,
+      CHOICES.width,
+      (options.length - 1) * CHOICES.rowHeight + CHOICES.padding * 2 + FONT_LAYOUT.cellHeight,
+    );
+    this.choicesPanel.addAt(this.choicesWindow, 0);
     this.choicesPanel.setVisible(true);
     let index: number | null = null;
     while (index === null) index = await this.flow.choose(this.choices, false);
     this.choicesPanel.setVisible(false);
-    return index === 0 ? "continue" : "new";
+    return options[index] ?? "newGame";
   }
 
   private async confirmNewGame(): Promise<boolean> {
     this.message.container.setVisible(true);
-    this.message.typewriter.showInstantly(
-      "Start a new game? Your saved game stays until you save the new one over it.",
-    );
+    this.message.typewriter.showInstantly(t().title.confirmNewGame);
     const confirmed = await this.yesNo.ask(this.flow, false);
     this.message.container.setVisible(false);
     return confirmed;
@@ -163,24 +197,24 @@ export class TitleScene extends Scene {
     });
   }
 
+  private centre(text: GameObjects.BitmapText): void {
+    text.setX(Math.floor((SCREEN_WIDTH - text.width) / 2));
+  }
+
   private createChoices(): void {
-    const { x, y, width, height, rowHeight } = CHOICES;
+    const { x, y, width, rowHeight, padding } = CHOICES;
     this.choices = new Menu(this, {
       x: x + 22,
-      y: y + 20,
+      y: y + padding,
       columns: 1,
       columnWidth: 0,
-      rowHeight: rowHeight + 18,
-      capacity: 2,
+      rowHeight,
+      capacity: TITLE_OPTIONS.length,
     });
-    this.choices.setItems(["Continue", "New Game"]);
-    this.details = addText(this, x + 40, y + 40, "", UI_COLORS.muted);
+    this.details = addText(this, x + width - 190, y + padding, "", UI_COLORS.muted);
+    this.choicesWindow = addWindow(this, x, y, width, padding * 2);
     this.choicesPanel = this.add
-      .container(0, 0, [
-        addWindow(this, x, y, width, height),
-        ...this.choices.objects,
-        this.details,
-      ])
+      .container(0, 0, [this.choicesWindow, ...this.choices.objects, this.details])
       .setVisible(false);
   }
 }

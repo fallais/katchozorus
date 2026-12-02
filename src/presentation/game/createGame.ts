@@ -1,5 +1,7 @@
 import { AUTO, Core, Game, Scale } from "phaser";
+import type { Settings } from "@/application/settings/Settings";
 import type { GameServices } from "./GameServices";
+import { setLanguage } from "./i18n/language";
 import { integerZoom, SCREEN_HEIGHT, SCREEN_WIDTH } from "./display";
 import type { InputController } from "./input/InputController";
 import { bindKeyboard } from "./input/keyboard";
@@ -24,7 +26,9 @@ export function createGame(
   parent: HTMLElement,
   services: GameServices,
   input: InputController,
+  settings: Settings,
 ): GameHandle {
+  setLanguage(settings.language);
   const sessions = new SessionStore();
   const game = new Game({
     type: AUTO,

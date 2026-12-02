@@ -5,8 +5,6 @@ export type ItemEffect =
 
 export interface Item {
   readonly id: string;
-  readonly name: string;
-  readonly description: string;
   readonly price: number;
   readonly effect: ItemEffect;
 }

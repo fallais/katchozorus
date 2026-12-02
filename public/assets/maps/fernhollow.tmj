@@ -562,9 +562,9 @@
           "visible": true,
           "properties": [
             {
-              "name": "text",
+              "name": "textKey",
               "type": "string",
-              "value": "FERNHOLLOW\nA quiet town where fossils sleep under every fern."
+              "value": "fernhollow.town"
             }
           ]
         },
@@ -581,9 +581,9 @@
           "visible": true,
           "properties": [
             {
-              "name": "text",
+              "name": "textKey",
               "type": "string",
-              "value": "Home sweet home. Your team curls up for a nap..."
+              "value": "fernhollow.home"
             }
           ]
         },

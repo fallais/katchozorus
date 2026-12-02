@@ -1,10 +1,10 @@
 import type { GameObjects } from "phaser";
-import { CREATURE_TYPE_NAMES } from "@/content/creatureTypes";
 import type { Species } from "@/domain/creature/species";
 import type { DexStatus } from "@/domain/save/dex";
 import { creatureKey, PLACEHOLDER_TEXTURE } from "../../assets";
 import { FONT_LAYOUT } from "../../text/fontLayout";
-import { formatDexNumber, formatInteger } from "../../text/format";
+import { periodText, speciesText, t, typeNames } from "../../i18n/language";
+import { formatDexNumber } from "../../text/format";
 import { addText } from "../../text/pixelFont";
 import { wrapText } from "../../text/wrap";
 import { stageFrame } from "../../sprites/creatureFrame";
@@ -18,7 +18,7 @@ const PORTRAIT = { x: PAGE.x + 14, y: PAGE.y + 14, width: 172, height: 172 } as 
 const INFO_X = PORTRAIT.x + PORTRAIT.width + 20;
 const TEXT_Y = PORTRAIT.y + PORTRAIT.height + 16;
 const TEXT_CHARS = Math.floor((PAGE.width - 40) / FONT_LAYOUT.cellWidth);
-const UNKNOWN = "???";
+const FACT_CHARS = Math.floor((PAGE.x + PAGE.width - 18 - INFO_X) / FONT_LAYOUT.cellWidth);
 const ADULT_FRAME = stageFrame("adult");
 
 /** One species' Dino-Dex page. Details stay hidden until the species has been tamed. */
@@ -49,7 +49,13 @@ export class DexEntryScreen {
         this.header,
         this.facts,
         this.text,
-        addText(scene, PORTRAIT.x + 6, PAGE.y + PAGE.height - 24, "B Back", UI_COLORS.muted),
+        addText(
+          scene,
+          PORTRAIT.x + 6,
+          PAGE.y + PAGE.height - 24,
+          t().menu.dex.controls,
+          UI_COLORS.muted,
+        ),
       ])
       .setDepth(MENU_DEPTH.pages)
       .setVisible(false);
@@ -65,23 +71,29 @@ export class DexEntryScreen {
 
   private render(species: Species, caught: boolean): void {
     const { dex } = species;
+    const messages = t().menu.dex;
+    const unknown = t().common.unknown;
+    const text = speciesText(species.id);
     this.sprite.setTexture(creatureKey(species.id), ADULT_FRAME);
     this.header.setText(
-      `No.${formatDexNumber(species.dexNumber)}  ${species.name}\n"${caught ? dex.meaning : UNKNOWN}"`,
+      `${messages.number(formatDexNumber(species.dexNumber))}  ${species.name}\n"${caught ? text.meaning : unknown}"`,
     );
-    const sizeLabel = dex.size.kind === "length" ? "Length" : "Wingspan";
-    const size = caught ? `${dex.size.meters} m` : UNKNOWN;
     this.facts.setText(
       [
-        `Type     ${species.types.map((type) => CREATURE_TYPE_NAMES[type]).join(" / ")}`,
-        `Period   ${dex.period}`,
-        `${sizeLabel.padEnd(9)}${size}`,
-        `Weight   ${caught ? `${formatInteger(dex.weightKg)} kg` : UNKNOWN}`,
+        messages.facts(
+          typeNames(species.types),
+          dex.size.kind === "length" ? messages.length : messages.wingspan,
+          caught ? messages.meters(t().number(dex.size.meters)) : unknown,
+          caught ? messages.kilograms(t().number(dex.weightKg)) : unknown,
+        ),
+        "",
+        `${messages.period}:`,
+        ...wrapText(periodText(dex.period), FACT_CHARS),
       ].join("\n"),
     );
-    const text = caught
-      ? [...wrapText(dex.description, TEXT_CHARS), "", ...wrapText(dex.funFact, TEXT_CHARS)]
-      : ["Tame one to learn more about it."];
-    this.text.setText(text.join("\n"));
+    const body = caught
+      ? [...wrapText(text.description, TEXT_CHARS), "", ...wrapText(text.funFact, TEXT_CHARS)]
+      : [messages.tameToLearn];
+    this.text.setText(body.join("\n"));
   }
 }

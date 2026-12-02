@@ -16,8 +16,6 @@ const catalog = makeCatalog({
   items: [
     {
       id: "salve",
-      name: "Salve",
-      description: "",
       price: 0,
       effect: { kind: "restoreHp", amount: 10 },
     },

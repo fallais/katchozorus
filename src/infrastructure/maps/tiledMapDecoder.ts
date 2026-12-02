@@ -179,11 +179,11 @@ export const tiledMapDecoder: WorldMapDecoder = {
           }
           case "sign":
           case "rest": {
-            const text = stringProperty(object.properties, "text");
-            if (!text) fail(`${where}: ${object.type} needs "text"`);
+            const textKey = stringProperty(object.properties, "textKey");
+            if (!textKey) fail(`${where}: ${object.type} needs "textKey"`);
             else {
               const effect = object.type === "rest" ? "rest" : "read";
-              interactions.push({ ...position, text, effect });
+              interactions.push({ ...position, textKey, effect });
             }
             break;
           }

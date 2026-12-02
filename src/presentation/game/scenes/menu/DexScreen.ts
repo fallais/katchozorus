@@ -1,9 +1,9 @@
 import type { GameObjects } from "phaser";
-import { CREATURE_TYPE_NAMES } from "@/content/creatureTypes";
 import { catalog } from "@/content/catalog";
 import { dexListings, dexTotals, type DexListing } from "@/domain/save/dex";
 import { creatureKey, PLACEHOLDER_TEXTURE } from "../../assets";
 import { stageFrame } from "../../sprites/creatureFrame";
+import { t, typeNames } from "../../i18n/language";
 import { formatDexNumber } from "../../text/format";
 import { addText } from "../../text/pixelFont";
 import { Menu } from "../../ui/Menu";
@@ -53,7 +53,7 @@ export class DexScreen {
     this.container = scene.add
       .container(0, 0, [
         addWindow(scene, MAIN.x, MAIN.y, MAIN.width, MAIN.height),
-        addText(scene, LIST.x, MAIN.y + 16, "DINO-DEX"),
+        addText(scene, LIST.x, MAIN.y + 16, t().menu.dex.title),
         this.totals,
         ...this.list.objects,
         addWindow(scene, PREVIEW.x, PREVIEW.y, PREVIEW.width, PREVIEW.height),
@@ -69,7 +69,7 @@ export class DexScreen {
     const { dex } = session.data;
     this.listings = dexListings(catalog.allSpecies, dex);
     const { seen, caught } = dexTotals(dex);
-    this.totals.setText(`Seen ${seen}   Caught ${caught}`);
+    this.totals.setText(t().menu.dex.totals(seen, caught));
     this.totals.setX(MAIN.x + MAIN.width - 18 - this.totals.width);
     this.list.setItems(
       this.listings.map(
@@ -101,15 +101,15 @@ export class DexScreen {
     const known = status !== "unknown";
     this.sprite.setVisible(known);
     if (known) this.sprite.setTexture(creatureKey(species.id), ADULT_FRAME);
-    this.name.setText(known ? species.name : "???");
+    this.name.setText(known ? species.name : t().common.unknown);
     this.name.setX(PREVIEW.x + Math.floor((PREVIEW.width - this.name.width) / 2));
     prompt(
       this.context,
       status === "caught"
-        ? `${species.name}: ${species.types.map((type) => CREATURE_TYPE_NAMES[type]).join(" / ")}. Tamed!`
+        ? t().menu.dex.caught(species.name, typeNames(species.types))
         : status === "seen"
-          ? `${species.name} has been seen, but not tamed yet.`
-          : "Not discovered yet.",
+          ? t().menu.dex.seen(species.name)
+          : t().menu.dex.unknown,
     );
   }
 }

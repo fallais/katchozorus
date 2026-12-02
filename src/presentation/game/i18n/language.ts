@@ -1,0 +1,51 @@
+import { CREATURE_TYPE_NAMES } from "@/content/creatureTypes";
+import { getItem, getMove, getSpecies } from "@/content/catalog";
+import type { ItemText } from "@/content/items";
+import type { SpeciesText } from "@/content/species/define";
+import type { CreatureType } from "@/domain/creature/creatureType";
+import type { GeologicSpan } from "@/domain/creature/geologicTime";
+import { DEFAULT_LANGUAGE, type Language, type Localized } from "@/domain/shared/language";
+import { en, type Messages } from "./en";
+import { fr } from "./fr";
+
+export const MESSAGES: Localized<Messages> = { en, fr };
+
+/**
+ * The language every piece of on-screen text is read in. It only changes from the title screen,
+ * before game scenes build their text, so a single module-level value is enough.
+ */
+let current: Language = DEFAULT_LANGUAGE;
+
+export const setLanguage = (language: Language): void => {
+  current = language;
+};
+
+export const currentLanguage = (): Language => current;
+
+export const t = (): Messages => MESSAGES[current];
+
+export const typeName = (type: CreatureType): string => CREATURE_TYPE_NAMES[type][current];
+
+export const typeNames = (types: readonly CreatureType[]): string =>
+  types.map(typeName).join(" / ");
+
+export const moveName = (moveId: string): string => getMove(moveId).name[current];
+
+export const itemText = (itemId: string): ItemText => getItem(itemId).text[current];
+
+export const itemName = (itemId: string): string => itemText(itemId).name;
+
+export const speciesText = (speciesId: string): SpeciesText => getSpecies(speciesId).text[current];
+
+export function periodText({ unit, part, fromMa, toMa }: GeologicSpan): string {
+  const messages = t();
+  return `${messages.geologicUnit(unit, part)}, ${messages.millionYearsAgo(
+    messages.number(fromMa),
+    messages.number(toMa),
+  )}`;
+}
+
+export function signText(key: string): string | undefined {
+  const signs: Readonly<Record<string, string>> = t().overworld.signs;
+  return Object.hasOwn(signs, key) ? signs[key] : undefined;
+}

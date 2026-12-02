@@ -704,9 +704,9 @@
           "visible": true,
           "properties": [
             {
-              "name": "text",
+              "name": "textKey",
               "type": "string",
-              "value": "ROUTE 1\nNorth: the trail is blocked by a rockslide."
+              "value": "route-1.north"
             }
           ]
         },

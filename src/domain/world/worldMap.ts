@@ -23,7 +23,8 @@ export type InteractionEffect = "read" | "rest";
 
 /** Something on a tile that the player can face and press A on. */
 export interface Interaction extends TilePosition {
-  readonly text: string;
+  /** Looked up in the player's language, so maps stay language-neutral. */
+  readonly textKey: string;
   readonly effect: InteractionEffect;
 }
 

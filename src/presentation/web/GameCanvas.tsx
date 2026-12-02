@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { GameServices } from "@/presentation/game/GameServices";
-import { createGame } from "@/presentation/game/createGame";
+import { createGame, type GameHandle } from "@/presentation/game/createGame";
 import { InputController } from "@/presentation/game/input/InputController";
 import styles from "./GameCanvas.module.css";
 import { TouchControls } from "./TouchControls";
@@ -18,8 +18,18 @@ export function GameCanvas({ services }: GameCanvasProps) {
   useEffect(() => {
     const host = hostRef.current;
     if (!host) return;
-    const game = createGame(host, services, input);
-    return () => game.destroy();
+    let game: GameHandle | null = null;
+    let unmounted = false;
+    services
+      .loadSettings()
+      .then((settings) => {
+        if (!unmounted) game = createGame(host, services, input, settings);
+      })
+      .catch(reportError);
+    return () => {
+      unmounted = true;
+      game?.destroy();
+    };
   }, [services, input]);
 
   return (

@@ -1,4 +1,5 @@
 import type { GameObjects } from "phaser";
+import { t } from "../../i18n/language";
 import { creatureName } from "../../text/names";
 import { Menu } from "../../ui/Menu";
 import { addWindow } from "../../ui/window";
@@ -6,7 +7,7 @@ import { maxHpOf, prompt, type MenuContext } from "./MenuContext";
 import { MENU_DEPTH, MENU_LAYOUT } from "./menuLayout";
 import type { SummaryScreen } from "./SummaryScreen";
 
-const OPTIONS = ["Summary", "Move", "Back"] as const;
+const OPTIONS = ["summary", "move", "back"] as const;
 const OPTIONS_WIDTH = 160;
 
 /** Lists the team; each member can be inspected or moved to another slot. */
@@ -45,13 +46,13 @@ export class TeamScreen {
     team.container.setVisible(true);
     try {
       for (;;) {
-        prompt(this.context, "Choose a team member.");
+        prompt(this.context, t().menu.team.choose);
         const index = await flow.choose(team.menu, true);
         if (index === null) return;
         const option = await this.chooseOption(index);
-        if (option === "Summary") {
+        if (option === "summary") {
           team.menu.select(await this.summary.open(index));
-        } else if (option === "Move") {
+        } else if (option === "move") {
           await this.move(index);
         }
       }
@@ -68,9 +69,12 @@ export class TeamScreen {
     const { flow, session } = this.context;
     const creature = session.data.party[index];
     if (creature === undefined) return null;
-    prompt(this.context, `What about ${creatureName(creature)}?`);
+    prompt(this.context, t().menu.team.whatAbout(creatureName(creature)));
     const canMove = session.data.party.length > 1;
-    this.options.setItems([...OPTIONS], [true, canMove, true]);
+    this.options.setItems(
+      OPTIONS.map((option) => t().menu.team.options[option]),
+      [true, canMove, true],
+    );
     this.options.select(0);
     this.optionsPanel.setVisible(true);
     try {
@@ -89,7 +93,7 @@ export class TeamScreen {
     const creature = session.data.party[from];
     if (creature === undefined) return;
     team.setMarked(from);
-    prompt(this.context, `Move ${creatureName(creature)} where?`);
+    prompt(this.context, t().menu.team.moveWhere(creatureName(creature)));
     const to = await flow.choose(team.menu, true);
     team.setMarked(null);
     if (to === null) {

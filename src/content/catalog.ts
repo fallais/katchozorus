@@ -1,32 +1,30 @@
 import type { Catalog } from "@/domain/catalog";
-import type { Move } from "@/domain/creature/move";
-import type { Species } from "@/domain/creature/species";
-import type { Item } from "@/domain/item/item";
 import { ENCOUNTER_TABLES, type EncounterTableId } from "./encounters";
-import { ITEMS } from "./items";
-import { EXHAUSTED_MOVE_ID, MOVES } from "./moves";
+import { ITEMS, type ItemContent } from "./items";
+import { EXHAUSTED_MOVE_ID, MOVES, type MoveContent } from "./moves";
 import { SPECIES } from "./species";
+import type { SpeciesContent } from "./species/define";
 
 const indexById = <T extends { readonly id: string }>(
   entries: readonly T[],
 ): ReadonlyMap<string, T> => new Map(entries.map((entry) => [entry.id, entry]));
 
-const speciesById: ReadonlyMap<string, Species> = indexById<Species>(SPECIES);
-const movesById: ReadonlyMap<string, Move> = indexById<Move>(MOVES);
-const itemsById: ReadonlyMap<string, Item> = indexById<Item>(ITEMS);
+const speciesById: ReadonlyMap<string, SpeciesContent> = indexById<SpeciesContent>(SPECIES);
+const movesById: ReadonlyMap<string, MoveContent> = indexById<MoveContent>(MOVES);
+const itemsById: ReadonlyMap<string, ItemContent> = indexById<ItemContent>(ITEMS);
 
-export const findSpecies = (id: string): Species | undefined => speciesById.get(id);
-export const findMove = (id: string): Move | undefined => movesById.get(id);
-export const findItem = (id: string): Item | undefined => itemsById.get(id);
+export const findSpecies = (id: string): SpeciesContent | undefined => speciesById.get(id);
+export const findMove = (id: string): MoveContent | undefined => movesById.get(id);
+export const findItem = (id: string): ItemContent | undefined => itemsById.get(id);
 
 function orThrow<T>(value: T | undefined, kind: string, id: string): T {
   if (value === undefined) throw new Error(`Unknown ${kind}: ${id}`);
   return value;
 }
 
-export const getSpecies = (id: string): Species => orThrow(findSpecies(id), "species", id);
-export const getMove = (id: string): Move => orThrow(findMove(id), "move", id);
-export const getItem = (id: string): Item => orThrow(findItem(id), "item", id);
+export const getSpecies = (id: string): SpeciesContent => orThrow(findSpecies(id), "species", id);
+export const getMove = (id: string): MoveContent => orThrow(findMove(id), "move", id);
+export const getItem = (id: string): ItemContent => orThrow(findItem(id), "item", id);
 
 export const catalog: Catalog = {
   species: getSpecies,

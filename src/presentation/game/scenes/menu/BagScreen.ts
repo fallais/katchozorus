@@ -2,7 +2,7 @@ import type { GameObjects } from "phaser";
 import { ITEMS } from "@/content/items";
 import { countOf } from "@/domain/item/inventory";
 import type { Item } from "@/domain/item/item";
-import { formatInteger } from "../../text/format";
+import { itemName, itemText, t } from "../../i18n/language";
 import { creatureName } from "../../text/names";
 import { addText } from "../../text/pixelFont";
 import { Menu } from "../../ui/Menu";
@@ -45,7 +45,7 @@ export class BagScreen {
         addWindow(scene, LIST.x, LIST.y, LIST.width, MAIN.height),
         ...this.list.objects,
         addWindow(scene, MONEY.x, MONEY.y, moneyWidth, MONEY.height),
-        addText(scene, MONEY.x + 18, MONEY.y + 16, "Money"),
+        addText(scene, MONEY.x + 18, MONEY.y + 16, t().menu.bag.money),
         this.money,
       ])
       .setDepth(MENU_DEPTH.screens)
@@ -56,7 +56,7 @@ export class BagScreen {
     const { flow } = this.context;
     this.refresh();
     if (this.owned.length === 0) {
-      await say(this.context, "Your bag is empty.");
+      await say(this.context, t().menu.bag.empty);
       return;
     }
     this.list.select(0);
@@ -80,19 +80,20 @@ export class BagScreen {
     const { inventory, money } = this.context.session.data;
     this.owned = ITEMS.filter((item) => countOf(inventory, item.id) > 0);
     this.list.setItems(
-      this.owned.map((item) => `${item.name.padEnd(20)}x${countOf(inventory, item.id)}`),
+      this.owned.map((item) => `${itemName(item.id).padEnd(20)}x${countOf(inventory, item.id)}`),
     );
-    this.money.setText(formatInteger(money));
+    this.money.setText(t().number(money));
     this.money.setX(this.moneyRight - this.money.width);
   }
 
   private describe(): void {
-    prompt(this.context, this.owned[this.list.index]?.description ?? "");
+    const item = this.owned[this.list.index];
+    prompt(this.context, item === undefined ? "" : itemText(item.id).description);
   }
 
   private async use(item: Item): Promise<void> {
     if (item.effect.kind === "lure") {
-      await say(this.context, "Save it for when a wild creature shows up.");
+      await say(this.context, t().menu.bag.lureHint);
       return;
     }
     const { team, flow, session } = this.context;
@@ -100,7 +101,7 @@ export class BagScreen {
     team.menu.select(0);
     team.container.setDepth(MENU_DEPTH.pages).setVisible(true);
     try {
-      prompt(this.context, `Use the ${item.name} on whom?`);
+      prompt(this.context, t().menu.bag.useOnWhom(itemName(item.id)));
       const target = await flow.choose(team.menu, true);
       if (target === null) return;
       const creature = session.data.party[target];
@@ -109,16 +110,16 @@ export class BagScreen {
       const used = session.useItem(item.id, target);
       if (used.ok) {
         team.show(session.data.party, maxHpOf);
-        const gain = item.effect.kind === "restoreHp" ? "HP" : "SP";
-        await say(this.context, `${name} recovered ${used.value} ${gain}.`);
+        const stat = item.effect.kind === "restoreHp" ? t().common.hp : t().common.sp;
+        await say(this.context, t().menu.bag.recovered(name, used.value, stat));
         return;
       }
       switch (used.error) {
         case "noEffect":
-          await say(this.context, "It won't have any effect.");
+          await say(this.context, t().common.noEffect);
           return;
         case "collapsed":
-          await say(this.context, `${name} is too worn out. Rest at home to recover.`);
+          await say(this.context, t().menu.bag.collapsed(name));
           return;
         case "notOwned":
         case "notUsableHere":

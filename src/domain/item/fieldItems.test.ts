@@ -8,8 +8,6 @@ import type { Item } from "./item";
 const species = makeSpecies({ id: "dino" });
 const item = (id: string, effect: Item["effect"]): Item => ({
   id,
-  name: id,
-  description: "",
   price: 0,
   effect,
 });

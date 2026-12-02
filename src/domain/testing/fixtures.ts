@@ -51,12 +51,9 @@ export function makeSpecies(overrides: Partial<Species> = {}): Species {
       { level: 12, moveId: "e" },
     ],
     dex: {
-      meaning: "Test tooth",
-      period: "Test period",
+      period: { unit: "jurassic", part: "late", fromMa: 150, toMa: 145 },
       size: { kind: "length", meters: 1 },
       weightKg: 1,
-      description: "A test creature.",
-      funFact: "It only exists in tests.",
     },
     ...overrides,
   };
@@ -65,7 +62,6 @@ export function makeSpecies(overrides: Partial<Species> = {}): Species {
 export function makeMove(overrides: Partial<Move> = {}): Move {
   return {
     id: "test-move",
-    name: "Test Move",
     type: "predator",
     power: 60,
     accuracy: 100,
@@ -76,7 +72,6 @@ export function makeMove(overrides: Partial<Move> = {}): Move {
 
 export const EXHAUSTED_MOVE = makeMove({
   id: "flail",
-  name: "Flail",
   type: null,
   power: 20,
   accuracy: 100,

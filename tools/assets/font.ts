@@ -16,7 +16,7 @@ const g = (top: number, ...rows: string[]): readonly string[] => [
 ];
 
 // prettier-ignore
-const GLYPHS: Readonly<Record<string, readonly string[]>> = {
+const BASE_GLYPHS: Readonly<Record<string, readonly string[]>> = {
   " ": g(0),
   "!": g(CAP, "..#...", "..#...", "..#...", "..#...", "..#...", "..#...", "......", "......", "..#..."),
   '"': g(CAP, ".#.#..", ".#.#..", ".#.#.."),
@@ -118,6 +118,104 @@ const GLYPHS: Readonly<Record<string, readonly string[]>> = {
   "–": g(4, "######"),
 };
 
+type Accent = "acute" | "grave" | "circumflex" | "diaeresis";
+
+// prettier-ignore
+const LOWER_ACCENTS: Readonly<Record<Accent, readonly [string, string]>> = {
+  acute: ["....#.", "...#.."],
+  grave: [".#....", "..#..."],
+  circumflex: ["..##..", ".#..#."],
+  diaeresis: ["......", ".#..#."],
+};
+
+/** The dotless stem of "i" sits one column left of the other letters' centre. */
+// prettier-ignore
+const I_ACCENTS: Readonly<Record<Accent, readonly [string, string]>> = {
+  acute: ["...#..", "..#..."],
+  grave: [".#....", "..#..."],
+  circumflex: ["..#...", ".#.#.."],
+  diaeresis: ["......", ".#.#.."],
+};
+
+/** Capitals have a single spare row above them, so their accents are one row tall. */
+const UPPER_ACCENTS: Readonly<Record<Accent, string>> = {
+  acute: "...#..",
+  grave: "..#...",
+  circumflex: "..##..",
+  diaeresis: ".#..#.",
+};
+
+const ACCENTED: readonly (readonly [string, string, Accent])[] = [
+  ["à", "a", "grave"],
+  ["â", "a", "circumflex"],
+  ["ä", "a", "diaeresis"],
+  ["é", "e", "acute"],
+  ["è", "e", "grave"],
+  ["ê", "e", "circumflex"],
+  ["ë", "e", "diaeresis"],
+  ["î", "i", "circumflex"],
+  ["ï", "i", "diaeresis"],
+  ["ô", "o", "circumflex"],
+  ["ö", "o", "diaeresis"],
+  ["ù", "u", "grave"],
+  ["û", "u", "circumflex"],
+  ["ü", "u", "diaeresis"],
+  ["À", "A", "grave"],
+  ["Â", "A", "circumflex"],
+  ["É", "E", "acute"],
+  ["È", "E", "grave"],
+  ["Ê", "E", "circumflex"],
+  ["Ë", "E", "diaeresis"],
+  ["Î", "I", "circumflex"],
+  ["Ï", "I", "diaeresis"],
+  ["Ô", "O", "circumflex"],
+  ["Ù", "U", "grave"],
+  ["Û", "U", "circumflex"],
+  ["Ü", "U", "diaeresis"],
+];
+
+const CEDILLA = ["..#...", ".##..."] as const;
+/** Row dropped from a capital to make room for its accent; a plain vertical run in every letter. */
+const SQUEEZED_ROW = 2;
+
+function base(char: string): readonly string[] {
+  const rows = BASE_GLYPHS[char];
+  if (rows === undefined) throw new Error(`Missing base glyph "${char}"`);
+  return rows;
+}
+
+function accented(letter: string, accent: Accent): readonly string[] {
+  const rows = base(letter);
+  if (letter === letter.toLowerCase()) {
+    const [first, second] = (letter === "i" ? I_ACCENTS : LOWER_ACCENTS)[accent];
+    return [first, second, "......", ...rows.slice(X_HEIGHT)];
+  }
+  // One row taller than other glyphs: it starts in the cell's spare top row.
+  const letterRows = rows.slice(0, 9).filter((_, i) => i !== SQUEEZED_ROW);
+  return [UPPER_ACCENTS[accent], "......", ...letterRows, ...rows.slice(9)];
+}
+
+const withCedilla = (letter: string): readonly string[] => {
+  const rows = base(letter);
+  return [...rows.slice(0, 9), ...CEDILLA, ...rows.slice(11)];
+};
+
+// prettier-ignore
+const GLYPHS: Readonly<Record<string, readonly string[]>> = {
+  ...BASE_GLYPHS,
+  ...Object.fromEntries(ACCENTED.map(([char, letter, accent]) => [char, accented(letter, accent)])),
+  "ç": withCedilla("c"),
+  "Ç": withCedilla("C"),
+  "œ": g(X_HEIGHT, ".##.#.", "#..#.#", "#..###", "#..#..", "#..#.#", ".##.#."),
+  "Œ": g(CAP, ".#####", "#..#..", "#..#..", "#..#..", "#..###", "#..#..", "#..#..", "#..#..", ".#####"),
+  "«": g(X_HEIGHT, "..#..#", ".#..#.", "#..#..", ".#..#.", "..#..#"),
+  "»": g(X_HEIGHT, "#..#..", ".#..#.", "..#..#", ".#..#.", "#..#.."),
+  "°": g(CAP, ".##...", "#..#..", ".##..."),
+  "’": g(CAP, "...#..", "...#..", "..#..."),
+  "…": g(7, "#.#.#."),
+  "◀": g(1, ".....#", "....##", "...###", "..####", "...###", "....##", ".....#"),
+};
+
 export function drawFont(): PixelImage {
   const { cellWidth, cellHeight, charsPerRow, chars } = FONT_LAYOUT;
   const glyphs = [...chars];
@@ -130,12 +228,13 @@ export function drawFont(): PixelImage {
   glyphs.forEach((char, index) => {
     const rows = GLYPHS[char];
     if (rows === undefined) throw new Error(`Missing glyph for "${char}"`);
-    if (rows.length !== GLYPH_HEIGHT || rows.some((row) => row.length !== GLYPH_WIDTH)) {
+    const tall = rows.length === cellHeight;
+    if ((rows.length !== GLYPH_HEIGHT && !tall) || rows.some((row) => row.length !== GLYPH_WIDTH)) {
       throw new Error(`Glyph "${char}" must be ${GLYPH_WIDTH}×${GLYPH_HEIGHT}`);
     }
     image.pattern(
       (index % charsPerRow) * cellWidth,
-      Math.floor(index / charsPerRow) * cellHeight + top,
+      Math.floor(index / charsPerRow) * cellHeight + (tall ? 0 : top),
       rows,
       { ".": null, "#": WHITE },
     );

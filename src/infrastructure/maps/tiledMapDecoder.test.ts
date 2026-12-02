@@ -49,8 +49,8 @@ const fixture = (overrides: Record<string, unknown> = {}) => ({
           height: 16,
           properties: [prop("targetMap", "elsewhere"), prop("targetSpawn", "door")],
         },
-        { id: 3, type: "sign", x: 24, y: 8, properties: [prop("text", "Hello")] },
-        { id: 5, type: "rest", x: 40, y: 24, properties: [prop("text", "Home")] },
+        { id: 3, type: "sign", x: 24, y: 8, properties: [prop("textKey", "town.hello")] },
+        { id: 5, type: "rest", x: 40, y: 24, properties: [prop("textKey", "town.home")] },
       ],
     },
   ],
@@ -109,8 +109,8 @@ describe("tiledMapDecoder", () => {
     expect(map.spawns.get("start")).toEqual({ x: 0, y: 1, facing: "up" });
     expect(warpAt(map, 0, 0)).toMatchObject({ targetMapId: "elsewhere", targetSpawn: "door" });
     expect(map.interactions).toEqual([
-      { x: 1, y: 0, text: "Hello", effect: "read" },
-      { x: 2, y: 1, text: "Home", effect: "rest" },
+      { x: 1, y: 0, textKey: "town.hello", effect: "read" },
+      { x: 2, y: 1, textKey: "town.home", effect: "rest" },
     ]);
   });
 

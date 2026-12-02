@@ -1,6 +1,5 @@
 import { Cameras, Scene, type GameObjects } from "phaser";
 import { catalog, getItem, getMove, getSpecies } from "@/content/catalog";
-import { CREATURE_TYPE_NAMES } from "@/content/creatureTypes";
 import { ITEMS } from "@/content/items";
 import {
   activeCreature,
@@ -15,7 +14,6 @@ import {
 } from "@/domain/battle/battle";
 import { MAX_MOVES, statsOf, type Creature } from "@/domain/creature/creature";
 import { xpForLevel } from "@/domain/creature/experience";
-import type { GrowthStage } from "@/domain/creature/species";
 import type { SessionStore } from "../SessionStore";
 import { ASSETS, creatureKey } from "../assets";
 import { BATTLE_LAYOUT } from "../battle/battleLayout";
@@ -23,7 +21,8 @@ import { CreatureHud } from "../battle/CreatureHud";
 import { SCREEN_WIDTH } from "../display";
 import type { InputController } from "../input/InputController";
 import { creatureFrame, stageFrame } from "../sprites/creatureFrame";
-import { creatureName, itemName, moveName } from "../text/names";
+import { itemName, itemText, moveName, t, typeName } from "../i18n/language";
+import { creatureName } from "../text/names";
 import { addText } from "../text/pixelFont";
 import { Menu } from "../ui/Menu";
 import { addMessageBox } from "../ui/MessageBox";
@@ -46,17 +45,11 @@ type TeamMode = "replace" | "switch" | { readonly itemId: string };
 
 const BOX = BATTLE_LAYOUT.box;
 const COMMANDS_X = BOX.x + BOX.width - BATTLE_LAYOUT.commands.width;
-const COMMANDS = ["Fight", "Bag", "Team", "Run"] as const;
+const COMMANDS = ["fight", "bag", "team", "run"] as const;
 const DEPTH = { sprites: 10, huds: 20, box: 30, panels: 40 } as const;
 const BAG_SLOTS = 8;
 
 const frameOf = (creature: Creature): number => creatureFrame(creature.speciesId, creature.level);
-
-const STAGE_NAMES: Readonly<Record<GrowthStage, string>> = {
-  hatchling: "a hatchling",
-  juvenile: "a juvenile",
-  adult: "an adult",
-};
 
 /**
  * Turn-based wild battle. The flow is written as async steps; `update` drives whichever step
@@ -141,7 +134,7 @@ export class BattleScene extends Scene {
     await this.flow.tween({ targets: wild, x: wildX, duration: 500, ease: "Cubic.Out" });
     this.huds.wild.show(this.state.wild);
     this.huds.wild.container.setVisible(true);
-    await this.say(`A wild ${creatureName(this.state.wild)} leaps out of the grass!`);
+    await this.say(t().battle.wildAppears(creatureName(this.state.wild)));
     await this.sendOut(activeCreature(this.state));
   }
 
@@ -157,12 +150,12 @@ export class BattleScene extends Scene {
     this.huds.player.container.setVisible(true);
     await Promise.all([
       this.flow.tween({ targets: sprite, x, duration: 400, ease: "Cubic.Out" }),
-      this.say(`Go, ${creatureName(creature)}!`),
+      this.say(t().battle.goOut(creatureName(creature))),
     ]);
   }
 
   private async recall(creature: Creature): Promise<void> {
-    await this.say(`Come back, ${creatureName(creature)}!`);
+    await this.say(t().battle.comeBack(creatureName(creature)));
     await this.flow.tween({
       targets: this.sprites.player,
       x: -80,
@@ -174,7 +167,7 @@ export class BattleScene extends Scene {
   private async chooseAction(): Promise<BattleAction> {
     const active = activeCreature(this.state);
     for (;;) {
-      this.typewriter.showInstantly(`What will ${creatureName(active)} do?`);
+      this.typewriter.showInstantly(t().battle.whatWillDo(creatureName(active)));
       this.commandPanel.setVisible(true);
       const command = await this.flow.choose(this.commandMenu, false);
       this.commandPanel.setVisible(false);
@@ -185,11 +178,11 @@ export class BattleScene extends Scene {
 
   private async resolveCommand(command: number, active: Creature): Promise<BattleAction | null> {
     switch (COMMANDS[command]) {
-      case "Fight":
+      case "fight":
         return this.chooseMove(active);
-      case "Bag":
+      case "bag":
         return this.chooseItem();
-      case "Team": {
+      case "team": {
         const index = await this.chooseTeamMember("switch");
         return index === null ? null : { kind: "switch", partyIndex: index };
       }
@@ -200,7 +193,7 @@ export class BattleScene extends Scene {
 
   private async chooseMove(active: Creature): Promise<BattleAction | null> {
     if (affordableMoves(active, catalog).length === 0) {
-      await this.say(`${creatureName(active)} is too tired for any of its moves!`);
+      await this.say(t().battle.tooTiredForMoves(creatureName(active)));
       return { kind: "fight", moveId: catalog.exhaustedMoveId };
     }
     this.moveMenu.setItems(
@@ -209,9 +202,9 @@ export class BattleScene extends Scene {
     );
     const describe = () => {
       const move = getMove(active.moves[this.moveMenu.index] ?? "");
-      const type = move.type === null ? "None" : CREATURE_TYPE_NAMES[move.type];
+      const type = move.type === null ? t().battle.typeless : typeName(move.type);
       this.moveInfo.setText(
-        `SP ${move.staminaCost}/${active.stamina}\n${type}\nPower ${move.power}`,
+        t().battle.moveInfo(move.staminaCost, active.stamina, type, move.power),
       );
     };
     describe();
@@ -223,7 +216,7 @@ export class BattleScene extends Scene {
         const moveId = active.moves[index];
         if (moveId !== undefined && this.moveMenu.isEnabled(index))
           return { kind: "fight", moveId };
-        this.moveInfo.setText("Not enough\nstamina!");
+        this.moveInfo.setText(t().battle.notEnoughStamina);
       }
     } finally {
       this.movePanel.setVisible(false);
@@ -233,14 +226,14 @@ export class BattleScene extends Scene {
   private async chooseItem(): Promise<BattleAction | null> {
     const owned = ITEMS.filter((item) => (this.state.inventory[item.id] ?? 0) > 0);
     if (owned.length === 0) {
-      await this.say("Your bag is empty.");
+      await this.say(t().battle.bagEmpty);
       return null;
     }
     this.bagMenu.setItems(
-      owned.map((item) => `${item.name} x${this.state.inventory[item.id] ?? 0}`),
+      owned.map((item) => `${itemName(item.id)} x${this.state.inventory[item.id] ?? 0}`),
     );
     const describe = () =>
-      this.typewriter.showInstantly(owned[this.bagMenu.index]?.description ?? "");
+      this.typewriter.showInstantly(itemText(owned[this.bagMenu.index]?.id ?? "").description);
 
     for (;;) {
       describe();
@@ -266,10 +259,10 @@ export class BattleScene extends Scene {
     this.team.menu.select(mode === "replace" ? 0 : this.state.activeIndex);
     const prompt =
       mode === "replace"
-        ? "Who goes out next?"
+        ? t().battle.whoNext
         : mode === "switch"
-          ? "Who should step in?"
-          : `Use the ${itemName(mode.itemId)} on whom?`;
+          ? t().battle.whoStepsIn
+          : t().battle.useOnWhom(itemName(mode.itemId));
     this.typewriter.showInstantly(prompt);
     this.team.container.setVisible(true);
     try {
@@ -287,16 +280,16 @@ export class BattleScene extends Scene {
 
   private teamChoiceProblem(mode: TeamMode, index: number): string | null {
     const creature = this.state.party[index];
-    if (creature === undefined) return "Nobody is there.";
+    if (creature === undefined) return t().battle.nobodyThere;
     if (typeof mode === "object") {
       return itemUseError(this.state, mode.itemId, index, catalog) === null
         ? null
-        : "It won't have any effect.";
+        : t().common.noEffect;
     }
     if (canSwitchTo(this.state, index)) return null;
     return index === this.state.activeIndex
-      ? `${creatureName(creature)} is already out there!`
-      : `${creatureName(creature)} is too worn out to fight.`;
+      ? t().battle.alreadyOut(creatureName(creature))
+      : t().battle.tooWornOut(creatureName(creature));
   }
 
   private async play(events: readonly BattleEvent[], before: BattleState): Promise<void> {
@@ -312,20 +305,20 @@ export class BattleScene extends Scene {
           break;
         }
         case "moveUsed":
-          if (event.exhausted) await this.say(`${this.nameOf(event.side)} is out of stamina!`);
+          if (event.exhausted) await this.say(t().battle.outOfStamina(this.nameOf(event.side)));
           if (event.side === "player") this.huds.player.setStamina(event.stamina);
-          await this.say(`${this.nameOf(event.side)} used ${moveName(event.moveId)}!`);
+          await this.say(t().battle.usedMove(this.nameOf(event.side), moveName(event.moveId)));
           await this.lunge(event.side);
           break;
         case "missed":
-          await this.say("The attack missed!");
+          await this.say(t().battle.missed);
           break;
         case "damaged":
           await this.blink(this.sprites[event.side]);
           await this.drainHp(event.side, event.hp);
-          if (event.critical) await this.say("A lucky strike!");
-          if (event.effectiveness > 1) await this.say("It hits a weak spot!");
-          else if (event.effectiveness < 1) await this.say("It barely leaves a mark...");
+          if (event.critical) await this.say(t().battle.critical);
+          if (event.effectiveness > 1) await this.say(t().battle.superEffective);
+          else if (event.effectiveness < 1) await this.say(t().battle.notVeryEffective);
           break;
         case "collapsed":
           await this.flow.tween({
@@ -334,35 +327,35 @@ export class BattleScene extends Scene {
             alpha: 0,
             duration: 350,
           });
-          await this.say(`${this.nameOf(event.side)} collapsed!`);
+          await this.say(t().battle.collapsed(this.nameOf(event.side)));
           break;
         case "staminaRecovered":
           if (event.side === "player") this.huds.player.setStamina(event.stamina);
           break;
         case "itemUsed":
           if (getItem(event.itemId).effect.kind === "lure") {
-            await this.say(`You threw an ${itemName(event.itemId)}!`);
+            await this.say(t().battle.threwLure(itemName(event.itemId)));
           } else {
-            await this.say(`You used a ${itemName(event.itemId)}.`);
+            await this.say(t().battle.usedItem(itemName(event.itemId)));
           }
           break;
         case "healed":
           if (event.partyIndex === this.shownIndex) await this.drainHp("player", event.hp);
           await this.say(
-            `${creatureName(this.partyMember(event.partyIndex))} recovered ${event.amount} HP.`,
+            t().battle.recoveredHp(creatureName(this.partyMember(event.partyIndex)), event.amount),
           );
           break;
         case "staminaRestored":
           if (event.partyIndex === this.shownIndex) this.huds.player.setStamina(event.stamina);
           await this.say(
-            `${creatureName(this.partyMember(event.partyIndex))} regained ${event.amount} SP.`,
+            t().battle.regainedSp(creatureName(this.partyMember(event.partyIndex)), event.amount),
           );
           break;
         case "catchAttempt":
           await this.throwLure(event.wobbles, event.caught);
           break;
         case "fleeAttempt":
-          await this.say(event.escaped ? "You slipped away safely!" : "No escape this time!");
+          await this.say(event.escaped ? t().battle.escaped : t().battle.noEscape);
           break;
         case "experience":
           await this.gainExperience(event);
@@ -376,7 +369,7 @@ export class BattleScene extends Scene {
   private async gainExperience(event: Extract<BattleEvent, { kind: "experience" }>): Promise<void> {
     const name = creatureName(event.after);
     const shown = event.partyIndex === this.shownIndex;
-    await this.say(`${name} gained ${event.amount} XP.`);
+    await this.say(t().battle.gainedXp(name, event.amount));
     let xp = event.before.xp;
     for (const growth of event.growth) {
       switch (growth.kind) {
@@ -386,14 +379,14 @@ export class BattleScene extends Scene {
             this.huds.player.setLevel(growth.level);
           }
           xp = xpForLevel(growth.level);
-          await this.say(`${name} reached Lv${growth.level}!`);
+          await this.say(t().battle.levelUp(name, growth.level));
           break;
         case "stageChanged":
           if (shown) this.sprites.player.setFrame(stageFrame(growth.stage));
-          await this.say(`${name} grew into ${STAGE_NAMES[growth.stage]}!`);
+          await this.say(t().battle.grewInto(name, growth.stage));
           break;
         case "moveLearned":
-          await this.say(`${name} learned ${moveName(growth.moveId)}!`);
+          await this.say(t().battle.learned(name, moveName(growth.moveId)));
           break;
         case "moveOffered":
           await this.offerMove(event.partyIndex, growth.moveId);
@@ -409,22 +402,22 @@ export class BattleScene extends Scene {
   private async offerMove(partyIndex: number, moveId: string): Promise<void> {
     const name = creatureName(this.partyMember(partyIndex));
     const move = moveName(moveId);
-    await this.say(`${name} wants to learn ${move}, but it already knows ${MAX_MOVES} moves.`);
+    await this.say(t().battle.wantsToLearn(name, move, MAX_MOVES));
     for (;;) {
-      if (!(await this.askYesNo(`Forget a move to make room for ${move}?`))) {
-        await this.say(`${name} did not learn ${move}.`);
+      if (!(await this.askYesNo(t().battle.forgetPrompt(move)))) {
+        await this.say(t().battle.didNotLearn(name, move));
         return;
       }
       const moves = this.partyMember(partyIndex).moves;
       this.moveMenu.setItems(moves.map(moveName));
-      this.moveInfo.setText(`Forget which\nmove for\n${move}?`);
+      this.moveInfo.setText(t().battle.forgetWhich(move));
       this.movePanel.setVisible(true);
       const slot = await this.flow.choose(this.moveMenu, true);
       this.movePanel.setVisible(false);
       const forgotten = slot === null ? undefined : moves[slot];
       if (slot === null || forgotten === undefined) continue;
       this.state = teachMove(this.state, partyIndex, slot, moveId);
-      await this.say(`${name} forgot ${moveName(forgotten)} and learned ${move}!`);
+      await this.say(t().battle.forgotAndLearned(name, moveName(forgotten), move));
       return;
     }
   }
@@ -466,15 +459,13 @@ export class BattleScene extends Scene {
 
     if (caught) {
       lure.setTint(0xfff0a0);
-      await this.say(`${creatureName(this.state.wild)} was tamed!`);
+      await this.say(t().battle.tamed(creatureName(this.state.wild)));
       return;
     }
     lure.destroy();
     await this.flow.tween({ targets: target, scale: 1, alpha: 1, duration: 200 });
     await this.say(
-      wobbles === 0
-        ? `${creatureName(this.state.wild)} shook off the lure at once!`
-        : "So close! It broke free.",
+      wobbles === 0 ? t().battle.shookOff(creatureName(this.state.wild)) : t().battle.brokeFree,
     );
   }
 
@@ -483,20 +474,20 @@ export class BattleScene extends Scene {
     const conclusion = this.sessions.current.finishBattle(this.state);
     switch (conclusion.caughtTo) {
       case "party":
-        await this.say(`${wildName} joined your team!`);
+        await this.say(t().battle.joinedTeam(wildName));
         break;
       case "storage":
-        await this.say(`Your team is full, so ${wildName} was sent to storage.`);
+        await this.say(t().battle.sentToStorage(wildName));
         break;
       case "released":
-        await this.say(`There is no room left, so ${wildName} returned to the wild.`);
+        await this.say(t().battle.released(wildName));
         break;
       case null:
         break;
     }
     if (conclusion.outcome === "lost") {
-      await this.say("Your team is worn out...");
-      await this.say("You hurry home, where everyone gets some rest.");
+      await this.say(t().battle.teamWornOut);
+      await this.say(t().battle.hurryHome);
     }
 
     await new Promise<void>((resolve) => {
@@ -510,7 +501,7 @@ export class BattleScene extends Scene {
 
   private nameOf(side: BattleSide): string {
     return side === "wild"
-      ? `Wild ${creatureName(this.state.wild)}`
+      ? t().battle.wildName(creatureName(this.state.wild))
       : creatureName(this.huds.player.current);
   }
 
@@ -617,7 +608,7 @@ export class BattleScene extends Scene {
       rowHeight: 30,
       capacity: COMMANDS.length,
     });
-    this.commandMenu.setItems([...COMMANDS]);
+    this.commandMenu.setItems(COMMANDS.map((command) => t().battle.commands[command]));
     this.commandPanel = this.panel(COMMANDS_X, BOX.y, BATTLE_LAYOUT.commands.width, BOX.height, [
       ...this.commandMenu.objects,
     ]);
@@ -657,7 +648,7 @@ export class BattleScene extends Scene {
       capacity: BAG_SLOTS,
     });
     this.bagPanel = this.panel(x, y, 304, 258, [
-      addText(this, x + 20, y + 14, "BAG"),
+      addText(this, x + 20, y + 14, t().battle.bagTitle),
       ...this.bagMenu.objects,
     ]);
   }

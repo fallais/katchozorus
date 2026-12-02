@@ -1,22 +1,30 @@
 import { GameSession, type GameSessionDependencies } from "@/application/game/GameSession";
+import { loadSettings } from "@/application/settings/loadSettings";
 import { catalog } from "@/content/catalog";
 import { NEW_GAME } from "@/content/newGame";
 import { tiledMapDecoder } from "@/infrastructure/maps/tiledMapDecoder";
 import { createRuntimeRng, cryptoIdGenerator, systemClock } from "@/infrastructure/runtime/runtime";
 import { createLocalSaveRepository } from "@/infrastructure/save/localSaveRepository";
+import { createLocalSettingsRepository } from "@/infrastructure/settings/localSettingsRepository";
+import { preferredLanguage } from "@/infrastructure/settings/preferredLanguage";
 import type { GameServices } from "@/presentation/game/GameServices";
 
 export function createGameServices(): GameServices {
+  const storage = () => window.localStorage;
+  const settings = createLocalSettingsRepository(storage);
   const dependencies: GameSessionDependencies = {
     catalog,
     rng: createRuntimeRng(),
     ids: cryptoIdGenerator,
     clock: systemClock,
-    saves: createLocalSaveRepository(() => window.localStorage),
+    saves: createLocalSaveRepository(storage),
     rules: NEW_GAME,
   };
   return {
     worldMaps: tiledMapDecoder,
+    loadSettings: () =>
+      loadSettings(settings, { language: preferredLanguage(navigator.languages) }),
+    saveSettings: (value) => settings.save(value),
     loadSavedGame: () => GameSession.load(dependencies),
     startNewGame: (starterSpeciesId) =>
       GameSession.startNew(dependencies, { playerName: NEW_GAME.playerName, starterSpeciesId }),

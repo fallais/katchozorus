@@ -52,22 +52,16 @@ const nibble = makeMove({ id: "nibble", power: 20, staminaCost: 3 });
 const bite = makeMove({ id: "bite", power: 60, staminaCost: 5 });
 const lure: Item = {
   id: "lure",
-  name: "Lure",
-  description: "",
   price: 0,
   effect: { kind: "lure", bonus: 1 },
 };
 const salve: Item = {
   id: "salve",
-  name: "Salve",
-  description: "",
   price: 0,
   effect: { kind: "restoreHp", amount: 10 },
 };
 const nut: Item = {
   id: "nut",
-  name: "Nut",
-  description: "",
   price: 0,
   effect: { kind: "restoreStamina", amount: 4 },
 };

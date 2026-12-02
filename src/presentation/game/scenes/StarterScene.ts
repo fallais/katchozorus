@@ -1,6 +1,5 @@
 import { Cameras, Scene, type GameObjects } from "phaser";
 import { getSpecies } from "@/content/catalog";
-import { CREATURE_TYPE_NAMES } from "@/content/creatureTypes";
 import { NEW_GAME } from "@/content/newGame";
 import { STARTER_SPECIES_IDS } from "@/content/species";
 import { stageAt } from "@/domain/creature/species";
@@ -11,6 +10,7 @@ import { SCREEN_WIDTH } from "../display";
 import type { InputController } from "../input/InputController";
 import { CREATURE_SHEET } from "../sprites/sheetLayouts";
 import { CONTINUE_GLYPH, FONT_LAYOUT } from "../text/fontLayout";
+import { speciesText, t, typeNames } from "../i18n/language";
 import { addText } from "../text/pixelFont";
 import { wrapText } from "../text/wrap";
 import { UI_COLORS } from "../ui/colors";
@@ -48,13 +48,7 @@ export class StarterScene extends Scene {
   create(): void {
     this.mode = "pick";
     this.selected = 0;
-    const heading = addText(
-      this,
-      0,
-      16,
-      "Choose a hatchling to raise as your partner.",
-      UI_COLORS.paper,
-    );
+    const heading = addText(this, 0, 16, t().starter.heading, UI_COLORS.paper);
     heading.setX(Math.floor((SCREEN_WIDTH - heading.width) / 2));
 
     const totalWidth =
@@ -76,13 +70,14 @@ export class StarterScene extends Scene {
     addWindow(this, INFO.x, INFO.y, INFO.width, INFO.height);
     this.title = addText(this, INFO.x + 18, INFO.y + 16, "");
     this.description = addText(this, INFO.x + 18, INFO.y + 40, "");
-    addText(
+    const controls = addText(
       this,
-      INFO.x + INFO.width - 150,
+      0,
       INFO.y + INFO.height - 26,
-      "A: choose",
+      t().starter.controls,
       UI_COLORS.muted,
     );
+    controls.setX(INFO.x + INFO.width - 18 - controls.width);
 
     const confirmX = INFO.x + INFO.width - 120;
     const confirmY = INFO.y - 74;
@@ -94,7 +89,7 @@ export class StarterScene extends Scene {
       rowHeight: 24,
       capacity: 2,
     });
-    this.confirmMenu.setItems(["Yes", "No"]);
+    this.confirmMenu.setItems([t().common.yes, t().common.no]);
     this.confirmPanel = this.add
       .container(0, 0, [addWindow(this, confirmX, confirmY, 110, 70), ...this.confirmMenu.objects])
       .setVisible(false);
@@ -116,7 +111,7 @@ export class StarterScene extends Scene {
       this.mode = "confirm";
       this.confirmMenu.select(0);
       this.confirmPanel.setVisible(true);
-      this.description.setText(`Raise ${this.selectedSpecies().name} as your partner?`);
+      this.description.setText(t().starter.confirm(this.selectedSpecies().name));
     }
   }
 
@@ -154,8 +149,10 @@ export class StarterScene extends Scene {
     if (sprite) this.marker.setX(Math.round(sprite.x - this.marker.width / 2));
 
     const species = this.selectedSpecies();
-    const types = species.types.map((type) => CREATURE_TYPE_NAMES[type]).join(" / ");
+    const types = typeNames(species.types);
     this.title.setText(`${species.name}   ${types}`);
-    this.description.setText(wrapText(species.dex.description, INFO_CHARS).slice(0, 5).join("\n"));
+    this.description.setText(
+      wrapText(speciesText(species.id).description, INFO_CHARS).slice(0, 5).join("\n"),
+    );
   }
 }

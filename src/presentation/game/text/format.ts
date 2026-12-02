@@ -6,11 +6,4 @@ export function formatPlaytime(ms: number): string {
   return `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, "0")}`;
 }
 
-/** Groups thousands with commas, independent of the browser locale. */
-export function formatInteger(value: number): string {
-  return Math.round(value)
-    .toString()
-    .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-}
-
 export const formatDexNumber = (dexNumber: number): string => String(dexNumber).padStart(3, "0");

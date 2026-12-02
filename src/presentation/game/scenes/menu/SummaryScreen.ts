@@ -1,12 +1,12 @@
 import type { GameObjects } from "phaser";
 import { getMove, getSpecies } from "@/content/catalog";
-import { CREATURE_TYPE_NAMES } from "@/content/creatureTypes";
 import { statsOf, type Creature } from "@/domain/creature/creature";
 import { xpForLevel } from "@/domain/creature/experience";
 import { stageAt } from "@/domain/creature/species";
 import { MAX_LEVEL } from "@/domain/creature/stats";
 import { creatureKey, PLACEHOLDER_TEXTURE } from "../../assets";
 import { creatureFrame } from "../../sprites/creatureFrame";
+import { moveName, t, typeName, typeNames } from "../../i18n/language";
 import { creatureName } from "../../text/names";
 import { addText } from "../../text/pixelFont";
 import { UI_COLORS } from "../../ui/colors";
@@ -19,8 +19,6 @@ const PORTRAIT = { x: PAGE.x + 14, y: PAGE.y + 14, width: 172, height: 172 } as 
 const INFO_X = PORTRAIT.x + PORTRAIT.width + 20;
 const RIGHT_X = INFO_X + 210;
 const MOVES_Y = PORTRAIT.y + PORTRAIT.height + 16;
-
-const capitalize = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
 
 /** Full-page details of one team member. Up and down flip through the team. */
 export class SummaryScreen {
@@ -55,13 +53,13 @@ export class SummaryScreen {
         this.identity,
         this.stats,
         this.growth,
-        addText(scene, PORTRAIT.x + 6, MOVES_Y, "MOVES"),
+        addText(scene, PORTRAIT.x + 6, MOVES_Y, t().menu.summary.moves),
         this.moves,
         addText(
           scene,
           PORTRAIT.x + 6,
           PAGE.y + PAGE.height - 24,
-          "▲▼ Team   B Back",
+          t().menu.summary.controls,
           UI_COLORS.muted,
         ),
       ])
@@ -96,29 +94,32 @@ export class SummaryScreen {
     const stats = statsOf(creature, species);
 
     this.sprite.setTexture(creatureKey(species.id), creatureFrame(species.id, creature.level));
-    this.header.setText(`${creatureName(creature)}   Lv${creature.level}`);
+    this.header.setText(`${creatureName(creature)}   ${t().common.level(creature.level)}`);
     this.identity.setText(
       [
-        `${capitalize(stageAt(species, creature.level).stage)} ${species.name}`,
-        species.types.map((type) => CREATURE_TYPE_NAMES[type]).join(" / "),
+        t().menu.summary.stageAndSpecies(
+          t().stage(stageAt(species, creature.level).stage),
+          species.name,
+        ),
+        typeNames(species.types),
       ].join("\n"),
     );
     this.stats.setText(
-      [
-        `HP       ${creature.hp}/${stats.hp}`,
-        `Stamina  ${creature.stamina}/${stats.stamina}`,
-        `Attack   ${stats.attack}`,
-        `Defense  ${stats.defense}`,
-        `Speed    ${stats.speed}`,
-      ].join("\n"),
+      t().menu.summary.stats(
+        `${creature.hp}/${stats.hp}`,
+        `${creature.stamina}/${stats.stamina}`,
+        stats.attack,
+        stats.defense,
+        stats.speed,
+      ),
     );
-    this.growth.setText(`Exp      ${creature.xp}\nNext Lv  ${this.xpToNext(creature)}`);
+    this.growth.setText(t().menu.summary.growth(creature.xp, this.xpToNext(creature)));
     this.moves.setText(
       creature.moves
         .map((id) => {
           const move = getMove(id);
-          const type = move.type === null ? "-" : CREATURE_TYPE_NAMES[move.type];
-          return `${move.name.padEnd(18)}${type.padEnd(10)}Pow ${String(move.power).padEnd(5)}SP ${move.staminaCost}`;
+          const type = move.type === null ? "-" : typeName(move.type);
+          return t().menu.summary.move(moveName(id), type, move.power, move.staminaCost);
         })
         .join("\n"),
     );

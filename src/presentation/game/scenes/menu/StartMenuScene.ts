@@ -1,6 +1,7 @@
 import { Scene, type GameObjects } from "phaser";
 import type { InputController } from "../../input/InputController";
 import type { SessionStore } from "../../SessionStore";
+import { t } from "../../i18n/language";
 import { Menu } from "../../ui/Menu";
 import { addMessageBox } from "../../ui/MessageBox";
 import { PartyList } from "../../ui/PartyList";
@@ -17,7 +18,7 @@ import { SaveScreen } from "./SaveScreen";
 import { SummaryScreen } from "./SummaryScreen";
 import { TeamScreen } from "./TeamScreen";
 
-const ENTRIES = ["Team", "Dino-Dex", "Bag", "Save", "Close"] as const;
+const ENTRIES = ["team", "dex", "bag", "save", "close"] as const;
 const ROOT = { width: 160, rowHeight: 28, padding: 18 } as const;
 
 interface Screen {
@@ -30,7 +31,7 @@ export class StartMenuScene extends Scene {
   private root!: Menu;
   private rootPanel!: GameObjects.Container;
   private message!: GameObjects.Container;
-  private screens!: Readonly<Record<Exclude<(typeof ENTRIES)[number], "Close">, Screen>>;
+  private screens!: Readonly<Record<Exclude<(typeof ENTRIES)[number], "close">, Screen>>;
 
   constructor(
     private readonly controls: InputController,
@@ -70,10 +71,10 @@ export class StartMenuScene extends Scene {
       yesNo,
     };
     this.screens = {
-      Team: new TeamScreen(context, new SummaryScreen(context)),
-      "Dino-Dex": new DexScreen(context, new DexEntryScreen(context)),
-      Bag: new BagScreen(context),
-      Save: new SaveScreen(context),
+      team: new TeamScreen(context, new SummaryScreen(context)),
+      dex: new DexScreen(context, new DexEntryScreen(context)),
+      bag: new BagScreen(context),
+      save: new SaveScreen(context),
     };
     this.createRoot();
     this.run().catch(reportError);
@@ -87,7 +88,7 @@ export class StartMenuScene extends Scene {
     for (;;) {
       this.rootPanel.setVisible(true);
       const entry = await this.chooseEntry();
-      if (entry === "Close") break;
+      if (entry === "close") break;
       this.rootPanel.setVisible(false);
       this.message.setVisible(true);
       await this.screens[entry].open();
@@ -99,13 +100,13 @@ export class StartMenuScene extends Scene {
 
   /** Start closes the menu as well as B, so it toggles like it opened. */
   private async chooseEntry(): Promise<(typeof ENTRIES)[number]> {
-    let chosen: (typeof ENTRIES)[number] = "Close";
+    let chosen: (typeof ENTRIES)[number] = "close";
     await this.flow.until(() => {
       if (this.controls.justPressed("start")) return true;
       const event = this.root.update(this.controls, true);
       if (event === "cancelled") return true;
       if (event !== "chosen") return false;
-      chosen = ENTRIES[this.root.index] ?? "Close";
+      chosen = ENTRIES[this.root.index] ?? "close";
       return true;
     });
     return chosen;
@@ -123,7 +124,7 @@ export class StartMenuScene extends Scene {
       rowHeight: ROOT.rowHeight,
       capacity: ENTRIES.length,
     });
-    this.root.setItems([...ENTRIES]);
+    this.root.setItems(ENTRIES.map((entry) => t().menu.entries[entry]));
     this.rootPanel = this.add
       .container(0, 0, [addWindow(this, x, y, ROOT.width, height), ...this.root.objects])
       .setDepth(MENU_DEPTH.popups);
