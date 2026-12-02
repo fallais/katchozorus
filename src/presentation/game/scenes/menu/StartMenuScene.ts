@@ -1,0 +1,131 @@
+import { Scene, type GameObjects } from "phaser";
+import type { InputController } from "../../input/InputController";
+import type { SessionStore } from "../../SessionStore";
+import { Menu } from "../../ui/Menu";
+import { addMessageBox } from "../../ui/MessageBox";
+import { PartyList } from "../../ui/PartyList";
+import { SceneFlow } from "../../ui/SceneFlow";
+import { addWindow } from "../../ui/window";
+import { YES_NO_SIZE, YesNoPanel } from "../../ui/YesNoPanel";
+import { MAX_FRAME_DELTA_MS, SCENE_KEYS } from "../sceneKeys";
+import { BagScreen } from "./BagScreen";
+import { DexEntryScreen } from "./DexEntryScreen";
+import { DexScreen } from "./DexScreen";
+import type { MenuContext } from "./MenuContext";
+import { MENU_DEPTH, MENU_LAYOUT } from "./menuLayout";
+import { SaveScreen } from "./SaveScreen";
+import { SummaryScreen } from "./SummaryScreen";
+import { TeamScreen } from "./TeamScreen";
+
+const ENTRIES = ["Team", "Dino-Dex", "Bag", "Save", "Close"] as const;
+const ROOT = { width: 160, rowHeight: 28, padding: 18 } as const;
+
+interface Screen {
+  open(): Promise<void>;
+}
+
+/** Opened with Start from the overworld, which stays paused underneath until it closes. */
+export class StartMenuScene extends Scene {
+  private flow!: SceneFlow;
+  private root!: Menu;
+  private rootPanel!: GameObjects.Container;
+  private message!: GameObjects.Container;
+  private screens!: Readonly<Record<Exclude<(typeof ENTRIES)[number], "Close">, Screen>>;
+
+  constructor(
+    private readonly controls: InputController,
+    private readonly sessions: SessionStore,
+  ) {
+    super(SCENE_KEYS.menu);
+  }
+
+  create(): void {
+    this.flow = new SceneFlow(this, this.controls);
+    const message = addMessageBox(this, MENU_LAYOUT.message);
+    message.container.setDepth(MENU_DEPTH.message).setVisible(false);
+    this.message = message.container;
+
+    const team = new PartyList(
+      this,
+      MENU_LAYOUT.main.x,
+      MENU_LAYOUT.main.y,
+      MENU_LAYOUT.main.width,
+    );
+    team.container.setDepth(MENU_DEPTH.screens).setVisible(false);
+    const box = MENU_LAYOUT.message;
+    const yesNo = new YesNoPanel(
+      this,
+      box.x + box.width - YES_NO_SIZE.width,
+      box.y - YES_NO_SIZE.height - 4,
+    );
+    yesNo.container.setDepth(MENU_DEPTH.popups);
+
+    const context: MenuContext = {
+      scene: this,
+      flow: this.flow,
+      controls: this.controls,
+      session: this.sessions.current,
+      message,
+      team,
+      yesNo,
+    };
+    this.screens = {
+      Team: new TeamScreen(context, new SummaryScreen(context)),
+      "Dino-Dex": new DexScreen(context, new DexEntryScreen(context)),
+      Bag: new BagScreen(context),
+      Save: new SaveScreen(context),
+    };
+    this.createRoot();
+    this.run().catch(reportError);
+  }
+
+  override update(_time: number, rawDelta: number): void {
+    this.flow.update(Math.min(rawDelta, MAX_FRAME_DELTA_MS));
+  }
+
+  private async run(): Promise<void> {
+    for (;;) {
+      this.rootPanel.setVisible(true);
+      const entry = await this.chooseEntry();
+      if (entry === "Close") break;
+      this.rootPanel.setVisible(false);
+      this.message.setVisible(true);
+      await this.screens[entry].open();
+      this.message.setVisible(false);
+    }
+    this.scene.resume(SCENE_KEYS.overworld);
+    this.scene.stop();
+  }
+
+  /** Start closes the menu as well as B, so it toggles like it opened. */
+  private async chooseEntry(): Promise<(typeof ENTRIES)[number]> {
+    let chosen: (typeof ENTRIES)[number] = "Close";
+    await this.flow.until(() => {
+      if (this.controls.justPressed("start")) return true;
+      const event = this.root.update(this.controls, true);
+      if (event === "cancelled") return true;
+      if (event !== "chosen") return false;
+      chosen = ENTRIES[this.root.index] ?? "Close";
+      return true;
+    });
+    return chosen;
+  }
+
+  private createRoot(): void {
+    const height = ENTRIES.length * ROOT.rowHeight + 2 * ROOT.padding - (ROOT.rowHeight - 16);
+    const x = MENU_LAYOUT.main.x + MENU_LAYOUT.main.width - ROOT.width;
+    const y = MENU_LAYOUT.main.y;
+    this.root = new Menu(this, {
+      x: x + ROOT.padding,
+      y: y + ROOT.padding,
+      columns: 1,
+      columnWidth: 0,
+      rowHeight: ROOT.rowHeight,
+      capacity: ENTRIES.length,
+    });
+    this.root.setItems([...ENTRIES]);
+    this.rootPanel = this.add
+      .container(0, 0, [addWindow(this, x, y, ROOT.width, height), ...this.root.objects])
+      .setDepth(MENU_DEPTH.popups);
+  }
+}

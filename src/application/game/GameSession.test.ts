@@ -156,6 +156,16 @@ describe("GameSession", () => {
     expect(member?.hp).toBe(member ? statsOf(member, starter).hp : 0);
   });
 
+  it("reorders the team", () => {
+    const data = newGame().data;
+    const [lead] = data.party;
+    if (lead === undefined) throw new Error("Expected a starter");
+    const second = { ...lead, uid: "second" };
+    const game = GameSession.resume(dependencies(), { ...data, party: [...data.party, second] });
+    game.swapPartyMembers(0, 1);
+    expect(game.data.party.map((c) => c.uid)).toEqual(["second", "id-2"]);
+  });
+
   it("accumulates playtime and ignores invalid frame times", () => {
     const game = newGame();
     game.addPlaytime(16.5);

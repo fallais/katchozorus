@@ -31,6 +31,20 @@ export function receiveCreature(
   return { data, destination: "released" };
 }
 
+/** Swaps two team members; the first standing member is the one sent out in battle. */
+export function swapPartyMembers(data: SaveData, a: number, b: number): SaveData {
+  const first = data.party[a];
+  const second = data.party[b];
+  if (first === undefined || second === undefined) {
+    throw new RangeError(`Cannot swap team slots ${a} and ${b}`);
+  }
+  if (a === b) return data;
+  return {
+    ...data,
+    party: data.party.map((creature, i) => (i === a ? second : i === b ? first : creature)),
+  };
+}
+
 export function restParty(data: SaveData, catalog: Catalog): SaveData {
   return {
     ...data,

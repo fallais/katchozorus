@@ -9,7 +9,13 @@ import {
 import { resolveTurn } from "@/domain/battle/turn";
 import type { Catalog } from "@/domain/catalog";
 import { createCreature, isFainted } from "@/domain/creature/creature";
-import { concludeBattle, markSeen, restParty, type BattleConclusion } from "@/domain/save/progress";
+import {
+  concludeBattle,
+  markSeen,
+  restParty,
+  swapPartyMembers,
+  type BattleConclusion,
+} from "@/domain/save/progress";
 import type { SaveData } from "@/domain/save/saveData";
 import type { Result } from "@/domain/shared/result";
 import type { Rng } from "@/domain/shared/random";
@@ -118,6 +124,10 @@ export class GameSession {
     if (!written.ok) return err(written.error);
     this.current = snapshot;
     return ok(snapshot);
+  }
+
+  swapPartyMembers(a: number, b: number): void {
+    this.current = swapPartyMembers(this.current, a, b);
   }
 
   /** Uses a bag item on a party member outside of battle. Returns the amount restored. */

@@ -6,11 +6,15 @@ import { bindKeyboard } from "./input/keyboard";
 import { SessionStore } from "./SessionStore";
 import { BattleScene } from "./scenes/BattleScene";
 import { BootScene } from "./scenes/BootScene";
+import { StartMenuScene } from "./scenes/menu/StartMenuScene";
 import { OverworldScene } from "./scenes/OverworldScene";
 import { StarterScene } from "./scenes/StarterScene";
 import { TitleScene } from "./scenes/TitleScene";
 import { UI_COLORS } from "./ui/colors";
 import { watchViewport } from "./watchViewport";
+
+/** A stalled frame (e.g. after the tab was hidden) should not count as minutes of play. */
+const MAX_PLAYTIME_STEP_MS = 1000;
 
 export interface GameHandle {
   destroy(): void;
@@ -35,14 +39,19 @@ export function createGame(
     scale: { mode: Scale.NONE, autoCenter: Scale.NO_CENTER },
     scene: [
       new BootScene(),
-      new TitleScene(input),
+      new TitleScene(services, input, sessions),
       new StarterScene(services, input, sessions),
       new OverworldScene(services, input, sessions),
       new BattleScene(input, sessions),
+      new StartMenuScene(input, sessions),
     ],
   });
 
+  const countPlaytime = (_time: number, delta: number): void => {
+    sessions.active?.addPlaytime(Math.min(delta, MAX_PLAYTIME_STEP_MS));
+  };
   game.events.on(Core.Events.PRE_STEP, input.update, input);
+  game.events.on(Core.Events.STEP, countPlaytime);
   const unbindKeyboard = bindKeyboard(input);
 
   const fit = (): void => {
@@ -58,6 +67,7 @@ export function createGame(
       stopWatching();
       unbindKeyboard();
       game.events.off(Core.Events.PRE_STEP, input.update, input);
+      game.events.off(Core.Events.STEP, countPlaytime);
       game.destroy(true);
     },
   };

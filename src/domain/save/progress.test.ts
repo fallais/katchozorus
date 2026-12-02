@@ -3,7 +3,14 @@ import { startWildBattle, type BattleState } from "../battle/battle";
 import { createCreature, statsOf, type Creature } from "../creature/creature";
 import { makeCatalog, makeMove, makeSpecies } from "../testing/fixtures";
 import type { PlayerLocation } from "../world/location";
-import { concludeBattle, markCaught, markSeen, receiveCreature, restParty } from "./progress";
+import {
+  concludeBattle,
+  markCaught,
+  markSeen,
+  receiveCreature,
+  restParty,
+  swapPartyMembers,
+} from "./progress";
 import { MAX_PARTY_SIZE, type SaveData } from "./saveData";
 
 const species = makeSpecies({ id: "dino" });
@@ -44,6 +51,18 @@ describe("dex records", () => {
   it("marks caught species as seen too", () => {
     const data = markCaught(save([]), "other");
     expect(data.dex).toEqual({ seen: ["dino", "other"], caught: ["dino", "other"] });
+  });
+});
+
+describe("swapPartyMembers", () => {
+  it("swaps two team slots and leaves the rest in place", () => {
+    const data = save([make("a"), make("b"), make("c")]);
+    expect(swapPartyMembers(data, 0, 2).party.map((c) => c.uid)).toEqual(["c", "b", "a"]);
+    expect(swapPartyMembers(data, 1, 1)).toBe(data);
+  });
+
+  it("rejects empty slots", () => {
+    expect(() => swapPartyMembers(save([make("a")]), 0, 1)).toThrow(RangeError);
   });
 });
 

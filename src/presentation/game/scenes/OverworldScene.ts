@@ -54,6 +54,7 @@ export class OverworldScene extends Scene implements StepListener {
   private walker!: GridWalker;
   private dialog!: DialogBox;
   private transitioning = false;
+  private banner: GameObjects.Container | null = null;
 
   constructor(
     private readonly services: GameServices,
@@ -65,6 +66,7 @@ export class OverworldScene extends Scene implements StepListener {
 
   create(data: OverworldData): void {
     this.transitioning = false;
+    this.banner = null;
     const key = mapKey(data.mapId);
     const decoded = this.services.worldMaps.decode(data.mapId, this.cache.tilemap.get(key)?.data);
     if (!decoded.ok) {
@@ -98,7 +100,12 @@ export class OverworldScene extends Scene implements StepListener {
     }
 
     this.walker.update(delta, this.controls, this.transitioning);
-    if (this.transitioning || this.walker.isMoving || !this.controls.justPressed("a")) return;
+    if (this.transitioning || this.walker.isMoving) return;
+    if (this.controls.justPressed("start")) {
+      this.openMenu();
+      return;
+    }
+    if (!this.controls.justPressed("a")) return;
 
     const interaction = facedInteraction(this.world, this.walker.position, this.walker.facing);
     if (!interaction) return;
@@ -166,6 +173,13 @@ export class OverworldScene extends Scene implements StepListener {
     this.cameras.main.fadeIn(FADE_MS);
   }
 
+  private openMenu(): void {
+    // Pausing would freeze the banner's fade halfway, so drop it instead.
+    this.hideMapName();
+    this.scene.launch(SCENE_KEYS.menu);
+    this.scene.pause();
+  }
+
   private rest(): void {
     this.transitioning = true;
     this.cameras.main.fadeOut(REST_FADE_MS);
@@ -217,13 +231,21 @@ export class OverworldScene extends Scene implements StepListener {
       .container(0, 0, [panel, label])
       .setScrollFactor(0)
       .setDepth(BANNER_DEPTH);
+    this.banner = banner;
     this.tweens.add({
       targets: banner,
       alpha: 0,
       delay: BANNER_DURATION_MS,
       duration: BANNER_FADE_MS,
-      onComplete: () => banner.destroy(),
+      onComplete: () => this.hideMapName(),
     });
+  }
+
+  private hideMapName(): void {
+    if (this.banner === null) return;
+    this.tweens.killTweensOf(this.banner);
+    this.banner.destroy();
+    this.banner = null;
   }
 }
 

@@ -59,7 +59,10 @@ describe("applyFieldItem", () => {
 
   it("explains why an item cannot be used", () => {
     expect(applyFieldItem(save(), "salve", 0, catalog)).toEqual({ ok: false, error: "noEffect" });
-    expect(applyFieldItem(save(), "lure", 0, catalog)).toEqual({ ok: false, error: "notUsableHere" });
+    expect(applyFieldItem(save(), "lure", 0, catalog)).toEqual({
+      ok: false,
+      error: "notUsableHere",
+    });
     expect(applyFieldItem(save({ inventory: {} }), "salve", 0, catalog)).toEqual({
       ok: false,
       error: "notOwned",
@@ -69,6 +72,9 @@ describe("applyFieldItem", () => {
       error: "invalidTarget",
     });
     const collapsed = save({ party: [{ ...member, hp: 0 }] });
-    expect(applyFieldItem(collapsed, "salve", 0, catalog)).toEqual({ ok: false, error: "collapsed" });
+    expect(applyFieldItem(collapsed, "salve", 0, catalog)).toEqual({
+      ok: false,
+      error: "collapsed",
+    });
   });
 });
