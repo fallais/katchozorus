@@ -1,12 +1,8 @@
 import type { Catalog } from "../catalog";
-import {
-  isFainted,
-  replaceMove,
-  statsOf,
-  type Creature,
-  type GrowthEvent,
-} from "../creature/creature";
+import { isFainted, replaceMove, type Creature, type GrowthEvent } from "../creature/creature";
 import type { Move } from "../creature/move";
+import { countOf } from "../item/inventory";
+import { applyRestore } from "../item/restore";
 
 /** Placeholder trainer id for wild creatures; replaced by the player's id once tamed. */
 export const WILD_TRAINER_ID = "wild";
@@ -148,16 +144,15 @@ export function itemUseError(
   targetIndex: number | null,
   catalog: Catalog,
 ): BattleActionError | null {
-  if ((state.inventory[itemId] ?? 0) <= 0) return "itemNotOwned";
+  if (countOf(state.inventory, itemId) <= 0) return "itemNotOwned";
   const { effect } = catalog.item(itemId);
   if (effect.kind === "lure") return targetIndex === null ? null : "invalidTarget";
 
   const target = targetIndex === null ? undefined : state.party[targetIndex];
-  if (target === undefined || isFainted(target)) return "invalidTarget";
-  const stats = statsOf(target, catalog.species(target.speciesId));
-  const missing =
-    effect.kind === "restoreHp" ? stats.hp - target.hp : stats.stamina - target.stamina;
-  return missing > 0 ? null : "noEffect";
+  if (target === undefined) return "invalidTarget";
+  const restored = applyRestore(target, catalog.species(target.speciesId), effect);
+  if (restored.ok) return null;
+  return restored.error === "collapsed" ? "invalidTarget" : "noEffect";
 }
 
 /** Answers a `moveOffered` growth event by replacing the move in `slot`. */

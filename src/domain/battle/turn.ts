@@ -1,6 +1,8 @@
 import type { Catalog } from "../catalog";
 import { gainExperience, isFainted, statsOf, type Creature } from "../creature/creature";
 import { xpReward } from "../creature/experience";
+import { consumeItem } from "../item/inventory";
+import { applyRestore } from "../item/restore";
 import type { Stats } from "../creature/stats";
 import { err, ok, type Result } from "../shared/result";
 import { chance, type Rng } from "../shared/random";
@@ -281,30 +283,19 @@ class Turn {
     if (targetIndex === null) throw new Error(`Item ${itemId} needs a target`);
     const target = this.state.party[targetIndex];
     if (target === undefined) throw new Error(`No party member at index ${targetIndex}`);
-    const stats = this.stats(target);
-    if (effect.kind === "restoreHp") {
-      const hp = Math.min(stats.hp, target.hp + effect.amount);
-      this.setPartyMember(targetIndex, { ...target, hp });
-      this.events.push({ kind: "healed", partyIndex: targetIndex, amount: hp - target.hp, hp });
-    } else {
-      const stamina = Math.min(stats.stamina, target.stamina + effect.amount);
-      this.setPartyMember(targetIndex, { ...target, stamina });
-      this.events.push({
-        kind: "staminaRestored",
-        partyIndex: targetIndex,
-        amount: stamina - target.stamina,
-        stamina,
-      });
-    }
+    const restored = applyRestore(target, this.catalog.species(target.speciesId), effect);
+    if (!restored.ok) throw new Error(`Validated item use failed: ${restored.error}`);
+    const { creature, amount } = restored.value;
+    this.setPartyMember(targetIndex, creature);
+    this.events.push(
+      effect.kind === "restoreHp"
+        ? { kind: "healed", partyIndex: targetIndex, amount, hp: creature.hp }
+        : { kind: "staminaRestored", partyIndex: targetIndex, amount, stamina: creature.stamina },
+    );
   }
 
   private consume(itemId: string): void {
-    const remaining = (this.state.inventory[itemId] ?? 0) - 1;
-    const { [itemId]: _used, ...rest } = this.state.inventory;
-    this.state = {
-      ...this.state,
-      inventory: remaining > 0 ? { ...rest, [itemId]: remaining } : rest,
-    };
+    this.state = { ...this.state, inventory: consumeItem(this.state.inventory, itemId) };
   }
 
   private recoverStamina(): void {
