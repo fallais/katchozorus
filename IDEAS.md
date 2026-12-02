@@ -2,11 +2,25 @@
 
 Not planned yet. Loose notes for later.
 
+## Setting: a Jurassic world
+
+- The world feels Jurassic. The player starts out living in a cave; villages only appear later in the journey.
+- Fernhollow (houses with roofs) would become a cave home plus a small camp. That needs cave tiles (rock walls, cave floor, entrance, torches) and probably darkness with torchlight.
+- Open question: does this replace "one continent per period", or is the Jurassic the home continent and the other periods come later?
+
 ## World: continents
 
 Several continents, each with its own regions, routes and towns, like the zones of a large online RPG.
 
-- Possible twist: one continent per geological period (Triassic, Jurassic, Cretaceous, Ice Age). That gives each continent its own species, look and music.
+- Preferred direction: one continent per geological period (Triassic, Jurassic, Cretaceous, Ice Age). Each continent has its own species, look and music.
+
+### Level range per zone (undecided)
+
+Each zone could advertise a creature level range, like "Route 1 · Lv 2–5".
+
+- Encounter tables already set min/max levels per zone, so this is mostly about showing it (zone banner, world map) and keeping the bands consistent.
+- Trade-off: visible bands help with direction, but too-strict bands make the world feel gated. Option: zone levels as soft guidance, with real gating from story progress (badges, blocked passes).
+- Must also work for wandering a continent in any order: either zones in a continent share a band, or each continent has a recommended route through its zones.
 
 ## Species: period
 
