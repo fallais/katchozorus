@@ -104,6 +104,7 @@ export class TitleScene extends Scene {
   private async run(): Promise<void> {
     await this.waitForStart();
     this.prompt.setVisible(false);
+    if (this.services.takeSignInFailure()) await this.tell(t().account.linkFailed);
     const saved = await this.savedGame;
     if (!saved.ok) {
       await this.tell(

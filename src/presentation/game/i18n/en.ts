@@ -171,7 +171,23 @@ export const en = {
     hurryHome: "You hurry home, where everyone gets some rest.",
   },
   menu: {
-    entries: { team: "Team", dex: "Dino-Dex", bag: "Bag", save: "Save", close: "Close" },
+    entries: {
+      team: "Team",
+      dex: "Dino-Dex",
+      bag: "Bag",
+      save: "Save",
+      options: "Options",
+      close: "Close",
+    },
+    options: {
+      checking: "Checking your account...",
+      fullScreen: (on: boolean): string => `Full screen: ${on ? "on" : "off"}`,
+      fullScreenFailed: "The browser did not allow full screen.",
+      back: "Back",
+      signInQuestion: "Back your game up online? You will get a sign-in link by email.",
+      signOutQuestion: "Sign out? Your game stays saved on this device.",
+      signedOut: "Signed out. Your game is now saved on this device only.",
+    },
     team: {
       choose: "Choose a team member.",
       options: { summary: "Summary", move: "Move", back: "Back" },
@@ -247,9 +263,6 @@ export const en = {
         rejected: "The server refused the online backup of this save.",
       },
     },
-  },
-  page: {
-    fullScreen: "Full screen",
   },
   account: {
     deviceOnly: "Your game is saved on this device only.",

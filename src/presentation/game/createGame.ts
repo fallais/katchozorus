@@ -13,6 +13,7 @@ import { OverworldScene } from "./scenes/OverworldScene";
 import { StarterScene } from "./scenes/StarterScene";
 import { TitleScene } from "./scenes/TitleScene";
 import { UI_COLORS } from "./ui/colors";
+import type { TextEntry } from "./ui/TextEntry";
 import { watchViewport } from "./watchViewport";
 
 /** A stalled frame (e.g. after the tab was hidden) should not count as minutes of play. */
@@ -26,6 +27,7 @@ export function createGame(
   parent: HTMLElement,
   services: GameServices,
   input: InputController,
+  textEntry: TextEntry,
   settings: Settings,
 ): GameHandle {
   setLanguage(settings.language);
@@ -47,7 +49,7 @@ export function createGame(
       new StarterScene(services, input, sessions),
       new OverworldScene(services, input, sessions),
       new BattleScene(input, sessions),
-      new StartMenuScene(input, sessions),
+      new StartMenuScene(services, input, sessions, textEntry),
     ],
   });
 

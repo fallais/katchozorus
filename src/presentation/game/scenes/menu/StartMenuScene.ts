@@ -1,4 +1,5 @@
 import { Scene, type GameObjects } from "phaser";
+import type { GameServices } from "../../GameServices";
 import type { InputController } from "../../input/InputController";
 import type { SessionStore } from "../../SessionStore";
 import { t } from "../../i18n/language";
@@ -6,6 +7,7 @@ import { Menu } from "../../ui/Menu";
 import { addMessageBox } from "../../ui/MessageBox";
 import { PartyList } from "../../ui/PartyList";
 import { SceneFlow } from "../../ui/SceneFlow";
+import type { TextEntry } from "../../ui/TextEntry";
 import { addWindow } from "../../ui/window";
 import { YES_NO_SIZE, YesNoPanel } from "../../ui/YesNoPanel";
 import { MAX_FRAME_DELTA_MS, SCENE_KEYS } from "../sceneKeys";
@@ -14,12 +16,13 @@ import { DexEntryScreen } from "./DexEntryScreen";
 import { DexScreen } from "./DexScreen";
 import type { MenuContext } from "./MenuContext";
 import { MENU_DEPTH, MENU_LAYOUT } from "./menuLayout";
+import { OptionsScreen } from "./OptionsScreen";
 import { SaveScreen } from "./SaveScreen";
 import { SummaryScreen } from "./SummaryScreen";
 import { TeamScreen } from "./TeamScreen";
 import { centreStage } from "../../ui/stage";
 
-const ENTRIES = ["team", "dex", "bag", "save", "close"] as const;
+const ENTRIES = ["team", "dex", "bag", "save", "options", "close"] as const;
 const ROOT = { width: 160, rowHeight: 28, padding: 18 } as const;
 
 interface Screen {
@@ -35,8 +38,10 @@ export class StartMenuScene extends Scene {
   private screens!: Readonly<Record<Exclude<(typeof ENTRIES)[number], "close">, Screen>>;
 
   constructor(
+    private readonly services: GameServices,
     private readonly controls: InputController,
     private readonly sessions: SessionStore,
+    private readonly textEntry: TextEntry,
   ) {
     super(SCENE_KEYS.menu);
   }
@@ -77,6 +82,7 @@ export class StartMenuScene extends Scene {
       dex: new DexScreen(context, new DexEntryScreen(context)),
       bag: new BagScreen(context),
       save: new SaveScreen(context),
+      options: new OptionsScreen(context, this.services.account, this.textEntry),
     };
     this.createRoot();
     this.run().catch(reportError);

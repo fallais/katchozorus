@@ -2,6 +2,10 @@ import { GameSession, type GameSessionDependencies } from "@/application/game/Ga
 import { loadSettings } from "@/application/settings/loadSettings";
 import { catalog } from "@/content/catalog";
 import { NEW_GAME } from "@/content/newGame";
+import {
+  createBetterAuthAccountGateway,
+  takeSignInFailure,
+} from "@/infrastructure/auth/betterAuthAccountGateway";
 import { tiledMapDecoder } from "@/infrastructure/maps/tiledMapDecoder";
 import { createRuntimeRng, cryptoIdGenerator, systemClock } from "@/infrastructure/runtime/runtime";
 import { createGameSaves } from "@/application/save/gameSaves";
@@ -25,8 +29,15 @@ export function createGameServices(): GameServices {
     ),
     rules: NEW_GAME,
   };
+  let signInFailed = takeSignInFailure(window.location, window.history);
   return {
     worldMaps: tiledMapDecoder,
+    account: createBetterAuthAccountGateway(),
+    takeSignInFailure: () => {
+      const failed = signInFailed;
+      signInFailed = false;
+      return failed;
+    },
     loadSettings: () =>
       loadSettings(settings, { language: preferredLanguage(navigator.languages) }),
     saveSettings: (value) => settings.save(value),

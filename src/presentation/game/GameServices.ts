@@ -1,4 +1,5 @@
 import type { GameSession } from "@/application/game/GameSession";
+import type { AccountGateway } from "@/application/ports/AccountGateway";
 import type { SaveLoadError } from "@/application/ports/SaveRepository";
 import type { SettingsError } from "@/application/ports/SettingsRepository";
 import type { WorldMapDecoder } from "@/application/ports/WorldMapDecoder";
@@ -8,6 +9,10 @@ import type { Result } from "@/domain/shared/result";
 /** Everything the game needs from outside the presentation layer, injected by the composition root. */
 export interface GameServices {
   readonly worldMaps: WorldMapDecoder;
+  /** The optional online account that backs saves up. */
+  readonly account: AccountGateway;
+  /** True once if the page was opened from a sign-in link that no longer works. */
+  takeSignInFailure(): boolean;
   /** Never fails: falls back to defaults when nothing usable is stored. */
   loadSettings(): Promise<Settings>;
   saveSettings(settings: Settings): Promise<Result<void, SettingsError>>;

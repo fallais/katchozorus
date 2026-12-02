@@ -1,0 +1,71 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgb(15 56 15 / 70%);
+}
+
+.window {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(440px, 100%);
+  padding: 20px 24px;
+  color: #141a14;
+  background: #f4f0e2;
+  border: 3px solid #141a14;
+  border-radius: 3px;
+  box-shadow:
+    inset 2px 2px 0 #ffffff,
+    inset -3px -3px 0 #d8d0b8;
+  font:
+    16px/1.4 ui-monospace,
+    "SFMono-Regular",
+    Menlo,
+    Consolas,
+    monospace;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input {
+  font: inherit;
+  padding: 6px 8px;
+  color: #141a14;
+  background: #ffffff;
+  border: 2px solid #141a14;
+  border-radius: 2px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.button {
+  font: inherit;
+  padding: 4px 14px;
+  color: #f4f0e2;
+  background: #141a14;
+  border: 2px solid #141a14;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #2c3a2c;
+}
+
+.input:focus-visible,
+.button:focus-visible {
+  outline: 2px solid #e0a35a;
+  outline-offset: 2px;
+}

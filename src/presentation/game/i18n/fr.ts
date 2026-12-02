@@ -168,7 +168,24 @@ export const fr: Messages = {
     hurryHome: "Tu rentres vite à la maison, où tout le monde se repose.",
   },
   menu: {
-    entries: { team: "Équipe", dex: "Dino-Dex", bag: "Sac", save: "Sauver", close: "Fermer" },
+    entries: {
+      team: "Équipe",
+      dex: "Dino-Dex",
+      bag: "Sac",
+      save: "Sauver",
+      options: "Options",
+      close: "Fermer",
+    },
+    options: {
+      checking: "Vérification du compte...",
+      fullScreen: (on) => `Plein écran : ${on ? "oui" : "non"}`,
+      fullScreenFailed: "Le navigateur a refusé le plein écran.",
+      back: "Retour",
+      signInQuestion:
+        "Sauvegarder ta partie en ligne ? Tu recevras un lien de connexion par e-mail.",
+      signOutQuestion: "Te déconnecter ? Ta partie reste sauvegardée sur cet appareil.",
+      signedOut: "Déconnexion faite. Ta partie n'est plus sauvegardée que sur cet appareil.",
+    },
     team: {
       choose: "Choisis un membre de l'équipe.",
       options: { summary: "Résumé", move: "Déplacer", back: "Retour" },
@@ -239,9 +256,6 @@ export const fr: Messages = {
         rejected: "Le serveur a refusé la sauvegarde en ligne de cette partie.",
       },
     },
-  },
-  page: {
-    fullScreen: "Plein écran",
   },
   account: {
     deviceOnly: "Ta partie n'est sauvegardée que sur cet appareil.",
