@@ -4,7 +4,6 @@ import { SCREEN_HEIGHT, SCREEN_WIDTH } from "../display";
 import { PLAYER_SHEET, CREATURE_SHEET } from "../sprites/sheetLayouts";
 import { registerPixelFont } from "../text/pixelFont";
 import { UI_COLORS } from "../ui/colors";
-import type { OverworldData } from "./OverworldScene";
 import { SCENE_KEYS } from "./sceneKeys";
 
 const BAR_WIDTH = 120;
@@ -48,7 +47,6 @@ export class BootScene extends Scene {
 
   create(): void {
     registerPixelFont(this);
-    const start: OverworldData = { mapId: "fernhollow", spawn: "start" };
-    this.scene.start(SCENE_KEYS.overworld, start);
+    this.scene.start(SCENE_KEYS.title);
   }
 }

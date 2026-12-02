@@ -1,13 +1,16 @@
 import { Scene, type GameObjects, type Tilemaps } from "phaser";
-import type { Direction } from "@/domain/world/direction";
-import type { WorldMap } from "@/domain/world/worldMap";
+import { facedSign } from "@/domain/world/movement";
+import { warpAt, type Terrain, type TilePosition, type WorldMap } from "@/domain/world/worldMap";
 import type { GameServices } from "../GameServices";
+import type { InputController } from "../input/InputController";
 import { ASSETS, mapKey } from "../assets";
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from "../display";
-import { PLAYER_SHEET, TILESET } from "../sprites/sheetLayouts";
+import { GridWalker, playerFrame, type StepListener } from "../overworld/GridWalker";
+import { TILESET } from "../sprites/sheetLayouts";
 import { addText } from "../text/pixelFont";
+import { DialogBox } from "../ui/DialogBox";
 import { addWindow } from "../ui/window";
-import { SCENE_KEYS } from "./sceneKeys";
+import { FADE_MS, MAX_FRAME_DELTA_MS, SCENE_KEYS } from "./sceneKeys";
 
 export interface OverworldData {
   readonly mapId: string;
@@ -17,19 +20,21 @@ export interface OverworldData {
 const BANNER_DURATION_MS = 2000;
 const BANNER_FADE_MS = 300;
 
-export function playerFrame(direction: Direction, step: 0 | 1 | 2 = 0): number {
-  return PLAYER_SHEET.directions.indexOf(direction) * PLAYER_SHEET.framesPerDirection + step;
-}
-
-export class OverworldScene extends Scene {
+export class OverworldScene extends Scene implements StepListener {
   private world!: WorldMap;
-  private player!: GameObjects.Sprite;
+  private walker!: GridWalker;
+  private dialog!: DialogBox;
+  private transitioning = false;
 
-  constructor(private readonly services: GameServices) {
+  constructor(
+    private readonly services: GameServices,
+    private readonly controls: InputController,
+  ) {
     super(SCENE_KEYS.overworld);
   }
 
   create(data: OverworldData): void {
+    this.transitioning = false;
     const key = mapKey(data.mapId);
     const decoded = this.services.worldMaps.decode(data.mapId, this.cache.tilemap.get(key)?.data);
     if (!decoded.ok)
@@ -42,13 +47,40 @@ export class OverworldScene extends Scene {
     const tilemap = this.make.tilemap({ key });
     this.createLayers(tilemap);
 
-    const size = TILESET.tileSize;
-    this.player = this.add
-      .sprite(spawn.x * size, spawn.y * size, ASSETS.player.key, playerFrame(spawn.facing))
+    const sprite = this.add
+      .sprite(0, 0, ASSETS.player.key, playerFrame(spawn.facing))
       .setOrigin(0, 0);
+    this.walker = new GridWalker(sprite, this.world, spawn, spawn.facing, this);
+    this.dialog = new DialogBox(this);
 
-    this.setUpCamera(tilemap);
+    this.setUpCamera(tilemap, sprite);
     this.showMapName();
+    this.cameras.main.fadeIn(FADE_MS);
+  }
+
+  override update(_time: number, rawDelta: number): void {
+    const delta = Math.min(rawDelta, MAX_FRAME_DELTA_MS);
+    if (this.dialog.isOpen) {
+      this.dialog.update(delta, this.controls);
+      return;
+    }
+
+    this.walker.update(delta, this.controls, this.transitioning);
+    if (this.transitioning || this.walker.isMoving || !this.controls.justPressed("a")) return;
+
+    const sign = facedSign(this.world, this.walker.position, this.walker.facing);
+    if (sign) this.dialog.open(sign.text);
+  }
+
+  onStepFinished(position: TilePosition, _terrain: Terrain): void {
+    const warp = warpAt(this.world, position.x, position.y);
+    if (!warp) return;
+    this.transitioning = true;
+    this.cameras.main.fadeOut(FADE_MS);
+    this.cameras.main.once("camerafadeoutcomplete", () => {
+      const next: OverworldData = { mapId: warp.targetMapId, spawn: warp.targetSpawn };
+      this.scene.restart(next);
+    });
   }
 
   private createLayers(tilemap: Tilemaps.Tilemap): void {
@@ -58,7 +90,7 @@ export class OverworldScene extends Scene {
   }
 
   /** Small maps are centred; large maps scroll with the player, clamped to their edges. */
-  private setUpCamera(tilemap: Tilemaps.Tilemap): void {
+  private setUpCamera(tilemap: Tilemaps.Tilemap, target: GameObjects.Sprite): void {
     const axis = (mapSize: number, screenSize: number) =>
       mapSize >= screenSize
         ? { offset: 0, size: mapSize }
@@ -69,15 +101,14 @@ export class OverworldScene extends Scene {
 
     this.cameras.main
       .setBounds(x.offset, y.offset, x.size, y.size)
-      .startFollow(this.player, true)
+      .startFollow(target, true)
       .setFollowOffset(-half, -half);
   }
 
   private showMapName(): void {
     const label = addText(this, 8, 8, this.world.name);
-    const width = Math.ceil(label.width) + 12;
-    const panel = addWindow(this, 2, 2, width, 18);
-    const banner = this.add.container(0, 0, [panel, label]).setScrollFactor(0);
+    const panel = addWindow(this, 2, 2, Math.ceil(label.width) + 12, 18);
+    const banner = this.add.container(0, 0, [panel, label]).setScrollFactor(0).setDepth(900);
     this.tweens.add({
       targets: banner,
       alpha: 0,

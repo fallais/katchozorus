@@ -1,0 +1,139 @@
+import type { GameObjects } from "phaser";
+import type { Direction } from "@/domain/world/direction";
+import { planStep } from "@/domain/world/movement";
+import type { Terrain, TilePosition, WorldMap } from "@/domain/world/worldMap";
+import type { InputController } from "../input/InputController";
+import { PLAYER_SHEET, TILESET } from "../sprites/sheetLayouts";
+
+const WALK_MS = 240;
+const RUN_MS = 130;
+/** A tap shorter than this only turns the player, so they can face things without stepping. */
+const TURN_GRACE_MS = 90;
+
+export interface StepListener {
+  onStepFinished(position: TilePosition, terrain: Terrain): void;
+}
+
+export function playerFrame(direction: Direction, step: 0 | 1 | 2 = 0): number {
+  return PLAYER_SHEET.directions.indexOf(direction) * PLAYER_SHEET.framesPerDirection + step;
+}
+
+export class GridWalker {
+  private tileX: number;
+  private tileY: number;
+  private facingDirection: Direction;
+  private moving = false;
+  private fromX = 0;
+  private fromY = 0;
+  private toX = 0;
+  private toY = 0;
+  private targetTerrain: Terrain = "walkable";
+  private elapsed = 0;
+  private duration = WALK_MS;
+  private turnGrace = 0;
+  private walkedLastFrame = false;
+  private leadingFoot: 1 | 2 = 1;
+  /** Direction already found blocked from the current tile; avoids re-planning every frame against a wall. */
+  private blockedDirection: Direction | null = null;
+
+  constructor(
+    private readonly sprite: GameObjects.Sprite,
+    private readonly map: WorldMap,
+    start: TilePosition,
+    facing: Direction,
+    private readonly listener: StepListener,
+  ) {
+    this.tileX = start.x;
+    this.tileY = start.y;
+    this.facingDirection = facing;
+    this.place(start.x * TILESET.tileSize, start.y * TILESET.tileSize);
+    this.sprite.setFrame(playerFrame(facing));
+  }
+
+  get position(): TilePosition {
+    return { x: this.tileX, y: this.tileY };
+  }
+
+  get facing(): Direction {
+    return this.facingDirection;
+  }
+
+  get isMoving(): boolean {
+    return this.moving;
+  }
+
+  update(delta: number, input: InputController, locked: boolean): void {
+    if (this.moving) {
+      this.advance(delta);
+      return;
+    }
+    if (locked) {
+      this.walkedLastFrame = false;
+      return;
+    }
+
+    const direction = input.heldDirection();
+    if (direction === null) {
+      this.turnGrace = 0;
+      this.blockedDirection = null;
+      this.walkedLastFrame = false;
+      this.sprite.setFrame(playerFrame(this.facingDirection));
+      return;
+    }
+
+    if (direction === this.blockedDirection) return;
+    if (direction !== this.facingDirection) {
+      this.facingDirection = direction;
+      this.sprite.setFrame(playerFrame(direction));
+      if (!this.walkedLastFrame) {
+        this.turnGrace = TURN_GRACE_MS;
+        return;
+      }
+    }
+    if (this.turnGrace > 0) {
+      this.turnGrace -= delta;
+      return;
+    }
+
+    const plan = planStep(this.map, this.position, direction);
+    if (plan.kind === "blocked") {
+      this.blockedDirection = direction;
+      this.walkedLastFrame = false;
+      return;
+    }
+    this.blockedDirection = null;
+    this.startStep(plan.to, plan.terrain, input.isDown("b") ? RUN_MS : WALK_MS);
+  }
+
+  private startStep(to: TilePosition, terrain: Terrain, duration: number): void {
+    const size = TILESET.tileSize;
+    this.moving = true;
+    this.elapsed = 0;
+    this.duration = duration;
+    this.fromX = this.tileX * size;
+    this.fromY = this.tileY * size;
+    this.toX = to.x * size;
+    this.toY = to.y * size;
+    this.tileX = to.x;
+    this.tileY = to.y;
+    this.targetTerrain = terrain;
+    this.leadingFoot = this.leadingFoot === 1 ? 2 : 1;
+    this.sprite.setFrame(playerFrame(this.facingDirection, this.leadingFoot));
+  }
+
+  private advance(delta: number): void {
+    this.elapsed += delta;
+    const t = Math.min(1, this.elapsed / this.duration);
+    this.place(this.fromX + (this.toX - this.fromX) * t, this.fromY + (this.toY - this.fromY) * t);
+    if (t >= 0.5) this.sprite.setFrame(playerFrame(this.facingDirection));
+    if (t < 1) return;
+
+    this.moving = false;
+    this.walkedLastFrame = true;
+    this.listener.onStepFinished(this.position, this.targetTerrain);
+  }
+
+  private place(x: number, y: number): void {
+    this.sprite.setPosition(Math.round(x), Math.round(y));
+  }
+}
