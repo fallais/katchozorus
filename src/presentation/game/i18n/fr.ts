@@ -87,12 +87,30 @@ export const fr: Messages = {
       "fernhollow.town":
         "FERNHOLLOW\nUn village paisible où des fossiles dorment sous chaque fougère.",
       "fernhollow.home": "Rien ne vaut la maison. Ton équipe se pelotonne pour une sieste...",
-      "route-1.north": "ROUTE 1\nNord : le sentier est bloqué par un éboulement.",
+      "route-1.north": "ROUTE 1\nNord : Mossbank, par le marais. Sud : Fernhollow.",
+      "route-2.marsh":
+        "ROUTE 2\nAttention où tu marches : les roseaux cachent une boue profonde et des bestioles qui mordent.",
+      "mossbank.town": "MOSSBANK\nTous les sentiers finissent par s'y croiser.",
+      "mossbank.crossroads":
+        "Ouest : Route 3, le rivage. Est : Route 4, les champs de cendres. Sud : Route 2.",
+      "mossbank.house": "La porte est fermée à clé. Quelqu'un ronfle bruyamment à l'intérieur.",
+      "mossbank.shelter":
+        "Un refuge de garde, ouvert à tous les voyageurs. Ton équipe se repose près du feu...",
+      "mossbank.rockslide":
+        "Un éboulement ensevelit le sentier du nord. Personne ne passera par ici pour l'instant.",
+      "route-3.shore":
+        "ROUTE 3\nPrudence dans les hauts-fonds : certaines choses qui y nagent sont plus vieilles que la mer.",
+      "route-3.rock":
+        "De minuscules coquilles en spirale sont prises dans cette roche, comme un tourbillon figé.",
+      "route-4.marker":
+        "Des mots sont gravés dans la pierre : ROUTE 4. Le sol est chaud. Ne traîne pas.",
+      "route-4.vent":
+        "Une fumée brûlante s'échappe d'une fissure dans le sol. Impossible d'aller plus loin.",
     },
   },
   battle: {
     commands: { fight: "Attaque", bag: "Sac", team: "Équipe", run: "Fuite" },
-    wildAppears: (name) => `Un ${name} sauvage surgit des hautes herbes !`,
+    wildAppears: (name) => `Un ${name} sauvage te barre la route !`,
     wildName: (name) => `${name} sauvage`,
     goOut: (name) => `À toi, ${name} !`,
     comeBack: (name) => `Reviens, ${name} !`,

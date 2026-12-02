@@ -1,7 +1,9 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import type { WorldMap } from "@/domain/world/worldMap";
+import { DIRECTIONS } from "@/domain/world/direction";
+import { neighbor, planStep } from "@/domain/world/movement";
+import type { TilePosition, WorldMap } from "@/domain/world/worldMap";
 import { terrainAt, warpAt } from "@/domain/world/worldMap";
 import { tiledMapDecoder } from "./tiledMapDecoder";
 
@@ -149,6 +151,23 @@ describe("tiledMapDecoder", () => {
   });
 });
 
+/** Tiles a player can walk to from `start`, keyed "x,y". */
+function reachableFrom(map: WorldMap, start: TilePosition): ReadonlySet<string> {
+  const key = ({ x, y }: TilePosition) => `${x},${y}`;
+  const seen = new Set([key(start)]);
+  const queue = [start];
+  for (let next = queue.shift(); next; next = queue.shift()) {
+    for (const direction of DIRECTIONS) {
+      const plan = planStep(map, next, direction);
+      if (plan.kind === "walk" && !seen.has(key(plan.to))) {
+        seen.add(key(plan.to));
+        queue.push(plan.to);
+      }
+    }
+  }
+  return seen;
+}
+
 describe("shipped maps", () => {
   const directory = join(process.cwd(), "public/assets/maps");
   const maps = new Map(
@@ -174,6 +193,23 @@ describe("shipped maps", () => {
       expect(target, `warp to ${warp.targetMapId}`).toBeDefined();
       expect(target?.spawns.has(warp.targetSpawn), `spawn ${warp.targetSpawn}`).toBe(true);
       expect(terrainAt(map, warp.x, warp.y)).not.toBe("blocked");
+    }
+  });
+
+  it.each([...maps.keys()])("%s lets every spawn reach every exit and interaction", (id) => {
+    const map = maps.get(id) as WorldMap;
+    for (const [name, spawn] of map.spawns) {
+      const reachable = reachableFrom(map, spawn);
+      for (const warp of map.warps) {
+        expect(reachable.has(`${warp.x},${warp.y}`), `${name} → ${warp.targetMapId}`).toBe(true);
+      }
+      for (const interaction of map.interactions) {
+        const faceable = DIRECTIONS.some((direction) => {
+          const from = neighbor(interaction, direction);
+          return reachable.has(`${from.x},${from.y}`);
+        });
+        expect(faceable, `${name} → ${interaction.textKey}`).toBe(true);
+      }
     }
   });
 });

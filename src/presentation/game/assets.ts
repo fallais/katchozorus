@@ -2,7 +2,14 @@ import { SPECIES } from "@/content/species";
 
 const BASE = "/assets";
 
-export const MAP_IDS = ["fernhollow", "route-1"] as const;
+export const MAP_IDS = [
+  "fernhollow",
+  "route-1",
+  "route-2",
+  "mossbank",
+  "route-3",
+  "route-4",
+] as const;
 export type MapId = (typeof MAP_IDS)[number];
 
 export const ASSETS = {

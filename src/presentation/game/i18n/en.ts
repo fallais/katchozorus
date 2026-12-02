@@ -90,12 +90,27 @@ export const en = {
     signs: {
       "fernhollow.town": "FERNHOLLOW\nA quiet town where fossils sleep under every fern.",
       "fernhollow.home": "Home sweet home. Your team curls up for a nap...",
-      "route-1.north": "ROUTE 1\nNorth: the trail is blocked by a rockslide.",
+      "route-1.north": "ROUTE 1\nNorth: Mossbank, through the marsh. South: Fernhollow.",
+      "route-2.marsh": "ROUTE 2\nMind your step: the reeds hide deep mud and things that bite.",
+      "mossbank.town": "MOSSBANK\nWhere every trail meets, sooner or later.",
+      "mossbank.crossroads":
+        "West: Route 3, the shore. East: Route 4, the ash fields. South: Route 2.",
+      "mossbank.house": "The door is locked. Someone inside is snoring loudly.",
+      "mossbank.shelter":
+        "A ranger's shelter, open to all travellers. Your team rests by the fire...",
+      "mossbank.rockslide":
+        "A rockslide buries the trail north. Nobody is getting through here yet.",
+      "route-3.shore":
+        "ROUTE 3\nCareful in the shallows: some of what swims there is older than the sea.",
+      "route-3.rock": "Tiny spiral shells are pressed into this rock, like a frozen whirlpool.",
+      "route-4.marker":
+        "Words are scratched into the stone: ROUTE 4. The ground is warm. Keep moving.",
+      "route-4.vent": "Hot smoke pours from a crack in the earth. It's far too dangerous to go on.",
     },
   },
   battle: {
     commands: { fight: "Fight", bag: "Bag", team: "Team", run: "Run" },
-    wildAppears: (name: string): string => `A wild ${name} leaps out of the grass!`,
+    wildAppears: (name: string): string => `A wild ${name} blocks your way!`,
     wildName: (name: string): string => `Wild ${name}`,
     goOut: (name: string): string => `Go, ${name}!`,
     comeBack: (name: string): string => `Come back, ${name}!`,
