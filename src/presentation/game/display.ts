@@ -8,17 +8,21 @@ export const SCREEN_HEIGHT = 360;
 /** The view grows up to this many stages on each axis; past that, very tall or wide windows get bars. */
 export const MAX_VIEW_SCALE = 2;
 
+/** From this many device pixels per game pixel up, zoom only by whole numbers so pixels stay even. */
+export const MIN_CRISP_ZOOM = 2;
+
 export interface Viewport {
   /** Size of the game's view in game pixels; never smaller than the stage. */
   readonly width: number;
   readonly height: number;
-  /** CSS zoom; each game pixel always covers a whole number of device pixels, so art stays crisp. */
+  /** CSS zoom; never below one device pixel per game pixel. */
   readonly zoom: number;
 }
 
 /**
- * Picks the largest whole number of device pixels per game pixel that fits the stage, then widens
- * the view to use the rest of the space, so the canvas fills the window up to a few pixels.
+ * Zooms the stage as large as it fits, then widens the view to use the rest of the space, so the
+ * canvas fills the window. Large windows zoom by whole device pixels so pixel art stays crisp; small
+ * ones scale by a fraction instead, since a 1:1 font is too small to read on modern screens.
  */
 export function fitViewport(
   availableWidth: number,
@@ -28,10 +32,8 @@ export function fitViewport(
   const ratio = devicePixelRatio > 0 ? devicePixelRatio : 1;
   const deviceWidth = Math.max(0, availableWidth * ratio);
   const deviceHeight = Math.max(0, availableHeight * ratio);
-  const factor = Math.max(
-    1,
-    Math.floor(Math.min(deviceWidth / SCREEN_WIDTH, deviceHeight / SCREEN_HEIGHT)),
-  );
+  const fit = Math.min(deviceWidth / SCREEN_WIDTH, deviceHeight / SCREEN_HEIGHT);
+  const factor = fit >= MIN_CRISP_ZOOM ? Math.floor(fit) : Math.max(1, fit);
   const span = (device: number, stage: number) =>
     Math.min(stage * MAX_VIEW_SCALE, Math.max(stage, Math.floor(device / factor)));
   return {

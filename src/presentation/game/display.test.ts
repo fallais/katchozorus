@@ -20,7 +20,7 @@ describe("fitViewport", () => {
     });
   });
 
-  it("keeps every game pixel on whole device pixels at fractional pixel ratios", () => {
+  it("keeps every game pixel on whole device pixels once a 2x zoom fits", () => {
     const ratio = 1.5;
     const view = fitViewport(1000, 600, ratio);
     expect(Number.isInteger(view.zoom * ratio)).toBe(true);
@@ -28,8 +28,18 @@ describe("fitViewport", () => {
     expect(view.height * view.zoom).toBeLessThanOrEqual(600);
   });
 
+  it("scales small windows by a fraction so text stays readable", () => {
+    // A 1366×650 laptop window: a whole 2x zoom does not fit, so the stage fills the height.
+    const view = fitViewport(1366, 650, 1);
+    expect(view.zoom).toBeCloseTo(650 / SCREEN_HEIGHT);
+    expect(view.height).toBe(SCREEN_HEIGHT);
+    expect(view.width * view.zoom).toBeLessThanOrEqual(1366);
+    expect(view.width).toBeGreaterThan(SCREEN_WIDTH);
+  });
+
   it("stops growing the view past the largest supported size", () => {
-    const view = fitViewport(5000, 400, 1);
+    const view = fitViewport(5000, 800, 1);
+    expect(view.zoom).toBe(2);
     expect(view.width).toBe(SCREEN_WIDTH * MAX_VIEW_SCALE);
     expect(view.height).toBe(400);
   });
