@@ -290,6 +290,329 @@ function flowers(tile: PixelImage): void {
   }
 }
 
+function speckledGround(tile: PixelImage, seed: number, base: Rgba, dark: Rgba, light: Rgba): void {
+  for (let y = 0; y < S; y += 1) {
+    for (let x = 0; x < S; x += 1) {
+      const n = noise(x, y, seed);
+      tile.set(x, y, n < 0.07 ? dark : n > 0.95 ? light : base);
+    }
+  }
+}
+
+/** Short shallow arcs, two pixels lower at the ends, used for sand ripples and water wavelets. */
+function arcs(
+  tile: PixelImage,
+  starts: readonly (readonly [number, number])[],
+  length: number,
+  color: Rgba,
+): void {
+  for (const [x, y] of starts) {
+    for (let i = 0; i < length; i += 1) {
+      const lift = i === 0 || i === length - 1 ? 1 : 0;
+      tile.set((x + i) % S, y + lift, color);
+    }
+  }
+}
+
+interface Cells {
+  /** Index of the nearest seed point. */
+  readonly nearest: number;
+  readonly offsetX: number;
+  readonly offsetY: number;
+  /** Distance to the second-nearest seed minus distance to the nearest: small near cell edges. */
+  readonly edge: number;
+}
+
+/** Shortest offset between two coordinates on a tile that wraps around at its edges. */
+const wrapOffset = (d: number): number => (Math.abs(d) > S / 2 ? d - Math.sign(d) * S : d);
+
+/** Voronoi cells that wrap around the tile edges, so stones tile seamlessly. */
+function cellsAt(x: number, y: number, seeds: readonly (readonly [number, number])[]): Cells {
+  let best = { nearest: 0, offsetX: 0, offsetY: 0, distance: Infinity };
+  let second = Infinity;
+  seeds.forEach(([sx, sy], index) => {
+    const offsetX = wrapOffset(x + 0.5 - sx);
+    const offsetY = wrapOffset(y + 0.5 - sy);
+    const distance = Math.hypot(offsetX, offsetY);
+    if (distance < best.distance) {
+      second = best.distance;
+      best = { nearest: index, offsetX, offsetY, distance };
+    } else if (distance < second) {
+      second = distance;
+    }
+  });
+  return { ...best, edge: second - best.distance };
+}
+
+function sand(tile: PixelImage): void {
+  speckledGround(tile, 71, PALETTE.sand, PALETTE.sandDark, PALETTE.sandLight);
+  arcs(
+    tile,
+    [
+      [3, 7],
+      [18, 4],
+      [9, 19],
+      [22, 25],
+    ],
+    7,
+    PALETTE.sandDark,
+  );
+  tile.fillRect(25, 12, 3, 2, PALETTE.shell);
+  tile.set(25, 12, PALETTE.sandLight);
+  tile.set(5, 27, PALETTE.sandLight);
+  tile.set(6, 27, PALETTE.sandDark);
+}
+
+function shallows(tile: PixelImage): void {
+  for (let y = 0; y < S; y += 1) {
+    for (let x = 0; x < S; x += 1) {
+      const n = noise(x, y, 97);
+      tile.set(
+        x,
+        y,
+        n < 0.06
+          ? mix(PALETTE.shallows, PALETTE.sand, 0.45)
+          : n > 0.97
+            ? PALETTE.shallowsDark
+            : PALETTE.shallows,
+      );
+    }
+  }
+  arcs(
+    tile,
+    [
+      [4, 5],
+      [19, 11],
+      [7, 22],
+      [23, 27],
+    ],
+    5,
+    PALETTE.shallowsLight,
+  );
+}
+
+/** Water around the actor's shins, with a ring of ripples where it meets the legs. */
+function shallowsFront(tile: PixelImage): void {
+  const water = new PixelImage(S, S);
+  shallows(water);
+  const ring = new Painter(water);
+  ring.ellipse([16, 23], 11, 3, PALETTE.shallowsLight);
+  ring.ellipse([16, 23.5], 9, 2, PALETTE.shallows);
+  tile.blit(crop(water, 0, 20, S, S - 20), 0, 20);
+}
+
+function mud(tile: PixelImage): void {
+  speckledGround(tile, 83, PALETTE.mud, PALETTE.mudDark, PALETTE.mudLight);
+  const p = new Painter(tile);
+  for (const [x, y, r] of [
+    [9, 9, 5],
+    [23, 22, 4],
+  ] as const) {
+    p.ellipse([x, y], r, r / 2, PALETTE.mudDark);
+    tile.fillRect(x - 2, y - 1, 2, 1, PALETTE.shallowsLight);
+  }
+}
+
+/** Dense upright reed stalks, some topped with a cattail; same row scheme as tall grass. */
+function reedStalks(tile: PixelImage, rows: readonly ("back" | "front")[]): void {
+  const baselines = { back: 17, front: 31 } as const;
+  const heights = [13, 16, 14, 15] as const;
+  for (const row of rows) {
+    const base = baselines[row];
+    const offset = row === "back" ? 1 : 3;
+    for (let cx = offset, n = 0; cx < S; cx += 4, n += 1) {
+      const height = heights[n % heights.length] ?? heights[0];
+      const top = base - height;
+      tile.fillRect(cx, top, 1, height, PALETTE.reed);
+      tile.fillRect(cx + 1, top + 2, 1, height - 2, PALETTE.reedDark);
+      tile.set(cx, top, PALETTE.reedLight);
+      tile.set(cx, top + 1, PALETTE.reedLight);
+      if (n % 3 === 1) {
+        tile.fillRect(cx, top + 2, 2, 4, PALETTE.cattail);
+        tile.set(cx, top + 2, mix(PALETTE.cattail, WHITE, 0.3));
+      }
+    }
+  }
+}
+
+function fernClump(image: PixelImage, x: number, y: number): void {
+  const p = new Painter(image);
+  for (const [dx, dy] of [
+    [-10, -5],
+    [-6, -11],
+    [0, -13],
+    [6, -11],
+    [10, -5],
+  ] as const) {
+    p.line([x, y], [x + dx, y + dy], 1.2, PALETTE.fern);
+    const length = Math.hypot(dx, dy);
+    const [nx, ny] = [-dy / length, dx / length];
+    for (let t = 0.25; t < 0.95; t += 0.18) {
+      const reach = 3 * (1 - t) + 1;
+      const [px, py] = [x + dx * t, y + dy * t];
+      p.line([px, py], [px + nx * reach, py + ny * reach - 1], 1, PALETTE.fernLight);
+      p.line([px, py], [px - nx * reach, py - ny * reach - 1], 1, PALETTE.fern);
+    }
+  }
+}
+
+function ferns(tile: PixelImage): void {
+  grass(tile);
+  const clumps = [
+    [9, 27],
+    [23, 15],
+  ] as const;
+  const shadow = new Painter(tile);
+  for (const [x, y] of clumps) shadow.ellipse([x, y], 9, 2.5, mix(PALETTE.grass, INK, 0.3));
+  const fronds = new PixelImage(S, S);
+  for (const [x, y] of clumps) fernClump(fronds, x, y);
+  outline(fronds, PALETTE.treeDark);
+  tile.blit(fronds, 0, 0);
+}
+
+function ash(tile: PixelImage): void {
+  speckledGround(tile, 101, PALETTE.ash, PALETTE.ashDark, PALETTE.ashLight);
+  for (const [x, y] of [
+    [7, 6],
+    [24, 18],
+    [13, 27],
+  ] as const) {
+    tile.set(x, y, PALETTE.ember);
+  }
+  new Painter(tile).line([4, 15], [12, 18], 1, PALETTE.ashDark);
+  tile.set(13, 19, PALETTE.ashDark);
+}
+
+function cinder(tile: PixelImage): void {
+  speckledGround(tile, 109, PALETTE.cinder, PALETTE.cinderDark, PALETTE.cinderLight);
+  for (const [x, y] of [
+    [5, 4],
+    [21, 8],
+    [12, 20],
+    [26, 25],
+    [3, 27],
+  ] as const) {
+    tile.fillRect(x, y, 3, 2, PALETTE.cinderDark);
+    tile.fillRect(x, y, 2, 1, PALETTE.cinderLight);
+  }
+}
+
+/** Dry, thorny bushes; same row scheme as tall grass. Drawn wrapped so the tile repeats seamlessly. */
+function scrubClumps(tile: PixelImage, rows: readonly ("back" | "front")[]): void {
+  const baselines = { back: 17, front: 31 } as const;
+  const shrub = new PixelImage(S, S);
+  const p = new Painter(shrub);
+  for (const row of rows) {
+    const base = baselines[row];
+    const offset = row === "back" ? 8 : 0;
+    for (let cx = offset - S; cx <= S; cx += 16) {
+      p.ellipse([cx, base - 5], 7, 5, PALETTE.scrub);
+      p.line([cx - 4, base - 7], [cx - 8, base - 12], 1, PALETTE.scrubDark);
+      p.line([cx + 1, base - 9], [cx + 2, base - 14], 1, PALETTE.scrubDark);
+      p.line([cx + 4, base - 7], [cx + 8, base - 11], 1, PALETTE.scrubDark);
+    }
+  }
+  speckle(shrub, 137, 0.15, 0.3);
+  shadeVolume(shrub, { highlightDepth: 2, shadowDepth: 2 });
+  outline(shrub);
+  tile.blit(shrub, 0, 0);
+}
+
+/** Solid crust islands drifting on the melt, as `[x, y, radius]`. */
+const LAVA_CRUST: readonly (readonly [number, number, number])[] = [
+  [7, 8, 5],
+  [23, 21, 6],
+  [27, 4, 3],
+  [10, 26, 3],
+];
+
+function lava(tile: PixelImage): void {
+  const turn = (value: number) => (2 * Math.PI * value) / S;
+  for (let y = 0; y < S; y += 1) {
+    for (let x = 0; x < S; x += 1) {
+      const crust = Math.min(
+        ...LAVA_CRUST.map(
+          ([cx, cy, r]) =>
+            Math.hypot(wrapOffset(x + 0.5 - cx), wrapOffset(y + 0.5 - cy)) -
+            r -
+            noise(x, y, 131) * 1.5,
+        ),
+      );
+      const flow = Math.sin(turn(x + 2 * y) + 1.6 * Math.sin(turn(y)));
+      const color =
+        crust < -1
+          ? noise(x, y, 139) < 0.15
+            ? mix(PALETTE.lavaCrust, INK, 0.3)
+            : PALETTE.lavaCrust
+          : crust < 0.5
+            ? mix(PALETTE.lavaCrust, PALETTE.lava, 0.5)
+            : flow > 0.75
+              ? PALETTE.lavaLight
+              : flow < -0.6
+                ? mix(PALETTE.lava, PALETTE.lavaCrust, 0.25)
+                : PALETTE.lava;
+      tile.set(x, y, color);
+    }
+  }
+}
+
+const ROCK_STONES: readonly (readonly [number, number])[] = [
+  [5, 5],
+  [19, 3],
+  [28, 14],
+  [12, 16],
+  [4, 26],
+  [20, 26],
+];
+
+function rockWall(tile: PixelImage): void {
+  for (let y = 0; y < S; y += 1) {
+    for (let x = 0; x < S; x += 1) {
+      const { nearest, offsetX, offsetY, edge } = cellsAt(x, y, ROCK_STONES);
+      const face = nearest % 3 === 0 ? mix(PALETTE.rock, PALETTE.rockDark, 0.3) : PALETTE.rock;
+      const litSide = offsetX + offsetY < 0;
+      const color =
+        edge < 1.2
+          ? mix(PALETTE.rockDark, INK, 0.5)
+          : edge < 2.6
+            ? litSide
+              ? PALETTE.rockLight
+              : PALETTE.rockDark
+            : noise(x, y, 113) < 0.08
+              ? PALETTE.rockDark
+              : face;
+      tile.set(x, y, color);
+    }
+  }
+}
+
+function boulder(drawGround: (tile: PixelImage) => void, groundColor: Rgba) {
+  return (tile: PixelImage): void => {
+    drawGround(tile);
+    new Painter(tile).ellipse([17, 27], 13, 4, mix(groundColor, INK, 0.35));
+    const rock = new PixelImage(S, S);
+    new Painter(rock).polygon(
+      [
+        [5, 27],
+        [3, 19],
+        [7, 10],
+        [15, 5],
+        [24, 7],
+        [29, 15],
+        [29, 24],
+        [25, 28],
+      ],
+      PALETTE.rock,
+    );
+    speckle(rock, 127, 0.1, 0.2);
+    shadeVolume(rock, { highlightDepth: 3, shadowDepth: 4 });
+    new Painter(rock).line([18, 11], [21, 18], 1, PALETTE.rockDark);
+    rock.set(22, 19, PALETTE.rockDark);
+    outline(rock);
+    tile.blit(rock, 0, 0);
+  };
+}
+
 /** Order defines tile indices; append new tiles at the end so existing maps keep working. */
 export const TILES = [
   { name: "grass", draw: grass },
@@ -348,6 +671,39 @@ export const TILES = [
   { name: "water-2", collides: true, draw: water(1) },
   { name: "water-3", collides: true, draw: water(2) },
   { name: "tall-grass-front", draw: (tile) => tallGrassBlades(tile, ["front"]) },
+  { name: "sand", draw: sand },
+  { name: "shallows", encounter: true, draw: shallows },
+  { name: "shallows-front", draw: shallowsFront },
+  { name: "mud", draw: mud },
+  {
+    name: "reeds",
+    encounter: true,
+    draw: (tile) => {
+      for (let y = 0; y < S; y += 1) {
+        const murk = mix(PALETTE.waterDeep, PALETTE.reedDark, 0.55);
+        tile.fillRect(0, y, S, 1, y % 8 < 4 ? murk : mix(murk, PALETTE.mud, 0.25));
+      }
+      reedStalks(tile, ["back", "front"]);
+    },
+  },
+  { name: "reeds-front", draw: (tile) => reedStalks(tile, ["front"]) },
+  { name: "ferns", draw: ferns },
+  { name: "ash", draw: ash },
+  {
+    name: "ash-scrub",
+    encounter: true,
+    draw: (tile) => {
+      ash(tile);
+      scrubClumps(tile, ["back", "front"]);
+    },
+  },
+  { name: "ash-scrub-front", draw: (tile) => scrubClumps(tile, ["front"]) },
+  { name: "lava", collides: true, draw: lava },
+  { name: "rock-wall", collides: true, draw: rockWall },
+  { name: "boulder", collides: true, draw: boulder(grass, PALETTE.grass) },
+  { name: "ash-boulder", collides: true, draw: boulder(ash, PALETTE.ash) },
+  { name: "sand-boulder", collides: true, draw: boulder(sand, PALETTE.sand) },
+  { name: "cinder", draw: cinder },
 ] as const satisfies readonly TileDefinition[];
 
 export type TileName = (typeof TILES)[number]["name"];
@@ -359,8 +715,10 @@ export function tileIndex(name: string): number {
 }
 
 export function drawTileset(): PixelImage {
-  if (tileIndex("tall-grass-front") !== TILESET.frames.tallGrassFront) {
-    throw new Error("TILESET.frames.tallGrassFront is out of sync with the tile order");
+  for (const [name, index] of Object.entries(TILESET.frames)) {
+    if (tileIndex(name) !== index) {
+      throw new Error(`TILESET.frames["${name}"] is out of sync with the tile order`);
+    }
   }
   const rows = Math.ceil(TILES.length / TILESET_COLUMNS);
   const image = new PixelImage(TILESET_COLUMNS * S, rows * S);

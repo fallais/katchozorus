@@ -1,8 +1,9 @@
 import type { GameObjects } from "phaser";
 import type { Direction } from "@/domain/world/direction";
 import { planStep } from "@/domain/world/movement";
-import { terrainAt, type Terrain, type TilePosition, type WorldMap } from "@/domain/world/worldMap";
+import type { Terrain, TilePosition, WorldMap } from "@/domain/world/worldMap";
 import type { InputController } from "../input/InputController";
+import type { LegCovers } from "./legCovers";
 import { PLAYER_SHEET, TILESET } from "../sprites/sheetLayouts";
 
 const WALK_MS = 240;
@@ -17,14 +18,14 @@ const TURN_GRACE_MS = 90;
 export const FEET_IN_TILE = { x: TILESET.tileSize / 2, y: TILESET.tileSize - 2 } as const;
 const SHADOW_IN_TILE = { x: TILESET.tileSize / 2, y: TILESET.tileSize - 4 } as const;
 
-export const ACTOR_DEPTH = { shadow: 5, body: 10, grass: 15 } as const;
+export const ACTOR_DEPTH = { shadow: 5, body: 10, legCover: 15 } as const;
 
 /** Everything drawn for one walking actor, moved together each frame. */
 export interface ActorRig {
   readonly body: GameObjects.Sprite;
   readonly shadow: GameObjects.Image;
-  /** Covers the actor's legs while it stands in tall grass. */
-  readonly grass: GameObjects.Image;
+  /** Hides the actor's legs while it wades through grass, reeds, scrub or shallow water. */
+  readonly legCover: GameObjects.Image;
 }
 
 export interface StepListener {
@@ -58,6 +59,7 @@ export class GridWalker {
   constructor(
     private readonly rig: ActorRig,
     private readonly map: WorldMap,
+    private readonly legCovers: LegCovers,
     start: TilePosition,
     facing: Direction,
     private readonly listener: StepListener,
@@ -65,15 +67,15 @@ export class GridWalker {
     this.sprite = rig.body;
     rig.body.setOrigin(0.5, 1);
     rig.shadow.setOrigin(0.5, 0.5);
-    rig.grass.setOrigin(0, 0);
+    rig.legCover.setOrigin(0, 0);
     rig.shadow.setDepth(ACTOR_DEPTH.shadow);
     rig.body.setDepth(ACTOR_DEPTH.body);
-    rig.grass.setDepth(ACTOR_DEPTH.grass);
+    rig.legCover.setDepth(ACTOR_DEPTH.legCover);
     this.tileX = start.x;
     this.tileY = start.y;
     this.facingDirection = facing;
     this.place(start.x * TILESET.tileSize, start.y * TILESET.tileSize);
-    this.showGrass(start, terrainAt(map, start.x, start.y) === "encounter");
+    this.showLegCover(start);
     this.sprite.setFrame(playerFrame(facing));
   }
 
@@ -144,7 +146,7 @@ export class GridWalker {
     this.tileX = to.x;
     this.tileY = to.y;
     this.targetTerrain = terrain;
-    this.showGrass(to, terrain === "encounter");
+    this.showLegCover(to);
     this.leadingFoot = this.leadingFoot === 1 ? 2 : 1;
     this.sprite.setFrame(playerFrame(this.facingDirection, this.leadingFoot));
   }
@@ -168,8 +170,12 @@ export class GridWalker {
     this.rig.shadow.setPosition(px + SHADOW_IN_TILE.x, py + SHADOW_IN_TILE.y);
   }
 
-  private showGrass(tile: TilePosition, visible: boolean): void {
-    this.rig.grass.setVisible(visible);
-    if (visible) this.rig.grass.setPosition(tile.x * TILESET.tileSize, tile.y * TILESET.tileSize);
+  private showLegCover(tile: TilePosition): void {
+    const frame = this.legCovers.frameAt(tile.x, tile.y);
+    this.rig.legCover.setVisible(frame !== null);
+    if (frame === null) return;
+    this.rig.legCover
+      .setFrame(frame)
+      .setPosition(tile.x * TILESET.tileSize, tile.y * TILESET.tileSize);
   }
 }

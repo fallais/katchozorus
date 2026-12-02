@@ -17,6 +17,7 @@ import {
   type ActorRig,
   type StepListener,
 } from "../overworld/GridWalker";
+import { legCoversFor, type LegCovers } from "../overworld/legCovers";
 import { TILESET } from "../sprites/sheetLayouts";
 import { signText, t } from "../i18n/language";
 import { addText } from "../text/pixelFont";
@@ -77,14 +78,14 @@ export class OverworldScene extends Scene implements StepListener {
     const start = this.resolveEntry(data);
 
     const tilemap = this.make.tilemap({ key });
-    this.createLayers(tilemap);
+    const legCovers = this.createLayers(tilemap);
 
     const rig: ActorRig = {
       shadow: this.add.image(0, 0, ASSETS.shadow.key),
       body: this.add.sprite(0, 0, ASSETS.player.key, playerFrame(start.facing)),
-      grass: this.add.image(0, 0, ASSETS.tileFrames.key, TILESET.frames.tallGrassFront),
+      legCover: this.add.image(0, 0, ASSETS.tileFrames.key),
     };
-    this.walker = new GridWalker(rig, this.world, start, start.facing, this);
+    this.walker = new GridWalker(rig, this.world, legCovers, start, start.facing, this);
     this.dialog = new DialogBox(this);
     this.recordLocation(start);
 
@@ -205,13 +206,18 @@ export class OverworldScene extends Scene implements StepListener {
     this.cameras.main.once(Cameras.Scene2D.Events.FADE_OUT_COMPLETE, next);
   }
 
-  private createLayers(tilemap: Tilemaps.Tilemap): void {
+  private createLayers(tilemap: Tilemaps.Tilemap): LegCovers {
     const tileset = tilemap.addTilesetImage(TILESET.name, ASSETS.tileset.key);
     if (!tileset) throw new Error(`Tileset "${TILESET.name}" missing from map`);
+    const groundLayers: Tilemaps.Tile[][][] = [];
     for (const layer of tilemap.layers) {
-      const depth = isOverhead(layer) ? LAYER_DEPTH.overhead : LAYER_DEPTH.ground;
-      tilemap.createLayer(layer.name, tileset)?.setDepth(depth);
+      const overhead = isOverhead(layer);
+      if (!overhead) groundLayers.push(layer.data);
+      tilemap
+        .createLayer(layer.name, tileset)
+        ?.setDepth(overhead ? LAYER_DEPTH.overhead : LAYER_DEPTH.ground);
     }
+    return legCoversFor(groundLayers, tileset.firstgid, tilemap.width, tilemap.height);
   }
 
   /** Small maps are centred; large maps scroll with the player, clamped to their edges. */

@@ -14,10 +14,30 @@ export const CREATURE_SHEET = {
   stages: GROWTH_STAGES,
 } as const;
 
+/** Tile indices the game looks up by name; the generator verifies them against its tile order. */
+const TILE_FRAMES = {
+  "tall-grass": 2,
+  "tall-grass-front": 18,
+  shallows: 20,
+  "shallows-front": 21,
+  reeds: 23,
+  "reeds-front": 24,
+  "ash-scrub": 27,
+  "ash-scrub-front": 28,
+} as const;
+
+export type TileFrameName = keyof typeof TILE_FRAMES;
+
 export const TILESET = {
   name: "overworld",
   tileSize: 32,
   columns: 8,
-  /** Tile indices the game draws directly as sprites; the generator verifies them. */
-  frames: { tallGrassFront: 18 },
+  frames: TILE_FRAMES,
+  /** Ground tiles an actor wades into, and the tile drawn over its legs while it stands there. */
+  legCovers: [
+    { ground: "tall-grass", cover: "tall-grass-front" },
+    { ground: "shallows", cover: "shallows-front" },
+    { ground: "reeds", cover: "reeds-front" },
+    { ground: "ash-scrub", cover: "ash-scrub-front" },
+  ] satisfies readonly { ground: TileFrameName; cover: TileFrameName }[],
 } as const;
