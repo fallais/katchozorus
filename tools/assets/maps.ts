@@ -1,14 +1,23 @@
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { OVERHEAD_LAYER_PROPERTY } from "../../src/application/ports/WorldMapDecoder";
+import type { Direction } from "../../src/domain/world/direction";
 import { TILESET } from "../../src/presentation/game/sprites/sheetLayouts";
-import { TILE_SIZE, TILES, TILESET_COLUMNS, tileIndex, type TileName } from "./tileset";
+import {
+  TILE_SIZE,
+  TILES,
+  TILESET_COLUMNS,
+  WATER_FRAME_MS,
+  tileIndex,
+  type TileName,
+} from "./tileset";
 
 const LEGEND: Readonly<Record<string, TileName>> = {
   ".": "grass",
   "*": "flowers",
   g: "tall-grass",
   "=": "path",
-  T: "tree",
+  T: "tree-base",
   "~": "water",
   "#": "fence",
   S: "sign",
@@ -20,14 +29,15 @@ const LEGEND: Readonly<Record<string, TileName>> = {
   D: "door",
 };
 
-type Facing = "up" | "down" | "left" | "right";
+const ROOF_CHARS = new Set(["<", "^", ">"]);
+const EMPTY_GID = 0;
 
 interface MapBlueprint {
   readonly id: string;
   readonly name: string;
   readonly encounterTable?: string;
   readonly layout: readonly string[];
-  readonly spawns: readonly { name: string; x: number; y: number; facing: Facing }[];
+  readonly spawns: readonly { name: string; x: number; y: number; facing: Direction }[];
   readonly warps: readonly {
     x: number;
     y: number;
@@ -44,34 +54,34 @@ const BLUEPRINTS: readonly MapBlueprint[] = [
     id: "fernhollow",
     name: "Fernhollow",
     layout: [
-      "TTTTTTTTT==TTTTTTTTT",
-      "T........==........T",
-      "T.<^^>...==..<^^^>.T",
-      "T.<^^>...==..<^^^>.T",
-      "T.WoDW...==..WoDoW.T",
-      "T...=....==....=...T",
-      "T...============...T",
-      "T*.......==.......*T",
-      "T**......==S.....**T",
-      "T........==........T",
-      "T.#####..==..#####.T",
-      "T.#***#..==..#~~~#.T",
-      "T.#***#..==..#~~~#.T",
-      "T.#####..==..#####.T",
-      "T........==........T",
-      "T*.......==.......*T",
-      "T........==........T",
-      "TTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTT==TTTTTTTTTTTT",
+      "TTTT........==........TTTT",
+      "TTTT.<^^>...==..<^^^>.TTTT",
+      "TTTT.<^^>...==..<^^^>.TTTT",
+      "TTTT.WoDW...==..WoDoW.TTTT",
+      "TTTT...=....==....=...TTTT",
+      "TTTT...============...TTTT",
+      "TTTT*.......==.......*TTTT",
+      "TTTT**......==S.....**TTTT",
+      "TTTT........==........TTTT",
+      "TTTT.#####..==..#####.TTTT",
+      "TTTT.#***#..==..#~~~#.TTTT",
+      "TTTT.#***#..==..#~~~#.TTTT",
+      "TTTT.#####..==..#####.TTTT",
+      "TTTT........==........TTTT",
+      "TTTT*.......==.......*TTTT",
+      "TTTT........==........TTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTTTT",
     ],
     spawns: [
-      { name: "start", x: 4, y: 5, facing: "down" },
-      { name: "from-route-1", x: 9, y: 1, facing: "down" },
+      { name: "start", x: 7, y: 5, facing: "down" },
+      { name: "from-route-1", x: 12, y: 1, facing: "down" },
     ],
     warps: [
-      { x: 9, y: 0, width: 2, height: 1, targetMap: "route-1", targetSpawn: "from-fernhollow" },
+      { x: 12, y: 0, width: 2, height: 1, targetMap: "route-1", targetSpawn: "from-fernhollow" },
     ],
     signs: [
-      { x: 11, y: 8, text: "FERNHOLLOW\nA quiet town where fossils sleep under every fern." },
+      { x: 14, y: 8, text: "FERNHOLLOW\nA quiet town where fossils sleep under every fern." },
     ],
   },
   {
@@ -79,36 +89,36 @@ const BLUEPRINTS: readonly MapBlueprint[] = [
     name: "Route 1",
     encounterTable: "route-1",
     layout: [
-      "TTTTTTTTTTTTTTTTTTTT",
-      "TTTTTTTTT==TTTTTTTTT",
-      "T.......S==.......TT",
-      "T..gggg..==..gggg..T",
-      "T..gggg..==..gggg..T",
-      "T..gggg..==..gggg..T",
-      "T........==........T",
-      "TTTT.....==.....TTTT",
-      "T~~~T....=======..TT",
-      "T~~~T.........==..TT",
-      "T~~~...gggggg.==...T",
-      "TT~....gggggg.==...T",
-      "T......gggggg.==..*T",
-      "T......gggggg.==.**T",
-      "T.............==...T",
-      "T##########...==...T",
-      "T........======....T",
-      "T........==........T",
-      "Tgggggg..==..ggggggT",
-      "Tgggggg..==..ggggggT",
-      "Tgggggg..==..ggggggT",
-      "T........==........T",
-      "T*.......==.......*T",
-      "TTTTTTTTT==TTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTT==TTTTTTTTTTTT",
+      "TTTT.......S==.......TTTTT",
+      "TTTT..gggg..==..gggg..TTTT",
+      "TTTT..gggg..==..gggg..TTTT",
+      "TTTT..gggg..==..gggg..TTTT",
+      "TTTT........==........TTTT",
+      "TTTTTTT.....==.....TTTTTTT",
+      "TTTT~~~T....=======..TTTTT",
+      "TTTT~~~T.........==..TTTTT",
+      "TTTT~~~...gggggg.==...TTTT",
+      "TTTTT~....gggggg.==...TTTT",
+      "TTTT......gggggg.==..*TTTT",
+      "TTTT......gggggg.==.**TTTT",
+      "TTTT.............==...TTTT",
+      "TTTT##########...==...TTTT",
+      "TTTT........======....TTTT",
+      "TTTT........==........TTTT",
+      "TTTTgggggg..==..ggggggTTTT",
+      "TTTTgggggg..==..ggggggTTTT",
+      "TTTTgggggg..==..ggggggTTTT",
+      "TTTT........==........TTTT",
+      "TTTT*.......==.......*TTTT",
+      "TTTTTTTTTTTT==TTTTTTTTTTTT",
     ],
-    spawns: [{ name: "from-fernhollow", x: 9, y: 22, facing: "up" }],
+    spawns: [{ name: "from-fernhollow", x: 12, y: 22, facing: "up" }],
     warps: [
-      { x: 9, y: 23, width: 2, height: 1, targetMap: "fernhollow", targetSpawn: "from-route-1" },
+      { x: 12, y: 23, width: 2, height: 1, targetMap: "fernhollow", targetSpawn: "from-route-1" },
     ],
-    signs: [{ x: 8, y: 2, text: "ROUTE 1\nNorth: the trail is blocked by a rockslide." }],
+    signs: [{ x: 11, y: 2, text: "ROUTE 1\nNorth: the trail is blocked by a rockslide." }],
   },
 ];
 
@@ -118,19 +128,44 @@ const property = (name: string, value: string | boolean) => ({
   value,
 });
 
-function toTiledMap(blueprint: MapBlueprint): object {
-  const width = blueprint.layout[0]?.length ?? 0;
-  const height = blueprint.layout.length;
-  const data = blueprint.layout.flatMap((row, y) => {
-    if (row.length !== width)
+const gid = (name: string): number => tileIndex(name) + 1;
+
+/**
+ * Trees span two tiles: the solid base on the ground and the canopy on the overhead layer above it.
+ * The top row of each roof also moves to the overhead layer, so the player can walk behind houses.
+ */
+function buildLayers(blueprint: MapBlueprint, width: number) {
+  const { layout } = blueprint;
+  const ground: number[] = [];
+  const overhead = new Array<number>(width * layout.length).fill(EMPTY_GID);
+
+  layout.forEach((row, y) => {
+    if (row.length !== width) {
       throw new Error(`${blueprint.id}: row ${y} is ${row.length} wide, expected ${width}`);
-    return [...row].map((char) => {
+    }
+    [...row].forEach((char, x) => {
       const name = LEGEND[char];
       if (!name) throw new Error(`${blueprint.id}: unknown map character "${char}"`);
-      return tileIndex(name) + 1;
+      const index = y * width + x;
+      const isTopRoofRow = ROOF_CHARS.has(char) && !ROOF_CHARS.has(layout[y - 1]?.[x] ?? "");
+      if (isTopRoofRow) {
+        ground.push(gid("grass"));
+        overhead[index] = gid(name);
+        return;
+      }
+      // The top row has no room for a canopy, so it uses the compact one-tile tree.
+      if (name === "tree-base" && y === 0) {
+        ground.push(gid("tree"));
+        return;
+      }
+      ground.push(gid(name));
+      if (name === "tree-base") overhead[index - width] = gid("tree-top");
     });
   });
+  return { ground, overhead };
+}
 
+function buildObjects(blueprint: MapBlueprint) {
   let nextObjectId = 1;
   const tileCenter = (value: number) => value * TILE_SIZE + TILE_SIZE / 2;
   const point = (name: string, type: string, x: number, y: number, properties: object[]) => ({
@@ -165,8 +200,63 @@ function toTiledMap(blueprint: MapBlueprint): object {
       properties: [property("targetMap", w.targetMap), property("targetSpawn", w.targetSpawn)],
     })),
   ];
+  return { objects, nextObjectId };
+}
 
+function buildTileset() {
   const rows = Math.ceil(TILES.length / TILESET_COLUMNS);
+  return {
+    firstgid: 1,
+    name: TILESET.name,
+    image: "../tilesets/overworld.png",
+    imagewidth: TILESET_COLUMNS * TILE_SIZE,
+    imageheight: rows * TILE_SIZE,
+    tilewidth: TILE_SIZE,
+    tileheight: TILE_SIZE,
+    tilecount: TILES.length,
+    columns: TILESET_COLUMNS,
+    margin: 0,
+    spacing: 0,
+    tiles: TILES.flatMap((tile, id) => {
+      const properties = [
+        ...("collides" in tile ? [property("collides", true)] : []),
+        ...("encounter" in tile ? [property("encounter", true)] : []),
+      ];
+      const animation =
+        "animation" in tile
+          ? tile.animation.map((frame) => ({ tileid: tileIndex(frame), duration: WATER_FRAME_MS }))
+          : null;
+      if (properties.length === 0 && !animation) return [];
+      return [
+        {
+          id,
+          ...(properties.length > 0 ? { properties } : {}),
+          ...(animation ? { animation } : {}),
+        },
+      ];
+    }),
+  };
+}
+
+function toTiledMap(blueprint: MapBlueprint): object {
+  const width = blueprint.layout[0]?.length ?? 0;
+  const height = blueprint.layout.length;
+  const { ground, overhead } = buildLayers(blueprint, width);
+  const { objects, nextObjectId } = buildObjects(blueprint);
+  const tileLayer = (id: number, name: string, data: number[], properties: object[] = []) => ({
+    id,
+    name,
+    type: "tilelayer",
+    x: 0,
+    y: 0,
+    width,
+    height,
+    opacity: 1,
+    visible: true,
+    ...(properties.length > 0 ? { properties } : {}),
+    data,
+  });
+
   return {
     type: "map",
     version: "1.10",
@@ -179,25 +269,14 @@ function toTiledMap(blueprint: MapBlueprint): object {
     tilewidth: TILE_SIZE,
     tileheight: TILE_SIZE,
     compressionlevel: -1,
-    nextlayerid: 3,
+    nextlayerid: 4,
     nextobjectid: nextObjectId,
     properties: [
       property("name", blueprint.name),
       ...(blueprint.encounterTable ? [property("encounterTable", blueprint.encounterTable)] : []),
     ],
     layers: [
-      {
-        id: 1,
-        name: "ground",
-        type: "tilelayer",
-        x: 0,
-        y: 0,
-        width,
-        height,
-        opacity: 1,
-        visible: true,
-        data,
-      },
+      tileLayer(1, "ground", ground),
       {
         id: 2,
         name: "objects",
@@ -209,29 +288,9 @@ function toTiledMap(blueprint: MapBlueprint): object {
         visible: true,
         objects,
       },
+      tileLayer(3, "overhead", overhead, [property(OVERHEAD_LAYER_PROPERTY, true)]),
     ],
-    tilesets: [
-      {
-        firstgid: 1,
-        name: TILESET.name,
-        image: "../tilesets/overworld.png",
-        imagewidth: TILESET_COLUMNS * TILE_SIZE,
-        imageheight: rows * TILE_SIZE,
-        tilewidth: TILE_SIZE,
-        tileheight: TILE_SIZE,
-        tilecount: TILES.length,
-        columns: TILESET_COLUMNS,
-        margin: 0,
-        spacing: 0,
-        tiles: TILES.flatMap((tile, id) => {
-          const properties = [
-            ...("collides" in tile ? [property("collides", true)] : []),
-            ...("encounter" in tile ? [property("encounter", true)] : []),
-          ];
-          return properties.length > 0 ? [{ id, properties }] : [];
-        }),
-      },
-    ],
+    tilesets: [buildTileset()],
   };
 }
 

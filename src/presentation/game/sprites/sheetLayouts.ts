@@ -17,4 +17,6 @@ export const TILESET = {
   name: "overworld",
   tileSize: 16,
   columns: 8,
+  /** Tile indices the game draws directly as sprites; the generator verifies them. */
+  frames: { tallGrassFront: 18 },
 } as const;

@@ -2,7 +2,7 @@ import { join, resolve } from "node:path";
 import { drawCreatureSheets } from "./creatures";
 import { drawFont } from "./font";
 import { writeMaps } from "./maps";
-import { drawPlayerSheet } from "./player";
+import { drawPlayerSheet, drawShadow } from "./player";
 import { drawTileset } from "./tileset";
 
 const root = resolve(process.cwd(), "public/assets");
@@ -11,6 +11,7 @@ const overwriteMaps = process.argv.includes("--overwrite-maps");
 drawTileset().save(join(root, "tilesets/overworld.png"));
 drawFont().save(join(root, "fonts/pixel.png"));
 drawPlayerSheet().save(join(root, "sprites/player.png"));
+drawShadow().save(join(root, "sprites/shadow.png"));
 for (const [id, sheet] of drawCreatureSheets())
   sheet.save(join(root, `sprites/creatures/${id}.png`));
 

@@ -115,3 +115,21 @@ export function drawPlayerSheet(): PixelImage {
   });
   return sheet;
 }
+
+const SHADOW_WIDTH = 12;
+const SHADOW_HEIGHT = 4;
+const SHADOW_ALPHA = 90;
+
+/** Soft ellipse drawn under actors to ground them in the 3/4 view. */
+export function drawShadow(): PixelImage {
+  const image = new PixelImage(SHADOW_WIDTH, SHADOW_HEIGHT);
+  const rx = SHADOW_WIDTH / 2;
+  const ry = SHADOW_HEIGHT / 2;
+  for (let y = 0; y < SHADOW_HEIGHT; y += 1) {
+    for (let x = 0; x < SHADOW_WIDTH; x += 1) {
+      if (((x + 0.5 - rx) / rx) ** 2 + ((y + 0.5 - ry) / ry) ** 2 <= 1)
+        image.set(x, y, [INK[0], INK[1], INK[2], SHADOW_ALPHA]);
+    }
+  }
+  return image;
+}

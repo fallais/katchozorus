@@ -1,5 +1,5 @@
-export const SCREEN_WIDTH = 240;
-export const SCREEN_HEIGHT = 160;
+export const SCREEN_WIDTH = 384;
+export const SCREEN_HEIGHT = 216;
 export const TILE_SIZE = 16;
 
 /**

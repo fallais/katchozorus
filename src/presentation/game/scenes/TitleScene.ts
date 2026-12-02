@@ -27,7 +27,7 @@ export class TitleScene extends Scene {
     this.elapsed = 0;
     this.leaving = false;
 
-    const logo = addText(this, 0, 10, "SAURIX", UI_COLORS.paper).setScale(LOGO_SCALE);
+    const logo = addText(this, 0, 20, "SAURIX", UI_COLORS.paper).setScale(LOGO_SCALE);
     logo.setX(Math.floor((SCREEN_WIDTH - logo.width) / 2));
 
     const size = CREATURE_SHEET.frameSize;
@@ -35,10 +35,10 @@ export class TitleScene extends Scene {
       (SCREEN_WIDTH - size * STARTER_SPECIES_IDS.length) / (STARTER_SPECIES_IDS.length + 1),
     );
     STARTER_SPECIES_IDS.forEach((id, index) => {
-      this.add.image(gap + index * (size + gap), 44, creatureKey(id), ADULT_FRAME).setOrigin(0, 0);
+      this.add.image(gap + index * (size + gap), 68, creatureKey(id), ADULT_FRAME).setOrigin(0, 0);
     });
 
-    this.prompt = addText(this, 0, 128, "PRESS START", UI_COLORS.paper);
+    this.prompt = addText(this, 0, 168, "PRESS START", UI_COLORS.paper);
     this.prompt.setX(Math.floor((SCREEN_WIDTH - this.prompt.width) / 2));
 
     this.input.once("pointerdown", () => this.start());
