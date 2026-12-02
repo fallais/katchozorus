@@ -8,6 +8,9 @@ import {
 } from "../creature/creature";
 import type { Move } from "../creature/move";
 
+/** Placeholder trainer id for wild creatures; replaced by the player's id once tamed. */
+export const WILD_TRAINER_ID = "wild";
+
 export type BattleSide = "player" | "wild";
 
 /** `replace`: the active creature collapsed and the player must send out another before the battle goes on. */

@@ -1,18 +1,14 @@
 import type { Creature } from "../creature/creature";
-import type { Direction } from "../world/direction";
+import type { PlayerLocation } from "../world/location";
 
 export const MAX_PARTY_SIZE = 6;
 export const MAX_STORAGE_SIZE = 240;
 export const MAX_MONEY = 999_999;
 export const MAX_PLAYER_NAME_LENGTH = 10;
 
-export interface PlayerState {
+export interface PlayerState extends PlayerLocation {
   readonly name: string;
   readonly trainerId: string;
-  readonly mapId: string;
-  readonly x: number;
-  readonly y: number;
-  readonly facing: Direction;
 }
 
 export interface DexRecord {

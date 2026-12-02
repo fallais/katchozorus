@@ -1,0 +1,88 @@
+import type { BattleOutcome, BattleState } from "../battle/battle";
+import type { Catalog } from "../catalog";
+import { fullyRestored, statsOf, type Creature } from "../creature/creature";
+import type { PlayerLocation } from "../world/location";
+import { MAX_PARTY_SIZE, MAX_STORAGE_SIZE, type SaveData } from "./saveData";
+
+export type CreatureDestination = "party" | "storage" | "released";
+
+export function markSeen(data: SaveData, speciesId: string): SaveData {
+  if (data.dex.seen.includes(speciesId)) return data;
+  return { ...data, dex: { ...data.dex, seen: [...data.dex.seen, speciesId] } };
+}
+
+export function markCaught(data: SaveData, speciesId: string): SaveData {
+  const seen = markSeen(data, speciesId);
+  if (seen.dex.caught.includes(speciesId)) return seen;
+  return { ...seen, dex: { ...seen.dex, caught: [...seen.dex.caught, speciesId] } };
+}
+
+/** New creatures join the party while it has room, then go to storage; with both full they are released. */
+export function receiveCreature(
+  data: SaveData,
+  creature: Creature,
+): { readonly data: SaveData; readonly destination: CreatureDestination } {
+  if (data.party.length < MAX_PARTY_SIZE) {
+    return { data: { ...data, party: [...data.party, creature] }, destination: "party" };
+  }
+  if (data.storage.length < MAX_STORAGE_SIZE) {
+    return { data: { ...data, storage: [...data.storage, creature] }, destination: "storage" };
+  }
+  return { data, destination: "released" };
+}
+
+export function restParty(data: SaveData, catalog: Catalog): SaveData {
+  return {
+    ...data,
+    party: data.party.map((creature) =>
+      fullyRestored(creature, catalog.species(creature.speciesId)),
+    ),
+  };
+}
+
+export interface BattleConclusion {
+  readonly data: SaveData;
+  readonly outcome: BattleOutcome;
+  /** Where a tamed creature went; `null` unless the outcome is `caught`. */
+  readonly caughtTo: CreatureDestination | null;
+}
+
+/**
+ * Stamina is a per-battle resource and refills afterwards; HP carries over.
+ * Losing sends the player home, where the team is tended back to full health.
+ */
+export function concludeBattle(
+  data: SaveData,
+  battle: BattleState,
+  catalog: Catalog,
+  home: PlayerLocation,
+): BattleConclusion {
+  if (battle.phase !== "ended" || battle.outcome === null) {
+    throw new Error("Cannot conclude a battle that is still going on");
+  }
+  const rested = (creature: Creature): Creature => ({
+    ...creature,
+    stamina: statsOf(creature, catalog.species(creature.speciesId)).stamina,
+  });
+  let next: SaveData = { ...data, party: battle.party.map(rested), inventory: battle.inventory };
+
+  switch (battle.outcome) {
+    case "caught": {
+      const received = receiveCreature(
+        markCaught(next, battle.wild.speciesId),
+        rested(battle.wild),
+      );
+      return { data: received.data, outcome: "caught", caughtTo: received.destination };
+    }
+    case "lost":
+      next = restParty(next, catalog);
+      return {
+        data: { ...next, player: { ...next.player, ...home } },
+        outcome: "lost",
+        caughtTo: null,
+      };
+    case "won":
+    case "fled":
+      return { data: next, outcome: battle.outcome, caughtTo: null };
+  }
+}
