@@ -248,6 +248,9 @@ export const en = {
       },
     },
   },
+  page: {
+    fullScreen: "Full screen",
+  },
   account: {
     deviceOnly: "Your game is saved on this device only.",
     signIn: "Back up online",

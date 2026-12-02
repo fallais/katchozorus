@@ -17,6 +17,15 @@
     monospace;
 }
 
+/* The bar would waste height in full screen; Escape brings it back. */
+:global(html:fullscreen) .bar {
+  display: none;
+}
+
+.leading {
+  margin-right: auto;
+}
+
 .status {
   overflow-wrap: anywhere;
 }

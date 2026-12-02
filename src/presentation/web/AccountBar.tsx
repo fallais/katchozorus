@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
+import { useEffect, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import type { AccountGateway, SignInLinkError } from "@/application/ports/AccountGateway";
 import { DEFAULT_LANGUAGE } from "@/domain/shared/language";
 import { currentLanguage, MESSAGES, onLanguageChange } from "@/presentation/game/i18n/language";
@@ -10,6 +10,8 @@ interface AccountBarProps {
   readonly account: AccountGateway;
   /** Set when the player came back from a sign-in link that no longer works. */
   readonly signInFailed: boolean;
+  /** Page controls shown at the start of the bar, before the account controls. */
+  readonly leading?: ReactNode;
 }
 
 type View =
@@ -21,7 +23,7 @@ type View =
 
 type Notice = "linkFailed" | SignInLinkError["kind"] | null;
 
-export function AccountBar({ account, signInFailed }: AccountBarProps) {
+export function AccountBar({ account, signInFailed, leading }: AccountBarProps) {
   const language = useSyncExternalStore(onLanguageChange, currentLanguage, () => DEFAULT_LANGUAGE);
   const text = MESSAGES[language].account;
   const [view, setView] = useState<View>({ kind: "checking" });
@@ -70,6 +72,7 @@ export function AccountBar({ account, signInFailed }: AccountBarProps) {
 
   return (
     <header className={styles.bar}>
+      {leading !== undefined && <div className={styles.leading}>{leading}</div>}
       {view.kind === "signedOut" && (
         <>
           <span className={styles.status}>{text.deviceOnly}</span>

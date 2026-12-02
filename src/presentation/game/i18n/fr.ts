@@ -240,6 +240,9 @@ export const fr: Messages = {
       },
     },
   },
+  page: {
+    fullScreen: "Plein écran",
+  },
   account: {
     deviceOnly: "Ta partie n'est sauvegardée que sur cet appareil.",
     signIn: "Sauvegarder en ligne",
