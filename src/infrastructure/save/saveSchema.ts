@@ -1,0 +1,98 @@
+import { z } from "zod";
+import { findItem, findMove, findSpecies } from "@/content/catalog";
+import { MAX_MOVES, MAX_NICKNAME_LENGTH, statsOf, type Creature } from "@/domain/creature/creature";
+import { MAX_XP, xpForLevel } from "@/domain/creature/experience";
+import { MAX_LEVEL, MIN_LEVEL } from "@/domain/creature/stats";
+import { MAX_ITEM_STACK } from "@/domain/item/item";
+import {
+  MAX_MONEY,
+  MAX_PARTY_SIZE,
+  MAX_PLAYER_NAME_LENGTH,
+  MAX_STORAGE_SIZE,
+  type SaveData,
+} from "@/domain/save/saveData";
+import { DIRECTIONS } from "@/domain/world/direction";
+
+export const CURRENT_SAVE_VERSION = 1;
+
+const id = z.string().min(1).max(64);
+const count = z.int().min(0);
+const speciesId = id.refine((value) => findSpecies(value) !== undefined, "Unknown species");
+
+const creatureSchema = z
+  .object({
+    uid: id,
+    speciesId,
+    nickname: z.string().trim().min(1).max(MAX_NICKNAME_LENGTH).nullable(),
+    level: z.int().min(MIN_LEVEL).max(MAX_LEVEL),
+    xp: count.max(MAX_XP),
+    hp: count,
+    stamina: count,
+    moves: z
+      .array(id.refine((value) => findMove(value) !== undefined, "Unknown move"))
+      .min(1)
+      .max(MAX_MOVES)
+      .refine((moves) => new Set(moves).size === moves.length, "Duplicate moves"),
+    originalTrainerId: id,
+  })
+  .superRefine((creature, ctx) => {
+    const species = findSpecies(creature.speciesId);
+    if (!species) return;
+    const stats = statsOf(creature, species);
+    if (creature.hp > stats.hp)
+      ctx.addIssue({ code: "custom", path: ["hp"], message: "Exceeds max HP" });
+    if (creature.stamina > stats.stamina) {
+      ctx.addIssue({ code: "custom", path: ["stamina"], message: "Exceeds max stamina" });
+    }
+    const nextLevelXp = creature.level < MAX_LEVEL ? xpForLevel(creature.level + 1) : Infinity;
+    if (creature.xp < xpForLevel(creature.level) || creature.xp >= nextLevelXp) {
+      ctx.addIssue({ code: "custom", path: ["xp"], message: "XP does not match level" });
+    }
+  }) satisfies z.ZodType<Creature>;
+
+const uniqueIds = <T extends z.ZodType<string>>(item: T) =>
+  z.array(item).refine((values) => new Set(values).size === values.length, "Duplicate entries");
+
+const saveDataSchema = z
+  .object({
+    savedAt: count,
+    playtimeMs: count,
+    player: z.object({
+      name: z.string().trim().min(1).max(MAX_PLAYER_NAME_LENGTH),
+      trainerId: id,
+      mapId: id,
+      x: count,
+      y: count,
+      facing: z.enum(DIRECTIONS),
+    }),
+    party: z.array(creatureSchema).max(MAX_PARTY_SIZE),
+    storage: z.array(creatureSchema).max(MAX_STORAGE_SIZE),
+    dex: z.object({ seen: uniqueIds(speciesId), caught: uniqueIds(speciesId) }),
+    inventory: z.record(
+      id.refine((value) => findItem(value) !== undefined, "Unknown item"),
+      z.int().min(1).max(MAX_ITEM_STACK),
+    ),
+    money: count.max(MAX_MONEY),
+    badges: uniqueIds(id),
+    flags: z.record(id, z.boolean()),
+  })
+  .superRefine((save, ctx) => {
+    const uids = [...save.party, ...save.storage].map((creature) => creature.uid);
+    if (new Set(uids).size !== uids.length) {
+      ctx.addIssue({ code: "custom", path: ["party"], message: "Duplicate creature uid" });
+    }
+    const seen = new Set(save.dex.seen);
+    if (save.dex.caught.some((species) => !seen.has(species))) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["dex", "caught"],
+        message: "Caught species must be seen",
+      });
+    }
+  }) satisfies z.ZodType<SaveData>;
+
+export const saveFileSchema = saveDataSchema.safeExtend({
+  version: z.literal(CURRENT_SAVE_VERSION),
+});
+
+export type SaveFile = SaveData & { readonly version: typeof CURRENT_SAVE_VERSION };

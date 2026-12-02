@@ -1,0 +1,89 @@
+import { describe, expect, it } from "vitest";
+import { getSpecies } from "@/content/catalog";
+import { createCreature, type Creature } from "@/domain/creature/creature";
+import type { SaveData } from "@/domain/save/saveData";
+import { decodeSave, encodeSave } from "./saveCodec";
+import { CURRENT_SAVE_VERSION } from "./saveSchema";
+
+const starter = createCreature({
+  uid: "uid-1",
+  species: getSpecies("baryonyx"),
+  level: 5,
+  originalTrainerId: "trainer-1",
+});
+
+const save: SaveData = {
+  savedAt: 1_764_000_000_000,
+  playtimeMs: 3_600_000,
+  player: { name: "Ada", trainerId: "trainer-1", mapId: "town", x: 4, y: 7, facing: "down" },
+  party: [starter],
+  storage: [],
+  dex: { seen: ["baryonyx", "compsognathus"], caught: ["baryonyx"] },
+  inventory: { "amber-lure": 5 },
+  money: 3000,
+  badges: [],
+  flags: { "intro-done": true },
+};
+
+const roundTrip = (data: unknown) => decodeSave(JSON.parse(JSON.stringify(data)));
+const withCreature = (patch: Partial<Creature>) => ({
+  ...encodeSave(save),
+  party: [{ ...starter, ...patch }],
+});
+
+const expectInvalid = (raw: unknown, path: string) => {
+  const result = decodeSave(raw);
+  expect(result.ok).toBe(false);
+  if (result.ok) return;
+  expect(result.error.kind).toBe("invalid");
+  if (result.error.kind !== "invalid") return;
+  expect(result.error.issues.some((issue) => issue.startsWith(path))).toBe(true);
+};
+
+describe("save codec", () => {
+  it("stamps the current version when encoding", () => {
+    expect(encodeSave(save).version).toBe(CURRENT_SAVE_VERSION);
+  });
+
+  it("round-trips through JSON", () => {
+    expect(roundTrip(encodeSave(save))).toEqual({ ok: true, value: save });
+  });
+
+  it("rejects unknown species, moves and items", () => {
+    expectInvalid(withCreature({ speciesId: "velocimon" }), "party.0.speciesId");
+    expectInvalid(withCreature({ moves: ["laser-eyes"] }), "party.0.moves.0");
+    expectInvalid({ ...encodeSave(save), inventory: { "master-key": 1 } }, "inventory");
+  });
+
+  it("rejects impossible creature state", () => {
+    expectInvalid(withCreature({ hp: 999 }), "party.0.hp");
+    expectInvalid(withCreature({ stamina: 999 }), "party.0.stamina");
+    expectInvalid(withCreature({ xp: 0 }), "party.0.xp");
+    expectInvalid(withCreature({ moves: ["snap-jaw", "snap-jaw"] }), "party.0.moves");
+    expectInvalid(withCreature({ level: 101 }), "party.0.level");
+  });
+
+  it("rejects inconsistent save state", () => {
+    expectInvalid({ ...encodeSave(save), storage: [starter] }, "party");
+    expectInvalid(
+      {
+        ...encodeSave(save),
+        party: Array.from({ length: 7 }, (_, i) => ({ ...starter, uid: `uid-${i}` })),
+      },
+      "party",
+    );
+    expectInvalid({ ...encodeSave(save), dex: { seen: [], caught: ["baryonyx"] } }, "dex.caught");
+    expectInvalid({ ...encodeSave(save), money: -1 }, "money");
+  });
+
+  it("rejects saves from a newer build", () => {
+    expect(decodeSave({ ...encodeSave(save), version: CURRENT_SAVE_VERSION + 1 })).toEqual({
+      ok: false,
+      error: { kind: "unsupportedVersion", version: CURRENT_SAVE_VERSION + 1 },
+    });
+  });
+
+  it("rejects payloads without a version", () => {
+    expect(decodeSave(save)).toEqual({ ok: false, error: { kind: "malformed" } });
+  });
+});
