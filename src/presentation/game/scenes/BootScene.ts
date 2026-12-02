@@ -38,8 +38,8 @@ export class BootScene extends Scene {
       frameHeight: TILESET.tileSize,
     });
     this.load.spritesheet(ASSETS.player.key, ASSETS.player.url, {
-      frameWidth: PLAYER_SHEET.frameSize,
-      frameHeight: PLAYER_SHEET.frameSize,
+      frameWidth: PLAYER_SHEET.frameWidth,
+      frameHeight: PLAYER_SHEET.frameHeight,
     });
     for (const creature of ASSETS.creatures) {
       this.load.spritesheet(creature.key, creature.url, {

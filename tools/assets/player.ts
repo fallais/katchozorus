@@ -1,135 +1,210 @@
+import type { Direction } from "../../src/domain/world/direction";
 import { PLAYER_SHEET } from "../../src/presentation/game/sprites/sheetLayouts";
-import { INK } from "./palette";
-import { hex, PixelImage } from "./pixelImage";
+import { outline, Painter, shadeVolume } from "./painter";
+import { INK, WHITE } from "./palette";
+import { hex, mix, PixelImage } from "./pixelImage";
 
-const PLAYER_FRAME_SIZE = PLAYER_SHEET.frameSize;
-const PLAYER_DIRECTIONS = PLAYER_SHEET.directions;
+const W = PLAYER_SHEET.frameWidth;
+const H = PLAYER_SHEET.frameHeight;
 
-const LEGEND = {
-  ".": null,
-  k: INK,
-  e: INK,
-  c: hex("#c8a860"),
-  C: hex("#8a7040"),
-  j: hex("#3aa0a0"),
-  J: hex("#22706f"),
-  h: hex("#5a3a1e"),
-  s: hex("#f0c8a0"),
-  p: hex("#3a4a8a"),
+const C = {
+  skin: hex("#f0c8a0"),
+  skinShade: hex("#d9a47c"),
+  hair: hex("#5a3a1e"),
+  hat: hex("#c8a860"),
+  hatBand: hex("#7a5a30"),
+  hatBrim: hex("#a8884a"),
+  jacket: hex("#3aa0a0"),
+  jacketDark: hex("#22706f"),
+  shirt: hex("#efe3c8"),
+  belt: hex("#6b4426"),
+  pants: hex("#3a4a8a"),
+  pantsDark: hex("#2a3566"),
+  boots: hex("#4a2c18"),
+  pack: hex("#8a6a3a"),
+  packDark: hex("#6b4c26"),
 } as const;
 
-const HEAD_DOWN = [
-  "................",
-  ".....kkkkkk.....",
-  "....kcccccck....",
-  "...kcccccccck...",
-  "...kCCCCCCCCk...",
-  "...khhhhhhhhk...",
-  "...khsssssshk...",
-  "...khsesseshk...",
-  "...kssssssssk...",
-  "....kksssskk....",
-];
+/** 0 = standing, 1 and 2 = opposite strides. */
+type Phase = 0 | 1 | 2;
 
-const BODY_DOWN = ["...kjJjjjjJjk...", "..ksjJjjjjJjsk..", "..kskjjjjjjksk..", "...kkppppppkk..."];
+function frontLegs(p: Painter, phase: Phase): void {
+  const lift = (leg: 1 | 2) => (phase === leg ? 2 : 0);
+  p.rect(11, 35, 4, 8 - lift(1), C.pants);
+  p.rect(17, 35, 4, 8 - lift(2), C.pants);
+  p.rect(10, 42 - lift(1), 5, 4, C.boots);
+  p.rect(17, 42 - lift(2), 5, 4, C.boots);
+}
 
-const HEAD_UP = [
-  "................",
-  ".....kkkkkk.....",
-  "....kcccccck....",
-  "...kcccccccck...",
-  "...kcccccccck...",
-  "...khhhhhhhhk...",
-  "...khhhhhhhhk...",
-  "...khhhhhhhhk...",
-  "...kshhhhhhsk...",
-  "....kkhhhhkk....",
-];
+function frontArms(p: Painter, phase: Phase, sleeve: typeof C.jacket): void {
+  const swing = (side: 1 | 2) => (phase === 0 ? 0 : phase === side ? 1 : -1);
+  p.rect(6, 24 + swing(2), 4, 10, sleeve);
+  p.rect(22, 24 + swing(1), 4, 10, sleeve);
+  p.rect(6, 33 + swing(2), 4, 3, C.skin);
+  p.rect(22, 33 + swing(1), 4, 3, C.skin);
+}
 
-const BODY_UP = ["...kjJJJJJJjk...", "..ksjJJJJJJjsk..", "..kskjJJJJjksk..", "...kkppppppkk..."];
+function hat(p: Painter, centerX: number): void {
+  p.ellipse([centerX, 10], 11, 3, C.hatBrim);
+  p.ellipse([centerX, 6.5], 7, 5, C.hat);
+  p.rect(centerX - 7, 8, 14, 2, C.hatBand);
+}
 
-const HEAD_LEFT = [
-  "................",
-  "......kkkkk.....",
-  ".....kccccck....",
-  "....kccccccck...",
-  "..kkCCCcccccck..",
-  "....kshhhhhhk...",
-  "...ksshhhhhhk...",
-  "...kseshhhhhk...",
-  "...ksssshhhhk...",
-  "....kkssshkk....",
-];
+function drawDown(p: Painter, phase: Phase): void {
+  frontLegs(p, phase);
+  frontArms(p, phase, C.jacket);
+  p.polygon(
+    [
+      [9, 23],
+      [23, 23],
+      [22, 37],
+      [10, 37],
+    ],
+    C.jacket,
+  );
+  p.rect(14, 24, 4, 11, C.shirt);
+  p.rect(10, 33, 12, 2, C.belt);
+  p.ellipse([16, 15], 7.5, 7.5, C.skin);
+  p.polygon(
+    [
+      [8.5, 9],
+      [23.5, 9],
+      [23.5, 17],
+      [21, 13],
+      [11, 13],
+      [8.5, 17],
+    ],
+    C.hair,
+  );
+  hat(p, 16);
+  p.rect(12, 15, 2, 3, INK);
+  p.rect(18, 15, 2, 3, INK);
+  p.rect(12, 15, 1, 1, WHITE);
+  p.rect(18, 15, 1, 1, WHITE);
+  p.rect(15, 20, 2, 1, C.skinShade);
+}
 
-const BODY_LEFT = [".....kjjjjk.....", ".....kjsjJk.....", ".....kjsjJk.....", ".....kppppk....."];
+function drawUp(p: Painter, phase: Phase): void {
+  frontLegs(p, phase);
+  frontArms(p, phase, C.jacket);
+  p.polygon(
+    [
+      [9, 23],
+      [23, 23],
+      [22, 37],
+      [10, 37],
+    ],
+    C.jacket,
+  );
+  p.rect(10, 24, 12, 11, C.pack);
+  p.rect(10, 24, 12, 4, C.packDark);
+  p.rect(15, 27, 2, 2, C.hat);
+  p.ellipse([16, 15], 7.5, 7.5, C.hair);
+  hat(p, 16);
+}
 
-const FRONT_LEGS = {
-  stand: ["....kppkkppk....", "....kkk..kkk...."],
-  step: ["...kppk...kpk...", "...kkkk...kk...."],
+function drawLeft(p: Painter, phase: Phase): void {
+  const legs: readonly (readonly [number, number])[] =
+    phase === 0
+      ? [[14, 14]]
+      : phase === 1
+        ? [
+            [17, 11],
+            [11, 17],
+          ]
+        : [
+            [11, 17],
+            [17, 11],
+          ];
+  const [back, front] = [legs[0], legs[1] ?? legs[0]];
+  if (back !== undefined) {
+    p.line([back[0] + 2, 36], [back[1] + 2, 43], 4, C.pantsDark);
+    p.rect(back[1], 42, 6, 4, mix(C.boots, INK, 0.3));
+  }
+  if (front !== undefined) {
+    p.line([front[0] + 2, 36], [front[1] + 2, 43], 4, C.pants);
+    p.rect(front[1] - 1, 42, 6, 4, C.boots);
+  }
+  p.rect(19, 24, 6, 11, C.pack);
+  p.rect(19, 24, 6, 3, C.packDark);
+  p.polygon(
+    [
+      [11, 23],
+      [21, 23],
+      [21, 37],
+      [11, 37],
+    ],
+    C.jacket,
+  );
+  p.rect(11, 33, 10, 2, C.belt);
+  const swing = phase === 0 ? 0 : phase === 1 ? -3 : 3;
+  p.line([16, 25], [16 + swing, 33], 4, C.jacketDark);
+  p.rect(14 + swing, 33, 4, 3, C.skin);
+  p.ellipse([15, 15], 7.5, 7.5, C.skin);
+  p.polygon(
+    [
+      [13, 9],
+      [23, 9],
+      [23, 20],
+      [19, 20],
+      [17, 13],
+      [13, 12],
+    ],
+    C.hair,
+  );
+  p.rect(6.5, 16, 2, 2, C.skin);
+  hat(p, 14);
+  p.rect(10, 15, 2, 3, INK);
+  p.rect(10, 15, 1, 1, WHITE);
+}
+
+const DRAWERS: Readonly<Record<Exclude<Direction, "right">, (p: Painter, phase: Phase) => void>> = {
+  down: drawDown,
+  up: drawUp,
+  left: drawLeft,
 };
 
-const SIDE_LEGS = {
-  stand: [".....kppppk.....", "....kkkkkk......"],
-  stepA: ["....kpk..kpk....", "...kkk....kkk..."],
-  stepB: ["......kppk......", ".....kkkk......."],
-};
-
-function frame(rows: readonly string[]): PixelImage {
-  const image = new PixelImage(PLAYER_FRAME_SIZE, PLAYER_FRAME_SIZE);
-  image.pattern(0, 0, rows, LEGEND);
+function drawFrame(direction: Exclude<Direction, "right">, phase: Phase): PixelImage {
+  const image = new PixelImage(W, H);
+  DRAWERS[direction](new Painter(image), phase);
+  shadeVolume(image, { highlightDepth: 1, shadowDepth: 1, highlight: 0.2, shadow: 0.22 });
+  outline(image);
   return image;
 }
 
+const PHASES: readonly Phase[] = [0, 1, 2];
+
 export function drawPlayerSheet(): PixelImage {
-  const down = [HEAD_DOWN, BODY_DOWN] as const;
-  const up = [HEAD_UP, BODY_UP] as const;
-  const left = [HEAD_LEFT, BODY_LEFT] as const;
-
-  const downStep = frame([...down[0], ...down[1], ...FRONT_LEGS.step]);
-  const upStep = frame([...up[0], ...up[1], ...FRONT_LEGS.step]);
-  const leftFrames = [
-    frame([...left[0], ...left[1], ...SIDE_LEGS.stand]),
-    frame([...left[0], ...left[1], ...SIDE_LEGS.stepA]),
-    frame([...left[0], ...left[1], ...SIDE_LEGS.stepB]),
-  ];
-
-  const rows: Record<(typeof PLAYER_DIRECTIONS)[number], readonly PixelImage[]> = {
-    down: [
-      frame([...down[0], ...down[1], ...FRONT_LEGS.stand]),
-      downStep,
-      downStep.flippedHorizontally(),
-    ],
-    up: [frame([...up[0], ...up[1], ...FRONT_LEGS.stand]), upStep, upStep.flippedHorizontally()],
-    left: leftFrames,
-    right: leftFrames.map((image) => image.flippedHorizontally()),
+  const left = PHASES.map((phase) => drawFrame("left", phase));
+  const rows: Readonly<Record<Direction, readonly PixelImage[]>> = {
+    down: PHASES.map((phase) => drawFrame("down", phase)),
+    up: PHASES.map((phase) => drawFrame("up", phase)),
+    left,
+    right: left.map((image) => image.flippedHorizontally()),
   };
 
   const sheet = new PixelImage(
-    PLAYER_FRAME_SIZE * PLAYER_SHEET.framesPerDirection,
-    PLAYER_FRAME_SIZE * PLAYER_DIRECTIONS.length,
+    W * PLAYER_SHEET.framesPerDirection,
+    H * PLAYER_SHEET.directions.length,
   );
-  PLAYER_DIRECTIONS.forEach((direction, row) => {
-    rows[direction].forEach((image, column) => {
-      sheet.blit(image, column * PLAYER_FRAME_SIZE, row * PLAYER_FRAME_SIZE);
-    });
+  PLAYER_SHEET.directions.forEach((direction, row) => {
+    rows[direction].forEach((image, column) => sheet.blit(image, column * W, row * H));
   });
   return sheet;
 }
 
-const SHADOW_WIDTH = 12;
-const SHADOW_HEIGHT = 4;
+const SHADOW_WIDTH = 22;
+const SHADOW_HEIGHT = 7;
 const SHADOW_ALPHA = 90;
 
 /** Soft ellipse drawn under actors to ground them in the 3/4 view. */
 export function drawShadow(): PixelImage {
   const image = new PixelImage(SHADOW_WIDTH, SHADOW_HEIGHT);
-  const rx = SHADOW_WIDTH / 2;
-  const ry = SHADOW_HEIGHT / 2;
-  for (let y = 0; y < SHADOW_HEIGHT; y += 1) {
-    for (let x = 0; x < SHADOW_WIDTH; x += 1) {
-      if (((x + 0.5 - rx) / rx) ** 2 + ((y + 0.5 - ry) / ry) ** 2 <= 1)
-        image.set(x, y, [INK[0], INK[1], INK[2], SHADOW_ALPHA]);
-    }
-  }
+  new Painter(image).ellipse(
+    [SHADOW_WIDTH / 2, SHADOW_HEIGHT / 2],
+    SHADOW_WIDTH / 2,
+    SHADOW_HEIGHT / 2,
+    [INK[0], INK[1], INK[2], SHADOW_ALPHA],
+  );
   return image;
 }

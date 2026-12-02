@@ -10,10 +10,12 @@ const RUN_MS = 130;
 /** A tap shorter than this only turns the player, so they can face things without stepping. */
 const TURN_GRACE_MS = 90;
 
-/** Actors stand slightly up within their tile so they read as upright in the 3/4 view. */
-export const BODY_OFFSET_Y = -4;
-const SHADOW_OFFSET_X = 2;
-const SHADOW_OFFSET_Y = 13;
+/**
+ * Where an actor's feet (its sprite's bottom-centre origin) sit inside its tile. Bodies are taller
+ * than a tile, so they rise into the tile above, which is what sells the 3/4 view.
+ */
+export const FEET_IN_TILE = { x: TILESET.tileSize / 2, y: TILESET.tileSize - 2 } as const;
+const SHADOW_IN_TILE = { x: TILESET.tileSize / 2, y: TILESET.tileSize - 4 } as const;
 
 export const ACTOR_DEPTH = { shadow: 5, body: 10, grass: 15 } as const;
 
@@ -61,6 +63,9 @@ export class GridWalker {
     private readonly listener: StepListener,
   ) {
     this.sprite = rig.body;
+    rig.body.setOrigin(0.5, 1);
+    rig.shadow.setOrigin(0.5, 0.5);
+    rig.grass.setOrigin(0, 0);
     rig.shadow.setDepth(ACTOR_DEPTH.shadow);
     rig.body.setDepth(ACTOR_DEPTH.body);
     rig.grass.setDepth(ACTOR_DEPTH.grass);
@@ -159,8 +164,8 @@ export class GridWalker {
   private place(x: number, y: number): void {
     const px = Math.round(x);
     const py = Math.round(y);
-    this.rig.body.setPosition(px, py + BODY_OFFSET_Y);
-    this.rig.shadow.setPosition(px + SHADOW_OFFSET_X, py + SHADOW_OFFSET_Y);
+    this.rig.body.setPosition(px + FEET_IN_TILE.x, py + FEET_IN_TILE.y);
+    this.rig.shadow.setPosition(px + SHADOW_IN_TILE.x, py + SHADOW_IN_TILE.y);
   }
 
   private showGrass(tile: TilePosition, visible: boolean): void {

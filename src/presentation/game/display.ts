@@ -1,6 +1,5 @@
-export const SCREEN_WIDTH = 384;
-export const SCREEN_HEIGHT = 216;
-export const TILE_SIZE = 16;
+export const SCREEN_WIDTH = 640;
+export const SCREEN_HEIGHT = 360;
 
 /**
  * Largest CSS zoom that maps each game pixel to a whole number of *device* pixels,

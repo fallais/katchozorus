@@ -22,7 +22,7 @@ Browser Game Boy–style creature-collecting RPG with prehistoric animals. Next.
 - Strict TypeScript. Small, single-purpose modules. Prefer pure functions and immutable data in `domain`.
 - React never drives the game loop or per-frame state. Phaser is mounted once, client-only.
 - No allocations in hot update loops; preload assets in the Boot scene. Target 60 fps.
-- Rendering is pixel-perfect: 384×216 (16:9) internal resolution, integer scaling only. 3/4 top-down view with depth cues (overhead layers, shadows).
+- Rendering is pixel-perfect: 640×360 (16:9) internal resolution, 32 px tiles, integer scaling only. 3/4 top-down view with depth cues (overhead layers, shadows).
 - Every domain rule and use case has Vitest tests. Save payloads are versioned and migrated.
 - Commit in small logical steps with clear messages.
 

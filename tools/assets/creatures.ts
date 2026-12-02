@@ -3,6 +3,7 @@ import type { GrowthStage } from "../../src/domain/creature/species";
 import { CREATURE_SHEET } from "../../src/presentation/game/sprites/sheetLayouts";
 import { SPECIES, type SpeciesId } from "../../src/content/species";
 import { INK, WHITE } from "./palette";
+import { outline, Painter, shadeVolume, speckle, type Point } from "./painter";
 import { hex, mix, PixelImage, type Rgba } from "./pixelImage";
 
 const CREATURE_FRAME_SIZE = CREATURE_SHEET.frameSize;
@@ -26,132 +27,117 @@ const TYPE_COLORS: Readonly<Record<CreatureType, Rgba>> = {
   iceAge: hex("#9fc5e8"),
 };
 
-type Point = readonly [number, number];
-
 interface Colors {
   readonly body: Rgba;
   readonly accent: Rgba;
   readonly belly: Rgba;
 }
 
-/** Rasterises shapes given in adult-sized design coordinates, scaled around the feet anchor. */
-class Painter {
+/** Recipes are authored in a 64-pixel design space and rendered at the sheet's resolution. */
+const DESIGN_SIZE = 64;
+const RESOLUTION = CREATURE_FRAME_SIZE / DESIGN_SIZE;
+
+/**
+ * Records which shape painted each pixel, so edges where a nearer body part overlaps a farther
+ * one can get a contour line. Without those lines, legs and heads melt into the body.
+ */
+class CreaturePainter extends Painter {
   private readonly eyes: Point[] = [];
+  private readonly parts: Int32Array;
+  private readonly patches = new Set<number>();
+  private part = 0;
 
   constructor(
-    private readonly image: PixelImage,
-    private readonly scale: number,
-  ) {}
-
-  private point([x, y]: Point): Point {
-    return [ANCHOR_X + (x - ANCHOR_X) * this.scale, ANCHOR_Y + (y - ANCHOR_Y) * this.scale];
+    image: PixelImage,
+    private readonly stageScale: number,
+  ) {
+    super(image, {
+      scale: RESOLUTION * stageScale,
+      anchor: [ANCHOR_X, ANCHOR_Y],
+      origin: [ANCHOR_X * RESOLUTION, ANCHOR_Y * RESOLUTION],
+    });
+    this.parts = new Int32Array(image.width * image.height).fill(-1);
   }
 
-  private fill(color: Rgba, inside: (x: number, y: number) => boolean): void {
+  override fill(color: Rgba, inside: (x: number, y: number) => boolean): void {
+    this.part += 1;
+    if (color === this.patchColor) this.patches.add(this.part);
     for (let y = 0; y < this.image.height; y += 1) {
       for (let x = 0; x < this.image.width; x += 1) {
-        if (inside(x + 0.5, y + 0.5)) this.image.set(x, y, color);
+        if (!inside(x + 0.5, y + 0.5)) continue;
+        this.image.set(x, y, color);
+        this.parts[y * this.image.width + x] = this.part;
       }
     }
   }
 
-  ellipse(center: Point, rx: number, ry: number, color: Rgba): void {
-    const [cx, cy] = this.point(center);
-    const sx = Math.max(0.75, rx * this.scale);
-    const sy = Math.max(0.75, ry * this.scale);
-    this.fill(color, (x, y) => ((x - cx) / sx) ** 2 + ((y - cy) / sy) ** 2 <= 1);
-  }
+  /** Shapes in this colour are markings on the skin, not separate body parts. */
+  patchColor: Rgba | null = null;
 
-  polygon(points: readonly Point[], color: Rgba): void {
-    const scaled = points.map((p) => this.point(p));
-    this.fill(color, (x, y) => {
-      let inside = false;
-      for (let i = 0, j = scaled.length - 1; i < scaled.length; j = i, i += 1) {
-        const [xi, yi] = scaled[i] as Point;
-        const [xj, yj] = scaled[j] as Point;
-        if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+  private contourParts(): void {
+    const { width, height } = this.image;
+    const contour: number[] = [];
+    for (let y = 0; y < height; y += 1) {
+      for (let x = 0; x < width; x += 1) {
+        const own = this.parts[y * width + x] ?? -1;
+        if (own < 0 || this.patches.has(own)) continue;
+        for (const [dx, dy] of [
+          [1, 0],
+          [-1, 0],
+          [0, 1],
+          [0, -1],
+        ] as const) {
+          const nx = x + dx;
+          const ny = y + dy;
+          if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
+          const other = this.parts[ny * width + nx] ?? -1;
+          if (other >= 0 && other < own && !this.patches.has(other)) {
+            contour.push(x, y);
+            break;
+          }
+        }
       }
-      return inside;
-    });
-  }
-
-  rect(x: number, y: number, width: number, height: number, color: Rgba): void {
-    this.polygon(
-      [
-        [x, y],
-        [x + width, y],
-        [x + width, y + height],
-        [x, y + height],
-      ],
-      color,
-    );
-  }
-
-  line(from: Point, to: Point, thickness: number, color: Rgba): void {
-    const [ax, ay] = this.point(from);
-    const [bx, by] = this.point(to);
-    const radius = Math.max(0.75, (thickness * this.scale) / 2);
-    const dx = bx - ax;
-    const dy = by - ay;
-    const lengthSquared = dx * dx + dy * dy || 1;
-    this.fill(color, (x, y) => {
-      const t = Math.min(1, Math.max(0, ((x - ax) * dx + (y - ay) * dy) / lengthSquared));
-      return Math.hypot(x - (ax + t * dx), y - (ay + t * dy)) <= radius;
-    });
+    }
+    for (let i = 0; i < contour.length; i += 2) {
+      const x = contour[i] ?? 0;
+      const y = contour[i + 1] ?? 0;
+      const color = this.image.get(x, y);
+      if (color) this.image.set(x, y, mix(color, INK, 0.55));
+    }
   }
 
   eye(position: Point): void {
     this.eyes.push(this.point(position));
   }
 
-  finish(stage: GrowthStage): void {
-    shade(this.image);
+  finish(stage: GrowthStage, seed: number): void {
+    const depth = Math.max(1, Math.round(RESOLUTION * this.stageScale));
+    speckle(this.image, seed, 0.025, 0.12);
+    shadeVolume(this.image, {
+      highlightDepth: depth * 3,
+      shadowDepth: depth * 5,
+      highlight: 0.12,
+      shadow: 0.16,
+    });
+    shadeVolume(this.image, { highlightDepth: depth, shadowDepth: depth + 1 });
+    this.contourParts();
     outline(this.image);
-    const size = stage === "hatchling" ? 3 : 2;
+    // Young creatures get proportionally bigger eyes, which reads as "baby" at a glance.
+    const size = Math.round(RESOLUTION * (stage === "hatchling" ? 3 : 2.5));
     for (const [ex, ey] of this.eyes) {
-      const x = Math.round(ex) - 1;
-      const y = Math.round(ey) - 1;
+      const x = Math.round(ex - size / 2);
+      const y = Math.round(ey - size / 2);
       this.image.fillRect(x - 1, y - 1, size + 2, size + 2, INK);
       this.image.fillRect(x, y, size, size, WHITE);
-      this.image.fillRect(x, y, size - 1, size - 1, INK);
+      this.image.fillRect(x + 1, y + 1, size - 1, size - 1, INK);
+      this.image.set(x + 1, y + 1, WHITE);
     }
   }
 }
 
-function shade(image: PixelImage): void {
-  const source = new PixelImage(image.width, image.height);
-  source.blit(image, 0, 0);
-  for (let y = 0; y < image.height; y += 1) {
-    for (let x = 0; x < image.width; x += 1) {
-      const color = source.get(x, y);
-      if (!color) continue;
-      if (!source.get(x, y - 1)) image.set(x, y, mix(color, WHITE, 0.3));
-      else if (!source.get(x, y + 1) || !source.get(x + 1, y + 1))
-        image.set(x, y, mix(color, INK, 0.3));
-    }
-  }
-}
+type Recipe = (p: CreaturePainter, c: Colors) => void;
 
-function outline(image: PixelImage): void {
-  const source = new PixelImage(image.width, image.height);
-  source.blit(image, 0, 0);
-  for (let y = 0; y < image.height; y += 1) {
-    for (let x = 0; x < image.width; x += 1) {
-      if (source.get(x, y)) continue;
-      const touches = [
-        [x - 1, y],
-        [x + 1, y],
-        [x, y - 1],
-        [x, y + 1],
-      ].some(([nx = 0, ny = 0]) => source.get(nx, ny) !== null);
-      if (touches) image.set(x, y, INK);
-    }
-  }
-}
-
-type Recipe = (p: Painter, c: Colors) => void;
-
-const theropodLegs = (p: Painter, c: Colors): void => {
+const theropodLegs = (p: CreaturePainter, c: Colors): void => {
   p.line([30, 42], [30, 57], 3, mix(c.body, INK, 0.25));
   p.rect(26, 57, 7, 3, mix(c.body, INK, 0.25));
   p.ellipse([38, 40], 6, 9, c.body);
@@ -527,9 +513,10 @@ export function drawCreatureSheets(): ReadonlyMap<SpeciesId, PixelImage> {
     );
     CREATURE_SHEET.stages.forEach((stage, index) => {
       const frame = new PixelImage(CREATURE_FRAME_SIZE, CREATURE_FRAME_SIZE);
-      const painter = new Painter(frame, STAGE_SCALE[stage]);
+      const painter = new CreaturePainter(frame, STAGE_SCALE[stage]);
+      painter.patchColor = colors.belly;
       RECIPES[species.id](painter, colors);
-      painter.finish(stage);
+      painter.finish(stage, species.dexNumber);
       sheet.blit(frame, index * CREATURE_FRAME_SIZE, 0);
     });
     sheets.set(species.id, sheet);

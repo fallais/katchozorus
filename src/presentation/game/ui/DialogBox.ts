@@ -6,14 +6,15 @@ import { CONTINUE_GLYPH, FONT_LAYOUT } from "../text/fontLayout";
 import { paginate, wrapText } from "../text/wrap";
 import { addWindow } from "./window";
 
-const HEIGHT = 44;
-const PADDING_X = 8;
-const FIRST_LINE_Y = 10;
-const LINE_GAP = 14;
-const LINES_PER_PAGE = 2;
+const HEIGHT = 76;
+const MARGIN = 6;
+const PADDING_X = 18;
+const FIRST_LINE_Y = 15;
+const LINE_GAP = 17;
+const LINES_PER_PAGE = 3;
 const MS_PER_CHAR = 18;
 const BLINK_MS = 400;
-const MAX_CHARS = Math.floor((SCREEN_WIDTH - PADDING_X * 2) / FONT_LAYOUT.cellWidth);
+const MAX_CHARS = Math.floor((SCREEN_WIDTH - (MARGIN + PADDING_X) * 2) / FONT_LAYOUT.cellWidth);
 
 /** Bottom-of-screen text box with a typewriter effect. A or B skips typing, then advances pages. */
 export class DialogBox {
@@ -27,18 +28,22 @@ export class DialogBox {
   private onClose: (() => void) | null = null;
 
   constructor(scene: Scene) {
-    const top = SCREEN_HEIGHT - HEIGHT;
+    const top = SCREEN_HEIGHT - HEIGHT - MARGIN;
     this.lines = Array.from({ length: LINES_PER_PAGE }, (_, i) =>
-      addText(scene, PADDING_X, top + FIRST_LINE_Y + i * LINE_GAP, ""),
+      addText(scene, MARGIN + PADDING_X, top + FIRST_LINE_Y + i * LINE_GAP, ""),
     );
     this.arrow = addText(
       scene,
-      SCREEN_WIDTH - PADDING_X - FONT_LAYOUT.cellWidth,
-      top + HEIGHT - 12,
+      SCREEN_WIDTH - MARGIN - PADDING_X,
+      top + HEIGHT - 20,
       CONTINUE_GLYPH,
     );
     this.container = scene.add
-      .container(0, 0, [addWindow(scene, 0, top, SCREEN_WIDTH, HEIGHT), ...this.lines, this.arrow])
+      .container(0, 0, [
+        addWindow(scene, MARGIN, top, SCREEN_WIDTH - MARGIN * 2, HEIGHT),
+        ...this.lines,
+        this.arrow,
+      ])
       .setScrollFactor(0)
       .setDepth(1000)
       .setVisible(false);

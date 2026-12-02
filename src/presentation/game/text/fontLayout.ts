@@ -1,9 +1,9 @@
 /** Shared by the asset generator and the game, so the PNG grid and the parser always agree. */
 export const FONT_LAYOUT = {
-  cellWidth: 6,
-  cellHeight: 8,
+  cellWidth: 7,
+  cellHeight: 13,
   charsPerRow: 16,
-  lineHeight: 10,
+  lineHeight: 16,
   chars:
     " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~▶▼",
 } as const;

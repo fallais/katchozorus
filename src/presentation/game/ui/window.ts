@@ -1,7 +1,10 @@
 import type { GameObjects, Scene } from "phaser";
 import { UI_COLORS } from "./colors";
 
-/** Double-bordered handheld-style panel. Pixel-exact because it only uses filled rectangles. */
+/**
+ * Panel with a dark rim, a light bevel and clipped corners. Built from filled rectangles only,
+ * so it stays pixel-exact at any position.
+ */
 export function addWindow(
   scene: Scene,
   x: number,
@@ -12,11 +15,15 @@ export function addWindow(
   return scene.add
     .graphics({ x, y })
     .fillStyle(UI_COLORS.ink)
-    .fillRect(0, 0, width, height)
-    .fillStyle(UI_COLORS.paper)
+    .fillRect(2, 0, width - 4, height)
+    .fillRect(0, 2, width, height - 4)
     .fillRect(1, 1, width - 2, height - 2)
-    .fillStyle(UI_COLORS.shade)
-    .fillRect(2, 2, width - 4, height - 4)
     .fillStyle(UI_COLORS.paper)
-    .fillRect(3, 3, width - 6, height - 6);
+    .fillRect(2, 2, width - 4, height - 4)
+    .fillStyle(UI_COLORS.shade)
+    .fillRect(4, height - 5, width - 8, 2)
+    .fillRect(width - 5, 4, 2, height - 8)
+    .fillStyle(UI_COLORS.paperLight)
+    .fillRect(4, 4, width - 9, 1)
+    .fillRect(4, 4, 1, height - 9);
 }

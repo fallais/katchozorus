@@ -153,13 +153,9 @@ function buildLayers(blueprint: MapBlueprint, width: number) {
         overhead[index] = gid(name);
         return;
       }
-      // The top row has no room for a canopy, so it uses the compact one-tile tree.
-      if (name === "tree-base" && y === 0) {
-        ground.push(gid("tree"));
-        return;
-      }
       ground.push(gid(name));
-      if (name === "tree-base") overhead[index - width] = gid("tree-top");
+      // On the top row the canopy would sit above the map, where the camera never looks.
+      if (name === "tree-base" && y > 0) overhead[index - width] = gid("tree-top");
     });
   });
   return { ground, overhead };

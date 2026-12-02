@@ -7,7 +7,7 @@ import type { InputController } from "../input/InputController";
 import { ASSETS, mapKey } from "../assets";
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from "../display";
 import {
-  BODY_OFFSET_Y,
+  FEET_IN_TILE,
   GridWalker,
   playerFrame,
   type ActorRig,
@@ -58,11 +58,9 @@ export class OverworldScene extends Scene implements StepListener {
     this.createLayers(tilemap);
 
     const rig: ActorRig = {
-      shadow: this.add.image(0, 0, ASSETS.shadow.key).setOrigin(0, 0),
-      body: this.add.sprite(0, 0, ASSETS.player.key, playerFrame(spawn.facing)).setOrigin(0, 0),
-      grass: this.add
-        .image(0, 0, ASSETS.tileFrames.key, TILESET.frames.tallGrassFront)
-        .setOrigin(0, 0),
+      shadow: this.add.image(0, 0, ASSETS.shadow.key),
+      body: this.add.sprite(0, 0, ASSETS.player.key, playerFrame(spawn.facing)),
+      grass: this.add.image(0, 0, ASSETS.tileFrames.key, TILESET.frames.tallGrassFront),
     };
     this.walker = new GridWalker(rig, this.world, spawn, spawn.facing, this);
     this.dialog = new DialogBox(this);
@@ -114,17 +112,18 @@ export class OverworldScene extends Scene implements StepListener {
         : { offset: -Math.floor((screenSize - mapSize) / 2), size: screenSize };
     const x = axis(tilemap.widthInPixels, SCREEN_WIDTH);
     const y = axis(tilemap.heightInPixels, SCREEN_HEIGHT);
-    const half = TILESET.tileSize / 2;
+    // Followed point is the feet; offset so the camera centres on the player's tile instead.
+    const feetBelowTileCentre = FEET_IN_TILE.y - TILESET.tileSize / 2;
 
     this.cameras.main
       .setBounds(x.offset, y.offset, x.size, y.size)
       .startFollow(target, true)
-      .setFollowOffset(-half, -half + BODY_OFFSET_Y);
+      .setFollowOffset(0, feetBelowTileCentre);
   }
 
   private showMapName(): void {
-    const label = addText(this, 8, 8, this.world.name);
-    const panel = addWindow(this, 2, 2, Math.ceil(label.width) + 12, 18);
+    const label = addText(this, 18, 16, this.world.name);
+    const panel = addWindow(this, 6, 6, Math.ceil(label.width) + 24, 32);
     const banner = this.add
       .container(0, 0, [panel, label])
       .setScrollFactor(0)
