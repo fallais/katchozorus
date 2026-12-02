@@ -1,0 +1,20 @@
+import { join, resolve } from "node:path";
+import { drawCreatureSheets } from "./creatures";
+import { drawFont } from "./font";
+import { writeMaps } from "./maps";
+import { drawPlayerSheet } from "./player";
+import { drawTileset } from "./tileset";
+
+const root = resolve(process.cwd(), "public/assets");
+const overwriteMaps = process.argv.includes("--overwrite-maps");
+
+drawTileset().save(join(root, "tilesets/overworld.png"));
+drawFont().save(join(root, "fonts/pixel.png"));
+drawPlayerSheet().save(join(root, "sprites/player.png"));
+for (const [id, sheet] of drawCreatureSheets())
+  sheet.save(join(root, `sprites/creatures/${id}.png`));
+
+const maps = writeMaps(join(root, "maps"), overwriteMaps);
+console.warn(
+  maps.length > 0 ? `Wrote maps:\n  ${maps.join("\n  ")}` : "Maps exist; left untouched.",
+);
