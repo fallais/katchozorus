@@ -12,12 +12,21 @@ export const MESSAGES: Localized<Messages> = { en, fr };
 
 /**
  * The language every piece of on-screen text is read in. It only changes from the title screen,
- * before game scenes build their text, so a single module-level value is enough.
+ * before game scenes build their text, so a single module-level value is enough; the page around
+ * the game subscribes to redraw its own text.
  */
 let current: Language = DEFAULT_LANGUAGE;
+const listeners = new Set<() => void>();
 
 export const setLanguage = (language: Language): void => {
+  if (language === current) return;
   current = language;
+  for (const listener of listeners) listener();
+};
+
+export const onLanguageChange = (listener: () => void): (() => void) => {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
 };
 
 export const currentLanguage = (): Language => current;

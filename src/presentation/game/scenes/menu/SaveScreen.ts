@@ -9,7 +9,7 @@ import { MENU_DEPTH, MENU_LAYOUT } from "./menuLayout";
 const INFO = { width: 300, height: 120 } as const;
 const MIN_SAVING_MS = 500;
 
-/** Shows a summary of the progress and writes it to the save repository. */
+/** Shows a summary of the progress, saves it, and says whether the online backup worked. */
 export class SaveScreen {
   private readonly container: GameObjects.Container;
   private readonly info: GameObjects.BitmapText;
@@ -43,7 +43,13 @@ export class SaveScreen {
       if (!(await yesNo.ask(flow))) return;
       prompt(this.context, t().menu.save.saving);
       const [saved] = await Promise.all([session.save(), flow.wait(MIN_SAVING_MS)]);
-      await say(this.context, saved.ok ? t().menu.save.saved(player.name) : t().menu.save.failed);
+      if (!saved.ok) {
+        await say(this.context, t().menu.save.failed);
+        return;
+      }
+      await say(this.context, t().menu.save.saved(player.name));
+      const cloudNote = t().menu.save.cloud[saved.value.cloud];
+      if (cloudNote !== null) await say(this.context, cloudNote);
     } finally {
       this.container.setVisible(false);
     }

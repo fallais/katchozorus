@@ -21,11 +21,22 @@ const isEditable = (target: EventTarget | null): boolean =>
   target instanceof HTMLElement &&
   (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
 
+/** Enter and Space press a focused page button; other keys still steer the game. */
+const activatesControl = (event: KeyboardEvent): boolean =>
+  (event.code === "Enter" || event.code === "Space") &&
+  (event.target instanceof HTMLButtonElement || event.target instanceof HTMLAnchorElement);
+
+const belongsToPage = (event: KeyboardEvent): boolean =>
+  isEditable(event.target) ||
+  activatesControl(event) ||
+  event.ctrlKey ||
+  event.metaKey ||
+  event.altKey;
+
 export function bindKeyboard(input: InputController, target: Window = window): () => void {
   const onKeyDown = (event: KeyboardEvent): void => {
     const button = KEY_BINDINGS[event.code];
-    if (!button || isEditable(event.target) || event.ctrlKey || event.metaKey || event.altKey)
-      return;
+    if (!button || belongsToPage(event)) return;
     event.preventDefault();
     if (!event.repeat) input.press(button, "keyboard");
   };

@@ -25,7 +25,8 @@ import { applyFieldItem, type FieldItemError } from "@/domain/item/fieldItems";
 import { err, ok } from "@/domain/shared/result";
 import type { Clock } from "../ports/Clock";
 import type { IdGenerator } from "../ports/IdGenerator";
-import type { SaveLoadError, SaveRepository, SaveWriteError } from "../ports/SaveRepository";
+import type { SaveLoadError, SaveWriteError } from "../ports/SaveRepository";
+import type { GameSaves, SaveReceipt } from "../save/gameSaves";
 
 export interface GameRules {
   readonly starterLevel: number;
@@ -41,7 +42,7 @@ export interface GameSessionDependencies {
   readonly rng: Rng;
   readonly ids: IdGenerator;
   readonly clock: Clock;
-  readonly saves: SaveRepository;
+  readonly saves: GameSaves;
   readonly rules: GameRules;
 }
 
@@ -114,7 +115,7 @@ export class GameSession {
   }
 
   /** Writes the current progress; on failure the session is unchanged and can try again. */
-  async save(): Promise<Result<SaveData, SaveWriteError>> {
+  async save(): Promise<Result<SaveReceipt, SaveWriteError>> {
     const snapshot: SaveData = {
       ...this.current,
       playtimeMs: this.playtimeMs,
@@ -123,7 +124,7 @@ export class GameSession {
     const written = await this.deps.saves.save(snapshot);
     if (!written.ok) return err(written.error);
     this.current = snapshot;
-    return ok(snapshot);
+    return written;
   }
 
   swapPartyMembers(a: number, b: number): void {

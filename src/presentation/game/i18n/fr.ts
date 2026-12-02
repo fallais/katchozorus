@@ -203,6 +203,31 @@ export const fr: Messages = {
       saved: (player) => `${player} a sauvegardé la partie.`,
       failed:
         "La partie n'a pas pu être sauvegardée. Ton navigateur bloque peut-être le stockage pour ce site.",
+      cloud: {
+        synced: "Elle est aussi sauvegardée sur ton compte.",
+        signedOut: null,
+        unreachable:
+          "La sauvegarde en ligne a échoué. Elle sera retentée à ta prochaine sauvegarde.",
+        newerElsewhere:
+          "Ton compte contient une sauvegarde plus récente d'un autre appareil : la copie en ligne est conservée.",
+        rejected: "Le serveur a refusé la sauvegarde en ligne de cette partie.",
+      },
     },
+  },
+  account: {
+    deviceOnly: "Ta partie n'est sauvegardée que sur cet appareil.",
+    signIn: "Sauvegarder en ligne",
+    email: "Adresse e-mail",
+    send: "Envoyer le lien",
+    cancel: "Annuler",
+    sending: "Envoi...",
+    linkSent: (email) =>
+      `Un lien de connexion est en route vers ${email}. Ouvre-le sur cet appareil.`,
+    signedIn: (email) => `Sauvegardé en ligne : ${email}`,
+    signOut: "Se déconnecter",
+    invalidEmail: "Cette adresse e-mail ne semble pas valide.",
+    tooManyRequests: "Trop de tentatives. Attends une minute, puis réessaie.",
+    unreachable: "Le serveur est injoignable pour le moment.",
+    linkFailed: "Ce lien de connexion a expiré ou a déjà servi. Demandes-en un nouveau.",
   },
 };

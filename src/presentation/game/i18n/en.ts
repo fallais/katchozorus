@@ -215,7 +215,31 @@ export const en = {
       saving: "Saving...",
       saved: (player: string): string => `${player} saved the game.`,
       failed: "The game could not be saved. Your browser may be blocking storage for this site.",
+      cloud: {
+        synced: "It is also backed up to your account.",
+        signedOut: null,
+        unreachable: "The online backup failed. It will be tried again on your next save.",
+        newerElsewhere:
+          "Your account holds a newer save from another device, so the online copy was kept.",
+        rejected: "The server refused the online backup of this save.",
+      },
     },
+  },
+  account: {
+    deviceOnly: "Your game is saved on this device only.",
+    signIn: "Back up online",
+    email: "Email address",
+    send: "Send link",
+    cancel: "Cancel",
+    sending: "Sending...",
+    linkSent: (email: string): string =>
+      `A sign-in link is on its way to ${email}. Open it on this device.`,
+    signedIn: (email: string): string => `Backed up online as ${email}`,
+    signOut: "Sign out",
+    invalidEmail: "That email address does not look right.",
+    tooManyRequests: "Too many attempts. Wait a minute, then try again.",
+    unreachable: "The server cannot be reached right now.",
+    linkFailed: "That sign-in link has expired or was already used. Ask for a new one.",
   },
 };
 

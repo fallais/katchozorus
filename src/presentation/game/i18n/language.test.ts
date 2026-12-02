@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { LANGUAGES } from "@/domain/shared/language";
-import { MESSAGES, periodText, setLanguage, signText } from "./language";
+import { MESSAGES, onLanguageChange, periodText, setLanguage, signText } from "./language";
 
 const MAPS_DIR = "public/assets/maps";
 
@@ -43,5 +43,18 @@ describe("languages", () => {
     expect(MESSAGES.en.number(5000)).toBe("5,000");
     expect(MESSAGES.fr.number(5000)).toBe("5 000");
     expect(MESSAGES.fr.number(8.5)).toBe("8,5");
+  });
+});
+
+describe("language changes", () => {
+  it("notify subscribers once per actual change until they unsubscribe", () => {
+    setLanguage("en");
+    const seen: number[] = [];
+    const unsubscribe = onLanguageChange(() => seen.push(1));
+    setLanguage("fr");
+    setLanguage("fr");
+    unsubscribe();
+    setLanguage("en");
+    expect(seen).toHaveLength(1);
   });
 });

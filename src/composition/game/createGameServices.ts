@@ -4,6 +4,8 @@ import { catalog } from "@/content/catalog";
 import { NEW_GAME } from "@/content/newGame";
 import { tiledMapDecoder } from "@/infrastructure/maps/tiledMapDecoder";
 import { createRuntimeRng, cryptoIdGenerator, systemClock } from "@/infrastructure/runtime/runtime";
+import { createGameSaves } from "@/application/save/gameSaves";
+import { createHttpCloudSaveRepository } from "@/infrastructure/save/httpCloudSaveRepository";
 import { createLocalSaveRepository } from "@/infrastructure/save/localSaveRepository";
 import { createLocalSettingsRepository } from "@/infrastructure/settings/localSettingsRepository";
 import { preferredLanguage } from "@/infrastructure/settings/preferredLanguage";
@@ -17,7 +19,10 @@ export function createGameServices(): GameServices {
     rng: createRuntimeRng(),
     ids: cryptoIdGenerator,
     clock: systemClock,
-    saves: createLocalSaveRepository(storage),
+    saves: createGameSaves(
+      createLocalSaveRepository(storage),
+      createHttpCloudSaveRepository((input, init) => fetch(input, init)),
+    ),
     rules: NEW_GAME,
   };
   return {

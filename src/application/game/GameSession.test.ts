@@ -5,7 +5,7 @@ import type { SaveData } from "@/domain/save/saveData";
 import { err, ok } from "@/domain/shared/result";
 import type { Rng } from "@/domain/shared/random";
 import { constantRng, makeCatalog, makeMove, makeSpecies } from "@/domain/testing/fixtures";
-import type { SaveRepository } from "../ports/SaveRepository";
+import type { GameSaves } from "../save/gameSaves";
 import { GameSession, type GameRules, type GameSessionDependencies } from "./GameSession";
 
 const starter = makeSpecies({ id: "starter" });
@@ -32,16 +32,16 @@ const rules: GameRules = {
   home: { mapId: "town", x: 4, y: 5, facing: "down" },
 };
 
-class MemorySaves implements SaveRepository {
+class MemorySaves implements GameSaves {
   stored: SaveData | null = null;
   failing = false;
 
-  load: SaveRepository["load"] = () => Promise.resolve(ok(this.stored));
+  load: GameSaves["load"] = () => Promise.resolve(ok(this.stored));
 
-  save(data: SaveData): ReturnType<SaveRepository["save"]> {
+  save(data: SaveData): ReturnType<GameSaves["save"]> {
     if (this.failing) return Promise.resolve(err({ kind: "unavailable" as const, detail: "full" }));
     this.stored = data;
-    return Promise.resolve(ok(undefined));
+    return Promise.resolve(ok({ cloud: "signedOut" as const }));
   }
 }
 
@@ -179,8 +179,7 @@ describe("GameSession", () => {
     const game = newGame(dependencies({ saves, clock: { now: () => now } }));
     game.addPlaytime(5000);
     now = 9000;
-    const result = await game.save();
-    expect(result.ok).toBe(true);
+    expect(await game.save()).toEqual(ok({ cloud: "signedOut" }));
     expect(saves.stored).toMatchObject({ playtimeMs: 5000, savedAt: 9000 });
     expect(game.data.savedAt).toBe(9000);
   });
