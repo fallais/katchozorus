@@ -22,6 +22,12 @@ Each zone could advertise a creature level range, like "Route 1 · Lv 2–5".
 - Trade-off: visible bands help with direction, but too-strict bands make the world feel gated. Option: zone levels as soft guidance, with real gating from story progress (badges, blocked passes).
 - Must also work for wandering a continent in any order: either zones in a continent share a band, or each continent has a recommended route through its zones.
 
+## Maps and navigation UI
+
+- Minimap in a screen corner showing the current zone and nearby exits.
+- A key (and touch button) that opens the full world map: continents, zones, the player's position, and maybe each zone's level range.
+- Map data could come straight from the Tiled maps, plus a hand-drawn world overview per continent.
+
 ## Species: period
 
 Every dex entry already records its period ("Late Jurassic, ~155–145 million years ago"). The game has no timeline, so the period has no gameplay use yet. Options:
