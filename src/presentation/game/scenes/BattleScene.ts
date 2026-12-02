@@ -1,4 +1,4 @@
-import { Cameras, Scene, type GameObjects, type Types } from "phaser";
+import { Cameras, Scene, type GameObjects } from "phaser";
 import { catalog, getItem, getMove, getSpecies } from "@/content/catalog";
 import { CREATURE_TYPE_NAMES } from "@/content/creatureTypes";
 import { ITEMS } from "@/content/items";
@@ -15,21 +15,23 @@ import {
 } from "@/domain/battle/battle";
 import { MAX_MOVES, statsOf, type Creature } from "@/domain/creature/creature";
 import { xpForLevel } from "@/domain/creature/experience";
-import { stageAt, type GrowthStage } from "@/domain/creature/species";
+import type { GrowthStage } from "@/domain/creature/species";
 import type { SessionStore } from "../SessionStore";
 import { ASSETS, creatureKey } from "../assets";
 import { BATTLE_LAYOUT } from "../battle/battleLayout";
 import { CreatureHud } from "../battle/CreatureHud";
 import { SCREEN_WIDTH } from "../display";
 import type { InputController } from "../input/InputController";
-import { CREATURE_SHEET } from "../sprites/sheetLayouts";
-import { CONTINUE_GLYPH, FONT_LAYOUT } from "../text/fontLayout";
+import { creatureFrame, stageFrame } from "../sprites/creatureFrame";
 import { creatureName, itemName, moveName } from "../text/names";
 import { addText } from "../text/pixelFont";
-import { Bar, HP_COLOR } from "../ui/Bar";
 import { Menu } from "../ui/Menu";
-import { Typewriter } from "../ui/Typewriter";
+import { addMessageBox } from "../ui/MessageBox";
+import { PartyList } from "../ui/PartyList";
+import { SceneFlow } from "../ui/SceneFlow";
+import type { Typewriter } from "../ui/Typewriter";
 import { addWindow } from "../ui/window";
+import { YES_NO_SIZE, YesNoPanel } from "../ui/YesNoPanel";
 import { FADE_MS, MAX_FRAME_DELTA_MS, SCENE_KEYS } from "./sceneKeys";
 
 export interface BattleData {
@@ -44,17 +46,11 @@ type TeamMode = "replace" | "switch" | { readonly itemId: string };
 
 const BOX = BATTLE_LAYOUT.box;
 const COMMANDS_X = BOX.x + BOX.width - BATTLE_LAYOUT.commands.width;
-const TEXT_X = BOX.x + 18;
-const LINE_GAP = 18;
-const MAX_CHARS = Math.floor((BOX.width - 36) / FONT_LAYOUT.cellWidth);
 const COMMANDS = ["Fight", "Bag", "Team", "Run"] as const;
 const DEPTH = { sprites: 10, huds: 20, box: 30, panels: 40 } as const;
-const TEAM_ROW = 40;
-const PARTY_SLOTS = 6;
 const BAG_SLOTS = 8;
 
-const stageFrame = (creature: Creature): number =>
-  CREATURE_SHEET.stages.indexOf(stageAt(getSpecies(creature.speciesId), creature.level).stage);
+const frameOf = (creature: Creature): number => creatureFrame(creature.speciesId, creature.level);
 
 const STAGE_NAMES: Readonly<Record<GrowthStage, string>> = {
   hatchling: "a hatchling",
@@ -69,7 +65,7 @@ const STAGE_NAMES: Readonly<Record<GrowthStage, string>> = {
 export class BattleScene extends Scene {
   private state!: BattleState;
   private shownIndex = 0;
-  private pending: ((delta: number) => boolean) | null = null;
+  private flow!: SceneFlow;
   private sprites!: Record<BattleSide, GameObjects.Sprite>;
   private huds!: Record<BattleSide, CreatureHud>;
   private typewriter!: Typewriter;
@@ -80,12 +76,8 @@ export class BattleScene extends Scene {
   private moveInfo!: GameObjects.BitmapText;
   private bagPanel!: GameObjects.Container;
   private bagMenu!: Menu;
-  private teamPanel!: GameObjects.Container;
-  private teamMenu!: Menu;
-  private teamBars!: Bar[];
-  private teamHp!: GameObjects.BitmapText[];
-  private yesNoPanel!: GameObjects.Container;
-  private yesNoMenu!: Menu;
+  private team!: PartyList;
+  private yesNo!: YesNoPanel;
 
   constructor(
     private readonly controls: InputController,
@@ -95,7 +87,7 @@ export class BattleScene extends Scene {
   }
 
   create(data: BattleData): void {
-    this.pending = null;
+    this.flow = new SceneFlow(this, this.controls);
     this.state = data.battle;
     this.shownIndex = data.battle.activeIndex;
 
@@ -124,7 +116,7 @@ export class BattleScene extends Scene {
   }
 
   override update(_time: number, rawDelta: number): void {
-    this.pending?.(Math.min(rawDelta, MAX_FRAME_DELTA_MS));
+    this.flow.update(Math.min(rawDelta, MAX_FRAME_DELTA_MS));
   }
 
   private async run(): Promise<void> {
@@ -146,7 +138,7 @@ export class BattleScene extends Scene {
     const wildX = wild.x;
     wild.setX(SCREEN_WIDTH + 80);
     player.setVisible(false);
-    await this.tween({ targets: wild, x: wildX, duration: 500, ease: "Cubic.Out" });
+    await this.flow.tween({ targets: wild, x: wildX, duration: 500, ease: "Cubic.Out" });
     this.huds.wild.show(this.state.wild);
     this.huds.wild.container.setVisible(true);
     await this.say(`A wild ${creatureName(this.state.wild)} leaps out of the grass!`);
@@ -156,7 +148,7 @@ export class BattleScene extends Scene {
   private async sendOut(creature: Creature): Promise<void> {
     const sprite = this.sprites.player;
     const x = BATTLE_LAYOUT.player.pad.x;
-    sprite.setTexture(creatureKey(creature.speciesId), stageFrame(creature));
+    sprite.setTexture(creatureKey(creature.speciesId), frameOf(creature));
     sprite
       .setPosition(-80, BATTLE_LAYOUT.player.pad.y + 6)
       .setAlpha(1)
@@ -164,14 +156,19 @@ export class BattleScene extends Scene {
     this.huds.player.show(creature);
     this.huds.player.container.setVisible(true);
     await Promise.all([
-      this.tween({ targets: sprite, x, duration: 400, ease: "Cubic.Out" }),
+      this.flow.tween({ targets: sprite, x, duration: 400, ease: "Cubic.Out" }),
       this.say(`Go, ${creatureName(creature)}!`),
     ]);
   }
 
   private async recall(creature: Creature): Promise<void> {
     await this.say(`Come back, ${creatureName(creature)}!`);
-    await this.tween({ targets: this.sprites.player, x: -80, duration: 300, ease: "Cubic.In" });
+    await this.flow.tween({
+      targets: this.sprites.player,
+      x: -80,
+      duration: 300,
+      ease: "Cubic.In",
+    });
   }
 
   private async chooseAction(): Promise<BattleAction> {
@@ -179,7 +176,7 @@ export class BattleScene extends Scene {
     for (;;) {
       this.typewriter.showInstantly(`What will ${creatureName(active)} do?`);
       this.commandPanel.setVisible(true);
-      const command = await this.choose(this.commandMenu, false);
+      const command = await this.flow.choose(this.commandMenu, false);
       this.commandPanel.setVisible(false);
       const action = await this.resolveCommand(command ?? 0, active);
       if (action) return action;
@@ -221,7 +218,7 @@ export class BattleScene extends Scene {
     this.movePanel.setVisible(true);
     try {
       for (;;) {
-        const index = await this.choose(this.moveMenu, true, describe);
+        const index = await this.flow.choose(this.moveMenu, true, describe);
         if (index === null) return null;
         const moveId = active.moves[index];
         if (moveId !== undefined && this.moveMenu.isEnabled(index))
@@ -248,7 +245,7 @@ export class BattleScene extends Scene {
     for (;;) {
       describe();
       this.bagPanel.setVisible(true);
-      const index = await this.choose(this.bagMenu, true, describe);
+      const index = await this.flow.choose(this.bagMenu, true, describe);
       this.bagPanel.setVisible(false);
       const item = index === null ? undefined : owned[index];
       if (item === undefined) return null;
@@ -265,19 +262,8 @@ export class BattleScene extends Scene {
   }
 
   private async chooseTeamMember(mode: TeamMode): Promise<number | null> {
-    const { party } = this.state;
-    this.teamMenu.setItems(party.map((c) => `${creatureName(c).padEnd(16)}Lv${c.level}`));
-    party.forEach((creature, i) => {
-      const max = this.maxHp(creature);
-      this.teamBars[i]?.set(creature.hp / max);
-      this.teamBars[i]?.graphics.setVisible(true);
-      this.teamHp[i]?.setText(`${creature.hp}/${max}`).setVisible(true);
-    });
-    for (let i = party.length; i < PARTY_SLOTS; i += 1) {
-      this.teamBars[i]?.graphics.setVisible(false);
-      this.teamHp[i]?.setVisible(false);
-    }
-    this.teamMenu.select(mode === "replace" ? 0 : this.state.activeIndex);
+    this.team.show(this.state.party, (creature) => this.maxHp(creature));
+    this.team.menu.select(mode === "replace" ? 0 : this.state.activeIndex);
     const prompt =
       mode === "replace"
         ? "Who goes out next?"
@@ -285,17 +271,17 @@ export class BattleScene extends Scene {
           ? "Who should step in?"
           : `Use the ${itemName(mode.itemId)} on whom?`;
     this.typewriter.showInstantly(prompt);
-    this.teamPanel.setVisible(true);
+    this.team.container.setVisible(true);
     try {
       for (;;) {
-        const index = await this.choose(this.teamMenu, mode !== "replace");
+        const index = await this.flow.choose(this.team.menu, mode !== "replace");
         if (index === null) return null;
         const problem = this.teamChoiceProblem(mode, index);
         if (problem === null) return index;
         this.typewriter.showInstantly(problem);
       }
     } finally {
-      this.teamPanel.setVisible(false);
+      this.team.container.setVisible(false);
     }
   }
 
@@ -342,7 +328,7 @@ export class BattleScene extends Scene {
           else if (event.effectiveness < 1) await this.say("It barely leaves a mark...");
           break;
         case "collapsed":
-          await this.tween({
+          await this.flow.tween({
             targets: this.sprites[event.side],
             y: this.sprites[event.side].y + 40,
             alpha: 0,
@@ -403,7 +389,7 @@ export class BattleScene extends Scene {
           await this.say(`${name} reached Lv${growth.level}!`);
           break;
         case "stageChanged":
-          if (shown) this.sprites.player.setFrame(CREATURE_SHEET.stages.indexOf(growth.stage));
+          if (shown) this.sprites.player.setFrame(stageFrame(growth.stage));
           await this.say(`${name} grew into ${STAGE_NAMES[growth.stage]}!`);
           break;
         case "moveLearned":
@@ -433,7 +419,7 @@ export class BattleScene extends Scene {
       this.moveMenu.setItems(moves.map(moveName));
       this.moveInfo.setText(`Forget which\nmove for\n${move}?`);
       this.movePanel.setVisible(true);
-      const slot = await this.choose(this.moveMenu, true);
+      const slot = await this.flow.choose(this.moveMenu, true);
       this.movePanel.setVisible(false);
       const forgotten = slot === null ? undefined : moves[slot];
       if (slot === null || forgotten === undefined) continue;
@@ -445,11 +431,7 @@ export class BattleScene extends Scene {
 
   private async askYesNo(question: string): Promise<boolean> {
     this.typewriter.showInstantly(question);
-    this.yesNoMenu.select(0);
-    this.yesNoPanel.setVisible(true);
-    const answer = await this.choose(this.yesNoMenu, true);
-    this.yesNoPanel.setVisible(false);
-    return answer === 0;
+    return this.yesNo.ask(this.flow);
   }
 
   private async throwLure(wobbles: number, caught: boolean): Promise<void> {
@@ -461,7 +443,7 @@ export class BattleScene extends Scene {
     const from = { x: lure.x, y: lure.y };
     const to = { x: target.x, y: target.y - 50 };
     const flight = { t: 0 };
-    await this.tween({
+    await this.flow.tween({
       targets: flight,
       t: 1,
       duration: 500,
@@ -472,15 +454,15 @@ export class BattleScene extends Scene {
         );
       },
     });
-    await this.tween({ targets: target, scale: 0, alpha: 0, duration: 200 });
-    await this.tween({ targets: lure, y: restY, duration: 300, ease: "Bounce.Out" });
+    await this.flow.tween({ targets: target, scale: 0, alpha: 0, duration: 200 });
+    await this.flow.tween({ targets: lure, y: restY, duration: 300, ease: "Bounce.Out" });
 
     for (let i = 0; i < wobbles; i += 1) {
-      await this.wait(300);
-      await this.tween({ targets: lure, angle: 20, duration: 90, yoyo: true });
-      await this.tween({ targets: lure, angle: -20, duration: 90, yoyo: true });
+      await this.flow.wait(300);
+      await this.flow.tween({ targets: lure, angle: 20, duration: 90, yoyo: true });
+      await this.flow.tween({ targets: lure, angle: -20, duration: 90, yoyo: true });
     }
-    await this.wait(300);
+    await this.flow.wait(300);
 
     if (caught) {
       lure.setTint(0xfff0a0);
@@ -488,7 +470,7 @@ export class BattleScene extends Scene {
       return;
     }
     lure.destroy();
-    await this.tween({ targets: target, scale: 1, alpha: 1, duration: 200 });
+    await this.flow.tween({ targets: target, scale: 1, alpha: 1, duration: 200 });
     await this.say(
       wobbles === 0
         ? `${creatureName(this.state.wild)} shook off the lure at once!`
@@ -545,11 +527,16 @@ export class BattleScene extends Scene {
   private async lunge(side: BattleSide): Promise<void> {
     const sprite = this.sprites[side];
     const direction = side === "player" ? 1 : -1;
-    await this.tween({ targets: sprite, x: sprite.x + 16 * direction, duration: 90, yoyo: true });
+    await this.flow.tween({
+      targets: sprite,
+      x: sprite.x + 16 * direction,
+      duration: 90,
+      yoyo: true,
+    });
   }
 
   private async blink(sprite: GameObjects.Sprite): Promise<void> {
-    await this.tween({ targets: sprite, alpha: 0, duration: 60, yoyo: true, repeat: 2 });
+    await this.flow.tween({ targets: sprite, alpha: 0, duration: 60, yoyo: true, repeat: 2 });
     sprite.setAlpha(1);
   }
 
@@ -557,7 +544,7 @@ export class BattleScene extends Scene {
     const hud = this.huds[side];
     const counter = { hp: hud.current.hp };
     const duration = Math.min(800, 200 + Math.abs(target - counter.hp) * 20);
-    await this.tween({
+    await this.flow.tween({
       targets: counter,
       hp: target,
       duration,
@@ -569,7 +556,7 @@ export class BattleScene extends Scene {
   private async fillXp(from: number, to: number): Promise<void> {
     if (to <= from) return;
     const counter = { xp: from };
-    await this.tween({
+    await this.flow.tween({
       targets: counter,
       xp: to,
       duration: 600,
@@ -579,44 +566,7 @@ export class BattleScene extends Scene {
   }
 
   private say(text: string): Promise<void> {
-    this.typewriter.start(text);
-    return this.until((delta) => this.typewriter.update(delta, this.controls) === "done");
-  }
-
-  private choose(menu: Menu, cancelable: boolean, onMove?: () => void): Promise<number | null> {
-    return new Promise((resolve) => {
-      this.pending = () => {
-        const event = menu.update(this.controls, cancelable);
-        if (event === "moved") onMove?.();
-        if (event !== "chosen" && event !== "cancelled") return false;
-        this.pending = null;
-        resolve(event === "chosen" ? menu.index : null);
-        return true;
-      };
-    });
-  }
-
-  private until(step: (delta: number) => boolean): Promise<void> {
-    return new Promise((resolve) => {
-      this.pending = (delta) => {
-        if (!step(delta)) return false;
-        this.pending = null;
-        resolve();
-        return true;
-      };
-    });
-  }
-
-  private tween(config: Types.Tweens.TweenBuilderConfig): Promise<void> {
-    return new Promise((resolve) => {
-      this.tweens.add({ ...config, onComplete: () => resolve() });
-    });
-  }
-
-  private wait(ms: number): Promise<void> {
-    return new Promise((resolve) => {
-      this.time.delayedCall(ms, resolve);
-    });
+    return this.flow.say(this.typewriter, text);
   }
 
   private createSprites(): void {
@@ -628,11 +578,11 @@ export class BattleScene extends Scene {
           wild.pad.x,
           wild.pad.y + 6,
           creatureKey(this.state.wild.speciesId),
-          stageFrame(this.state.wild),
+          frameOf(this.state.wild),
         )
         .setOrigin(0.5, 1),
       player: this.add
-        .sprite(player.pad.x, player.pad.y + 6, creatureKey(active.speciesId), stageFrame(active))
+        .sprite(player.pad.x, player.pad.y + 6, creatureKey(active.speciesId), frameOf(active))
         .setOrigin(0.5, 1)
         .setFlipX(true),
     };
@@ -640,12 +590,9 @@ export class BattleScene extends Scene {
   }
 
   private createMessageBox(): void {
-    const lines = [0, 1, 2].map((i) => addText(this, TEXT_X, BOX.y + 16 + i * LINE_GAP, ""));
-    const arrow = addText(this, BOX.x + BOX.width - 24, BOX.y + BOX.height - 20, CONTINUE_GLYPH);
-    this.typewriter = new Typewriter(lines, arrow, MAX_CHARS);
-    this.add
-      .container(0, 0, [addWindow(this, BOX.x, BOX.y, BOX.width, BOX.height), ...lines, arrow])
-      .setDepth(DEPTH.box);
+    const box = addMessageBox(this, BOX);
+    box.container.setDepth(DEPTH.box);
+    this.typewriter = box.typewriter;
   }
 
   private panel(
@@ -716,44 +663,14 @@ export class BattleScene extends Scene {
   }
 
   private createTeamPanel(): void {
-    const x = 6;
-    const y = 6;
-    this.teamMenu = new Menu(this, {
-      x: x + 20,
-      y: y + 20,
-      columns: 1,
-      columnWidth: 0,
-      rowHeight: TEAM_ROW,
-      capacity: PARTY_SLOTS,
-    });
-    this.teamBars = [];
-    this.teamHp = [];
-    for (let i = 0; i < PARTY_SLOTS; i += 1) {
-      const rowY = y + 20 + i * TEAM_ROW;
-      this.teamBars.push(new Bar(this, x + 300, rowY + 5, 180, 6, HP_COLOR));
-      this.teamHp.push(addText(this, x + 500, rowY, ""));
-    }
-    this.teamPanel = this.panel(x, y, BOX.width, 258, [
-      ...this.teamMenu.objects,
-      ...this.teamBars.map((bar) => bar.graphics),
-      ...this.teamHp,
-    ]);
+    this.team = new PartyList(this, 6, 6, BOX.width);
+    this.team.container.setDepth(DEPTH.panels).setVisible(false);
   }
 
   private createYesNoPanel(): void {
-    const width = 110;
-    const height = 70;
-    const x = BOX.x + BOX.width - width;
-    const y = BOX.y - height - 4;
-    this.yesNoMenu = new Menu(this, {
-      x: x + 22,
-      y: y + 16,
-      columns: 1,
-      columnWidth: 0,
-      rowHeight: 24,
-      capacity: 2,
-    });
-    this.yesNoMenu.setItems(["Yes", "No"]);
-    this.yesNoPanel = this.panel(x, y, width, height, [...this.yesNoMenu.objects]);
+    const x = BOX.x + BOX.width - YES_NO_SIZE.width;
+    const y = BOX.y - YES_NO_SIZE.height - 4;
+    this.yesNo = new YesNoPanel(this, x, y);
+    this.yesNo.container.setDepth(DEPTH.panels);
   }
 }

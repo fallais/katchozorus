@@ -29,3 +29,6 @@ export function mapKey(id: string): string {
 export function creatureKey(speciesId: string): string {
   return `creature-${speciesId}`;
 }
+
+/** Phaser's built-in blank texture, for sprites that get their real texture before being shown. */
+export const PLACEHOLDER_TEXTURE = "__DEFAULT";

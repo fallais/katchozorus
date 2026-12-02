@@ -5,8 +5,10 @@ export const FONT_LAYOUT = {
   charsPerRow: 16,
   lineHeight: 16,
   chars:
-    " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~▶▼",
+    " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~▶▼▲–",
 } as const;
 
 export const CURSOR_GLYPH = "▶";
 export const CONTINUE_GLYPH = "▼";
+export const MORE_ABOVE_GLYPH = "▲";
+export const MORE_BELOW_GLYPH = "▼";
