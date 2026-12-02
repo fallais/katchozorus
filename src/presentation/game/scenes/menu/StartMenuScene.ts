@@ -17,6 +17,7 @@ import { MENU_DEPTH, MENU_LAYOUT } from "./menuLayout";
 import { SaveScreen } from "./SaveScreen";
 import { SummaryScreen } from "./SummaryScreen";
 import { TeamScreen } from "./TeamScreen";
+import { centreStage } from "../../ui/stage";
 
 const ENTRIES = ["team", "dex", "bag", "save", "close"] as const;
 const ROOT = { width: 160, rowHeight: 28, padding: 18 } as const;
@@ -41,6 +42,7 @@ export class StartMenuScene extends Scene {
   }
 
   create(): void {
+    centreStage(this);
     this.flow = new SceneFlow(this, this.controls);
     const message = addMessageBox(this, MENU_LAYOUT.message);
     message.container.setDepth(MENU_DEPTH.message).setVisible(false);

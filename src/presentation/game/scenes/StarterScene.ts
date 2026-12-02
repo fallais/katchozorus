@@ -18,6 +18,7 @@ import { Menu } from "../ui/Menu";
 import { addWindow } from "../ui/window";
 import { enterAt } from "./OverworldScene";
 import { FADE_MS, SCENE_KEYS } from "./sceneKeys";
+import { centreStage } from "../ui/stage";
 
 const CARD = { y: 44, width: 176, height: 150, gap: 30 } as const;
 const INFO = { x: 6, y: 206, width: SCREEN_WIDTH - 12, height: 148 } as const;
@@ -46,6 +47,7 @@ export class StarterScene extends Scene {
   }
 
   create(): void {
+    centreStage(this);
     this.mode = "pick";
     this.selected = 0;
     const heading = addText(this, 0, 16, t().starter.heading, UI_COLORS.paper);

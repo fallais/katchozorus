@@ -3,6 +3,7 @@ import type { InputController } from "../input/InputController";
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from "../display";
 import { addText } from "../text/pixelFont";
 import { CONTINUE_GLYPH, FONT_LAYOUT } from "../text/fontLayout";
+import { onViewResize, stageOffset } from "./stage";
 import { Typewriter } from "./Typewriter";
 import { addWindow } from "./window";
 
@@ -14,7 +15,10 @@ const LINE_GAP = 17;
 const LINES_PER_PAGE = 3;
 const MAX_CHARS = Math.floor((SCREEN_WIDTH - (MARGIN + PADDING_X) * 2) / FONT_LAYOUT.cellWidth);
 
-/** Bottom-of-screen text box for the overworld. Calls `onClose` after the last page. */
+/**
+ * Bottom-of-screen text box for the overworld, stage-wide and centred along the bottom of the view.
+ * Calls `onClose` after the last page.
+ */
 export class DialogBox {
   private readonly container: GameObjects.Container;
   private readonly typewriter: Typewriter;
@@ -41,6 +45,10 @@ export class DialogBox {
       .setScrollFactor(0)
       .setDepth(1000)
       .setVisible(false);
+    const container = this.container;
+    onViewResize(scene, () =>
+      container.setPosition(stageOffset(scene).x, scene.scale.height - SCREEN_HEIGHT),
+    );
   }
 
   get isOpen(): boolean {

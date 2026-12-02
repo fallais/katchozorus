@@ -5,6 +5,7 @@ import { CREATURE_SHEET, PLAYER_SHEET, TILESET } from "../sprites/sheetLayouts";
 import { registerPixelFont } from "../text/pixelFont";
 import { UI_COLORS } from "../ui/colors";
 import { SCENE_KEYS } from "./sceneKeys";
+import { centreStage } from "../ui/stage";
 
 const BAR_WIDTH = 120;
 const BAR_HEIGHT = 6;
@@ -15,6 +16,7 @@ export class BootScene extends Scene {
   }
 
   preload(): void {
+    centreStage(this);
     const x = Math.floor((SCREEN_WIDTH - BAR_WIDTH) / 2);
     const y = Math.floor((SCREEN_HEIGHT - BAR_HEIGHT) / 2);
     const frame = this.add

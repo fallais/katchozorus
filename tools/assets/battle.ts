@@ -1,12 +1,33 @@
 import type { Backdrop } from "../../src/presentation/game/battle/backdrops";
 import { BATTLE_LAYOUT } from "../../src/presentation/game/battle/battleLayout";
-import { SCREEN_HEIGHT, SCREEN_WIDTH } from "../../src/presentation/game/display";
-import { noise, outline, Painter, shadeVolume } from "./painter";
+import { MAX_VIEW_SCALE, SCREEN_HEIGHT, SCREEN_WIDTH } from "../../src/presentation/game/display";
+import { noise, outline, Painter, shadeVolume, type Point } from "./painter";
 import { INK, PALETTE, WHITE } from "./palette";
 import { hex, mix, PixelImage, type Rgba } from "./pixelImage";
 
 const HORIZON = 120;
 const GROUND_TOP = HORIZON + 20;
+
+/*
+ * Backdrops cover the largest view the game can show, with the battle stage in the middle. They are
+ * drawn in stage coordinates, so anything left of 0 or right of SCREEN_WIDTH only shows on wide views.
+ */
+const VIEW_WIDTH = SCREEN_WIDTH * MAX_VIEW_SCALE;
+const VIEW_HEIGHT = SCREEN_HEIGHT * MAX_VIEW_SCALE;
+const STAGE_ORIGIN: Point = [(VIEW_WIDTH - SCREEN_WIDTH) / 2, (VIEW_HEIGHT - SCREEN_HEIGHT) / 2];
+const LEFT = -STAGE_ORIGIN[0];
+const RIGHT = SCREEN_WIDTH + STAGE_ORIGIN[0];
+const TOP = -STAGE_ORIGIN[1];
+const BOTTOM = SCREEN_HEIGHT + STAGE_ORIGIN[1];
+
+function stagePainter(image: PixelImage): Painter {
+  return new Painter(image, { scale: 1, anchor: [0, 0], origin: STAGE_ORIGIN });
+}
+
+/** Calls `draw` for every `x = start + k × step` that falls within the view. */
+function across(start: number, step: number, draw: (x: number) => void): void {
+  for (let x = start - Math.ceil((start - LEFT) / step) * step; x < RIGHT; x += step) draw(x);
+}
 
 interface Ground {
   readonly base: Rgba;
@@ -21,24 +42,28 @@ interface Pad {
 
 /** Banded rather than smooth: a few flat steps keep the gradient pixel-art. */
 function sky(image: PixelImage, top: Rgba, bottom: Rgba): void {
-  for (let y = 0; y < HORIZON; y += 1) {
-    const band = Math.floor((y / HORIZON) * 6) / 6;
-    image.fillRect(0, y, SCREEN_WIDTH, 1, mix(top, bottom, band));
+  for (let y = TOP; y < HORIZON; y += 1) {
+    const band = Math.floor((Math.max(0, y) / HORIZON) * 6) / 6;
+    image.fillRect(0, y + STAGE_ORIGIN[1], VIEW_WIDTH, 1, mix(top, bottom, band));
   }
 }
 
 function ground(image: PixelImage, from: number, colors: Ground, seed: number): void {
-  for (let y = from; y < SCREEN_HEIGHT; y += 1) {
-    for (let x = 0; x < SCREEN_WIDTH; x += 1) {
+  for (let y = from; y < BOTTOM; y += 1) {
+    for (let x = LEFT; x < RIGHT; x += 1) {
       const n = noise(x, y, seed);
-      image.set(x, y, n < 0.05 ? colors.dark : n > 0.97 ? colors.light : colors.base);
+      image.set(
+        x + STAGE_ORIGIN[0],
+        y + STAGE_ORIGIN[1],
+        n < 0.05 ? colors.dark : n > 0.97 ? colors.light : colors.base,
+      );
     }
   }
 }
 
 /** The two patches of ground the creatures stand on. */
 function pads(image: PixelImage, colors: Pad, under: Rgba): void {
-  const p = new Painter(image);
+  const p = stagePainter(image);
   for (const pad of [BATTLE_LAYOUT.wild.pad, BATTLE_LAYOUT.player.pad]) {
     p.ellipse([pad.x, pad.y + 3], pad.rx, pad.ry, mix(under, INK, 0.25));
     p.ellipse([pad.x, pad.y], pad.rx, pad.ry, colors.base);
@@ -48,12 +73,12 @@ function pads(image: PixelImage, colors: Pad, under: Rgba): void {
 
 /** A row of overlapping round crowns along the horizon. */
 function canopy(image: PixelImage, baseY: number, size: number, color: Rgba, seed: number): void {
-  const p = new Painter(image);
-  for (let x = -size; x < SCREEN_WIDTH + size; x += size * 0.9) {
+  const p = stagePainter(image);
+  across(-size, size * 0.9, (x) => {
     const r = size * (0.7 + noise(x, baseY, seed) * 0.5);
     p.ellipse([x, baseY - r * 0.4], r, r * 0.8, color);
-  }
-  p.rect(0, baseY, SCREEN_WIDTH, GROUND_TOP - baseY, color);
+  });
+  p.rect(LEFT, baseY, RIGHT - LEFT, GROUND_TOP - baseY, color);
 }
 
 function frondSilhouette(
@@ -62,7 +87,7 @@ function frondSilhouette(
   height: number,
   color: Rgba,
 ): void {
-  const p = new Painter(image);
+  const p = stagePainter(image);
   const [x, y] = base;
   const crown: readonly [number, number] = [x + height * 0.1, y - height];
   p.line(base, crown, Math.max(3, height / 18), color);
@@ -94,16 +119,18 @@ function jungle(image: PixelImage): void {
   );
   frondSilhouette(image, [24, 200], 120, hex("#2c5a34"));
   frondSilhouette(image, [612, 190], 100, hex("#2c5a34"));
+  frondSilhouette(image, [-190, 250], 170, hex("#2c5a34"));
+  frondSilhouette(image, [830, 240], 150, hex("#2c5a34"));
   pads(image, { base: PALETTE.path, light: PALETTE.pathLight }, PALETTE.grassDark);
 }
 
 function marsh(image: PixelImage): void {
   sky(image, hex("#b4c8bc"), hex("#e6ece0"));
   canopy(image, HORIZON - 4, 22, hex("#8aa290"), 7);
-  const p = new Painter(image);
-  p.rect(0, HORIZON + 4, SCREEN_WIDTH, 22, hex("#6d8f8c"));
+  const p = stagePainter(image);
+  p.rect(LEFT, HORIZON + 4, RIGHT - LEFT, 22, hex("#6d8f8c"));
   for (let y = HORIZON + 8; y < HORIZON + 24; y += 5) {
-    for (let x = (y * 7) % 40; x < SCREEN_WIDTH; x += 48) p.rect(x, y, 18, 1, hex("#a6c4be"));
+    across((y * 7) % 40, 48, (x) => p.rect(x, y, 18, 1, hex("#a6c4be")));
   }
   ground(
     image,
@@ -111,23 +138,24 @@ function marsh(image: PixelImage): void {
     { base: hex("#6f8a46"), dark: PALETTE.mudDark, light: PALETTE.reedLight },
     101,
   );
-  for (let x = 0; x < SCREEN_WIDTH; x += 5) {
+  across(0, 5, (x) => {
     const h = 10 + noise(x, 0, 11) * 16;
     p.rect(x, GROUND_TOP - 6 - h, 2, h, PALETTE.reedDark);
     if (noise(x, 1, 13) < 0.25) p.rect(x, GROUND_TOP - 6 - h, 2, 4, PALETTE.cattail);
-  }
+  });
   pads(image, { base: PALETTE.mud, light: PALETTE.mudLight }, PALETTE.mudDark);
 }
 
 function shore(image: PixelImage): void {
   sky(image, hex("#7ec0f0"), hex("#dff0fa"));
-  const p = new Painter(image);
-  p.rect(0, HORIZON - 14, SCREEN_WIDTH, 34, PALETTE.water);
+  const p = stagePainter(image);
+  p.rect(LEFT, HORIZON - 14, RIGHT - LEFT, 34, PALETTE.water);
   for (let y = HORIZON - 10; y < HORIZON + 18; y += 6) {
-    for (let x = (y * 11) % 50; x < SCREEN_WIDTH; x += 60) p.rect(x, y, 22, 1, PALETTE.waterLight);
+    across((y * 11) % 50, 60, (x) => p.rect(x, y, 22, 1, PALETTE.waterLight));
   }
   p.ellipse([520, HORIZON - 14], 40, 8, hex("#6a9a6a"));
-  p.rect(0, HORIZON + 20, SCREEN_WIDTH, 6, PALETTE.shallows);
+  p.ellipse([-150, HORIZON - 14], 26, 6, hex("#7aa67a"));
+  p.rect(LEFT, HORIZON + 20, RIGHT - LEFT, 6, PALETTE.shallows);
   ground(
     image,
     GROUND_TOP - 14,
@@ -135,13 +163,14 @@ function shore(image: PixelImage): void {
     103,
   );
   frondSilhouette(image, [600, 230], 150, hex("#3a6a34"));
+  frondSilhouette(image, [-120, 260], 180, hex("#3a6a34"));
   pads(image, { base: PALETTE.sandDark, light: PALETTE.sandLight }, PALETTE.sandDark);
 }
 
 function badlands(image: PixelImage): void {
   sky(image, hex("#f0a868"), hex("#fbe2b4"));
-  const p = new Painter(image);
-  p.rect(0, HORIZON - 4, SCREEN_WIDTH, GROUND_TOP - HORIZON + 4, hex("#d89870"));
+  const p = stagePainter(image);
+  p.rect(LEFT, HORIZON - 4, RIGHT - LEFT, GROUND_TOP - HORIZON + 4, hex("#d89870"));
   p.polygon(
     [
       [380, HORIZON],
@@ -161,11 +190,15 @@ function badlands(image: PixelImage): void {
   const mesaFar = hex("#c87a52");
   const mesaNear = hex("#a85a3a");
   for (const [left, right, top, color] of [
+    [-300, -110, 80, mesaFar],
+    [720, 900, 66, mesaFar],
     [-20, 150, 70, mesaFar],
     [200, 320, 84, mesaFar],
     [540, 680, 76, mesaFar],
     [60, 230, 98, mesaNear],
     [470, 600, 102, mesaNear],
+    [-200, -40, 104, mesaNear],
+    [780, 940, 96, mesaNear],
   ] as const) {
     p.polygon(
       [
@@ -197,7 +230,7 @@ const PAINTERS: Readonly<Record<Backdrop, (image: PixelImage) => void>> = {
 };
 
 export function drawBattleBackdrop(backdrop: Backdrop): PixelImage {
-  const image = new PixelImage(SCREEN_WIDTH, SCREEN_HEIGHT);
+  const image = new PixelImage(VIEW_WIDTH, VIEW_HEIGHT);
   PAINTERS[backdrop](image);
   return image;
 }

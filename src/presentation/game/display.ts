@@ -1,18 +1,42 @@
+/**
+ * The stage: the 640×360 area every fixed layout (title, battle, menus) is designed for. The view
+ * around it can be larger, so the game fills the browser window instead of leaving black bars.
+ */
 export const SCREEN_WIDTH = 640;
 export const SCREEN_HEIGHT = 360;
 
+/** The view grows up to this many stages on each axis; past that, very tall or wide windows get bars. */
+export const MAX_VIEW_SCALE = 2;
+
+export interface Viewport {
+  /** Size of the game's view in game pixels; never smaller than the stage. */
+  readonly width: number;
+  readonly height: number;
+  /** CSS zoom; each game pixel always covers a whole number of device pixels, so art stays crisp. */
+  readonly zoom: number;
+}
+
 /**
- * Largest CSS zoom that maps each game pixel to a whole number of *device* pixels,
- * so pixel art stays crisp on fractional devicePixelRatio screens.
+ * Picks the largest whole number of device pixels per game pixel that fits the stage, then widens
+ * the view to use the rest of the space, so the canvas fills the window up to a few pixels.
  */
-export function integerZoom(
+export function fitViewport(
   availableWidth: number,
   availableHeight: number,
   devicePixelRatio: number,
-): number {
+): Viewport {
   const ratio = devicePixelRatio > 0 ? devicePixelRatio : 1;
-  const factor = Math.floor(
-    Math.min((availableWidth * ratio) / SCREEN_WIDTH, (availableHeight * ratio) / SCREEN_HEIGHT),
+  const deviceWidth = Math.max(0, availableWidth * ratio);
+  const deviceHeight = Math.max(0, availableHeight * ratio);
+  const factor = Math.max(
+    1,
+    Math.floor(Math.min(deviceWidth / SCREEN_WIDTH, deviceHeight / SCREEN_HEIGHT)),
   );
-  return Math.max(1, factor) / ratio;
+  const span = (device: number, stage: number) =>
+    Math.min(stage * MAX_VIEW_SCALE, Math.max(stage, Math.floor(device / factor)));
+  return {
+    width: span(deviceWidth, SCREEN_WIDTH),
+    height: span(deviceHeight, SCREEN_HEIGHT),
+    zoom: factor / ratio,
+  };
 }

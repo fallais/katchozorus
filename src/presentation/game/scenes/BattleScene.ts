@@ -19,7 +19,7 @@ import { ASSETS, backdropKey, creatureKey } from "../assets";
 import type { Backdrop } from "../battle/backdrops";
 import { BATTLE_LAYOUT } from "../battle/battleLayout";
 import { CreatureHud } from "../battle/CreatureHud";
-import { SCREEN_WIDTH } from "../display";
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from "../display";
 import type { InputController } from "../input/InputController";
 import { creatureFrame, stageFrame } from "../sprites/creatureFrame";
 import { itemName, itemText, moveName, t, typeName } from "../i18n/language";
@@ -33,6 +33,7 @@ import type { Typewriter } from "../ui/Typewriter";
 import { addWindow } from "../ui/window";
 import { YES_NO_SIZE, YesNoPanel } from "../ui/YesNoPanel";
 import { FADE_MS, MAX_FRAME_DELTA_MS, SCENE_KEYS } from "./sceneKeys";
+import { centreStage } from "../ui/stage";
 
 export interface BattleData {
   readonly battle: BattleState;
@@ -82,11 +83,14 @@ export class BattleScene extends Scene {
   }
 
   create(data: BattleData): void {
+    centreStage(this);
     this.flow = new SceneFlow(this, this.controls);
     this.state = data.battle;
     this.shownIndex = data.battle.activeIndex;
 
-    this.add.image(0, 0, backdropKey(data.backdrop)).setOrigin(0, 0);
+    this.add
+      .image(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2, backdropKey(data.backdrop))
+      .setOrigin(0.5, 0.5);
     this.createSprites();
     this.huds = {
       wild: new CreatureHud(this, BATTLE_LAYOUT.wild.hud.x, BATTLE_LAYOUT.wild.hud.y, "wild"),
@@ -131,7 +135,8 @@ export class BattleScene extends Scene {
   private async intro(): Promise<void> {
     const { wild, player } = this.sprites;
     const wildX = wild.x;
-    wild.setX(SCREEN_WIDTH + 80);
+    // Start just past the right edge of the view, which may be wider than the stage.
+    wild.setX((SCREEN_WIDTH + this.scale.width) / 2 + 80);
     player.setVisible(false);
     await this.flow.tween({ targets: wild, x: wildX, duration: 500, ease: "Cubic.Out" });
     this.huds.wild.show(this.state.wild);

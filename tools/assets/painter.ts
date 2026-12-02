@@ -10,6 +10,14 @@ export interface Transform {
   readonly origin: Point;
 }
 
+/** A pixel-space rectangle; shapes only test pixels inside theirs. */
+export interface Bounds {
+  readonly left: number;
+  readonly top: number;
+  readonly right: number;
+  readonly bottom: number;
+}
+
 const IDENTITY: Transform = { scale: 1, anchor: [0, 0], origin: [0, 0] };
 
 /** Deterministic per-pixel noise in [0, 1), so regenerated art is byte-identical. */
@@ -36,9 +44,14 @@ export class Painter {
     return value * this.transform.scale;
   }
 
-  fill(color: Rgba, inside: (x: number, y: number) => boolean): void {
-    for (let y = 0; y < this.image.height; y += 1) {
-      for (let x = 0; x < this.image.width; x += 1) {
+  /** Sets every pixel whose centre is `inside`, testing only those within `bounds` when given. */
+  fill(color: Rgba, inside: (x: number, y: number) => boolean, bounds?: Bounds): void {
+    const left = Math.max(0, Math.floor(bounds?.left ?? 0));
+    const top = Math.max(0, Math.floor(bounds?.top ?? 0));
+    const right = Math.min(this.image.width, Math.ceil(bounds?.right ?? this.image.width));
+    const bottom = Math.min(this.image.height, Math.ceil(bounds?.bottom ?? this.image.height));
+    for (let y = top; y < bottom; y += 1) {
+      for (let x = left; x < right; x += 1) {
         if (inside(x + 0.5, y + 0.5)) this.image.set(x, y, color);
       }
     }
@@ -48,20 +61,37 @@ export class Painter {
     const [cx, cy] = this.point(center);
     const sx = Math.max(0.6, this.length(rx));
     const sy = Math.max(0.6, this.length(ry));
-    this.fill(color, (x, y) => ((x - cx) / sx) ** 2 + ((y - cy) / sy) ** 2 <= 1);
+    this.fill(color, (x, y) => ((x - cx) / sx) ** 2 + ((y - cy) / sy) ** 2 <= 1, {
+      left: cx - sx - 1,
+      top: cy - sy - 1,
+      right: cx + sx + 1,
+      bottom: cy + sy + 1,
+    });
   }
 
   polygon(points: readonly Point[], color: Rgba): void {
     const scaled = points.map((p) => this.point(p));
-    this.fill(color, (x, y) => {
-      let inside = false;
-      for (let i = 0, j = scaled.length - 1; i < scaled.length; j = i, i += 1) {
-        const [xi, yi] = scaled[i] as Point;
-        const [xj, yj] = scaled[j] as Point;
-        if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
-      }
-      return inside;
-    });
+    const xs = scaled.map(([x]) => x);
+    const ys = scaled.map(([, y]) => y);
+    const bounds = {
+      left: Math.min(...xs) - 1,
+      top: Math.min(...ys) - 1,
+      right: Math.max(...xs) + 1,
+      bottom: Math.max(...ys) + 1,
+    };
+    this.fill(
+      color,
+      (x, y) => {
+        let inside = false;
+        for (let i = 0, j = scaled.length - 1; i < scaled.length; j = i, i += 1) {
+          const [xi, yi] = scaled[i] as Point;
+          const [xj, yj] = scaled[j] as Point;
+          if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+        }
+        return inside;
+      },
+      bounds,
+    );
   }
 
   rect(x: number, y: number, width: number, height: number, color: Rgba): void {
@@ -83,10 +113,19 @@ export class Painter {
     const dx = bx - ax;
     const dy = by - ay;
     const lengthSquared = dx * dx + dy * dy || 1;
-    this.fill(color, (x, y) => {
-      const t = Math.min(1, Math.max(0, ((x - ax) * dx + (y - ay) * dy) / lengthSquared));
-      return Math.hypot(x - (ax + t * dx), y - (ay + t * dy)) <= radius;
-    });
+    this.fill(
+      color,
+      (x, y) => {
+        const t = Math.min(1, Math.max(0, ((x - ax) * dx + (y - ay) * dy) / lengthSquared));
+        return Math.hypot(x - (ax + t * dx), y - (ay + t * dy)) <= radius;
+      },
+      {
+        left: Math.min(ax, bx) - radius - 1,
+        top: Math.min(ay, by) - radius - 1,
+        right: Math.max(ax, bx) + radius + 1,
+        bottom: Math.max(ay, by) + radius + 1,
+      },
+    );
   }
 }
 

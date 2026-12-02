@@ -2,7 +2,7 @@ import { AUTO, Core, Game, Scale } from "phaser";
 import type { Settings } from "@/application/settings/Settings";
 import type { GameServices } from "./GameServices";
 import { setLanguage } from "./i18n/language";
-import { integerZoom, SCREEN_HEIGHT, SCREEN_WIDTH } from "./display";
+import { fitViewport, SCREEN_HEIGHT, SCREEN_WIDTH } from "./display";
 import type { InputController } from "./input/InputController";
 import { bindKeyboard } from "./input/keyboard";
 import { SessionStore } from "./SessionStore";
@@ -59,9 +59,11 @@ export function createGame(
   const unbindKeyboard = bindKeyboard(input);
 
   const fit = (): void => {
-    game.scale.setZoom(
-      integerZoom(parent.clientWidth, parent.clientHeight, window.devicePixelRatio),
-    );
+    const view = fitViewport(parent.clientWidth, parent.clientHeight, window.devicePixelRatio);
+    if (game.scale.width !== view.width || game.scale.height !== view.height) {
+      game.scale.resize(view.width, view.height);
+    }
+    game.scale.setZoom(view.zoom);
   };
   const stopWatching = watchViewport(parent, fit);
   fit();

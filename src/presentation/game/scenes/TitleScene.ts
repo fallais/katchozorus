@@ -23,6 +23,7 @@ import { addWindow } from "../ui/window";
 import { YES_NO_SIZE, YesNoPanel } from "../ui/YesNoPanel";
 import { enterAt } from "./OverworldScene";
 import { FADE_MS, MAX_FRAME_DELTA_MS, SCENE_KEYS } from "./sceneKeys";
+import { centreStage } from "../ui/stage";
 
 const LOGO_SCALE = 4;
 const BLINK_MS = 500;
@@ -55,6 +56,7 @@ export class TitleScene extends Scene {
   }
 
   create(): void {
+    centreStage(this);
     this.elapsed = 0;
     this.flow = new SceneFlow(this, this.controls);
     this.savedGame = this.services.loadSavedGame();

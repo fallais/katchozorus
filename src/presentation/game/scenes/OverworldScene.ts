@@ -16,7 +16,6 @@ import type { GameServices } from "../GameServices";
 import type { SessionStore } from "../SessionStore";
 import type { InputController } from "../input/InputController";
 import { ASSETS, backdropFor, mapKey } from "../assets";
-import { SCREEN_HEIGHT, SCREEN_WIDTH } from "../display";
 import {
   FEET_IN_TILE,
   GridWalker,
@@ -29,6 +28,7 @@ import { TILESET } from "../sprites/sheetLayouts";
 import { signText, t } from "../i18n/language";
 import { addText } from "../text/pixelFont";
 import { DialogBox } from "../ui/DialogBox";
+import { onViewResize } from "../ui/stage";
 import { addWindow } from "../ui/window";
 import type { BattleData, BattleReturn } from "./BattleScene";
 import { FADE_MS, MAX_FRAME_DELTA_MS, SCENE_KEYS } from "./sceneKeys";
@@ -98,7 +98,8 @@ export class OverworldScene extends Scene implements StepListener {
     this.dialog = new DialogBox(this);
     this.recordLocation(start);
 
-    this.setUpCamera(tilemap, rig.body);
+    this.cameras.main.startFollow(rig.body, true);
+    onViewResize(this, () => this.fitCamera(tilemap));
     this.showBanner(this.world.name);
     this.cameras.main.fadeIn(FADE_MS);
   }
@@ -230,20 +231,21 @@ export class OverworldScene extends Scene implements StepListener {
     return legCoversFor(groundLayers, tileset.firstgid, tilemap.width, tilemap.height);
   }
 
-  /** Small maps are centred; large maps scroll with the player, clamped to their edges. */
-  private setUpCamera(tilemap: Tilemaps.Tilemap, target: GameObjects.Sprite): void {
-    const axis = (mapSize: number, screenSize: number) =>
-      mapSize >= screenSize
+  /** Maps smaller than the view are centred; larger ones scroll, clamped to their edges. */
+  private fitCamera(tilemap: Tilemaps.Tilemap): void {
+    const { width, height } = this.scale;
+    const axis = (mapSize: number, viewSize: number) =>
+      mapSize >= viewSize
         ? { offset: 0, size: mapSize }
-        : { offset: -Math.floor((screenSize - mapSize) / 2), size: screenSize };
-    const x = axis(tilemap.widthInPixels, SCREEN_WIDTH);
-    const y = axis(tilemap.heightInPixels, SCREEN_HEIGHT);
+        : { offset: -Math.floor((viewSize - mapSize) / 2), size: viewSize };
+    const x = axis(tilemap.widthInPixels, width);
+    const y = axis(tilemap.heightInPixels, height);
     // Followed point is the feet; offset so the camera centres on the player's tile instead.
     const feetBelowTileCentre = FEET_IN_TILE.y - TILESET.tileSize / 2;
 
     this.cameras.main
+      .setSize(width, height)
       .setBounds(x.offset, y.offset, x.size, y.size)
-      .startFollow(target, true)
       .setFollowOffset(0, feetBelowTileCentre);
   }
 

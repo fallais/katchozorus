@@ -1,24 +1,45 @@
 import { describe, expect, it } from "vitest";
-import { integerZoom, SCREEN_HEIGHT, SCREEN_WIDTH } from "./display";
+import { fitViewport, MAX_VIEW_SCALE, SCREEN_HEIGHT, SCREEN_WIDTH } from "./display";
 
-describe("integerZoom", () => {
-  it("picks the largest whole multiple that fits", () => {
-    expect(integerZoom(SCREEN_WIDTH * 3 + 10, SCREEN_HEIGHT * 4, 1)).toBe(3);
+describe("fitViewport", () => {
+  it("zooms by the largest whole multiple of the stage that fits", () => {
+    expect(fitViewport(SCREEN_WIDTH * 3 + 10, SCREEN_HEIGHT * 4, 1).zoom).toBe(3);
+    expect(fitViewport(SCREEN_WIDTH * 10, SCREEN_HEIGHT * 2 + 5, 1).zoom).toBe(2);
   });
 
-  it("is limited by the tighter axis", () => {
-    expect(integerZoom(SCREEN_WIDTH * 10, SCREEN_HEIGHT * 2 + 5, 1)).toBe(2);
+  it("widens the view to fill the window instead of leaving bars", () => {
+    // A 1920×950 browser window: zoom 2 fits the stage, and the view grows to use the rest.
+    expect(fitViewport(1920, 950, 1)).toEqual({ width: 960, height: 475, zoom: 2 });
   });
 
-  it("produces whole device pixels on fractional pixel ratios", () => {
+  it("matches the stage exactly on displays that are whole multiples of it", () => {
+    expect(fitViewport(1920, 1080, 1)).toEqual({
+      width: SCREEN_WIDTH,
+      height: SCREEN_HEIGHT,
+      zoom: 3,
+    });
+  });
+
+  it("keeps every game pixel on whole device pixels at fractional pixel ratios", () => {
     const ratio = 1.5;
-    const zoom = integerZoom(1000, 600, ratio);
-    expect((SCREEN_WIDTH * zoom * ratio) % SCREEN_WIDTH).toBe(0);
-    expect(SCREEN_HEIGHT * zoom).toBeLessThanOrEqual(600);
+    const view = fitViewport(1000, 600, ratio);
+    expect(Number.isInteger(view.zoom * ratio)).toBe(true);
+    expect(view.width * view.zoom).toBeLessThanOrEqual(1000);
+    expect(view.height * view.zoom).toBeLessThanOrEqual(600);
   });
 
-  it("never goes below one device pixel per game pixel", () => {
-    expect(integerZoom(150, 80, 2)).toBe(0.5);
-    expect(integerZoom(0, 0, 0)).toBe(1);
+  it("stops growing the view past the largest supported size", () => {
+    const view = fitViewport(5000, 400, 1);
+    expect(view.width).toBe(SCREEN_WIDTH * MAX_VIEW_SCALE);
+    expect(view.height).toBe(400);
+  });
+
+  it("never shrinks below the stage or one device pixel per game pixel", () => {
+    expect(fitViewport(150, 80, 2)).toEqual({
+      width: SCREEN_WIDTH,
+      height: SCREEN_HEIGHT,
+      zoom: 0.5,
+    });
+    expect(fitViewport(0, 0, 0)).toEqual({ width: SCREEN_WIDTH, height: SCREEN_HEIGHT, zoom: 1 });
   });
 });
