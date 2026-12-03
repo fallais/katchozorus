@@ -9,6 +9,14 @@ export const PLAYER_SHEET = {
   framesPerDirection: 3,
 } as const;
 
+export const QUEST_MARKER_SHEET = {
+  frameWidth: 14,
+  frameHeight: 17,
+  frames: { offer: 0, ready: 1, pending: 2 },
+} as const;
+
+export type QuestMarker = keyof typeof QUEST_MARKER_SHEET.frames;
+
 /** A round light, drawn once and scaled to each light's reach. */
 export const LIGHT_SPRITE = { radius: 64 } as const;
 

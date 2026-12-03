@@ -1,11 +1,14 @@
 import { join, resolve } from "node:path";
+import { CHARACTER_LOOKS } from "../../src/content/characters";
 import { THEMES } from "../../src/content/themes";
 import { WORLD } from "../../src/content/world";
 import { drawBattleBackdrop, drawLure } from "./battle";
+import { CHARACTER_OUTFITS } from "./characters";
 import { drawCreatureSheets } from "./creatures/sheets";
 import { drawFont } from "./font";
 import { writeMaps } from "./maps";
-import { drawLight, drawPlayerSheet, drawShadow } from "./player";
+import { drawQuestMarkers } from "./questMarkers";
+import { drawLight, drawPersonSheet, drawPlayerSheet, drawShadow } from "./player";
 import { drawTileset } from "./tileset";
 import { drawWorldMap } from "./worldMap";
 
@@ -15,6 +18,10 @@ const overwriteMaps = process.argv.includes("--overwrite-maps");
 drawTileset().save(join(root, "tilesets/overworld.png"));
 drawFont().save(join(root, "fonts/pixel.png"));
 drawPlayerSheet().save(join(root, "sprites/player.png"));
+for (const look of CHARACTER_LOOKS) {
+  drawPersonSheet(CHARACTER_OUTFITS[look]).save(join(root, `sprites/characters/${look}.png`));
+}
+drawQuestMarkers().save(join(root, "sprites/quest-markers.png"));
 drawShadow().save(join(root, "sprites/shadow.png"));
 drawLight().save(join(root, "sprites/light.png"));
 drawLure().save(join(root, "sprites/lure.png"));
