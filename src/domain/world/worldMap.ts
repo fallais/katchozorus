@@ -49,6 +49,8 @@ export interface WorldMap {
   /** Checked in order; the first area containing a tile is the one it belongs to. */
   readonly areas: readonly Area[];
   readonly encounterTableId: string | null;
+  /** Unlit places, such as caves, where only light sources and the player's surroundings show. */
+  readonly dark: boolean;
 }
 
 export function isInside(map: WorldMap, x: number, y: number): boolean {

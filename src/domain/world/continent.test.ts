@@ -4,21 +4,23 @@ import {
   createContinent,
   createWorld,
   findRegion,
+  isInterior,
   onContinent,
   regionOf,
   type Continent,
   type Region,
 } from "./continent";
 
-const region = (mapId: string, x: number, y: number, width = 10, height = 8): Region => ({
-  mapId,
-  name: mapId,
-  x,
-  y,
-  width,
-  height,
-  theme: "jungle",
-});
+const region = (
+  mapId: string,
+  x: number,
+  y: number,
+  width = 10,
+  height = 8,
+  interiors: Region["interiors"] = [],
+): Region => ({ mapId, name: mapId, x, y, width, height, theme: "jungle", interiors });
+
+const cave = (mapId: string, x: number, y: number) => ({ mapId, entrance: { x, y } });
 
 const continent = (
   id: string,
@@ -49,9 +51,21 @@ describe("createContinent", () => {
     expect(() => continent("land", [region("a", 0, 0, 0, 4)])).toThrow(/invalid/);
     expect(() => continent("land", [])).toThrow(/no regions/);
   });
+
+  it("rejects interiors entered from outside their region", () => {
+    expect(() => continent("land", [region("a", 0, 0, 10, 8, [cave("den", 10, 2)])])).toThrow(
+      /outside/,
+    );
+  });
 });
 
 describe("createWorld", () => {
+  it("rejects a map used twice, even as an interior", () => {
+    const north = continent("north", [region("a", 0, 0, 10, 8, [cave("den", 1, 1)])]);
+    const south = continent("south", [region("den", 0, 0)], "triassic");
+    expect(() => createWorld([north, south])).toThrow(/more than one/);
+  });
+
   it("rejects continents that share an id, a period or a map", () => {
     const north = continent("north", [region("a", 0, 0)]);
     expect(() => createWorld([north, continent("north", [region("b", 0, 0)], "triassic")])).toThrow(
@@ -65,7 +79,10 @@ describe("createWorld", () => {
 });
 
 describe("lookups", () => {
-  const north = continent("north", [region("a", 0, 0), region("b", 10, 3)]);
+  const north = continent("north", [
+    region("a", 0, 0),
+    region("b", 10, 3, 10, 8, [cave("den", 4, 2)]),
+  ]);
   const south = continent("south", [region("c", 0, 0)], "triassic");
   const world = createWorld([north, south]);
 
@@ -74,6 +91,14 @@ describe("lookups", () => {
     expect(findRegion(world, "b")?.x).toBe(10);
     expect(continentOf(world, "elsewhere")).toBeUndefined();
     expect(findRegion(world, "elsewhere")).toBeUndefined();
+  });
+
+  it("treats an interior as part of its region, placed at its entrance", () => {
+    expect(findRegion(world, "den")?.mapId).toBe("b");
+    expect(continentOf(world, "den")).toBe(north);
+    expect(onContinent(north, "den", { x: 7, y: 9 })).toEqual({ x: 14, y: 5 });
+    expect(isInterior(world, "den")).toBe(true);
+    expect(isInterior(world, "b")).toBe(false);
   });
 
   it("offsets a map tile by where its region sits", () => {

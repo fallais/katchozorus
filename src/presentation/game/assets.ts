@@ -5,7 +5,10 @@ import { findRegion } from "@/domain/world/continent";
 
 const BASE = "/assets";
 
-export const MAP_IDS: readonly string[] = REGIONS.map((region) => region.mapId);
+export const MAP_IDS: readonly string[] = REGIONS.flatMap((region) => [
+  region.mapId,
+  ...region.interiors.map((interior) => interior.mapId),
+]);
 
 /** The theme of the region a map belongs to, which picks its battle background and music. */
 export function themeOf(mapId: string): Theme {

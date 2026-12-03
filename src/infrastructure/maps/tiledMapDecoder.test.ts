@@ -112,6 +112,7 @@ describe("tiledMapDecoder", () => {
     const map = decodeOk(fixture());
     expect(map.name).toBe("Test Map");
     expect(map.encounterTableId).toBe("verdant-hollow");
+    expect(map.dark).toBe(false);
     expect(map.spawns.get("start")).toEqual({ x: 0, y: 1, facing: "up" });
     expect(warpAt(map, 0, 0)).toMatchObject({ targetMapId: "elsewhere", targetSpawn: "door" });
     expect(map.interactions).toEqual([
@@ -129,6 +130,13 @@ describe("tiledMapDecoder", () => {
     expect(
       decodeErrors(fixture({ properties: [prop("name", "X"), prop("encounterTable", "nope")] })),
     ).toContainEqual(expect.stringContaining('unknown encounter table "nope"'));
+  });
+
+  it("reads whether a map is dark", () => {
+    const dark = (value: string | boolean) =>
+      fixture({ properties: [prop("name", "X"), prop("dark", value)] });
+    expect(decodeOk(dark(true)).dark).toBe(true);
+    expect(decodeErrors(dark("yes"))).toContainEqual(expect.stringContaining('"dark"'));
   });
 
   it("rejects unknown object types and incomplete objects", () => {

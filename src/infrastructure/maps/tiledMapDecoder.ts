@@ -210,6 +210,9 @@ export const tiledMapDecoder: WorldMapDecoder = {
       fail(`unknown encounter table "${encounterTableId}"`);
     }
 
+    const dark = findProperty(map.properties, "dark") ?? false;
+    if (typeof dark !== "boolean") fail(`the "dark" property must be a boolean`);
+
     const terrain = buildTerrain(map, fail);
     if (errors.length > 0 || !name) return err(errors);
 
@@ -224,6 +227,7 @@ export const tiledMapDecoder: WorldMapDecoder = {
       interactions,
       areas,
       encounterTableId,
+      dark: dark === true,
     };
     return ok(worldMap);
   },
