@@ -9,7 +9,7 @@ Built in this order:
 1. **World structure.** Continents, regions, themes and level bands (see "World: continents"). Done.
 2. **Cave start.** The player starts in a cave home next to Fernhollow camp. Done.
 3. **Navigation.** A minimap, and region level ranges on the region banner and the world map. Done.
-4. **Quests.** The main progression, which gives the world its direction.
+4. **Quests.** The main progression, which gives the world its direction. Started: the system and the first chain.
 5. **Species by period.** Each continent hosts the species of its period. Fossil dig sites, dex filters per period.
 6. **Scale-egg catching.** An egg made of scales replaces the Amber Lure.
 7. **Professions and crafting.**
@@ -47,11 +47,55 @@ Built: a minimap with the nearby exits, a key and a touch button for the world m
 
 ## Quests
 
-Quests give the journey its direction. Ideas so far:
+Decided:
 
-- A main quest line that leads from the cave to the other regions and later to other continents.
-- Side quests from people in camps: find a species, bring materials, beat a strong wild creature.
-- Rewards: items, money, access to new places.
+- Quests lead the player through every region, like the zone quests of a large online RPG, and speed up experience. They stay optional: they never close off a place, and a player who would rather battle alone can ignore them all.
+- Every quest is a small written scene, tied to the Jurassic, its dinosaurs and the tribe's life. No "kill 10 rats" without a reason in the story.
+- Built: quests unlock in chains, objectives to beat or tame creatures (by species and map), rewards (experience for every standing team member, money, items), characters with markers (! new, ? hand in, grey ? waiting), conversations, a quest log in the start menu, and the first chain in Verdant Hollow.
+
+### Main story: the Red Cliffs (Laurasia)
+
+An Allosaurus has come down from the red cliffs of Redcrag and is pushing creatures out of their homes. Each region tells part of why.
+
+1. **Verdant Hollow (Lv 2–5), built.** Before Dawn (Tavo sends you after Elder Ysa), Small Teeth (beat 4 Compsognathus, which turn out to be fleeing), A Second Partner (tame a creature), Word for the Warden (carry the news to Mirefen).
+2. **Mirefen (Lv 5–9).** Warden Ossa says the herds left the fen three nights ago.
+   - Empty Reeds: follow the herds' trail and find where they went (Lystrosaurus gathered at the far lake).
+   - Stuck in the Mud: a young Diplocaulus is caught in the deep mud the stampede churned up; free it.
+   - The Rockslide: Ossa thinks the beast's passing brought down the rocks over the north trail. Look for its tracks in the rubble.
+   - Smoke from the East: Ossa sends you to the Redcrag hunters, who know the cliffs.
+3. **Saltreef Coast (Lv 8–12).** A side road: something big has been eating stranded fish on the shore at night.
+   - Fishers ask you to find out what. Not the Allosaurus: a starving pack of Rhamphorhynchus that lost their cliff nests to it.
+   - The spiral shells in the rocks (ammonites) lead to the first fossil dig, as a lead-in to fossils (roadmap step 5).
+4. **Redcrag Badlands (Lv 11–15).** The hunters want to kill the beast; the player's tribe wants to understand it.
+   - Prove yourself to the hunters (beat a Gorgonops, win a share of the fire).
+   - The smoking rift: the earth is waking up in the canyon, and the heat drove the Allosaurus out. The beast is not the real threat.
+   - Climax: face the Allosaurus in a set battle. Then choose: tame it, drive it away, or lead it to new hunting grounds.
+   - The rift as the way to the next continent and period: an ending that opens the next chapter.
+
+### Side quests by region
+
+- **Verdant Hollow:** the half-carved bone flute by the campfire (find who carved it, a short story about a lost hunter); the cave painting of long-necked giants (Ysa tells the legend; later a Brachiosaurus herd crosses the region); the drying racks (gather herbs once professions exist).
+- **Mirefen:** wake the snorer in the locked hut, who turns out to be a scout with news; the trader's stock grows as you bring him dried fish and amber; the biting flies (catch a Meganeura to keep them away).
+- **Saltreef Coast:** a fisher needs an Ichthyosaurus seen up close; collect spiral shells for a necklace; a storm washes a strange creature ashore.
+- **Redcrag Badlands:** spear-makers need flint from the rift's edge; the hunter who would not share her meat; an old hunter's last trophy hunt.
+
+### Mechanics to add as the quests need them
+
+- Objective kinds: reach a place (area), deliver items, see a species, win a battle with a given species in the team, gather and craft (with professions), dig a fossil (with fossils).
+- Set battles: a fixed creature and level, started from a conversation or a place, that cannot be fled. Needed for the Allosaurus.
+- Choices: answers that change the next quest or the ending of a chain.
+- The world reacting: characters moving after a chain (Ysa back in camp), tracks drawn on the ground at the ford, the rockslide cleared later in the story.
+- Guidance: quest givers and targets on the minimap and the world map, one tracked quest shown on the overworld, abandoning a quest.
+- Repeatable hunts for players who like farming: a daily task board in each camp, small rewards, never needed for the story.
+- Rewards later on: recipes, silver and gold scale eggs, outfits for the player, standing with each camp that improves its trader's stock.
+- Quest levels shown against the team's level; quests far below the team could give less experience.
+
+### Open
+
+- Should the main story ever open a place (the rockslide north of Mirefen), or should every place stay open and only the story point the way?
+- Can the Allosaurus be tamed, and what happens to the region if it is?
+- The currency's name for rewards ("Your purse grows by 50" for now): shells, amber, something else?
+- Fainted team members get no quest experience. Keep that, or reward the whole team?
 
 ## Species: period
 
