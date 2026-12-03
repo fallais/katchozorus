@@ -1,9 +1,18 @@
 import { z } from "zod";
 import { OVERHEAD_LAYER_PROPERTY, type WorldMapDecoder } from "@/application/ports/WorldMapDecoder";
+import { findCharacter } from "@/content/characters";
 import { ENCOUNTER_TABLES } from "@/content/encounters";
 import { err, ok } from "@/domain/shared/result";
 import { DIRECTIONS } from "@/domain/world/direction";
-import type { Area, Interaction, Spawn, Terrain, Warp, WorldMap } from "@/domain/world/worldMap";
+import type {
+  Area,
+  Interaction,
+  MapCharacter,
+  Spawn,
+  Terrain,
+  Warp,
+  WorldMap,
+} from "@/domain/world/worldMap";
 
 /** Tiled stores flip/rotation flags in the top four bits of each GID. */
 const GID_MASK = 0x0fffffff;
@@ -145,6 +154,7 @@ export const tiledMapDecoder: WorldMapDecoder = {
     const spawns = new Map<string, Spawn>();
     const warps: Warp[] = [];
     const interactions: Interaction[] = [];
+    const characters: MapCharacter[] = [];
     const areas: Area[] = [];
 
     for (const layer of map.layers) {
@@ -188,6 +198,15 @@ export const tiledMapDecoder: WorldMapDecoder = {
             }
             break;
           }
+          case "character": {
+            const characterId = stringProperty(object.properties, "character");
+            const facing = DIRECTIONS.find((d) => d === findProperty(object.properties, "facing"));
+            if (!characterId || findCharacter(characterId) === undefined) {
+              fail(`${where}: character needs a known "character"`);
+            } else if (!facing) fail(`${where}: character needs a valid "facing"`);
+            else characters.push({ ...position, id: characterId, facing });
+            break;
+          }
           case "area": {
             const width = Math.round(object.width / map.tilewidth);
             const height = Math.round(object.height / map.tileheight);
@@ -214,6 +233,15 @@ export const tiledMapDecoder: WorldMapDecoder = {
     if (typeof dark !== "boolean") fail(`the "dark" property must be a boolean`);
 
     const terrain = buildTerrain(map, fail);
+    for (const character of characters) {
+      const { x, y, id } = character;
+      if (terrain[y * map.width + x] === "blocked")
+        fail(`character "${id}" stands on a blocked tile`);
+      const onWarp = warps.some(
+        (warp) => x >= warp.x && y >= warp.y && x < warp.x + warp.width && y < warp.y + warp.height,
+      );
+      if (onWarp) fail(`character "${id}" stands on a warp`);
+    }
     if (errors.length > 0 || !name) return err(errors);
 
     const worldMap: WorldMap = {
@@ -225,6 +253,7 @@ export const tiledMapDecoder: WorldMapDecoder = {
       spawns,
       warps,
       interactions,
+      characters,
       areas,
       encounterTableId,
       dark: dark === true,

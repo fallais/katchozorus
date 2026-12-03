@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { facedInteraction, neighbor, planStep } from "./movement";
+import { facedCharacter, facedInteraction, neighbor, planStep } from "./movement";
 import type { WorldMap } from "./worldMap";
 
 const map: WorldMap = {
@@ -11,6 +11,7 @@ const map: WorldMap = {
   spawns: new Map(),
   warps: [],
   interactions: [{ x: 1, y: 0, textKey: "hi", effect: "read" }],
+  characters: [{ x: 0, y: 0, id: "elder", facing: "down" }],
   areas: [],
   encounterTableId: null,
   dark: false,
@@ -37,10 +38,21 @@ describe("planStep", () => {
     });
   });
 
+  it("is blocked by people standing in the way", () => {
+    expect(planStep(map, { x: 0, y: 1 }, "up")).toEqual({ kind: "blocked" });
+  });
+
   it("is blocked by solid tiles and map edges", () => {
     expect(planStep(map, { x: 1, y: 1 }, "up")).toEqual({ kind: "blocked" });
     expect(planStep(map, { x: 0, y: 0 }, "left")).toEqual({ kind: "blocked" });
     expect(planStep(map, { x: 0, y: 1 }, "down")).toEqual({ kind: "blocked" });
+  });
+});
+
+describe("facedCharacter", () => {
+  it("finds who the player is facing", () => {
+    expect(facedCharacter(map, { x: 0, y: 1 }, "up")?.id).toBe("elder");
+    expect(facedCharacter(map, { x: 0, y: 1 }, "right")).toBeUndefined();
   });
 });
 

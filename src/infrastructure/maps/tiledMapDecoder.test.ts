@@ -57,6 +57,13 @@ const fixture = (overrides: Record<string, unknown> = {}) => ({
         { id: 3, type: "sign", x: 24, y: 8, properties: [prop("textKey", "town.hello")] },
         { id: 5, type: "rest", x: 40, y: 24, properties: [prop("textKey", "town.home")] },
         { id: 6, name: "Camp", type: "area", x: 16, y: 0, width: 32, height: 32 },
+        {
+          id: 7,
+          type: "character",
+          x: 24,
+          y: 24,
+          properties: [prop("character", "tavo"), prop("facing", "left")],
+        },
       ],
     },
   ],
@@ -119,6 +126,7 @@ describe("tiledMapDecoder", () => {
       { x: 1, y: 0, textKey: "town.hello", effect: "read" },
       { x: 2, y: 1, textKey: "town.home", effect: "rest" },
     ]);
+    expect(map.characters).toEqual([{ x: 1, y: 1, id: "tavo", facing: "left" }]);
     expect(areaAt(map, 2, 1)).toEqual({ x: 1, y: 0, width: 2, height: 2, name: "Camp" });
     expect(areaAt(map, 0, 0)).toBeUndefined();
   });
@@ -130,6 +138,42 @@ describe("tiledMapDecoder", () => {
     expect(
       decodeErrors(fixture({ properties: [prop("name", "X"), prop("encounterTable", "nope")] })),
     ).toContainEqual(expect.stringContaining('unknown encounter table "nope"'));
+  });
+
+  it("rejects unknown characters and characters standing where they cannot be reached", () => {
+    const withCharacter = (x: number, y: number, id = "tavo") =>
+      fixture({
+        layers: [
+          ...fixture().layers.filter((layer) => layer.type === "tilelayer"),
+          {
+            type: "objectgroup",
+            name: "objects",
+            objects: [
+              {
+                id: 1,
+                type: "warp",
+                x: 0,
+                y: 0,
+                width: 16,
+                height: 16,
+                properties: [prop("targetMap", "elsewhere"), prop("targetSpawn", "door")],
+              },
+              {
+                id: 2,
+                type: "character",
+                x,
+                y,
+                properties: [prop("character", id), prop("facing", "down")],
+              },
+            ],
+          },
+        ],
+      });
+    expect(decodeErrors(withCharacter(24, 24, "nobody"))).toContainEqual(
+      expect.stringContaining('known "character"'),
+    );
+    expect(decodeErrors(withCharacter(24, 8))).toContainEqual(expect.stringContaining("blocked"));
+    expect(decodeErrors(withCharacter(8, 8))).toContainEqual(expect.stringContaining("warp"));
   });
 
   it("reads whether a map is dark", () => {

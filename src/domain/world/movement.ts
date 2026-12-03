@@ -1,6 +1,8 @@
 import type { Direction } from "./direction";
 import {
+  characterAt,
   interactionAt,
+  type MapCharacter,
   terrainAt,
   type Interaction,
   type Terrain,
@@ -27,7 +29,18 @@ export type StepPlan =
 export function planStep(map: WorldMap, from: TilePosition, direction: Direction): StepPlan {
   const to = neighbor(from, direction);
   const terrain = terrainAt(map, to.x, to.y);
-  return terrain === "blocked" ? { kind: "blocked" } : { kind: "walk", to, terrain };
+  if (terrain === "blocked" || characterAt(map, to.x, to.y) !== undefined)
+    return { kind: "blocked" };
+  return { kind: "walk", to, terrain };
+}
+
+export function facedCharacter(
+  map: WorldMap,
+  from: TilePosition,
+  direction: Direction,
+): MapCharacter | undefined {
+  const target = neighbor(from, direction);
+  return characterAt(map, target.x, target.y);
 }
 
 export function facedInteraction(

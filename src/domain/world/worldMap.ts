@@ -28,6 +28,12 @@ export interface Interaction extends TilePosition {
   readonly effect: InteractionEffect;
 }
 
+/** Someone standing on a tile; they block the way and can be talked to. */
+export interface MapCharacter extends TilePosition {
+  readonly id: string;
+  readonly facing: Direction;
+}
+
 /** A named part of a map, such as a camp, announced when the player walks into it. */
 export interface Area extends TilePosition {
   readonly name: string;
@@ -46,6 +52,7 @@ export interface WorldMap {
   readonly spawns: ReadonlyMap<string, Spawn>;
   readonly warps: readonly Warp[];
   readonly interactions: readonly Interaction[];
+  readonly characters: readonly MapCharacter[];
   /** Checked in order; the first area containing a tile is the one it belongs to. */
   readonly areas: readonly Area[];
   readonly encounterTableId: string | null;
@@ -86,6 +93,10 @@ export function warpAt(map: WorldMap, x: number, y: number): Warp | undefined {
 
 export function areaAt(map: WorldMap, x: number, y: number): Area | undefined {
   return map.areas.find((area) => covers(area, x, y));
+}
+
+export function characterAt(map: WorldMap, x: number, y: number): MapCharacter | undefined {
+  return map.characters.find((character) => character.x === x && character.y === y);
 }
 
 export function interactionAt(map: WorldMap, x: number, y: number): Interaction | undefined {
