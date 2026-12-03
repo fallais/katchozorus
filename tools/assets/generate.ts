@@ -5,7 +5,7 @@ import { drawBattleBackdrop, drawLure } from "./battle";
 import { drawCreatureSheets } from "./creatures/sheets";
 import { drawFont } from "./font";
 import { writeMaps } from "./maps";
-import { drawPlayerSheet, drawShadow } from "./player";
+import { drawLight, drawPlayerSheet, drawShadow } from "./player";
 import { drawTileset } from "./tileset";
 import { drawWorldMap } from "./worldMap";
 
@@ -16,6 +16,7 @@ drawTileset().save(join(root, "tilesets/overworld.png"));
 drawFont().save(join(root, "fonts/pixel.png"));
 drawPlayerSheet().save(join(root, "sprites/player.png"));
 drawShadow().save(join(root, "sprites/shadow.png"));
+drawLight().save(join(root, "sprites/light.png"));
 drawLure().save(join(root, "sprites/lure.png"));
 for (const theme of THEMES) {
   drawBattleBackdrop(theme).save(join(root, `backgrounds/battle-${theme}.png`));

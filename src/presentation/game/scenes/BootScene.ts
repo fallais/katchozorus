@@ -35,6 +35,7 @@ export class BootScene extends Scene {
     this.load.image(ASSETS.tileset.key, ASSETS.tileset.url);
     this.load.image(ASSETS.font.key, ASSETS.font.url);
     this.load.image(ASSETS.shadow.key, ASSETS.shadow.url);
+    this.load.image(ASSETS.light.key, ASSETS.light.url);
     this.load.image(ASSETS.lure.key, ASSETS.lure.url);
     for (const worldMap of ASSETS.worldMaps) this.load.image(worldMap.key, worldMap.url);
     for (const backdrop of ASSETS.backdrops) this.load.image(backdrop.key, backdrop.url);

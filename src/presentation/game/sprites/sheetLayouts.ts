@@ -9,6 +9,9 @@ export const PLAYER_SHEET = {
   framesPerDirection: 3,
 } as const;
 
+/** A round light, drawn once and scaled to each light's reach. */
+export const LIGHT_SPRITE = { radius: 64 } as const;
+
 export const CREATURE_SHEET = {
   frameSize: 128,
   stages: GROWTH_STAGES,
@@ -26,6 +29,9 @@ const TILE_FRAMES = {
   "ash-scrub-front": 28,
   "dry-brush": 36,
   "dry-brush-front": 37,
+  campfire: 42,
+  torch: 57,
+  "cave-exit": 60,
 } as const;
 
 export type TileFrameName = keyof typeof TILE_FRAMES;

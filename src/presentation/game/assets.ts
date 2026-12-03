@@ -22,6 +22,7 @@ export const ASSETS = {
   /** Same image as the tileset, sliced into frames for tiles drawn as sprites. */
   tileFrames: { key: "tileset-frames", url: `${BASE}/tilesets/overworld.png` },
   shadow: { key: "shadow", url: `${BASE}/sprites/shadow.png` },
+  light: { key: "light", url: `${BASE}/sprites/light.png` },
   lure: { key: "lure", url: `${BASE}/sprites/lure.png` },
   backdrops: THEMES.map((theme) => ({
     theme,

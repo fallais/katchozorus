@@ -1,5 +1,5 @@
 import type { Direction } from "../../src/domain/world/direction";
-import { PLAYER_SHEET } from "../../src/presentation/game/sprites/sheetLayouts";
+import { LIGHT_SPRITE, PLAYER_SHEET } from "../../src/presentation/game/sprites/sheetLayouts";
 import { outline, Painter, shadeVolume } from "./painter";
 import { INK, WHITE } from "./palette";
 import { hex, mix, PixelImage } from "./pixelImage";
@@ -198,6 +198,28 @@ const SHADOW_HEIGHT = 7;
 const SHADOW_ALPHA = 90;
 
 /** Soft ellipse drawn under actors to ground them in the 3/4 view. */
+/** Opacity of each ring of light, centre first; banded rather than smooth, like pixel art. */
+const LIGHT_BANDS = [
+  { until: 0.45, alpha: 255 },
+  { until: 0.65, alpha: 205 },
+  { until: 0.82, alpha: 135 },
+  { until: 1, alpha: 60 },
+] as const;
+
+/** A white disc whose alpha fades in rings; only its alpha matters, as it erases darkness. */
+export function drawLight(): PixelImage {
+  const { radius } = LIGHT_SPRITE;
+  const image = new PixelImage(radius * 2, radius * 2);
+  for (let y = 0; y < radius * 2; y += 1) {
+    for (let x = 0; x < radius * 2; x += 1) {
+      const distance = Math.hypot(x + 0.5 - radius, y + 0.5 - radius) / radius;
+      const band = LIGHT_BANDS.find((candidate) => distance < candidate.until);
+      if (band !== undefined) image.set(x, y, [255, 255, 255, band.alpha]);
+    }
+  }
+  return image;
+}
+
 export function drawShadow(): PixelImage {
   const image = new PixelImage(SHADOW_WIDTH, SHADOW_HEIGHT);
   new Painter(image).ellipse(

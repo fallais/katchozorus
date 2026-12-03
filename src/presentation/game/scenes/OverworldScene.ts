@@ -23,7 +23,9 @@ import {
   type ActorRig,
   type StepListener,
 } from "../overworld/GridWalker";
+import { Darkness } from "../overworld/Darkness";
 import { legCoversFor, type LegCovers } from "../overworld/legCovers";
+import { lightSourcesIn, type LightSource } from "../overworld/lights";
 import { TILESET } from "../sprites/sheetLayouts";
 import { signText, t } from "../i18n/language";
 import { addText } from "../text/pixelFont";
@@ -58,6 +60,8 @@ const BANNER_DURATION_MS = 2000;
 const BANNER_FADE_MS = 300;
 const ENCOUNTER_FLASH_MS = 250;
 const REST_FADE_MS = 400;
+/** The player's light is centred on their middle rather than their feet. */
+const PLAYER_LIGHT_ABOVE_FEET = TILESET.tileSize / 2;
 
 export class OverworldScene extends Scene implements StepListener {
   private world!: WorldMap;
@@ -66,6 +70,8 @@ export class OverworldScene extends Scene implements StepListener {
   private transitioning = false;
   private banner: GameObjects.Container | null = null;
   private area: Area | undefined;
+  private darkness: Darkness | null = null;
+  private playerBody!: GameObjects.Sprite;
 
   constructor(
     private readonly services: GameServices,
@@ -88,14 +94,21 @@ export class OverworldScene extends Scene implements StepListener {
     this.area = areaAt(this.world, start.x, start.y);
 
     const tilemap = this.make.tilemap({ key });
-    const legCovers = this.createLayers(tilemap);
+    const { legCovers, lights } = this.createLayers(tilemap);
 
     const rig: ActorRig = {
       shadow: this.add.image(0, 0, ASSETS.shadow.key),
       body: this.add.sprite(0, 0, ASSETS.player.key, playerFrame(start.facing)),
       legCover: this.add.image(0, 0, ASSETS.tileFrames.key),
     };
+    this.playerBody = rig.body;
     this.walker = new GridWalker(rig, this.world, legCovers, start, start.facing, this);
+    if (this.world.dark) {
+      this.darkness = new Darkness(this, tilemap.widthInPixels, tilemap.heightInPixels, lights);
+    } else {
+      this.darkness = null;
+      this.cameras.main.setBackgroundColor();
+    }
     this.dialog = new DialogBox(this);
     this.recordLocation(start);
 
@@ -107,6 +120,7 @@ export class OverworldScene extends Scene implements StepListener {
 
   override update(_time: number, rawDelta: number): void {
     const delta = Math.min(rawDelta, MAX_FRAME_DELTA_MS);
+    this.darkness?.update(delta, this.playerBody.x, this.playerBody.y - PLAYER_LIGHT_ABOVE_FEET);
     if (this.dialog.isOpen) {
       this.dialog.update(delta, this.controls);
       return;
@@ -229,7 +243,10 @@ export class OverworldScene extends Scene implements StepListener {
     this.cameras.main.once(Cameras.Scene2D.Events.FADE_OUT_COMPLETE, next);
   }
 
-  private createLayers(tilemap: Tilemaps.Tilemap): LegCovers {
+  private createLayers(tilemap: Tilemaps.Tilemap): {
+    readonly legCovers: LegCovers;
+    readonly lights: readonly LightSource[];
+  } {
     const tileset = tilemap.addTilesetImage(TILESET.name, ASSETS.tileset.key);
     if (!tileset) throw new Error(`Tileset "${TILESET.name}" missing from map`);
     const groundLayers: Tilemaps.Tile[][][] = [];
@@ -240,7 +257,13 @@ export class OverworldScene extends Scene implements StepListener {
         .createLayer(layer.name, tileset)
         ?.setDepth(overhead ? LAYER_DEPTH.overhead : LAYER_DEPTH.ground);
     }
-    return legCoversFor(groundLayers, tileset.firstgid, tilemap.width, tilemap.height);
+    return {
+      legCovers: legCoversFor(groundLayers, tileset.firstgid, tilemap.width, tilemap.height),
+      lights: lightSourcesIn(
+        tilemap.layers.map((layer) => layer.data),
+        tileset.firstgid,
+      ),
+    };
   }
 
   /** Maps smaller than the view are centred; larger ones scroll, clamped to their edges. */
