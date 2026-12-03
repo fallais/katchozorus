@@ -6,6 +6,7 @@ import { stageAt } from "@/domain/creature/species";
 import { MAX_LEVEL } from "@/domain/creature/stats";
 import { creatureKey, PLACEHOLDER_TEXTURE } from "../../assets";
 import { creatureFrame } from "../../sprites/creatureFrame";
+import { controlHints } from "../../i18n/controlHints";
 import { moveName, t, typeName, typeNames } from "../../i18n/language";
 import { creatureName } from "../../text/names";
 import { addText } from "../../text/pixelFont";
@@ -59,7 +60,10 @@ export class SummaryScreen {
           scene,
           PORTRAIT.x + 6,
           PAGE.y + PAGE.height - 24,
-          t().menu.summary.controls,
+          controlHints([
+            ["upDown", t().common.hints.team],
+            ["b", t().common.back],
+          ]),
           UI_COLORS.muted,
         ),
       ])

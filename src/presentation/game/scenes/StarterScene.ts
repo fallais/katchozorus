@@ -10,6 +10,7 @@ import { SCREEN_WIDTH } from "../display";
 import type { InputController } from "../input/InputController";
 import { CREATURE_SHEET } from "../sprites/sheetLayouts";
 import { CONTINUE_GLYPH, FONT_LAYOUT } from "../text/fontLayout";
+import { controlHints } from "../i18n/controlHints";
 import { speciesText, t, typeNames } from "../i18n/language";
 import { addText } from "../text/pixelFont";
 import { wrapText } from "../text/wrap";
@@ -76,7 +77,10 @@ export class StarterScene extends Scene {
       this,
       0,
       INFO.y + INFO.height - 26,
-      t().starter.controls,
+      controlHints([
+        ["leftRight", t().common.hints.browse],
+        ["a", t().common.hints.choose],
+      ]),
       UI_COLORS.muted,
     );
     controls.setX(INFO.x + INFO.width - 18 - controls.width);

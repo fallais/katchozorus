@@ -3,6 +3,7 @@ import type { Species } from "@/domain/creature/species";
 import type { DexStatus } from "@/domain/save/dex";
 import { creatureKey, PLACEHOLDER_TEXTURE } from "../../assets";
 import { FONT_LAYOUT } from "../../text/fontLayout";
+import { controlHints } from "../../i18n/controlHints";
 import { periodText, speciesText, t, typeNames } from "../../i18n/language";
 import { formatDexNumber } from "../../text/format";
 import { addText } from "../../text/pixelFont";
@@ -53,7 +54,7 @@ export class DexEntryScreen {
           scene,
           PORTRAIT.x + 6,
           PAGE.y + PAGE.height - 24,
-          t().menu.dex.controls,
+          controlHints([["b", t().common.back]]),
           UI_COLORS.muted,
         ),
       ])

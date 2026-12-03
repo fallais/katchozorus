@@ -56,6 +56,7 @@ export const fr: Messages = {
     yes: "Oui",
     no: "Non",
     back: "Retour",
+    hints: { browse: "Parcourir", choose: "Choisir", team: "Équipe" },
     level: (level) => `N${level}`,
     hp: "PV",
     sp: "EN",
@@ -78,7 +79,6 @@ export const fr: Messages = {
   },
   starter: {
     heading: "Choisis le bébé qui deviendra ton partenaire.",
-    controls: "◀▶ Parcourir   A Choisir",
     confirm: (species) => `Élever ${species} comme partenaire ?`,
   },
   overworld: {
@@ -235,7 +235,6 @@ export const fr: Messages = {
       moves: "CAPACITÉS",
       move: (name, type, power, cost) =>
         `${name.padEnd(20)}${type.padEnd(12)}Pui ${String(power).padEnd(5)}EN ${cost}`,
-      controls: "▲▼ Équipe   B Retour",
     },
     dex: {
       title: "DINO-DEX",
@@ -252,7 +251,6 @@ export const fr: Messages = {
       meters: (value) => `${value} m`,
       kilograms: (value) => `${value} kg`,
       tameToLearn: "Apprivoises-en un pour en savoir plus.",
-      controls: "B Retour",
     },
     bag: {
       money: "Argent",
@@ -304,7 +302,6 @@ export const fr: Messages = {
         `Apprivoiser ${species === null ? "une créature sauvage" : `un ${species} sauvage`} : ${done}/${count}`,
       visit: (area, done, count) => `Atteindre ${area} : ${done}/${count}`,
       reportTo: (name) => `Retourne voir ${name}.`,
-      controls: "▲▼ Choisir   B Retour",
     },
   },
   worldMap: {

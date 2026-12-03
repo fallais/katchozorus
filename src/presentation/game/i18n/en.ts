@@ -60,6 +60,8 @@ export const en = {
     yes: "Yes",
     no: "No",
     back: "Back",
+    /** What a button does, in the hint line at the foot of a screen. */
+    hints: { browse: "Browse", choose: "Choose", team: "Team" },
     level: (level: number): string => `Lv${level}`,
     hp: "HP",
     sp: "SP",
@@ -82,7 +84,6 @@ export const en = {
   },
   starter: {
     heading: "Choose a hatchling to raise as your partner.",
-    controls: "◀▶ Browse   A Choose",
     confirm: (species: string): string => `Raise ${species} as your partner?`,
   },
   overworld: {
@@ -238,7 +239,6 @@ export const en = {
       moves: "MOVES",
       move: (name: string, type: string, power: number, cost: number): string =>
         `${name.padEnd(20)}${type.padEnd(12)}Pow ${String(power).padEnd(5)}SP ${cost}`,
-      controls: "▲▼ Team   B Back",
     },
     dex: {
       title: "DINO-DEX",
@@ -255,7 +255,6 @@ export const en = {
       meters: (value: string): string => `${value} m`,
       kilograms: (value: string): string => `${value} kg`,
       tameToLearn: "Tame one to learn more about it.",
-      controls: "B Back",
     },
     bag: {
       money: "Money",
@@ -306,7 +305,6 @@ export const en = {
       visit: (area: string, done: number, count: number): string =>
         `Reach ${area}: ${done}/${count}`,
       reportTo: (name: string): string => `Report to ${name}.`,
-      controls: "▲▼ Choose   B Back",
     },
   },
   worldMap: {

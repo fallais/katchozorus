@@ -6,6 +6,7 @@ import {
   type Quest,
   type QuestObjective,
 } from "@/domain/quest/quest";
+import { controlHints } from "../../i18n/controlHints";
 import { characterText, questText, t } from "../../i18n/language";
 import { FONT_LAYOUT } from "../../text/fontLayout";
 import { addText } from "../../text/pixelFont";
@@ -65,7 +66,13 @@ export class QuestsScreen {
     this.list.setItems(this.quests.map((quest) => questText(quest.id).title));
     this.list.select(0);
     this.describe();
-    prompt(this.context, t().quests.log.controls);
+    prompt(
+      this.context,
+      controlHints([
+        ["upDown", t().common.hints.choose],
+        ["b", t().common.back],
+      ]),
+    );
     this.container.setVisible(true);
     try {
       while ((await flow.choose(this.list, true, () => this.describe())) !== null);
