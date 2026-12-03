@@ -109,6 +109,18 @@ import { tyrannosaurus } from "./tyrannosaurus";
 import { velociraptor } from "./velociraptor";
 import { xiphactinus } from "./xiphactinus";
 import { yi } from "./yi";
+import { dryosaurus } from "./dryosaurus";
+import { camptosaurus } from "./camptosaurus";
+import { camarasaurus } from "./camarasaurus";
+import { ornitholestes } from "./ornitholestes";
+import { torvosaurus } from "./torvosaurus";
+import { gargoyleosaurus } from "./gargoyleosaurus";
+import { pterodactylus } from "./pterodactylus";
+import { anchiornis } from "./anchiornis";
+import { guanlong } from "./guanlong";
+import { huayangosaurus } from "./huayangosaurus";
+import { heterodontosaurus } from "./heterodontosaurus";
+import { monolophosaurus } from "./monolophosaurus";
 
 /** Typed by species id, so a species without art does not compile. */
 export const CREATURE_ART: Readonly<Record<SpeciesId, CreatureArt>> = {
@@ -221,4 +233,16 @@ export const CREATURE_ART: Readonly<Record<SpeciesId, CreatureArt>> = {
   velociraptor,
   xiphactinus,
   yi,
+  dryosaurus,
+  camptosaurus,
+  camarasaurus,
+  ornitholestes,
+  torvosaurus,
+  gargoyleosaurus,
+  pterodactylus,
+  anchiornis,
+  guanlong,
+  huayangosaurus,
+  heterodontosaurus,
+  monolophosaurus,
 };

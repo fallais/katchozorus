@@ -107,6 +107,18 @@ import { megatherium } from "./megatherium";
 import { glyptodon } from "./glyptodon";
 import { megaloceros } from "./megaloceros";
 import { arctodus } from "./arctodus";
+import { dryosaurus } from "./dryosaurus";
+import { camptosaurus } from "./camptosaurus";
+import { camarasaurus } from "./camarasaurus";
+import { ornitholestes } from "./ornitholestes";
+import { torvosaurus } from "./torvosaurus";
+import { gargoyleosaurus } from "./gargoyleosaurus";
+import { pterodactylus } from "./pterodactylus";
+import { anchiornis } from "./anchiornis";
+import { guanlong } from "./guanlong";
+import { huayangosaurus } from "./huayangosaurus";
+import { heterodontosaurus } from "./heterodontosaurus";
+import { monolophosaurus } from "./monolophosaurus";
 
 /** Every species in dex order. Each one lives in its own file next to this one. */
 export const SPECIES = [
@@ -219,6 +231,18 @@ export const SPECIES = [
   glyptodon,
   megaloceros,
   arctodus,
+  dryosaurus,
+  camptosaurus,
+  camarasaurus,
+  ornitholestes,
+  torvosaurus,
+  gargoyleosaurus,
+  pterodactylus,
+  anchiornis,
+  guanlong,
+  huayangosaurus,
+  heterodontosaurus,
+  monolophosaurus,
 ] as const;
 
 export type SpeciesId = (typeof SPECIES)[number]["id"];
