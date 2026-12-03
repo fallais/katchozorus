@@ -102,12 +102,17 @@
 
 .a:active,
 .b:active,
-.start:active {
+.small:active {
   filter: brightness(1.3);
 }
 
-.start {
+.system {
   align-self: end;
+  display: flex;
+  gap: 10px;
+}
+
+.small {
   padding: 6px 14px;
   border: none;
   border-radius: 12px;
@@ -130,7 +135,7 @@
 
   .pad,
   .actions,
-  .start {
+  .system {
     pointer-events: auto;
   }
 }

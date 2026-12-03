@@ -65,14 +65,19 @@ export function TouchControls({ input }: TouchControlsProps) {
         <span className={styles.padRight} />
         <span className={styles.padCenter} />
       </div>
-      <button
-        type="button"
-        className={styles.start}
-        aria-label="Start"
-        {...buttonHandlers("start")}
-      >
-        START
-      </button>
+      <div className={styles.system}>
+        <button type="button" className={styles.small} aria-label="Map" {...buttonHandlers("map")}>
+          MAP
+        </button>
+        <button
+          type="button"
+          className={styles.small}
+          aria-label="Start"
+          {...buttonHandlers("start")}
+        >
+          START
+        </button>
+      </div>
       <div className={styles.actions}>
         <button type="button" className={styles.b} aria-label="B" {...buttonHandlers("b")}>
           B
