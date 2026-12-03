@@ -146,7 +146,7 @@ describe("quests", () => {
     for (const quest of QUESTS) {
       for (const objective of quest.objectives) {
         expect(objective.count, quest.id).toBeGreaterThan(0);
-        if (objective.mapId === null) continue;
+        if (objective.kind === "visit" || objective.mapId === null) continue;
         const table = Object.hasOwn(ENCOUNTER_TABLES, objective.mapId)
           ? ENCOUNTER_TABLES[objective.mapId as keyof typeof ENCOUNTER_TABLES]
           : undefined;

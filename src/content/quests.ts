@@ -1,4 +1,4 @@
-import type { Quest, QuestObjective } from "@/domain/quest/quest";
+import type { CreatureObjective, Quest, VisitObjective } from "@/domain/quest/quest";
 import type { Localized } from "@/domain/shared/language";
 import type { CharacterId } from "./characters";
 import type { ItemId } from "./items";
@@ -17,9 +17,8 @@ export interface QuestText {
   readonly complete: readonly string[];
 }
 
-interface ContentObjective extends QuestObjective {
-  readonly speciesId: SpeciesId | null;
-}
+type ContentObjective =
+  (CreatureObjective & { readonly speciesId: SpeciesId | null }) | VisitObjective;
 
 export interface QuestContent extends Quest {
   readonly giverId: CharacterId;

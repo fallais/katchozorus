@@ -3,14 +3,25 @@
  * anything: a player who ignores them can still go everywhere and grow by battling alone.
  */
 
-/** Something the player must do while a quest is active. `null` filters match anything. */
-export interface QuestObjective {
+/** Beat or tame wild creatures. `null` filters match anything. */
+export interface CreatureObjective {
   readonly kind: "defeat" | "catch";
   readonly speciesId: string | null;
   /** Only counts on this map. */
   readonly mapId: string | null;
   readonly count: number;
 }
+
+/** Walk into a named area of a map. */
+export interface VisitObjective {
+  readonly kind: "visit";
+  readonly mapId: string;
+  readonly area: string;
+  readonly count: 1;
+}
+
+/** Something the player must do while a quest is active. */
+export type QuestObjective = CreatureObjective | VisitObjective;
 
 export interface QuestReward {
   /** Given to every party member still standing. */
@@ -44,11 +55,9 @@ export type QuestLog = Readonly<Record<string, QuestEntry>>;
 export type QuestStatus = "locked" | "available" | "active" | "ready" | "completed";
 
 /** What happened in the world that may count towards objectives. */
-export interface QuestEvent {
-  readonly kind: QuestObjective["kind"];
-  readonly speciesId: string;
-  readonly mapId: string;
-}
+export type QuestEvent =
+  | { readonly kind: CreatureObjective["kind"]; readonly speciesId: string; readonly mapId: string }
+  | { readonly kind: "visit"; readonly mapId: string; readonly area: string };
 
 export const isCompleted = (log: QuestLog, questId: string): boolean =>
   log[questId]?.state === "completed";
@@ -76,10 +85,19 @@ export function completeQuest(log: QuestLog, quest: Quest): QuestLog {
   return { ...log, [quest.id]: { state: "completed" } };
 }
 
-const counts = (objective: QuestObjective, event: QuestEvent): boolean =>
-  objective.kind === event.kind &&
-  (objective.speciesId === null || objective.speciesId === event.speciesId) &&
-  (objective.mapId === null || objective.mapId === event.mapId);
+function counts(objective: QuestObjective, event: QuestEvent): boolean {
+  if (objective.kind === "visit") {
+    return (
+      event.kind === "visit" && objective.mapId === event.mapId && objective.area === event.area
+    );
+  }
+  if (event.kind === "visit") return false;
+  return (
+    objective.kind === event.kind &&
+    (objective.speciesId === null || objective.speciesId === event.speciesId) &&
+    (objective.mapId === null || objective.mapId === event.mapId)
+  );
+}
 
 /** Advances every active quest's matching objectives by one, never past what they ask for. */
 export function recordQuestEvent(

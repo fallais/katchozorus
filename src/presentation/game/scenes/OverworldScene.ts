@@ -343,7 +343,9 @@ export class OverworldScene extends Scene implements StepListener {
     const area = areaAt(this.world, position.x, position.y);
     if (area === this.area) return;
     this.area = area;
-    if (area) this.showBanner(area.name);
+    if (area === undefined) return;
+    const advanced = this.sessions.current.enterArea(area.name);
+    this.showBanner(area.name, advanced ? t().quests.placeReached : null);
   }
 
   /** The levels of the wild creatures living here, or `null` where none do. */

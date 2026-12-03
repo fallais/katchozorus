@@ -269,6 +269,7 @@ export const fr: Messages = {
     accepted: (title) => `Nouvelle quête : ${title}`,
     declined: "Reviens si tu changes d'avis.",
     completed: (title) => `Quête terminée : ${title}`,
+    placeReached: "Objectif de quête atteint",
     money: (amount) => `Ta bourse s'alourdit de ${amount}.`,
     item: (item, count) => `Tu reçois ${item} x${count}.`,
     log: {
@@ -279,6 +280,7 @@ export const fr: Messages = {
         `Battre ${species === null ? "des créatures sauvages" : `des ${species} sauvages`} : ${done}/${count}`,
       catch: (species, done, count) =>
         `Apprivoiser ${species === null ? "une créature sauvage" : `un ${species} sauvage`} : ${done}/${count}`,
+      visit: (area, done, count) => `Atteindre ${area} : ${done}/${count}`,
       reportTo: (name) => `Retourne voir ${name}.`,
       controls: "▲▼ Choisir   B Retour",
     },

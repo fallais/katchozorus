@@ -274,6 +274,7 @@ export const en = {
     accepted: (title: string): string => `New quest: ${title}`,
     declined: "Come back if you change your mind.",
     completed: (title: string): string => `Quest complete: ${title}`,
+    placeReached: "Quest objective reached",
     money: (amount: string): string => `Your purse grows by ${amount}.`,
     item: (item: string, count: number): string => `You received ${item} x${count}.`,
     log: {
@@ -283,6 +284,8 @@ export const en = {
         `Beat ${species === null ? "wild creatures" : `wild ${species}`}: ${done}/${count}`,
       catch: (species: string | null, done: number, count: number): string =>
         `Tame ${species === null ? "wild creatures" : `wild ${species}`}: ${done}/${count}`,
+      visit: (area: string, done: number, count: number): string =>
+        `Reach ${area}: ${done}/${count}`,
       reportTo: (name: string): string => `Report to ${name}.`,
       controls: "▲▼ Choose   B Back",
     },

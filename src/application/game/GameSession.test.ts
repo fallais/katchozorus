@@ -42,6 +42,15 @@ const catalog = makeCatalog({
       objectives: [{ kind: "catch", speciesId: null, mapId: null, count: 1 }],
       reward: { xp: 0, money: 10, items: {} },
     },
+    {
+      id: "scout",
+      giverId: "warden",
+      turnInId: "warden",
+      requires: [],
+      level: 3,
+      objectives: [{ kind: "visit", mapId: "town", area: "Lookout", count: 1 }],
+      reward: { xp: 0, money: 10, items: {} },
+    },
   ],
 });
 const rules: GameRules = {
@@ -174,6 +183,16 @@ describe("GameSession", () => {
     game.acceptQuest("befriend");
     finish("caught");
     expect(game.questTalk("warden").ready.map((quest) => quest.id)).toEqual(["befriend"]);
+  });
+
+  it("counts walking into a named place on the current map towards quests", () => {
+    const game = newGame();
+    expect(game.enterArea("Lookout")).toBe(false);
+    game.acceptQuest("scout");
+    expect(game.enterArea("Elsewhere")).toBe(false);
+    expect(game.enterArea("Lookout")).toBe(true);
+    expect(game.questTalk("warden").ready.map((quest) => quest.id)).toEqual(["scout"]);
+    expect(game.enterArea("Lookout")).toBe(false);
   });
 
   it("refuses to hand in a quest that is not finished", () => {

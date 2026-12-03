@@ -193,10 +193,17 @@ export class GameSession {
       this.deps.rules.home,
     );
     this.current = conclusion.data;
-    const kind: QuestEvent["kind"] | null =
+    const kind: "defeat" | "catch" | null =
       conclusion.outcome === "won" ? "defeat" : conclusion.outcome === "caught" ? "catch" : null;
     if (kind !== null) this.recordQuestEvent({ kind, speciesId: battle.wild.speciesId, mapId });
     return conclusion;
+  }
+
+  /** Walking into a named place counts towards quests; returns whether any quest moved on. */
+  enterArea(area: string): boolean {
+    const before = this.current.quests;
+    this.recordQuestEvent({ kind: "visit", mapId: this.current.player.mapId, area });
+    return this.current.quests !== before;
   }
 
   /** Quests accepted and not yet handed in, in story order. */

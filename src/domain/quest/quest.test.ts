@@ -83,6 +83,36 @@ describe("recordQuestEvent", () => {
   });
 });
 
+describe("recordQuestEvent for places", () => {
+  const scout = quest({
+    id: "scout",
+    objectives: [
+      { kind: "visit", mapId: "fen", area: "Far Lake", count: 1 },
+      { kind: "defeat", speciesId: null, mapId: "fen", count: 1 },
+    ],
+  });
+
+  it("counts walking into the named area of the right map, once", () => {
+    let log = acceptQuest({}, scout);
+    log = recordQuestEvent(log, [scout], { kind: "visit", mapId: "fen", area: "Far Lake" });
+    expect(log.scout).toEqual({ state: "active", progress: [1, 0] });
+    log = recordQuestEvent(log, [scout], { kind: "visit", mapId: "fen", area: "Far Lake" });
+    expect(log.scout).toEqual({ state: "active", progress: [1, 0] });
+  });
+
+  it("ignores other areas, the same name on another map, and battles for visits", () => {
+    const log = acceptQuest({}, scout);
+    expect(recordQuestEvent(log, [scout], { kind: "visit", mapId: "fen", area: "Mossbank" })).toBe(
+      log,
+    );
+    expect(
+      recordQuestEvent(log, [scout], { kind: "visit", mapId: "hollow", area: "Far Lake" }),
+    ).toBe(log);
+    const beaten = recordQuestEvent(log, [scout], defeat("compy", "fen"));
+    expect(beaten.scout).toEqual({ state: "active", progress: [0, 1] });
+  });
+});
+
 describe("objectiveProgress", () => {
   it("pairs each objective with what is done, nothing before accepting and all once completed", () => {
     const hunt = quest();

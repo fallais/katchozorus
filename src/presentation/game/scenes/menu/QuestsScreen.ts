@@ -1,6 +1,11 @@
 import type { GameObjects } from "phaser";
 import { getSpecies } from "@/content/catalog";
-import { objectiveProgress, questStatus, type Quest } from "@/domain/quest/quest";
+import {
+  objectiveProgress,
+  questStatus,
+  type Quest,
+  type QuestObjective,
+} from "@/domain/quest/quest";
 import { characterText, questText, t } from "../../i18n/language";
 import { FONT_LAYOUT } from "../../text/fontLayout";
 import { addText } from "../../text/pixelFont";
@@ -83,11 +88,16 @@ export class QuestsScreen {
       lines.push(t().quests.log.reportTo(characterText(quest.turnInId).name));
     } else {
       for (const { objective, done } of objectiveProgress(log, quest)) {
-        const species = objective.speciesId === null ? null : getSpecies(objective.speciesId).name;
-        const line = t().quests.log[objective.kind](species, done, objective.count);
-        lines.push(...wrapText(line, DETAIL_CHARS));
+        lines.push(...wrapText(objectiveLine(objective, done), DETAIL_CHARS));
       }
     }
     this.detail.setText(lines.join("\n"));
   }
+}
+
+function objectiveLine(objective: QuestObjective, done: number): string {
+  const log = t().quests.log;
+  if (objective.kind === "visit") return log.visit(objective.area, done, objective.count);
+  const species = objective.speciesId === null ? null : getSpecies(objective.speciesId).name;
+  return log[objective.kind](species, done, objective.count);
 }
