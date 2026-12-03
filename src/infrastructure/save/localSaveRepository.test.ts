@@ -27,6 +27,7 @@ const save: SaveData = {
   money: 500,
   badges: [],
   flags: {},
+  quests: {},
 };
 
 class MemoryStorage implements KeyValueStorage {

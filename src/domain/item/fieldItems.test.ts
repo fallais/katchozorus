@@ -34,6 +34,7 @@ const save = (overrides: Partial<SaveData> = {}): SaveData => ({
   money: 0,
   badges: [],
   flags: {},
+  quests: {},
   ...overrides,
 });
 

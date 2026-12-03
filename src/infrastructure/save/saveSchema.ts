@@ -1,9 +1,11 @@
 import { z } from "zod";
 import { findItem, findMove, findSpecies } from "@/content/catalog";
+import { findQuest } from "@/content/quests";
 import { MAX_MOVES, MAX_NICKNAME_LENGTH, statsOf, type Creature } from "@/domain/creature/creature";
 import { MAX_XP, xpForLevel } from "@/domain/creature/experience";
 import { MAX_LEVEL, MIN_LEVEL } from "@/domain/creature/stats";
 import { MAX_ITEM_STACK } from "@/domain/item/item";
+import type { QuestEntry } from "@/domain/quest/quest";
 import {
   MAX_MONEY,
   MAX_PARTY_SIZE,
@@ -13,7 +15,7 @@ import {
 } from "@/domain/save/saveData";
 import { DIRECTIONS } from "@/domain/world/direction";
 
-export const CURRENT_SAVE_VERSION = 2;
+export const CURRENT_SAVE_VERSION = 3;
 
 const id = z.string().min(1).max(64);
 const count = z.int().min(0);
@@ -50,6 +52,11 @@ const creatureSchema = z
     }
   }) satisfies z.ZodType<Creature>;
 
+const questEntrySchema = z.discriminatedUnion("state", [
+  z.object({ state: z.literal("active"), progress: z.array(count) }),
+  z.object({ state: z.literal("completed") }),
+]) satisfies z.ZodType<QuestEntry>;
+
 const uniqueIds = <T extends z.ZodType<string>>(item: T) =>
   z.array(item).refine((values) => new Set(values).size === values.length, "Duplicate entries");
 
@@ -75,11 +82,29 @@ const saveDataSchema = z
     money: count.max(MAX_MONEY),
     badges: uniqueIds(id),
     flags: z.record(id, z.boolean()),
+    quests: z.record(
+      id.refine((value) => findQuest(value) !== undefined, "Unknown quest"),
+      questEntrySchema,
+    ),
   })
   .superRefine((save, ctx) => {
     const uids = [...save.party, ...save.storage].map((creature) => creature.uid);
     if (new Set(uids).size !== uids.length) {
       ctx.addIssue({ code: "custom", path: ["party"], message: "Duplicate creature uid" });
+    }
+    for (const [questId, entry] of Object.entries(save.quests)) {
+      const quest = findQuest(questId);
+      if (quest === undefined || entry.state !== "active") continue;
+      const fits =
+        entry.progress.length === quest.objectives.length &&
+        entry.progress.every((done, i) => done <= (quest.objectives[i]?.count ?? 0));
+      if (!fits) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["quests", questId],
+          message: "Progress does not match the quest",
+        });
+      }
     }
     const seen = new Set(save.dex.seen);
     if (save.dex.caught.some((species) => !seen.has(species))) {

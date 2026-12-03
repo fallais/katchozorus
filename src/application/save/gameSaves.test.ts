@@ -20,6 +20,7 @@ const saveAt = (savedAt: number): SaveData => ({
   money: 0,
   badges: [],
   flags: {},
+  quests: {},
 });
 
 class FakeDevice implements SaveRepository {

@@ -23,6 +23,10 @@ const save: SaveData = {
   money: 3000,
   badges: [],
   flags: { "intro-done": true },
+  quests: {
+    "before-dawn": { state: "completed" },
+    "small-teeth": { state: "active", progress: [2] },
+  },
 };
 
 const roundTrip = (data: unknown) => decodeSave(JSON.parse(JSON.stringify(data)));
@@ -59,6 +63,23 @@ describe("save codec", () => {
       y: 31,
       facing: "down",
     });
+  });
+
+  it("starts version-2 saves with no quests", () => {
+    const { quests: _quests, ...withoutQuests } = encodeSave(save);
+    const result = roundTrip({ ...withoutQuests, version: 2 });
+    expect(result.ok && result.value.quests).toEqual({});
+  });
+
+  it("rejects unknown quests and progress the quest does not have room for", () => {
+    expectInvalid(
+      { ...encodeSave(save), quests: { "slay-dragon": { state: "completed" } } },
+      "quests",
+    );
+    const overdone = { "small-teeth": { state: "active", progress: [9] } };
+    expectInvalid({ ...encodeSave(save), quests: overdone }, "quests.small-teeth");
+    const misshapen = { "small-teeth": { state: "active", progress: [1, 1] } };
+    expectInvalid({ ...encodeSave(save), quests: misshapen }, "quests.small-teeth");
   });
 
   it("round-trips through JSON", () => {

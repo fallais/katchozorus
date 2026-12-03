@@ -32,6 +32,7 @@ const save = (savedAt: number): SaveData => ({
   money: 0,
   badges: [],
   flags: {},
+  quests: {},
 });
 
 describe("account saves", () => {

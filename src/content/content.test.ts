@@ -11,6 +11,8 @@ import { ENCOUNTER_TABLES } from "./encounters";
 import { ITEMS } from "./items";
 import { EXHAUSTED_MOVE_ID, MOVES } from "./moves";
 import { NEW_GAME } from "./newGame";
+import { CHARACTERS } from "./characters";
+import { QUESTS } from "./quests";
 import { SPECIES, STARTER_SPECIES_IDS } from "./species";
 import { WORLD } from "./world";
 
@@ -128,5 +130,52 @@ describe("world", () => {
   it("starts the journey, and sends a beaten player home, on the Jurassic continent", () => {
     expect(continentOf(WORLD, NEW_GAME.startLocation.mapId)?.period).toBe("jurassic");
     expect(continentOf(WORLD, NEW_GAME.home.mapId)?.period).toBe("jurassic");
+  });
+});
+
+describe("quests", () => {
+  it("have unique ids and only require quests listed before them", () => {
+    expect(unique(QUESTS.map((quest) => quest.id))).toBe(true);
+    QUESTS.forEach((quest, index) => {
+      const earlier = QUESTS.slice(0, index).map((other) => other.id);
+      for (const required of quest.requires) expect(earlier, quest.id).toContain(required);
+    });
+  });
+
+  it("only ask for creatures that live where the objective is set", () => {
+    for (const quest of QUESTS) {
+      for (const objective of quest.objectives) {
+        expect(objective.count, quest.id).toBeGreaterThan(0);
+        if (objective.mapId === null) continue;
+        const table = Object.hasOwn(ENCOUNTER_TABLES, objective.mapId)
+          ? ENCOUNTER_TABLES[objective.mapId as keyof typeof ENCOUNTER_TABLES]
+          : undefined;
+        expect(table, `${quest.id}: ${objective.mapId}`).toBeDefined();
+        if (objective.speciesId === null) continue;
+        const species = table?.slots.map((slot) => slot.speciesId) ?? [];
+        expect(species, quest.id).toContain(objective.speciesId);
+      }
+    }
+  });
+
+  it("give rewards and texts worth having", () => {
+    for (const quest of QUESTS) {
+      const { xp, money, items } = quest.reward;
+      expect(xp + money + Object.keys(items).length, quest.id).toBeGreaterThan(0);
+      for (const language of LANGUAGES) {
+        const text = quest.text[language];
+        expect(text.offer.length, quest.id).toBeGreaterThan(0);
+        expect(text.complete.length, quest.id).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("are all offered by someone, and every character has a name", () => {
+    expect(unique(CHARACTERS.map((character) => character.id))).toBe(true);
+    const ids = CHARACTERS.map((character) => character.id);
+    for (const quest of QUESTS) {
+      expect(ids).toContain(quest.giverId);
+      expect(ids).toContain(quest.turnInId);
+    }
   });
 });

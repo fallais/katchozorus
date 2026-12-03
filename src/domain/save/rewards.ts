@@ -1,0 +1,45 @@
+import type { Catalog } from "../catalog";
+import { gainExperience, isFainted, type Creature, type GrowthEvent } from "../creature/creature";
+import { addItems } from "../item/inventory";
+import type { QuestReward } from "../quest/quest";
+import { MAX_MONEY, type SaveData } from "./saveData";
+
+export interface RewardGrowth {
+  readonly partyIndex: number;
+  readonly before: Creature;
+  readonly after: Creature;
+  readonly events: readonly GrowthEvent[];
+}
+
+export interface GrantedReward {
+  readonly data: SaveData;
+  /** One entry per party member that earned experience, in party order. */
+  readonly growth: readonly RewardGrowth[];
+  /** What actually fitted in the purse and the bag. */
+  readonly money: number;
+  readonly items: Readonly<Record<string, number>>;
+}
+
+/**
+ * Every standing party member earns the reward's experience, so the whole team grows from
+ * quests. Money and items are capped like any other gain.
+ */
+export function grantReward(data: SaveData, reward: QuestReward, catalog: Catalog): GrantedReward {
+  const growth: RewardGrowth[] = [];
+  const party = data.party.map((creature, partyIndex) => {
+    if (reward.xp === 0 || isFainted(creature)) return creature;
+    const grown = gainExperience(creature, catalog.species(creature.speciesId), reward.xp);
+    growth.push({ partyIndex, before: creature, after: grown.creature, events: grown.events });
+    return grown.creature;
+  });
+
+  const money = Math.min(reward.money, MAX_MONEY - data.money);
+  let inventory = data.inventory;
+  const items: Record<string, number> = {};
+  for (const [itemId, amount] of Object.entries(reward.items)) {
+    const added = addItems(inventory, itemId, amount);
+    inventory = added.inventory;
+    if (added.added > 0) items[itemId] = added.added;
+  }
+  return { data: { ...data, party, inventory, money: data.money + money }, growth, money, items };
+}

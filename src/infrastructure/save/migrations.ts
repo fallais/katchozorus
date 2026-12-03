@@ -19,6 +19,7 @@ export const SAVE_MIGRATIONS: Readonly<Record<number, SaveMigration>> = {
     ...payload,
     player: { ...(isRecord(payload.player) ? payload.player : {}), ...WORLD_2_HOME },
   }),
+  2: (payload) => ({ ...payload, quests: {} }),
 };
 
 export function migrateSave(

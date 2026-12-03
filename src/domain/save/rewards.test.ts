@@ -1,0 +1,54 @@
+import { describe, expect, it } from "vitest";
+import { createCreature, type Creature } from "../creature/creature";
+import { xpForLevel } from "../creature/experience";
+import { MAX_ITEM_STACK } from "../item/item";
+import { makeCatalog, makeMove, makeSpecies } from "../testing/fixtures";
+import { grantReward } from "./rewards";
+import { MAX_MONEY, type SaveData } from "./saveData";
+
+const catalog = makeCatalog({
+  species: [makeSpecies({ id: "dino" })],
+  moves: ["a", "b", "c", "d", "e"].map((id) => makeMove({ id })),
+});
+const make = (uid: string, level = 5): Creature =>
+  createCreature({ uid, species: catalog.species("dino"), level, originalTrainerId: "me" });
+
+const save = (party: readonly Creature[], overrides: Partial<SaveData> = {}): SaveData => ({
+  savedAt: 0,
+  playtimeMs: 0,
+  player: { name: "Ari", trainerId: "me", mapId: "route", x: 0, y: 0, facing: "up" },
+  party,
+  storage: [],
+  dex: { seen: ["dino"], caught: ["dino"] },
+  inventory: {},
+  money: 100,
+  badges: [],
+  flags: {},
+  quests: {},
+  ...overrides,
+});
+
+describe("grantReward", () => {
+  it("gives the experience to every standing party member and reports their growth", () => {
+    const fainted = { ...make("down"), hp: 0 };
+    const reward = { xp: xpForLevel(6) - xpForLevel(5), money: 0, items: {} };
+    const granted = grantReward(save([make("lead"), fainted, make("third")]), reward, catalog);
+    expect(granted.growth.map((growth) => growth.partyIndex)).toEqual([0, 2]);
+    expect(granted.data.party.map((creature) => creature.level)).toEqual([6, 5, 6]);
+    expect(granted.growth[0]?.events).toContainEqual({ kind: "levelUp", level: 6 });
+    expect(granted.data.party[1]).toBe(fainted);
+  });
+
+  it("adds money and items up to their limits and says what fitted", () => {
+    const full = save([make("lead")], {
+      money: MAX_MONEY - 10,
+      inventory: { salve: MAX_ITEM_STACK - 1 },
+    });
+    const granted = grantReward(full, { xp: 0, money: 50, items: { salve: 5, lure: 2 } }, catalog);
+    expect(granted.money).toBe(10);
+    expect(granted.data.money).toBe(MAX_MONEY);
+    expect(granted.items).toEqual({ salve: 1, lure: 2 });
+    expect(granted.data.inventory).toEqual({ salve: MAX_ITEM_STACK, lure: 2 });
+    expect(granted.growth).toEqual([]);
+  });
+});

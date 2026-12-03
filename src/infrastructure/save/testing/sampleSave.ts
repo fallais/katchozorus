@@ -29,6 +29,7 @@ export function sampleSave(overrides: Partial<SaveData> = {}): SaveData {
     money: 500,
     badges: [],
     flags: {},
+    quests: {},
     ...overrides,
   };
 }

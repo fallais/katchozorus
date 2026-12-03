@@ -1,4 +1,5 @@
 import type { Creature } from "../creature/creature";
+import type { QuestLog } from "../quest/quest";
 import type { PlayerLocation } from "../world/location";
 
 export const MAX_PARTY_SIZE = 6;
@@ -28,4 +29,5 @@ export interface SaveData {
   readonly money: number;
   readonly badges: readonly string[];
   readonly flags: Readonly<Record<string, boolean>>;
+  readonly quests: QuestLog;
 }

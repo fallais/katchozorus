@@ -95,6 +95,7 @@ export class GameSession {
       money: rules.startingMoney,
       badges: [],
       flags: {},
+      quests: {},
     });
   }
 
