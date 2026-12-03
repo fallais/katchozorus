@@ -1,7 +1,9 @@
 import { Cameras, Scene, Scenes, type GameObjects, type Tilemaps } from "phaser";
 import { OVERHEAD_LAYER_PROPERTY } from "@/application/ports/WorldMapDecoder";
+import { catalog } from "@/content/catalog";
 import type { BattleState } from "@/domain/battle/battle";
 import type { Direction } from "@/domain/world/direction";
+import { levelRange } from "@/domain/world/encounter";
 import type { PlayerLocation } from "@/domain/world/location";
 import { facedInteraction } from "@/domain/world/movement";
 import {
@@ -28,6 +30,7 @@ import { legCoversFor, type LegCovers } from "../overworld/legCovers";
 import { lightSourcesIn, type LightSource } from "../overworld/lights";
 import { TILESET } from "../sprites/sheetLayouts";
 import { signText, t } from "../i18n/language";
+import { FONT_LAYOUT } from "../text/fontLayout";
 import { addText } from "../text/pixelFont";
 import { DialogBox } from "../ui/DialogBox";
 import { onViewResize } from "../ui/stage";
@@ -114,7 +117,7 @@ export class OverworldScene extends Scene implements StepListener {
 
     this.cameras.main.startFollow(rig.body, true);
     onViewResize(this, () => this.fitCamera(tilemap));
-    this.showBanner(this.world.name);
+    this.showBanner(this.world.name, this.wildLevels());
     this.cameras.main.fadeIn(FADE_MS);
   }
 
@@ -292,12 +295,23 @@ export class OverworldScene extends Scene implements StepListener {
     if (area) this.showBanner(area.name);
   }
 
-  private showBanner(text: string): void {
+  /** The levels of the wild creatures living here, or `null` where none do. */
+  private wildLevels(): string | null {
+    const id = this.world.encounterTableId;
+    const table = id === null ? undefined : catalog.encounterTable(id);
+    const range = table === undefined ? null : levelRange(table);
+    return range === null ? null : t().worldMap.levels(range.min, range.max);
+  }
+
+  private showBanner(title: string, detail: string | null = null): void {
     this.hideBanner();
-    const label = addText(this, 18, 16, text);
-    const panel = addWindow(this, 6, 6, Math.ceil(label.width) + 24, 32);
+    const lines = [addText(this, 18, 16, title)];
+    if (detail !== null) lines.push(addText(this, 18, 16 + FONT_LAYOUT.lineHeight, detail));
+    const width = Math.ceil(Math.max(...lines.map((line) => line.width))) + 24;
+    const height = 32 + (lines.length - 1) * FONT_LAYOUT.lineHeight;
+    const panel = addWindow(this, 6, 6, width, height);
     const banner = this.add
-      .container(0, 0, [panel, label])
+      .container(0, 0, [panel, ...lines])
       .setScrollFactor(0)
       .setDepth(BANNER_DEPTH);
     this.banner = banner;
