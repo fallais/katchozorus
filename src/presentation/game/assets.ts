@@ -1,3 +1,4 @@
+import { CHARACTER_LOOKS, type CharacterLook } from "@/content/characters";
 import { SPECIES } from "@/content/species";
 import { THEMES, type Theme } from "@/content/themes";
 import { REGIONS, WORLD } from "@/content/world";
@@ -35,6 +36,11 @@ export const ASSETS = {
   })),
   font: { key: "font-pixel-texture", url: `${BASE}/fonts/pixel.png` },
   player: { key: "player", url: `${BASE}/sprites/player.png` },
+  characters: CHARACTER_LOOKS.map((look) => ({
+    key: characterKey(look),
+    url: `${BASE}/sprites/characters/${look}.png`,
+  })),
+  questMarkers: { key: "quest-markers", url: `${BASE}/sprites/quest-markers.png` },
   maps: MAP_IDS.map((id) => ({ id, key: mapKey(id), url: `${BASE}/maps/${id}.tmj` })),
   creatures: SPECIES.map((species) => ({
     id: species.id,
@@ -53,6 +59,10 @@ export function backdropKey(theme: Theme): string {
 
 export function worldMapKey(continentId: string): string {
   return `world-map-${continentId}`;
+}
+
+export function characterKey(look: CharacterLook): string {
+  return `character-${look}`;
 }
 
 export function creatureKey(speciesId: string): string {

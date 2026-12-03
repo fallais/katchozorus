@@ -8,6 +8,7 @@ import { bindKeyboard } from "./input/keyboard";
 import { SessionStore } from "./SessionStore";
 import { BattleScene } from "./scenes/BattleScene";
 import { BootScene } from "./scenes/BootScene";
+import { ConversationScene } from "./scenes/ConversationScene";
 import { StartMenuScene } from "./scenes/menu/StartMenuScene";
 import { OverworldScene } from "./scenes/OverworldScene";
 import { StarterScene } from "./scenes/StarterScene";
@@ -52,6 +53,7 @@ export function createGame(
       new BattleScene(input, sessions),
       new StartMenuScene(services, input, sessions, textEntry),
       new WorldMapScene(input, sessions),
+      new ConversationScene(input, sessions),
     ],
   });
 

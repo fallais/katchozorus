@@ -6,6 +6,7 @@ export const SCENE_KEYS = {
   battle: "Battle",
   menu: "StartMenu",
   worldMap: "WorldMap",
+  conversation: "Conversation",
 } as const;
 
 /** Upper bound on frame delta so a backgrounded tab does not teleport the player on return. */

@@ -153,6 +153,7 @@ describe("GameSession", () => {
     const game = withRng(constantRng(0));
     expect(game.questTalk("elder").offers.map((quest) => quest.id)).toEqual(["hunt"]);
     game.acceptQuest("hunt");
+    expect(game.openQuests().map((quest) => quest.id)).toEqual(["hunt"]);
     const finish = (outcome: "won" | "caught" | "fled") => {
       const battle = game.encounter("meadow");
       if (battle === null) throw new Error("Expected an encounter");

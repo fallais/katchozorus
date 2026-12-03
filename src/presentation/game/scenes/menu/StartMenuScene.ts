@@ -18,12 +18,13 @@ import { DexScreen } from "./DexScreen";
 import type { MenuContext } from "./MenuContext";
 import { MENU_DEPTH, MENU_LAYOUT } from "./menuLayout";
 import { OptionsScreen } from "./OptionsScreen";
+import { QuestsScreen } from "./QuestsScreen";
 import { SaveScreen } from "./SaveScreen";
 import { SummaryScreen } from "./SummaryScreen";
 import { TeamScreen } from "./TeamScreen";
 import { centreStage } from "../../ui/stage";
 
-const ENTRIES = ["team", "dex", "bag", "map", "save", "options", "close"] as const;
+const ENTRIES = ["team", "quests", "dex", "bag", "map", "save", "options", "close"] as const;
 type Entry = (typeof ENTRIES)[number];
 const ROOT = { width: 160, rowHeight: 28, padding: 18 } as const;
 
@@ -81,6 +82,7 @@ export class StartMenuScene extends Scene {
     };
     this.screens = {
       team: new TeamScreen(context, new SummaryScreen(context)),
+      quests: new QuestsScreen(context),
       dex: new DexScreen(context, new DexEntryScreen(context)),
       bag: new BagScreen(context),
       save: new SaveScreen(context),

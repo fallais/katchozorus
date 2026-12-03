@@ -108,18 +108,40 @@ export interface QuestTalk {
   readonly ready: readonly Quest[];
   /** Quests this character can offer now. */
   readonly offers: readonly Quest[];
-  /** Quests this character is waiting on the player to finish. */
+  /** Open quests this character gave or waits for, that cannot be handed in to them yet. */
   readonly pending: readonly Quest[];
 }
 
 export function questTalk(log: QuestLog, quests: readonly Quest[], characterId: string): QuestTalk {
-  const ofStatus = (status: QuestStatus, role: "giverId" | "turnInId") =>
-    quests.filter((quest) => quest[role] === characterId && questStatus(log, quest) === status);
-  return {
-    ready: ofStatus("ready", "turnInId"),
-    offers: ofStatus("available", "giverId"),
-    pending: ofStatus("active", "turnInId"),
-  };
+  const ready: Quest[] = [];
+  const offers: Quest[] = [];
+  const pending: Quest[] = [];
+  for (const quest of quests) {
+    const gives = quest.giverId === characterId;
+    const takes = quest.turnInId === characterId;
+    const status = questStatus(log, quest);
+    if (status === "ready" && takes) ready.push(quest);
+    else if (status === "available" && gives) offers.push(quest);
+    else if ((status === "active" || status === "ready") && (gives || takes)) pending.push(quest);
+  }
+  return { ready, offers, pending };
+}
+
+export interface ObjectiveProgress {
+  readonly objective: QuestObjective;
+  readonly done: number;
+}
+
+/** How far the player is with each objective; finished quests count as fully done. */
+export function objectiveProgress(log: QuestLog, quest: Quest): readonly ObjectiveProgress[] {
+  const entry = log[quest.id];
+  return quest.objectives.map((objective, i) => ({
+    objective,
+    done:
+      entry?.state === "completed"
+        ? objective.count
+        : Math.min(objective.count, entry?.progress[i] ?? 0),
+  }));
 }
 
 /** Quests the player has accepted and not yet handed in, ready ones included. */

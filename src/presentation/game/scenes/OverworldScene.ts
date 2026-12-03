@@ -4,14 +4,15 @@ import { catalog } from "@/content/catalog";
 import { WORLD } from "@/content/world";
 import type { BattleState } from "@/domain/battle/battle";
 import { continentOf, regionOf } from "@/domain/world/continent";
-import type { Direction } from "@/domain/world/direction";
+import { opposite, type Direction } from "@/domain/world/direction";
 import { levelRange } from "@/domain/world/encounter";
 import type { PlayerLocation } from "@/domain/world/location";
-import { facedInteraction } from "@/domain/world/movement";
+import { facedCharacter, facedInteraction } from "@/domain/world/movement";
 import {
   areaAt,
   warpAt,
   type Area,
+  type MapCharacter,
   type Terrain,
   type TilePosition,
   type WorldMap,
@@ -27,10 +28,12 @@ import {
   type ActorRig,
   type StepListener,
 } from "../overworld/GridWalker";
+import { Cast } from "../overworld/Cast";
 import { Darkness } from "../overworld/Darkness";
 import { legCoversFor, type LegCovers } from "../overworld/legCovers";
 import { lightSourcesIn, type LightSource } from "../overworld/lights";
 import { Minimap } from "../overworld/Minimap";
+import { questMarker } from "../overworld/questMarkers";
 import { TILESET } from "../sprites/sheetLayouts";
 import { signText, t } from "../i18n/language";
 import { FONT_LAYOUT } from "../text/fontLayout";
@@ -40,6 +43,7 @@ import { onViewResize } from "../ui/stage";
 import type { WorldMapData } from "./WorldMapScene";
 import { addWindow } from "../ui/window";
 import type { BattleData, BattleReturn } from "./BattleScene";
+import type { ConversationData } from "./ConversationScene";
 import { FADE_MS, MAX_FRAME_DELTA_MS, SCENE_KEYS } from "./sceneKeys";
 
 export type OverworldEntry =
@@ -79,6 +83,7 @@ export class OverworldScene extends Scene implements StepListener {
   private darkness: Darkness | null = null;
   private minimap: Minimap | null = null;
   private playerBody!: GameObjects.Sprite;
+  private cast!: Cast;
 
   constructor(
     private readonly services: GameServices,
@@ -109,6 +114,8 @@ export class OverworldScene extends Scene implements StepListener {
       legCover: this.add.image(0, 0, ASSETS.tileFrames.key),
     };
     this.playerBody = rig.body;
+    this.cast = new Cast(this, this.world.characters);
+    this.showQuestMarkers();
     this.walker = new GridWalker(rig, this.world, legCovers, start, start.facing, this);
     if (this.world.dark) {
       this.darkness = new Darkness(this, tilemap.widthInPixels, tilemap.heightInPixels, lights);
@@ -150,6 +157,11 @@ export class OverworldScene extends Scene implements StepListener {
     }
     if (!this.controls.justPressed("a")) return;
 
+    const character = facedCharacter(this.world, this.walker.position, this.walker.facing);
+    if (character) {
+      this.talkTo(character);
+      return;
+    }
     const interaction = facedInteraction(this.world, this.walker.position, this.walker.facing);
     if (!interaction) return;
     this.dialog.open(
@@ -225,6 +237,7 @@ export class OverworldScene extends Scene implements StepListener {
       this.scene.restart(enterAt(this.sessions.current.data.player));
       return;
     }
+    this.showQuestMarkers();
     this.transitioning = false;
     this.cameras.main.fadeIn(FADE_MS);
   }
@@ -233,6 +246,23 @@ export class OverworldScene extends Scene implements StepListener {
     const text = signText(key);
     if (text === undefined) throw new Error(`Map "${this.world.id}" uses unknown text "${key}"`);
     return text;
+  }
+
+  private talkTo(character: MapCharacter): void {
+    this.hideBanner();
+    this.cast.turn(character.id, opposite(this.walker.facing));
+    this.events.once(Scenes.Events.RESUME, () => {
+      this.cast.turn(character.id, character.facing);
+      this.showQuestMarkers();
+    });
+    const data: ConversationData = { characterId: character.id };
+    this.scene.launch(SCENE_KEYS.conversation, data);
+    this.scene.pause();
+  }
+
+  private showQuestMarkers(): void {
+    const session = this.sessions.current;
+    this.cast.showMarkers((id) => questMarker(session.questTalk(id), id));
   }
 
   private openMenu(): void {

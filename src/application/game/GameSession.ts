@@ -12,7 +12,9 @@ import { createCreature, isFainted, replaceMove } from "@/domain/creature/creatu
 import {
   acceptQuest,
   completeQuest,
+  openQuests,
   questTalk,
+  type Quest,
   recordQuestEvent,
   type QuestEvent,
   type QuestTalk,
@@ -195,6 +197,11 @@ export class GameSession {
       conclusion.outcome === "won" ? "defeat" : conclusion.outcome === "caught" ? "catch" : null;
     if (kind !== null) this.recordQuestEvent({ kind, speciesId: battle.wild.speciesId, mapId });
     return conclusion;
+  }
+
+  /** Quests accepted and not yet handed in, in story order. */
+  openQuests(): readonly Quest[] {
+    return openQuests(this.current.quests, this.deps.catalog.allQuests);
   }
 
   /** What a character has to say about quests right now. */

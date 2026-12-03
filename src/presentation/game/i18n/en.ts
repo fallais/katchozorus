@@ -176,6 +176,7 @@ export const en = {
   menu: {
     entries: {
       team: "Team",
+      quests: "Quests",
       dex: "Dino-Dex",
       bag: "Bag",
       map: "Map",
@@ -266,6 +267,24 @@ export const en = {
           "Your account holds a newer save from another device, so the online copy was kept.",
         rejected: "The server refused the online backup of this save.",
       },
+    },
+  },
+  quests: {
+    acceptPrompt: (title: string): string => `Take on "${title}"?`,
+    accepted: (title: string): string => `New quest: ${title}`,
+    declined: "Come back if you change your mind.",
+    completed: (title: string): string => `Quest complete: ${title}`,
+    money: (amount: string): string => `Your purse grows by ${amount}.`,
+    item: (item: string, count: number): string => `You received ${item} x${count}.`,
+    log: {
+      title: "QUESTS",
+      empty: "No quests under way. Those with a ! over their head may need your help.",
+      defeat: (species: string | null, done: number, count: number): string =>
+        `Beat ${species === null ? "wild creatures" : `wild ${species}`}: ${done}/${count}`,
+      catch: (species: string | null, done: number, count: number): string =>
+        `Tame ${species === null ? "wild creatures" : `wild ${species}`}: ${done}/${count}`,
+      reportTo: (name: string): string => `Report to ${name}.`,
+      controls: "▲▼ Choose   B Back",
     },
   },
   worldMap: {

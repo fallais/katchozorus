@@ -16,9 +16,15 @@ const TURN_GRACE_MS = 90;
  * than a tile, so they rise into the tile above, which is what sells the 3/4 view.
  */
 export const FEET_IN_TILE = { x: TILESET.tileSize / 2, y: TILESET.tileSize - 2 } as const;
-const SHADOW_IN_TILE = { x: TILESET.tileSize / 2, y: TILESET.tileSize - 4 } as const;
+export const SHADOW_IN_TILE = { x: TILESET.tileSize / 2, y: TILESET.tileSize - 4 } as const;
 
 export const ACTOR_DEPTH = { shadow: 5, body: 10, legCover: 15 } as const;
+
+/** Keeps bodies within their band; far larger than any map is tall in pixels. */
+const DEPTH_PER_PIXEL = 1 / 100_000;
+
+/** Actors lower on screen stand in front of those above them. */
+export const actorDepth = (feetY: number): number => ACTOR_DEPTH.body + feetY * DEPTH_PER_PIXEL;
 
 /** Everything drawn for one walking actor, moved together each frame. */
 export interface ActorRig {
@@ -69,7 +75,6 @@ export class GridWalker {
     rig.shadow.setOrigin(0.5, 0.5);
     rig.legCover.setOrigin(0, 0);
     rig.shadow.setDepth(ACTOR_DEPTH.shadow);
-    rig.body.setDepth(ACTOR_DEPTH.body);
     rig.legCover.setDepth(ACTOR_DEPTH.legCover);
     this.tileX = start.x;
     this.tileY = start.y;
@@ -166,7 +171,8 @@ export class GridWalker {
   private place(x: number, y: number): void {
     const px = Math.round(x);
     const py = Math.round(y);
-    this.rig.body.setPosition(px + FEET_IN_TILE.x, py + FEET_IN_TILE.y);
+    const feetY = py + FEET_IN_TILE.y;
+    this.rig.body.setPosition(px + FEET_IN_TILE.x, feetY).setDepth(actorDepth(feetY));
     this.rig.shadow.setPosition(px + SHADOW_IN_TILE.x, py + SHADOW_IN_TILE.y);
   }
 

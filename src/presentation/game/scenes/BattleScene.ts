@@ -26,6 +26,7 @@ import { itemName, itemText, moveName, t, typeName } from "../i18n/language";
 import { creatureName } from "../text/names";
 import { addText } from "../text/pixelFont";
 import { Menu } from "../ui/Menu";
+import { offerMove } from "../ui/offerMove";
 import { addMessageBox } from "../ui/MessageBox";
 import { PartyList } from "../ui/PartyList";
 import { SceneFlow } from "../ui/SceneFlow";
@@ -406,27 +407,27 @@ export class BattleScene extends Scene {
     }
   }
 
-  private async offerMove(partyIndex: number, moveId: string): Promise<void> {
-    const name = creatureName(this.partyMember(partyIndex));
-    const move = moveName(moveId);
-    await this.say(t().battle.wantsToLearn(name, move, MAX_MOVES));
-    for (;;) {
-      if (!(await this.askYesNo(t().battle.forgetPrompt(move)))) {
-        await this.say(t().battle.didNotLearn(name, move));
-        return;
-      }
-      const moves = this.partyMember(partyIndex).moves;
-      this.moveMenu.setItems(moves.map(moveName));
-      this.moveInfo.setText(t().battle.forgetWhich(move));
-      this.movePanel.setVisible(true);
-      const slot = await this.flow.choose(this.moveMenu, true);
-      this.movePanel.setVisible(false);
-      const forgotten = slot === null ? undefined : moves[slot];
-      if (slot === null || forgotten === undefined) continue;
-      this.state = teachMove(this.state, partyIndex, slot, moveId);
-      await this.say(t().battle.forgotAndLearned(name, moveName(forgotten), move));
-      return;
-    }
+  private offerMove(partyIndex: number, moveId: string): Promise<void> {
+    return offerMove(
+      {
+        say: (text) => this.say(text),
+        askYesNo: (question) => this.askYesNo(question),
+        chooseForgotten: async (moves, prompt) => {
+          this.moveMenu.setItems(moves.map(moveName));
+          this.moveInfo.setText(prompt);
+          this.movePanel.setVisible(true);
+          const slot = await this.flow.choose(this.moveMenu, true);
+          this.movePanel.setVisible(false);
+          return slot;
+        },
+        knownMoves: () => this.partyMember(partyIndex).moves,
+        teach: (slot) => {
+          this.state = teachMove(this.state, partyIndex, slot, moveId);
+        },
+      },
+      creatureName(this.partyMember(partyIndex)),
+      moveId,
+    );
   }
 
   private async askYesNo(question: string): Promise<boolean> {

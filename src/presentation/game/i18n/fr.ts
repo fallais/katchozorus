@@ -175,6 +175,7 @@ export const fr: Messages = {
   menu: {
     entries: {
       team: "Équipe",
+      quests: "Quêtes",
       dex: "Dino-Dex",
       bag: "Sac",
       map: "Carte",
@@ -261,6 +262,25 @@ export const fr: Messages = {
           "Ton compte contient une sauvegarde plus récente d'un autre appareil : la copie en ligne est conservée.",
         rejected: "Le serveur a refusé la sauvegarde en ligne de cette partie.",
       },
+    },
+  },
+  quests: {
+    acceptPrompt: (title) => `Accepter « ${title} » ?`,
+    accepted: (title) => `Nouvelle quête : ${title}`,
+    declined: "Reviens si tu changes d'avis.",
+    completed: (title) => `Quête terminée : ${title}`,
+    money: (amount) => `Ta bourse s'alourdit de ${amount}.`,
+    item: (item, count) => `Tu reçois ${item} x${count}.`,
+    log: {
+      title: "QUÊTES",
+      empty:
+        "Aucune quête en cours. Ceux qui ont un ! au-dessus de la tête ont peut-être besoin de toi.",
+      defeat: (species, done, count) =>
+        `Battre ${species === null ? "des créatures sauvages" : `des ${species} sauvages`} : ${done}/${count}`,
+      catch: (species, done, count) =>
+        `Apprivoiser ${species === null ? "une créature sauvage" : `un ${species} sauvage`} : ${done}/${count}`,
+      reportTo: (name) => `Retourne voir ${name}.`,
+      controls: "▲▼ Choisir   B Retour",
     },
   },
   worldMap: {

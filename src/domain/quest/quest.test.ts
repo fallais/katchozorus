@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   acceptQuest,
   completeQuest,
+  objectiveProgress,
   openQuests,
   questStatus,
   questTalk,
@@ -82,6 +83,19 @@ describe("recordQuestEvent", () => {
   });
 });
 
+describe("objectiveProgress", () => {
+  it("pairs each objective with what is done, nothing before accepting and all once completed", () => {
+    const hunt = quest();
+    const [objective] = hunt.objectives;
+    expect(objectiveProgress({}, hunt)).toEqual([{ objective, done: 0 }]);
+    const active: QuestLog = { q: { state: "active", progress: [1] } };
+    expect(objectiveProgress(active, hunt)).toEqual([{ objective, done: 1 }]);
+    expect(objectiveProgress({ q: { state: "completed" } }, hunt)).toEqual([
+      { objective, done: 2 },
+    ]);
+  });
+});
+
 describe("questTalk", () => {
   const errand = quest({ id: "errand", objectives: [], turnInId: "warden" });
   const hunt = quest({ id: "hunt", requires: ["errand"] });
@@ -92,7 +106,7 @@ describe("questTalk", () => {
     expect(questTalk(accepted, [errand, hunt], "elder")).toEqual({
       ready: [],
       offers: [],
-      pending: [],
+      pending: [errand],
     });
     expect(questTalk(accepted, [errand, hunt], "warden").ready).toEqual([errand]);
     const next = acceptQuest(completeQuest(accepted, errand), hunt);
