@@ -1,3 +1,4 @@
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { CHARACTER_LOOKS } from "../../src/content/characters";
 import { THEMES } from "../../src/content/themes";
@@ -11,6 +12,8 @@ import { drawQuestMarkers } from "./questMarkers";
 import { drawLight, drawPersonSheet, drawPlayerSheet, drawShadow } from "./player";
 import { drawTileset } from "./tileset";
 import { drawWorldMap } from "./worldMap";
+import { WORLD_SVG_DIRECTORY, worldSvgPath } from "./worldMapPaths";
+import { drawWorldMapSvg } from "./worldMapSvg";
 
 const root = resolve(process.cwd(), "public/assets");
 const overwriteMaps = process.argv.includes("--overwrite-maps");
@@ -39,4 +42,6 @@ console.warn(
 // Painted from the maps on disk, so it is drawn after they are written.
 for (const continent of WORLD.continents) {
   drawWorldMap(join(root, "maps"), continent).save(join(root, `ui/world-maps/${continent.id}.png`));
+  mkdirSync(WORLD_SVG_DIRECTORY, { recursive: true });
+  writeFileSync(worldSvgPath(continent.id), drawWorldMapSvg(join(root, "maps"), continent));
 }

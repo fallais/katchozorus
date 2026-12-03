@@ -9,6 +9,9 @@ A browser-based, handheld-style creature-collecting RPG starring dinosaurs and o
   <img src=".github/screenshots/cave.png" alt="The torchlit cave where the journey starts" width="49%">
   <img src=".github/screenshots/battle.png" alt="A battle against a wild Pteranodon" width="49%">
 </p>
+<p align="center">
+  <img src=".github/world/laurasia.svg" alt="Map of Laurasia, the Jurassic continent, with its regions and level ranges" width="100%">
+</p>
 
 ## Prerequisites
 

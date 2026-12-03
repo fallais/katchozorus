@@ -66,15 +66,12 @@ function readLayers(path: string, region: Region): readonly TiledLayer[] {
 }
 
 /**
- * The continent seen from above, one pixel per tile, painted from the shipped maps so it always
- * matches them. Overhead layers win, so tree crowns and roofs show as they do in game.
+ * The colour of every tile of the continent, row by row: the average of the tile drawn on top
+ * (tree crowns and roofs win, as in game), or `null` where no region is charted.
  */
-export function drawWorldMap(mapsDirectory: string, continent: Continent): PixelImage {
+export function continentColors(mapsDirectory: string, continent: Continent): (Rgba | null)[] {
   const colors = tileColors();
-  const { width, height } = continent;
-  const image = new PixelImage(width, height);
-  const charted = new Uint8Array(width * height);
-
+  const grid = new Array<Rgba | null>(continent.width * continent.height).fill(null);
   for (const region of continent.regions) {
     const layers = readLayers(join(mapsDirectory, `${region.mapId}.tmj`), region);
     const ordered = [...layers.filter((l) => !l.overhead), ...layers.filter((l) => l.overhead)];
@@ -86,14 +83,27 @@ export function drawWorldMap(mapsDirectory: string, continent: Continent): Pixel
           if (gid > 0) color = colors[gid - 1] ?? color;
         }
         if (color === null) throw new Error(`${region.mapId} has no tile at ${x},${y}`);
-        image.set(region.x + x, region.y + y, color);
-        charted[(region.y + y) * width + region.x + x] = 1;
+        grid[(region.y + y) * continent.width + region.x + x] = color;
       }
     }
   }
+  return grid;
+}
+
+/**
+ * The continent seen from above, one pixel per tile, painted from the shipped maps so it always
+ * matches them.
+ */
+export function drawWorldMap(mapsDirectory: string, continent: Continent): PixelImage {
+  const { width, height } = continent;
+  const image = new PixelImage(width, height);
+  const grid = continentColors(mapsDirectory, continent);
+  grid.forEach((color, index) => {
+    if (color !== null) image.set(index % width, Math.floor(index / width), color);
+  });
 
   const isCharted = (x: number, y: number): boolean =>
-    x >= 0 && y >= 0 && x < width && y < height && charted[y * width + x] === 1;
+    x >= 0 && y >= 0 && x < width && y < height && grid[y * width + x] !== null;
   for (let y = 0; y < height; y += 1) {
     for (let x = 0; x < width; x += 1) {
       if (isCharted(x, y)) continue;
