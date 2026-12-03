@@ -7,15 +7,16 @@ The roadmap first, then loose notes for later.
 Built in this order:
 
 1. **World structure.** Continents, regions, themes and level bands (see "World: continents").
-2. **Music.** One track per theme, reused across regions.
-3. **Cave start.** The player starts in a cave home next to Fernhollow camp.
-4. **Navigation.** A minimap, and region level ranges on the region banner and the world map.
-5. **Quests.** The main progression, which gives the world its direction.
-6. **Species by period.** Each continent hosts the species of its period. Fossil dig sites, dex filters per period.
-7. **Scale catching.** A scale replaces the Amber Lure.
-8. **Professions and crafting.**
-9. **More continents.** One per period.
-10. **Multiplayer.**
+2. **Cave start.** The player starts in a cave home next to Fernhollow camp.
+3. **Navigation.** A minimap, and region level ranges on the region banner and the world map.
+4. **Quests.** The main progression, which gives the world its direction.
+5. **Species by period.** Each continent hosts the species of its period. Fossil dig sites, dex filters per period.
+6. **Scale catching.** A scale replaces the Amber Lure.
+7. **Professions and crafting.**
+8. **More continents.** One per period.
+9. **Multiplayer.**
+
+Music comes later, as audio files made outside the code: one track per theme, played in every region of that theme.
 
 ## Setting: a Jurassic world
 
