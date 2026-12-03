@@ -103,6 +103,37 @@ export function horsetails(tile: PixelImage): void {
   }
 }
 
+/** Knee-high golden bracken of the open plains, where small creatures hide from the herds' feet. */
+export function bracken(tile: PixelImage, rows: readonly PlantRow[]): void {
+  const fronds = new PixelImage(S, S);
+  for (const row of rows) {
+    const base = ROW_BASELINES[row];
+    const offset = row === "back" ? 4 : 12;
+    const clump = wrapped(S, (x) =>
+      fernClump(fronds, x, base, TALL_FRONDS, {
+        stem: PALETTE.bracken,
+        leaf: PALETTE.brackenLight,
+      }),
+    );
+    for (let x = offset; x < S; x += 16) clump(x);
+  }
+  outline(fronds, PALETTE.brackenDark);
+  tile.blit(fronds, 0, 0);
+}
+
+const TALL_FRONDS = [
+  [-11, -7],
+  [-5, -13],
+  [1, -15],
+  [7, -12],
+  [11, -6],
+] as const;
+
+export function brackenGround(tile: PixelImage): void {
+  tile.fillRect(0, 0, S, S, PALETTE.brackenFloor);
+  bracken(tile, ["back", "front"]);
+}
+
 /** Dense upright reed stalks, some topped with a cattail. */
 export function reedStalks(tile: PixelImage, rows: readonly PlantRow[]): void {
   const heights = [13, 16, 14, 15] as const;

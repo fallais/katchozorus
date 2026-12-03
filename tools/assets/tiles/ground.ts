@@ -1,6 +1,6 @@
 import { noise, Painter } from "../painter";
-import { PALETTE } from "../palette";
-import type { PixelImage, Rgba } from "../pixelImage";
+import { INK, PALETTE } from "../palette";
+import { mix, type PixelImage, type Rgba } from "../pixelImage";
 import { arcs, S, speckledGround } from "./common";
 
 export function grass(tile: PixelImage): void {
@@ -184,4 +184,38 @@ export function redEarth(tile: PixelImage): void {
 export function redTrail(tile: PixelImage): void {
   speckledGround(tile, 167, PALETTE.mesaPale, PALETTE.redEarthLight, PALETTE.sandLight);
   pebbles(tile, TRAIL_PEBBLES, PALETTE.redEarthDark, PALETTE.sandLight);
+}
+
+/** A trail churned by a long-neck herd: grass trodden flat around round, toe-rimmed prints. */
+export function tracks(tile: PixelImage): void {
+  path(tile);
+  const p = new Painter(tile);
+  for (const [x, y] of [
+    [9, 9],
+    [23, 23],
+  ] as const) {
+    p.ellipse([x, y + 1], 6, 4.5, PALETTE.pathLight);
+    p.ellipse([x, y], 6, 4.5, PALETTE.pathDark);
+    p.ellipse([x, y + 1], 4, 3, mix(PALETTE.pathDark, INK, 0.2));
+    for (const dx of [-4, 0, 4]) tile.set(x + dx, y - 5, mix(PALETTE.pathDark, INK, 0.3));
+  }
+}
+
+/** The floor of a pine forest: a mat of brown needles with fallen twigs and cones. */
+export function needles(tile: PixelImage): void {
+  speckledGround(tile, 191, PALETTE.needles, PALETTE.needlesDark, PALETTE.needlesLight);
+  for (let i = 0; i < 26; i += 1) {
+    const x = Math.floor(noise(i, 1, 193) * S);
+    const y = Math.floor(noise(i, 2, 193) * S);
+    const color = i % 3 === 0 ? PALETTE.needlesLight : PALETTE.needlesDark;
+    tile.set(x, y, color);
+    tile.set((x + 1) % S, (y + (i % 2 === 0 ? 1 : S - 1)) % S, color);
+  }
+  for (const [x, y] of [
+    [7, 21],
+    [24, 8],
+  ] as const) {
+    tile.fillRect(x, y, 3, 2, PALETTE.trunk);
+    tile.set(x + 1, y, PALETTE.needlesLight);
+  }
 }

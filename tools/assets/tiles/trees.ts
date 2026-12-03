@@ -2,7 +2,7 @@ import { outline, Painter, speckle, type Point } from "../painter";
 import { INK, PALETTE, WHITE } from "../palette";
 import { mix, PixelImage, type Rgba } from "../pixelImage";
 import { S, twoTiles } from "./common";
-import { grass, sand } from "./ground";
+import { grass, needles, sand } from "./ground";
 
 const H = S * 2;
 
@@ -174,6 +174,48 @@ export const CONIFER = twoTiles(grass, (canvas) => {
     p.line([16 - rx * 0.8, y - 1], [16 - rx * 0.2, y - 2], 1, PALETTE.coniferLight);
     tree.set(Math.round(16 - rx), y + 2, PALETTE.coniferDark);
     tree.set(Math.round(16 + rx), y + 2, PALETTE.coniferDark);
+  }
+  outline(tree);
+  canvas.blit(tree, 0, 0);
+});
+
+/** A highland pine: drooping, flat-tiered boughs that thin out towards a pointed tip. */
+export const PINE = twoTiles(needles, (canvas) => {
+  groundShadow(canvas, PALETTE.needles, 12);
+  const tree = new PixelImage(S, H);
+  const p = new Painter(tree);
+  p.rect(14, 40, 4, 20, PALETTE.trunk);
+  p.rect(16, 40, 2, 20, PALETTE.trunkDark);
+  const tiers = [
+    [4, 3],
+    [10, 7],
+    [17, 10],
+    [25, 13],
+    [33, 15],
+    [41, 14],
+  ] as const;
+  for (const [y, rx] of tiers) {
+    p.polygon(
+      [
+        [16 - rx, y + 4],
+        [16, y - 3],
+        [16 + rx, y + 4],
+        [16, y + 2],
+      ],
+      PALETTE.pineDark,
+    );
+  }
+  for (const [y, rx] of tiers) {
+    p.polygon(
+      [
+        [17 - rx, y + 2],
+        [16, y - 3],
+        [15 + rx, y + 2],
+        [16, y + 1],
+      ],
+      PALETTE.pine,
+    );
+    p.line([16 - rx * 0.8, y + 1], [16, y - 2], 1, PALETTE.pineLight);
   }
   outline(tree);
   canvas.blit(tree, 0, 0);

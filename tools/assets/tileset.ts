@@ -18,14 +18,18 @@ import {
   fray,
   grass,
   mud,
+  needles,
   path,
   redEarth,
   redTrail,
   sand,
   sandTufts,
+  tracks,
 } from "./tiles/ground";
 import {
   ASH_SCRUB,
+  bracken,
+  brackenGround,
   cycad,
   DRY_BRUSH,
   ferns,
@@ -36,8 +40,18 @@ import {
   reedStalks,
   shrubs,
 } from "./tiles/plants";
-import { boulder, GREY_STONE, mesa, RED_STONE, ribs, rockWall, skull } from "./tiles/rocks";
-import { CONIFER, JUNGLE_TREE, PALM, TREE_FERN } from "./tiles/trees";
+import {
+  boulder,
+  granite,
+  GRANITE_STONE,
+  GREY_STONE,
+  mesa,
+  RED_STONE,
+  ribs,
+  rockWall,
+  skull,
+} from "./tiles/rocks";
+import { CONIFER, JUNGLE_TREE, PALM, PINE, TREE_FERN } from "./tiles/trees";
 import { lava, shallows, shallowsFront, water } from "./tiles/water";
 
 export const TILE_SIZE = TILESET.tileSize;
@@ -134,6 +148,19 @@ export const TILES = [
   { name: "bedroll", collides: true, draw: bedroll },
   { name: "cave-exit", draw: caveExit },
   { name: "cave-mouth", draw: caveMouth },
+  { name: "bracken", encounter: true, draw: brackenGround },
+  { name: "bracken-front", draw: (tile) => bracken(tile, ["front"]) },
+  { name: "tracks", draw: tracks },
+  { name: "needles", draw: needles },
+  { name: "needle-fray", draw: fray(needles, 199) },
+  { name: "pine-top", draw: PINE.top },
+  { name: "pine-base", collides: true, draw: PINE.base },
+  { name: "granite", collides: true, draw: granite },
+  {
+    name: "granite-boulder",
+    collides: true,
+    draw: boulder(needles, PALETTE.needles, GRANITE_STONE),
+  },
 ] as const satisfies readonly TileDefinition[];
 
 export type TileName = (typeof TILES)[number]["name"];

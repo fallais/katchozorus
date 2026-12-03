@@ -65,6 +65,35 @@ export function mesa(tile: PixelImage): void {
   cracks.line([24, 12], [25, 31], 1, mix(PALETTE.mesaDark, INK, 0.4));
 }
 
+/** Highland granite peeling off in curved sheets, each lit on its upper lip. */
+export function granite(tile: PixelImage): void {
+  const turn = (value: number) => (2 * Math.PI * value) / S;
+  for (let y = 0; y < S; y += 1) {
+    for (let x = 0; x < S; x += 1) {
+      const bowed = y + 2 * Math.sin(turn(x)) + Math.sin(turn(2 * x + 5));
+      const inSheet = (((bowed % 11) + 11) % 11) / 11;
+      const grain = noise(x, y, 197);
+      const face =
+        grain < 0.1 ? PALETTE.graniteDark : grain > 0.9 ? PALETTE.granitePink : PALETTE.granite;
+      const color =
+        inSheet < 0.12
+          ? PALETTE.graniteLight
+          : inSheet > 0.88
+            ? mix(PALETTE.graniteDark, INK, 0.35)
+            : inSheet > 0.72
+              ? PALETTE.graniteDark
+              : face;
+      tile.set(x, y, color);
+    }
+  }
+  const joints = new Painter(tile);
+  joints.line([10, 2], [11, 9], 1, mix(PALETTE.graniteDark, INK, 0.4));
+  joints.line([23, 13], [22, 20], 1, mix(PALETTE.graniteDark, INK, 0.4));
+  joints.line([5, 24], [6, 30], 1, mix(PALETTE.graniteDark, INK, 0.4));
+}
+
+export const GRANITE_STONE: StoneColors = { face: PALETTE.granite, crack: PALETTE.graniteDark };
+
 interface StoneColors {
   readonly face: Rgba;
   readonly crack: Rgba;

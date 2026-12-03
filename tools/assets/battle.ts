@@ -222,11 +222,147 @@ function badlands(image: PixelImage): void {
   pads(image, { base: PALETTE.mesaPale, light: PALETTE.sandLight }, PALETTE.redEarthDark);
 }
 
+/** A long-neck seen side-on, far away: a hump of a body on four legs, neck and tail drawn out. */
+function longNeck(image: PixelImage, at: Point, size: number, color: Rgba): void {
+  const p = stagePainter(image);
+  const [x, y] = at;
+  p.ellipse([x, y - size * 0.5], size * 0.55, size * 0.3, color);
+  for (const dx of [-0.35, -0.15, 0.2, 0.38]) {
+    p.rect(x + dx * size, y - size * 0.4, size * 0.09, size * 0.4, color);
+  }
+  p.line([x - size * 0.4, y - size * 0.6], [x - size * 0.8, y - size * 1.4], size * 0.11, color);
+  p.ellipse([x - size * 0.86, y - size * 1.42], size * 0.1, size * 0.06, color);
+  p.line([x + size * 0.5, y - size * 0.55], [x + size * 1.2, y - size * 0.35], size * 0.08, color);
+}
+
+function plains(image: PixelImage): void {
+  sky(image, hex("#8cc8e8"), hex("#f2ecc8"));
+  const p = stagePainter(image);
+  p.rect(LEFT, HORIZON - 8, RIGHT - LEFT, GROUND_TOP - HORIZON + 8, hex("#c8b870"));
+  across(10, 70, (x) => {
+    const h = 6 + noise(x, 3, 17) * 10;
+    p.ellipse([x, HORIZON - 8], 30 + h, h, hex("#b4a862"));
+  });
+  for (const [x, size] of [
+    [300, 40],
+    [372, 30],
+    [420, 24],
+    [-150, 34],
+    [760, 28],
+  ] as const) {
+    longNeck(image, [x, HORIZON + 8], size, hex("#8a8a6c"));
+  }
+  ground(
+    image,
+    GROUND_TOP,
+    { base: PALETTE.brackenFloor, dark: PALETTE.brackenDark, light: PALETTE.brackenLight },
+    109,
+  );
+  across(0, 7, (x) => {
+    const h = 6 + noise(x, 5, 19) * 8;
+    p.line([x, GROUND_TOP + 2], [x - 2, GROUND_TOP + 2 - h], 2, PALETTE.bracken);
+  });
+  frondSilhouette(image, [30, 210], 70, hex("#5a6a2e"));
+  frondSilhouette(image, [600, 200], 60, hex("#5a6a2e"));
+  frondSilhouette(image, [-200, 250], 90, hex("#5a6a2e"));
+  frondSilhouette(image, [850, 240], 80, hex("#5a6a2e"));
+  pads(image, { base: PALETTE.path, light: PALETTE.pathLight }, PALETTE.brackenDark);
+}
+
+function pineSilhouette(image: PixelImage, base: Point, height: number, color: Rgba): void {
+  const p = stagePainter(image);
+  const [x, y] = base;
+  for (let i = 0; i < 6; i += 1) {
+    const tierY = y - height + (i * height) / 7;
+    const half = height * (0.08 + i * 0.045);
+    p.polygon(
+      [
+        [x - half, tierY + height * 0.16],
+        [x, tierY],
+        [x + half, tierY + height * 0.16],
+      ],
+      color,
+    );
+  }
+  p.rect(x - height * 0.025, y - height * 0.15, height * 0.05, height * 0.15, color);
+}
+
+function highland(image: PixelImage): void {
+  sky(image, hex("#a8c4dc"), hex("#e8eef0"));
+  const p = stagePainter(image);
+  for (const [points, color] of [
+    [
+      [
+        [-320, HORIZON],
+        [-180, 30],
+        [-60, 70],
+        [60, 20],
+        [200, 80],
+        [300, 40],
+        [430, 90],
+        [560, 24],
+        [720, 70],
+        [960, 30],
+        [960, HORIZON],
+      ],
+      hex("#8a9cb4"),
+    ],
+    [
+      [
+        [-320, HORIZON],
+        [-240, 76],
+        [-100, 96],
+        [20, 64],
+        [160, 100],
+        [280, 72],
+        [420, 104],
+        [540, 66],
+        [700, 98],
+        [960, 70],
+        [960, HORIZON],
+      ],
+      hex("#6e8296"),
+    ],
+  ] as const) {
+    p.polygon(points, color);
+  }
+  for (const [x, y] of [
+    [60, 20],
+    [560, 24],
+  ] as const) {
+    p.polygon(
+      [
+        [x - 16, y + 12],
+        [x, y],
+        [x + 18, y + 12],
+      ],
+      hex("#eef2f4"),
+    );
+  }
+  p.rect(LEFT, HORIZON, RIGHT - LEFT, GROUND_TOP - HORIZON, hex("#4e6a5a"));
+  across(0, 22, (x) =>
+    pineSilhouette(image, [x, HORIZON + 14], 40 + noise(x, 7, 23) * 24, hex("#3a5446")),
+  );
+  ground(
+    image,
+    GROUND_TOP,
+    { base: PALETTE.needles, dark: PALETTE.needlesDark, light: PALETTE.needlesLight },
+    113,
+  );
+  pineSilhouette(image, [20, 230], 190, hex("#24402e"));
+  pineSilhouette(image, [626, 220], 170, hex("#24402e"));
+  pineSilhouette(image, [-180, 270], 230, hex("#24402e"));
+  pineSilhouette(image, [820, 260], 210, hex("#24402e"));
+  pads(image, { base: PALETTE.granite, light: PALETTE.graniteLight }, PALETTE.needlesDark);
+}
+
 const PAINTERS: Readonly<Record<Theme, (image: PixelImage) => void>> = {
   jungle,
   marsh,
   shore,
   badlands,
+  plains,
+  highland,
 };
 
 export function drawBattleBackdrop(theme: Theme): PixelImage {
