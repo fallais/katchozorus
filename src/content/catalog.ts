@@ -2,6 +2,7 @@ import type { Catalog } from "@/domain/catalog";
 import { ENCOUNTER_TABLES, type EncounterTableId } from "./encounters";
 import { ITEMS, type ItemContent } from "./items";
 import { EXHAUSTED_MOVE_ID, MOVES, type MoveContent } from "./moves";
+import { findQuest, QUESTS, type QuestContent } from "./quests";
 import { SPECIES } from "./species";
 import type { SpeciesContent } from "./species/define";
 
@@ -25,6 +26,7 @@ function orThrow<T>(value: T | undefined, kind: string, id: string): T {
 export const getSpecies = (id: string): SpeciesContent => orThrow(findSpecies(id), "species", id);
 export const getMove = (id: string): MoveContent => orThrow(findMove(id), "move", id);
 export const getItem = (id: string): ItemContent => orThrow(findItem(id), "item", id);
+export const getQuest = (id: string): QuestContent => orThrow(findQuest(id), "quest", id);
 
 export const catalog: Catalog = {
   species: getSpecies,
@@ -33,5 +35,7 @@ export const catalog: Catalog = {
   item: getItem,
   encounterTable: (id) =>
     Object.hasOwn(ENCOUNTER_TABLES, id) ? ENCOUNTER_TABLES[id as EncounterTableId] : undefined,
+  quest: getQuest,
+  allQuests: QUESTS,
   exhaustedMoveId: EXHAUSTED_MOVE_ID,
 };

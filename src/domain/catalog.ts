@@ -1,6 +1,7 @@
 import type { Move } from "./creature/move";
 import type { Species } from "./creature/species";
 import type { Item } from "./item/item";
+import type { Quest } from "./quest/quest";
 import type { EncounterTable } from "./world/encounter";
 
 /** Read-only access to game content. Lookups of unknown ids throw: content ids are validated at the edges. */
@@ -10,6 +11,9 @@ export interface Catalog {
   move(id: string): Move;
   item(id: string): Item;
   encounterTable(id: string): EncounterTable | undefined;
+  quest(id: string): Quest;
+  /** In story order. */
+  readonly allQuests: readonly Quest[];
   /** Free move used when a creature cannot afford any of its own. */
   readonly exhaustedMoveId: string;
 }

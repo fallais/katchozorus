@@ -23,6 +23,26 @@ const catalog = makeCatalog({
   encounterTables: {
     meadow: { rate: 0.5, slots: [{ speciesId: "wildling", minLevel: 3, maxLevel: 3, weight: 1 }] },
   },
+  quests: [
+    {
+      id: "hunt",
+      giverId: "elder",
+      turnInId: "elder",
+      requires: [],
+      level: 3,
+      objectives: [{ kind: "defeat", speciesId: "wildling", mapId: "town", count: 1 }],
+      reward: { xp: 500, money: 40, items: { salve: 1 } },
+    },
+    {
+      id: "befriend",
+      giverId: "elder",
+      turnInId: "warden",
+      requires: ["hunt"],
+      level: 4,
+      objectives: [{ kind: "catch", speciesId: null, mapId: null, count: 1 }],
+      reward: { xp: 0, money: 10, items: {} },
+    },
+  ],
 });
 const rules: GameRules = {
   starterLevel: 5,
@@ -127,6 +147,46 @@ describe("GameSession", () => {
     const turn = game.playTurn(battle, { kind: "run" });
     if (!turn.ok) throw new Error(turn.error);
     expect(game.finishBattle(turn.value.state).outcome).toBe("fled");
+  });
+
+  it("runs a quest from offer to reward, counting battles won and creatures tamed", () => {
+    const game = withRng(constantRng(0));
+    expect(game.questTalk("elder").offers.map((quest) => quest.id)).toEqual(["hunt"]);
+    game.acceptQuest("hunt");
+    const finish = (outcome: "won" | "caught" | "fled") => {
+      const battle = game.encounter("meadow");
+      if (battle === null) throw new Error("Expected an encounter");
+      game.finishBattle({ ...battle, phase: "ended", outcome });
+    };
+    finish("fled");
+    expect(game.questTalk("elder").pending.map((quest) => quest.id)).toEqual(["hunt"]);
+    finish("won");
+    expect(game.questTalk("elder").ready.map((quest) => quest.id)).toEqual(["hunt"]);
+
+    const before = game.data;
+    const granted = game.completeQuest("hunt");
+    expect(game.data.quests.hunt).toEqual({ state: "completed" });
+    expect(game.data.money).toBe(before.money + 40);
+    expect(game.data.inventory.salve).toBe((before.inventory.salve ?? 0) + 1);
+    expect(granted.growth[0]?.after.level).toBeGreaterThan(before.party[0]?.level ?? 0);
+
+    game.acceptQuest("befriend");
+    finish("caught");
+    expect(game.questTalk("warden").ready.map((quest) => quest.id)).toEqual(["befriend"]);
+  });
+
+  it("refuses to hand in a quest that is not finished", () => {
+    const game = newGame();
+    game.acceptQuest("hunt");
+    expect(() => game.completeQuest("hunt")).toThrow(/not ready/);
+  });
+
+  it("teaches a move offered outside of battle", () => {
+    const game = newGame();
+    const known = game.data.party[0]?.moves ?? [];
+    game.teachMove(0, 0, "e");
+    expect(game.data.party[0]?.moves).toEqual(["e", ...known.slice(1)]);
+    expect(() => game.teachMove(3, 0, "e")).toThrow(RangeError);
   });
 
   it("rests the party", () => {

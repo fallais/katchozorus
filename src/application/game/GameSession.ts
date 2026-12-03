@@ -8,7 +8,16 @@ import {
 } from "@/domain/battle/battle";
 import { resolveTurn } from "@/domain/battle/turn";
 import type { Catalog } from "@/domain/catalog";
-import { createCreature, isFainted } from "@/domain/creature/creature";
+import { createCreature, isFainted, replaceMove } from "@/domain/creature/creature";
+import {
+  acceptQuest,
+  completeQuest,
+  questTalk,
+  recordQuestEvent,
+  type QuestEvent,
+  type QuestTalk,
+} from "@/domain/quest/quest";
+import { grantReward, type GrantedReward } from "@/domain/save/rewards";
 import {
   concludeBattle,
   markSeen,
@@ -172,7 +181,9 @@ export class GameSession {
     return resolveTurn(battle, action, { catalog: this.deps.catalog, rng: this.deps.rng });
   }
 
+  /** Applies the battle's outcome; beating or taming a creature counts towards quests. */
   finishBattle(battle: BattleState): BattleConclusion {
+    const { mapId } = this.current.player;
     const conclusion = concludeBattle(
       this.current,
       battle,
@@ -180,7 +191,45 @@ export class GameSession {
       this.deps.rules.home,
     );
     this.current = conclusion.data;
+    const kind: QuestEvent["kind"] | null =
+      conclusion.outcome === "won" ? "defeat" : conclusion.outcome === "caught" ? "catch" : null;
+    if (kind !== null) this.recordQuestEvent({ kind, speciesId: battle.wild.speciesId, mapId });
     return conclusion;
+  }
+
+  /** What a character has to say about quests right now. */
+  questTalk(characterId: string): QuestTalk {
+    return questTalk(this.current.quests, this.deps.catalog.allQuests, characterId);
+  }
+
+  acceptQuest(questId: string): void {
+    const quest = this.deps.catalog.quest(questId);
+    this.current = { ...this.current, quests: acceptQuest(this.current.quests, quest) };
+  }
+
+  /** Hands in a finished quest and pays out its reward. */
+  completeQuest(questId: string): GrantedReward {
+    const quest = this.deps.catalog.quest(questId);
+    const completed = { ...this.current, quests: completeQuest(this.current.quests, quest) };
+    const granted = grantReward(completed, quest.reward, this.deps.catalog);
+    this.current = granted.data;
+    return granted;
+  }
+
+  /** Replaces a party member's move, for moves offered outside of battle. */
+  teachMove(partyIndex: number, slot: number, moveId: string): void {
+    const creature = this.current.party[partyIndex];
+    if (creature === undefined) throw new RangeError(`No team member at ${partyIndex}`);
+    const taught = replaceMove(creature, slot, moveId);
+    this.current = {
+      ...this.current,
+      party: this.current.party.map((member, i) => (i === partyIndex ? taught : member)),
+    };
+  }
+
+  private recordQuestEvent(event: QuestEvent): void {
+    const quests = recordQuestEvent(this.current.quests, this.deps.catalog.allQuests, event);
+    if (quests !== this.current.quests) this.current = { ...this.current, quests };
   }
 
   restParty(): void {

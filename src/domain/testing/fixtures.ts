@@ -3,6 +3,7 @@ import type { Move } from "../creature/move";
 import type { Species } from "../creature/species";
 import type { Stats } from "../creature/stats";
 import type { Item } from "../item/item";
+import type { Quest } from "../quest/quest";
 import type { Rng } from "../shared/random";
 import type { EncounterTable } from "../world/encounter";
 
@@ -83,6 +84,7 @@ export interface CatalogContents {
   readonly moves?: readonly Move[];
   readonly items?: readonly Item[];
   readonly encounterTables?: Readonly<Record<string, EncounterTable>>;
+  readonly quests?: readonly Quest[];
 }
 
 /** In-memory catalog; the exhausted move is always included. */
@@ -102,6 +104,8 @@ export function makeCatalog(contents: CatalogContents = {}): Catalog {
     move: byId("move", [...(contents.moves ?? []), EXHAUSTED_MOVE]),
     item: byId("item", contents.items ?? []),
     encounterTable: (id) => (Object.hasOwn(tables, id) ? tables[id] : undefined),
+    quest: byId("quest", contents.quests ?? []),
+    allQuests: contents.quests ?? [],
     exhaustedMoveId: EXHAUSTED_MOVE.id,
   };
 }
