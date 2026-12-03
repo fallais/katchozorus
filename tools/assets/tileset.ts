@@ -2,6 +2,15 @@ import { TILESET } from "../../src/presentation/game/sprites/sheetLayouts";
 import { PALETTE } from "./palette";
 import { PixelImage } from "./pixelImage";
 import { S, type Draw } from "./tiles/common";
+import {
+  bedroll,
+  caveCeiling,
+  caveExit,
+  caveFloor,
+  caveMouth,
+  caveWall,
+  torch,
+} from "./tiles/cave";
 import { campfire, hutDoor, hutWindow, logWall, palisade, sign, thatch } from "./tiles/camp";
 import {
   ash,
@@ -33,13 +42,13 @@ import { lava, shallows, shallowsFront, water } from "./tiles/water";
 
 export const TILE_SIZE = TILESET.tileSize;
 export const TILESET_COLUMNS = TILESET.columns;
-export const WATER_FRAME_MS = 500;
+export const ANIMATION_FRAME_MS = 500;
 
 interface TileDefinition {
   readonly name: string;
   readonly collides?: true;
   readonly encounter?: true;
-  /** Frames (tile names, including this one) cycled by Tiled/Phaser tile animation. */
+  /** Frames (tile names, including this one) cycled every `ANIMATION_FRAME_MS` by tile animation. */
   readonly animation?: readonly string[];
   readonly draw: Draw;
 }
@@ -117,6 +126,14 @@ export const TILES = [
   { name: "sand-tufts", draw: sandTufts },
   { name: "red-palisade", collides: true, draw: palisade(redEarth, PALETTE.redEarth) },
   { name: "red-sign", collides: true, draw: sign(redEarth, PALETTE.redEarth) },
+  { name: "cave-floor", draw: caveFloor },
+  { name: "cave-ceiling", collides: true, draw: caveCeiling },
+  { name: "cave-wall", collides: true, draw: caveWall },
+  { name: "torch", collides: true, animation: ["torch", "torch-2"], draw: torch(0) },
+  { name: "torch-2", collides: true, draw: torch(1) },
+  { name: "bedroll", collides: true, draw: bedroll },
+  { name: "cave-exit", draw: caveExit },
+  { name: "cave-mouth", draw: caveMouth },
 ] as const satisfies readonly TileDefinition[];
 
 export type TileName = (typeof TILES)[number]["name"];

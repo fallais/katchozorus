@@ -89,10 +89,13 @@ export const en = {
     rested: "Your team is fully rested!",
     signs: {
       "fernhollow.camp": "FERNHOLLOW\nA camp at the jungle's edge. Fossils sleep under every fern.",
-      "fernhollow.home": "Your hut. Your team curls up on the furs for a nap...",
       "fernhollow.elder":
         "The elder is out tracking. Claw marks on the doorpost say she left before dawn.",
       "fernhollow.hut": "Drying herbs hang from the rafters. It smells of smoke and resin.",
+      "fernhollow.hunters": "The hunters' hut. Spears and nets lean beside the door.",
+      "fernhollow-cave.bed": "Your bed of furs. Your team curls up beside you for a nap...",
+      "fernhollow-cave.painting":
+        "Paintings cover the wall: long-necked giants, and a small figure running between their legs.",
       "fernhollow.fire":
         "The campfire crackles. Someone left a half-carved bone flute by the stones.",
       "mossbank.camp":

@@ -13,7 +13,13 @@ export const PREFAB_LEGEND: Readonly<Record<string, TileName>> = {
   F: "campfire",
   "=": "path",
   _: "red-trail",
+  R: "rock-wall",
+  M: "cave-mouth",
+  b: "boulder",
 };
+
+/** A rocky outcrop with a cave mouth in the middle of its foot. */
+export const OUTCROP = [" bRb ", "bRRRb", "bRMRb"] as const;
 
 /** A thatched hut five tiles wide; its door is two tiles in from the left on the bottom row. */
 export const HUT = ["<^^^>", "<^^^>", "WoDoW"] as const;

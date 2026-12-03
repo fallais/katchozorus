@@ -6,7 +6,7 @@ import {
   TILE_SIZE,
   TILES,
   TILESET_COLUMNS,
-  WATER_FRAME_MS,
+  ANIMATION_FRAME_MS,
   tileIndex,
   type TileName,
 } from "./tileset";
@@ -131,7 +131,10 @@ function buildTileset() {
       ];
       const animation =
         "animation" in tile
-          ? tile.animation.map((frame) => ({ tileid: tileIndex(frame), duration: WATER_FRAME_MS }))
+          ? tile.animation.map((frame) => ({
+              tileid: tileIndex(frame),
+              duration: ANIMATION_FRAME_MS,
+            }))
           : null;
       if (properties.length === 0 && !animation) return [];
       return [
@@ -181,6 +184,7 @@ function toTiledMap(zone: ZoneBlueprint): object {
     properties: [
       property("name", zone.name),
       ...(zone.encounterTable ? [property("encounterTable", zone.encounterTable)] : []),
+      ...(zone.dark ? [property("dark", true)] : []),
     ],
     layers: [
       tileLayer(1, "ground", ground),

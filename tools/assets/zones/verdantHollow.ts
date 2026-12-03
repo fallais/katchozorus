@@ -1,4 +1,5 @@
-import { HUT, PREFAB_LEGEND } from "./prefabs";
+import { FERNHOLLOW_CAVE_ID } from "./fernhollowCave";
+import { HUT, OUTCROP, PREFAB_LEGEND } from "./prefabs";
 import { link, type ZoneBlueprint } from "./zone";
 import { ZoneBuilder, type Point } from "./ZoneBuilder";
 
@@ -8,6 +9,11 @@ const HEIGHT = 44;
 /** Top-left corner of the Fernhollow palisade. */
 const CAMP: Point = [23, 26];
 const at = (dx: number, dy: number): Point => [CAMP[0] + dx, CAMP[1] + dy];
+
+/** Top-left corner of the rock the player's cave is dug into, just east of the camp. */
+const OUTCROP_AT: Point = [43, 26];
+/** The cave mouth, in the middle of the outcrop's bottom row. */
+export const CAVE_MOUTH: Point = [OUTCROP_AT[0] + 2, OUTCROP_AT[1] + 2];
 
 const FERNHOLLOW = [
   "#######   #########",
@@ -90,7 +96,9 @@ export function verdantHollow(): ZoneBlueprint {
     .stamp(at(11, 2), HUT, PREFAB_LEGEND)
     .stamp(at(3, 8), HUT, PREFAB_LEGEND)
     .put("sign", at(5, -2))
-    .reserve(at(4, -3), [3, 3]);
+    .reserve(at(4, -3), [3, 3])
+    .stamp(OUTCROP_AT, OUTCROP, PREFAB_LEGEND)
+    .put("path", [CAVE_MOUTH[0], CAVE_MOUTH[1] + 1]);
 
   zone
     .scatter("tree-base", { on: ["grass"], density: 0.05, clearance: 1 })
@@ -101,7 +109,8 @@ export function verdantHollow(): ZoneBlueprint {
     .scatter("ferns", { on: ["grass"], density: 0.07, clearance: 0 })
     .scatter("horsetails", { on: ["grass"], density: 0.05, clearance: 0 });
 
-  const home = at(5, 4);
+  const hunters = at(5, 4);
+  const cave = { x: CAVE_MOUTH[0], y: CAVE_MOUTH[1] };
   const north = link(zone.exit("north", "path", 32), "from-mirefen", {
     map: "mirefen",
     spawn: "from-verdant-hollow",
@@ -112,15 +121,28 @@ export function verdantHollow(): ZoneBlueprint {
     encounterTable: "verdant-hollow",
     ground: "grass",
     tiles: zone.rows(),
-    spawns: [{ name: "start", x: home[0], y: home[1] + 1, facing: "down" }, north.spawn],
-    warps: [north.warp],
+    spawns: [
+      { name: "from-fernhollow-cave", x: cave.x, y: cave.y + 1, facing: "down" },
+      north.spawn,
+    ],
+    warps: [
+      north.warp,
+      {
+        ...cave,
+        width: 1,
+        height: 1,
+        targetMap: FERNHOLLOW_CAVE_ID,
+        targetSpawn: "from-verdant-hollow",
+      },
+    ],
     signs: [
       { x: at(5, -2)[0], y: at(5, -2)[1], textKey: "fernhollow.camp" },
       { x: at(13, 4)[0], y: at(13, 4)[1], textKey: "fernhollow.elder" },
       { x: at(5, 10)[0], y: at(5, 10)[1], textKey: "fernhollow.hut" },
       { x: at(8, 6)[0], y: at(8, 6)[1], textKey: "fernhollow.fire" },
+      { x: hunters[0], y: hunters[1], textKey: "fernhollow.hunters" },
     ],
-    rests: [{ x: home[0], y: home[1], textKey: "fernhollow.home" }],
+    rests: [],
     areas: [{ name: "Fernhollow", x: CAMP[0] - 1, y: CAMP[1] - 3, width: 21, height: 17 }],
   };
 }

@@ -1,8 +1,8 @@
 import type { PlayerLocation } from "@/domain/world/location";
 import type { ItemId } from "./items";
 
-/** Outside the player's hut in Fernhollow camp; also where the team is tended to after a loss. */
-const HOME: PlayerLocation = { mapId: "verdant-hollow", x: 28, y: 31, facing: "down" };
+/** By the bed in the player's cave next to Fernhollow; also where the team is tended to after a loss. */
+const HOME: PlayerLocation = { mapId: "fernhollow-cave", x: 3, y: 5, facing: "up" };
 
 export const NEW_GAME = {
   playerName: "Ari",

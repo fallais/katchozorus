@@ -50,7 +50,7 @@ const LAURASIA = createContinent({
       mapId: "verdant-hollow",
       name: "Verdant Hollow",
       theme: "jungle",
-      interiors: [],
+      interiors: [{ mapId: "fernhollow-cave", entrance: { x: 45, y: 28 } }],
       x: 54,
       y: 48,
       width: 64,

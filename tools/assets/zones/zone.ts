@@ -38,6 +38,8 @@ export interface ZoneBlueprint {
   readonly id: string;
   readonly name: string;
   readonly encounterTable?: string;
+  /** Lit only by torches and the player's surroundings. */
+  readonly dark?: true;
   /** Ground drawn under the overhead parts of roofs. */
   readonly ground: TileName;
   readonly tiles: readonly (readonly TileName[])[];

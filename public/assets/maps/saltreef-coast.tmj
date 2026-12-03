@@ -5085,10 +5085,10 @@
       "name": "overworld",
       "image": "../tilesets/overworld.png",
       "imagewidth": 256,
-      "imageheight": 224,
+      "imageheight": 256,
       "tilewidth": 32,
       "tileheight": 32,
-      "tilecount": 54,
+      "tilecount": 62,
       "columns": 8,
       "margin": 0,
       "spacing": 0,
@@ -5429,6 +5429,66 @@
         },
         {
           "id": 53,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 55,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 56,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 57,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ],
+          "animation": [
+            {
+              "tileid": 57,
+              "duration": 500
+            },
+            {
+              "tileid": 58,
+              "duration": 500
+            }
+          ]
+        },
+        {
+          "id": 58,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 59,
           "properties": [
             {
               "name": "collides",

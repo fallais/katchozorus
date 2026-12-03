@@ -86,10 +86,15 @@ export const fr: Messages = {
     signs: {
       "fernhollow.camp":
         "FERNHOLLOW\nUn camp à l'orée de la jungle. Des fossiles dorment sous chaque fougère.",
-      "fernhollow.home": "Ta hutte. Ton équipe se pelotonne sur les fourrures pour une sieste...",
       "fernhollow.elder":
         "L'ancienne est partie pister. Des traces de griffes sur le montant disent qu'elle est sortie avant l'aube.",
       "fernhollow.hut": "Des herbes sèchent sous le toit. Ça sent la fumée et la résine.",
+      "fernhollow.hunters":
+        "La hutte des chasseurs. Des lances et des filets sont posés près de la porte.",
+      "fernhollow-cave.bed":
+        "Ton lit de fourrures. Ton équipe se pelotonne contre toi pour une sieste...",
+      "fernhollow-cave.painting":
+        "Des peintures couvrent la paroi : des géants au long cou, et une petite silhouette qui court entre leurs pattes.",
       "fernhollow.fire":
         "Le feu crépite. Quelqu'un a laissé une flûte en os à moitié taillée près des pierres.",
       "mossbank.camp":
