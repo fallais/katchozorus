@@ -266,7 +266,7 @@ export const en = {
     },
   },
   worldMap: {
-    title: "World map",
+    title: (continent: string, period: GeologicUnit): string => `${continent} – ${UNITS[period]}`,
     youAreHere: (name: string): string => `You are here: ${name}`,
     levels: (min: number, max: number): string => (min === max ? `Lv ${min}` : `Lv ${min}–${max}`),
   },

@@ -1,23 +1,17 @@
 import { SPECIES } from "@/content/species";
-import { BACKDROPS, type Backdrop } from "./battle/backdrops";
+import { THEMES, type Theme } from "@/content/themes";
+import { REGIONS, WORLD } from "@/content/world";
+import { findRegion } from "@/domain/world/continent";
 
 const BASE = "/assets";
 
-export const MAP_IDS = ["verdant-hollow", "mirefen", "saltreef-coast", "redcrag-badlands"] as const;
-export type MapId = (typeof MAP_IDS)[number];
+export const MAP_IDS: readonly string[] = REGIONS.map((region) => region.mapId);
 
-const MAP_BACKDROPS: Readonly<Record<MapId, Backdrop>> = {
-  "verdant-hollow": "jungle",
-  mirefen: "marsh",
-  "saltreef-coast": "shore",
-  "redcrag-badlands": "badlands",
-};
-
-/** The battle background for fights that start on a map. */
-export function backdropFor(mapId: string): Backdrop {
-  const backdrop = MAP_IDS.find((id) => id === mapId);
-  if (backdrop === undefined) throw new Error(`No battle backdrop for map "${mapId}"`);
-  return MAP_BACKDROPS[backdrop];
+/** The theme of the region a map belongs to, which picks its battle background and music. */
+export function themeOf(mapId: string): Theme {
+  const region = findRegion(WORLD, mapId);
+  if (region === undefined) throw new Error(`Map "${mapId}" is not a region of any continent`);
+  return region.theme;
 }
 
 export const ASSETS = {
@@ -26,12 +20,15 @@ export const ASSETS = {
   tileFrames: { key: "tileset-frames", url: `${BASE}/tilesets/overworld.png` },
   shadow: { key: "shadow", url: `${BASE}/sprites/shadow.png` },
   lure: { key: "lure", url: `${BASE}/sprites/lure.png` },
-  backdrops: BACKDROPS.map((backdrop) => ({
-    backdrop,
-    key: backdropKey(backdrop),
-    url: `${BASE}/backgrounds/battle-${backdrop}.png`,
+  backdrops: THEMES.map((theme) => ({
+    theme,
+    key: backdropKey(theme),
+    url: `${BASE}/backgrounds/battle-${theme}.png`,
   })),
-  worldMap: { key: "world-map", url: `${BASE}/ui/world-map.png` },
+  worldMaps: WORLD.continents.map((continent) => ({
+    key: worldMapKey(continent.id),
+    url: `${BASE}/ui/world-maps/${continent.id}.png`,
+  })),
   font: { key: "font-pixel-texture", url: `${BASE}/fonts/pixel.png` },
   player: { key: "player", url: `${BASE}/sprites/player.png` },
   maps: MAP_IDS.map((id) => ({ id, key: mapKey(id), url: `${BASE}/maps/${id}.tmj` })),
@@ -46,8 +43,12 @@ export function mapKey(id: string): string {
   return `map-${id}`;
 }
 
-export function backdropKey(backdrop: Backdrop): string {
-  return `battle-${backdrop}`;
+export function backdropKey(theme: Theme): string {
+  return `battle-${theme}`;
+}
+
+export function worldMapKey(continentId: string): string {
+  return `world-map-${continentId}`;
 }
 
 export function creatureKey(speciesId: string): string {

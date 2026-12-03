@@ -259,7 +259,7 @@ export const fr: Messages = {
     },
   },
   worldMap: {
-    title: "Carte du monde",
+    title: (continent, period) => `${continent} – ${UNITS[period]}`,
     youAreHere: (name) => `Tu es ici : ${name}`,
     levels: (min, max) => (min === max ? `Nv ${min}` : `Nv ${min}–${max}`),
   },

@@ -5,11 +5,14 @@ import { latestMovesAt } from "@/domain/creature/creature";
 import { isValidSpan } from "@/domain/creature/geologicTime";
 import { MAX_LEVEL } from "@/domain/creature/stats";
 import { LANGUAGES } from "@/domain/shared/language";
+import { continentOf } from "@/domain/world/continent";
 import { findSpecies } from "./catalog";
 import { ENCOUNTER_TABLES } from "./encounters";
 import { ITEMS } from "./items";
 import { EXHAUSTED_MOVE_ID, MOVES } from "./moves";
+import { NEW_GAME } from "./newGame";
 import { SPECIES, STARTER_SPECIES_IDS } from "./species";
+import { WORLD } from "./world";
 
 const unique = (values: readonly unknown[]) => new Set(values).size === values.length;
 
@@ -118,5 +121,12 @@ describe("encounter tables", () => {
       expect(slot.maxLevel).toBeGreaterThanOrEqual(slot.minLevel);
       expect(slot.weight).toBeGreaterThan(0);
     }
+  });
+});
+
+describe("world", () => {
+  it("starts the journey, and sends a beaten player home, on the Jurassic continent", () => {
+    expect(continentOf(WORLD, NEW_GAME.startLocation.mapId)?.period).toBe("jurassic");
+    expect(continentOf(WORLD, NEW_GAME.home.mapId)?.period).toBe("jurassic");
   });
 });

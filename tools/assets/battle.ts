@@ -1,4 +1,4 @@
-import type { Backdrop } from "../../src/presentation/game/battle/backdrops";
+import type { Theme } from "../../src/content/themes";
 import { BATTLE_LAYOUT } from "../../src/presentation/game/battle/battleLayout";
 import { MAX_VIEW_SCALE, SCREEN_HEIGHT, SCREEN_WIDTH } from "../../src/presentation/game/display";
 import { noise, outline, Painter, shadeVolume, type Point } from "./painter";
@@ -222,16 +222,16 @@ function badlands(image: PixelImage): void {
   pads(image, { base: PALETTE.mesaPale, light: PALETTE.sandLight }, PALETTE.redEarthDark);
 }
 
-const PAINTERS: Readonly<Record<Backdrop, (image: PixelImage) => void>> = {
+const PAINTERS: Readonly<Record<Theme, (image: PixelImage) => void>> = {
   jungle,
   marsh,
   shore,
   badlands,
 };
 
-export function drawBattleBackdrop(backdrop: Backdrop): PixelImage {
+export function drawBattleBackdrop(theme: Theme): PixelImage {
   const image = new PixelImage(VIEW_WIDTH, VIEW_HEIGHT);
-  PAINTERS[backdrop](image);
+  PAINTERS[theme](image);
   return image;
 }
 

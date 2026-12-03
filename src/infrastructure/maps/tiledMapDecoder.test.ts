@@ -2,8 +2,8 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { NEW_GAME } from "@/content/newGame";
-import { WORLD_ATLAS } from "@/content/worldAtlas";
-import { atlasZone, onAtlas } from "@/domain/world/atlas";
+import { REGIONS, WORLD } from "@/content/world";
+import { continentOf, findRegion, onContinent } from "@/domain/world/continent";
 import { DIRECTIONS } from "@/domain/world/direction";
 import { neighbor, planStep } from "@/domain/world/movement";
 import type { TilePosition, WorldMap } from "@/domain/world/worldMap";
@@ -204,26 +204,29 @@ describe("shipped maps", () => {
     }
   });
 
-  it.each(WORLD_ATLAS.zones.map((zone) => [zone.mapId, zone] as const))(
-    "%s is on the world atlas at its real size and name",
-    (id, zone) => {
+  it.each(REGIONS.map((region) => [region.mapId, region] as const))(
+    "%s is on its continent at its real size and name",
+    (id, region) => {
       const map = maps.get(id);
       expect(map, `map ${id}`).toBeDefined();
-      expect([map?.width, map?.height]).toEqual([zone.width, zone.height]);
-      expect(map?.name).toBe(zone.name);
+      expect([map?.width, map?.height]).toEqual([region.width, region.height]);
+      expect(map?.name).toBe(region.name);
     },
   );
 
-  it("places every map on the world atlas", () => {
-    for (const id of maps.keys()) expect(atlasZone(WORLD_ATLAS, id), id).toBeDefined();
+  it("places every map on a continent", () => {
+    for (const id of maps.keys()) expect(findRegion(WORLD, id), id).toBeDefined();
   });
 
-  it("lays the world atlas out so each exit meets the trail it leads to", () => {
+  it("lays each continent out so each exit meets the trail it leads to", () => {
     for (const [id, map] of maps) {
+      const continent = continentOf(WORLD, id);
+      expect(continent, id).toBeDefined();
+      if (continent === undefined) continue;
       for (const warp of map.warps) {
         const target = maps.get(warp.targetMapId)?.spawns.get(warp.targetSpawn);
-        const from = onAtlas(WORLD_ATLAS, id, warp);
-        const to = target && onAtlas(WORLD_ATLAS, warp.targetMapId, target);
+        const from = onContinent(continent, id, warp);
+        const to = target && onContinent(continent, warp.targetMapId, target);
         expect(from && to, `${id} → ${warp.targetMapId}`).toBeTruthy();
         if (!from || !to) continue;
         // The arrival spot is one step inside the next map, just across the shared edge.

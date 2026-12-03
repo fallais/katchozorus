@@ -1,8 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { OVERHEAD_LAYER_PROPERTY } from "../../src/application/ports/WorldMapDecoder";
-import { WORLD_ATLAS } from "../../src/content/worldAtlas";
-import type { AtlasZone } from "../../src/domain/world/atlas";
+import type { Continent, Region } from "../../src/domain/world/continent";
 import { INK } from "./palette";
 import { hex, mix, PixelImage, type Rgba } from "./pixelImage";
 import { S } from "./tiles/common";
@@ -42,10 +41,10 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null;
 
 /** Reads the tile layers of a shipped map; the asset tools wrote it, so a mismatch is a bug. */
-function readLayers(path: string, zone: AtlasZone): readonly TiledLayer[] {
+function readLayers(path: string, region: Region): readonly TiledLayer[] {
   const json: unknown = JSON.parse(readFileSync(path, "utf8"));
-  if (!isRecord(json) || json.width !== zone.width || json.height !== zone.height) {
-    throw new Error(`${path} is not ${zone.width}×${zone.height}, as the world atlas says`);
+  if (!isRecord(json) || json.width !== region.width || json.height !== region.height) {
+    throw new Error(`${path} is not ${region.width}×${region.height}, as its continent says`);
   }
   if (!Array.isArray(json.layers)) throw new Error(`${path} has no layers`);
   return json.layers.flatMap((layer: unknown): TiledLayer[] => {
@@ -70,36 +69,33 @@ function readLayers(path: string, zone: AtlasZone): readonly TiledLayer[] {
  * The continent seen from above, one pixel per tile, painted from the shipped maps so it always
  * matches them. Overhead layers win, so tree crowns and roofs show as they do in game.
  */
-export function drawWorldMap(mapsDirectory: string): PixelImage {
+export function drawWorldMap(mapsDirectory: string, continent: Continent): PixelImage {
   const colors = tileColors();
-  const image = new PixelImage(WORLD_ATLAS.width, WORLD_ATLAS.height);
-  const charted = new Uint8Array(WORLD_ATLAS.width * WORLD_ATLAS.height);
+  const { width, height } = continent;
+  const image = new PixelImage(width, height);
+  const charted = new Uint8Array(width * height);
 
-  for (const zone of WORLD_ATLAS.zones) {
-    const layers = readLayers(join(mapsDirectory, `${zone.mapId}.tmj`), zone);
+  for (const region of continent.regions) {
+    const layers = readLayers(join(mapsDirectory, `${region.mapId}.tmj`), region);
     const ordered = [...layers.filter((l) => !l.overhead), ...layers.filter((l) => l.overhead)];
-    for (let y = 0; y < zone.height; y += 1) {
-      for (let x = 0; x < zone.width; x += 1) {
+    for (let y = 0; y < region.height; y += 1) {
+      for (let x = 0; x < region.width; x += 1) {
         let color: Rgba | null = null;
         for (const layer of ordered) {
-          const gid = layer.data[y * zone.width + x] ?? 0;
+          const gid = layer.data[y * region.width + x] ?? 0;
           if (gid > 0) color = colors[gid - 1] ?? color;
         }
-        if (color === null) throw new Error(`${zone.mapId} has no tile at ${x},${y}`);
-        image.set(zone.x + x, zone.y + y, color);
-        charted[(zone.y + y) * WORLD_ATLAS.width + zone.x + x] = 1;
+        if (color === null) throw new Error(`${region.mapId} has no tile at ${x},${y}`);
+        image.set(region.x + x, region.y + y, color);
+        charted[(region.y + y) * width + region.x + x] = 1;
       }
     }
   }
 
   const isCharted = (x: number, y: number): boolean =>
-    x >= 0 &&
-    y >= 0 &&
-    x < WORLD_ATLAS.width &&
-    y < WORLD_ATLAS.height &&
-    charted[y * WORLD_ATLAS.width + x] === 1;
-  for (let y = 0; y < WORLD_ATLAS.height; y += 1) {
-    for (let x = 0; x < WORLD_ATLAS.width; x += 1) {
+    x >= 0 && y >= 0 && x < width && y < height && charted[y * width + x] === 1;
+  for (let y = 0; y < height; y += 1) {
+    for (let x = 0; x < width; x += 1) {
       if (isCharted(x, y)) continue;
       const coast =
         isCharted(x - 1, y) || isCharted(x + 1, y) || isCharted(x, y - 1) || isCharted(x, y + 1);

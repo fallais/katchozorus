@@ -1,9 +1,15 @@
 import { Scene, type GameObjects } from "phaser";
 import { catalog } from "@/content/catalog";
-import { WORLD_ATLAS } from "@/content/worldAtlas";
-import { atlasZone, onAtlas, type AtlasZone } from "@/domain/world/atlas";
+import { WORLD } from "@/content/world";
+import {
+  continentOf,
+  onContinent,
+  regionOf,
+  type Continent,
+  type Region,
+} from "@/domain/world/continent";
 import { levelRange } from "@/domain/world/encounter";
-import { ASSETS } from "../assets";
+import { worldMapKey } from "../assets";
 import { MAX_VIEW_SCALE, SCREEN_HEIGHT, SCREEN_WIDTH } from "../display";
 import { t } from "../i18n/language";
 import type { InputController } from "../input/InputController";
@@ -21,19 +27,35 @@ export interface WorldMapData {
 }
 
 const FRAME = { top: 28, bottom: 34, side: 12, padding: 6 } as const;
+
+interface MapLayout {
+  readonly scale: number;
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+}
+
 /** The map is one pixel per tile, so it is zoomed by a whole number to stay crisp. */
-const MAP_SCALE = Math.floor(
-  Math.min(
-    (SCREEN_WIDTH - 2 * (FRAME.side + FRAME.padding)) / WORLD_ATLAS.width,
-    (SCREEN_HEIGHT - FRAME.top - FRAME.bottom - 2 * FRAME.padding) / WORLD_ATLAS.height,
-  ),
-);
-const MAP = {
-  width: WORLD_ATLAS.width * MAP_SCALE,
-  height: WORLD_ATLAS.height * MAP_SCALE,
-  x: Math.floor((SCREEN_WIDTH - WORLD_ATLAS.width * MAP_SCALE) / 2),
-  y: FRAME.top + FRAME.padding,
-} as const;
+function layoutFor(continent: Continent): MapLayout {
+  const scale = Math.max(
+    1,
+    Math.floor(
+      Math.min(
+        (SCREEN_WIDTH - 2 * (FRAME.side + FRAME.padding)) / continent.width,
+        (SCREEN_HEIGHT - FRAME.top - FRAME.bottom - 2 * FRAME.padding) / continent.height,
+      ),
+    ),
+  );
+  return {
+    scale,
+    width: continent.width * scale,
+    height: continent.height * scale,
+    x: Math.floor((SCREEN_WIDTH - continent.width * scale) / 2),
+    y: FRAME.top + FRAME.padding,
+  };
+}
+
 const MARKER_BLINK_MS = 400;
 const LABEL_DEPTH = 10;
 const MARKER_DEPTH = LABEL_DEPTH + 2;
@@ -44,7 +66,7 @@ const OUTLINE_OFFSETS = [
   [0, 1],
 ] as const;
 
-/** The continent from above, with every zone named and the player's position marked. */
+/** The player's continent from above, with every region named and the player's position marked. */
 export class WorldMapScene extends Scene {
   private returnTo: WorldMapData["returnTo"] = "overworld";
   private marker: GameObjects.Graphics | null = null;
@@ -75,29 +97,39 @@ export class WorldMapScene extends Scene {
       )
       .setOrigin(0.5, 0.5);
 
-    const title = addText(this, 0, 8, t().worldMap.title, UI_COLORS.paper);
+    const { player } = this.sessions.current.data;
+    const continent = continentOf(WORLD, player.mapId);
+    if (continent === undefined) {
+      throw new Error(`Map "${player.mapId}" is not a region of any continent`);
+    }
+    const layout = layoutFor(continent);
+    const heading = t().worldMap.title(continent.name, continent.period);
+    const title = addText(this, 0, 8, heading, UI_COLORS.paper);
     title.setX(Math.floor((SCREEN_WIDTH - title.width) / 2));
     addWindow(
       this,
-      MAP.x - FRAME.padding,
-      MAP.y - FRAME.padding,
-      MAP.width + 2 * FRAME.padding,
-      MAP.height + 2 * FRAME.padding,
+      layout.x - FRAME.padding,
+      layout.y - FRAME.padding,
+      layout.width + 2 * FRAME.padding,
+      layout.height + 2 * FRAME.padding,
     );
-    this.add.image(MAP.x, MAP.y, ASSETS.worldMap.key).setOrigin(0, 0).setScale(MAP_SCALE);
-    for (const zone of WORLD_ATLAS.zones) this.labelZone(zone);
+    this.add
+      .image(layout.x, layout.y, worldMapKey(continent.id))
+      .setOrigin(0, 0)
+      .setScale(layout.scale);
+    for (const region of continent.regions) this.labelRegion(layout, region);
 
-    const { player } = this.sessions.current.data;
-    const here = atlasZone(WORLD_ATLAS, player.mapId);
-    const where = addText(
-      this,
-      MAP.x,
-      MAP.y + MAP.height + FRAME.padding + 8,
-      here === undefined ? "" : t().worldMap.youAreHere(here.name),
-      UI_COLORS.paper,
-    );
-    where.setVisible(here !== undefined);
-    this.marker = this.addMarker(player.mapId, player);
+    const here = regionOf(continent, player.mapId);
+    if (here !== undefined) {
+      addText(
+        this,
+        layout.x,
+        layout.y + layout.height + FRAME.padding + 8,
+        t().worldMap.youAreHere(here.name),
+        UI_COLORS.paper,
+      );
+    }
+    this.marker = this.addMarker(layout, continent, player.mapId, player);
   }
 
   override update(_time: number, rawDelta: number): void {
@@ -120,16 +152,16 @@ export class WorldMapScene extends Scene {
     this.scene.stop();
   }
 
-  /** The zone's name and its wild creatures' levels, outlined so they read over any terrain. */
-  private labelZone(zone: AtlasZone): void {
-    const table = catalog.encounterTable(zone.mapId);
+  /** The region's name and its wild creatures' levels, outlined so they read over any terrain. */
+  private labelRegion(layout: MapLayout, region: Region): void {
+    const table = catalog.encounterTable(region.mapId);
     const range = table === undefined ? null : levelRange(table);
     const lines =
-      range === null ? [zone.name] : [zone.name, t().worldMap.levels(range.min, range.max)];
-    const centreX = MAP.x + (zone.x + zone.width / 2) * MAP_SCALE;
+      range === null ? [region.name] : [region.name, t().worldMap.levels(range.min, range.max)];
+    const centreX = layout.x + (region.x + region.width / 2) * layout.scale;
     const top =
-      MAP.y +
-      (zone.y + zone.height / 2) * MAP_SCALE -
+      layout.y +
+      (region.y + region.height / 2) * layout.scale -
       Math.floor((lines.length * FONT_LAYOUT.lineHeight) / 2);
     lines.forEach((line, index) => {
       const y = top + index * FONT_LAYOUT.lineHeight;
@@ -143,13 +175,15 @@ export class WorldMapScene extends Scene {
   }
 
   private addMarker(
+    layout: MapLayout,
+    continent: Continent,
     mapId: string,
     position: { readonly x: number; readonly y: number },
   ): GameObjects.Graphics | null {
-    const spot = onAtlas(WORLD_ATLAS, mapId, position);
+    const spot = onContinent(continent, mapId, position);
     if (spot === null) return null;
-    const x = MAP.x + spot.x * MAP_SCALE + Math.floor(MAP_SCALE / 2);
-    const y = MAP.y + spot.y * MAP_SCALE + Math.floor(MAP_SCALE / 2);
+    const x = layout.x + spot.x * layout.scale + Math.floor(layout.scale / 2);
+    const y = layout.y + spot.y * layout.scale + Math.floor(layout.scale / 2);
     return this.add
       .graphics({ x, y })
       .fillStyle(UI_COLORS.ink)

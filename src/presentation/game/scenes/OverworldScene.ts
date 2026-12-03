@@ -15,7 +15,7 @@ import {
 import type { GameServices } from "../GameServices";
 import type { SessionStore } from "../SessionStore";
 import type { InputController } from "../input/InputController";
-import { ASSETS, backdropFor, mapKey } from "../assets";
+import { ASSETS, mapKey, themeOf } from "../assets";
 import {
   FEET_IN_TILE,
   GridWalker,
@@ -175,7 +175,7 @@ export class OverworldScene extends Scene implements StepListener {
     this.cameras.main.flash(ENCOUNTER_FLASH_MS, 255, 255, 255);
     this.time.delayedCall(ENCOUNTER_FLASH_MS, () =>
       this.fadeOutThen(() => {
-        const data: BattleData = { battle, backdrop: backdropFor(this.world.id) };
+        const data: BattleData = { battle, theme: themeOf(this.world.id) };
         this.scene.launch(SCENE_KEYS.battle, data);
         this.scene.sleep();
       }),

@@ -1,0 +1,62 @@
+import { createContinent, createWorld, type Region } from "@/domain/world/continent";
+import type { Theme } from "./themes";
+
+export interface ContentRegion extends Region {
+  readonly theme: Theme;
+}
+
+const region = (definition: ContentRegion): ContentRegion => definition;
+
+/**
+ * The home continent, where the journey starts. Each region is placed so the trail leaving one map
+ * meets the trail entering its neighbour; a test checks this against the shipped maps.
+ */
+const LAURASIA = createContinent({
+  id: "laurasia",
+  name: "Laurasia",
+  period: "jurassic",
+  regions: [
+    region({
+      mapId: "saltreef-coast",
+      name: "Saltreef Coast",
+      theme: "shore",
+      x: 0,
+      y: 2,
+      width: 56,
+      height: 44,
+    }),
+    region({
+      mapId: "mirefen",
+      name: "Mirefen",
+      theme: "marsh",
+      x: 56,
+      y: 4,
+      width: 60,
+      height: 44,
+    }),
+    region({
+      mapId: "redcrag-badlands",
+      name: "Redcrag Badlands",
+      theme: "badlands",
+      x: 116,
+      y: 0,
+      width: 68,
+      height: 48,
+    }),
+    region({
+      mapId: "verdant-hollow",
+      name: "Verdant Hollow",
+      theme: "jungle",
+      x: 54,
+      y: 48,
+      width: 64,
+      height: 44,
+    }),
+  ],
+});
+
+export const WORLD = createWorld([LAURASIA]);
+
+export const REGIONS: readonly ContentRegion[] = WORLD.continents.flatMap(
+  (continent) => continent.regions,
+);

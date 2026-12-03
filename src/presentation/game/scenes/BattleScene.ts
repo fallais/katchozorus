@@ -1,6 +1,7 @@
 import { Cameras, Scene, type GameObjects } from "phaser";
 import { catalog, getItem, getMove, getSpecies } from "@/content/catalog";
 import { ITEMS } from "@/content/items";
+import type { Theme } from "@/content/themes";
 import {
   activeCreature,
   affordableMoves,
@@ -16,7 +17,6 @@ import { MAX_MOVES, statsOf, type Creature } from "@/domain/creature/creature";
 import { xpForLevel } from "@/domain/creature/experience";
 import type { SessionStore } from "../SessionStore";
 import { ASSETS, backdropKey, creatureKey } from "../assets";
-import type { Backdrop } from "../battle/backdrops";
 import { BATTLE_LAYOUT } from "../battle/battleLayout";
 import { CreatureHud } from "../battle/CreatureHud";
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from "../display";
@@ -37,7 +37,7 @@ import { centreStage } from "../ui/stage";
 
 export interface BattleData {
   readonly battle: BattleState;
-  readonly backdrop: Backdrop;
+  readonly theme: Theme;
 }
 
 export interface BattleReturn {
@@ -89,7 +89,7 @@ export class BattleScene extends Scene {
     this.shownIndex = data.battle.activeIndex;
 
     this.add
-      .image(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2, backdropKey(data.backdrop))
+      .image(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2, backdropKey(data.theme))
       .setOrigin(0.5, 0.5);
     this.createSprites();
     this.huds = {
