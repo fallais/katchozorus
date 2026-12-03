@@ -6,9 +6,9 @@ The roadmap first, then loose notes for later.
 
 Built in this order:
 
-1. **World structure.** Continents, regions, themes and level bands (see "World: continents").
-2. **Cave start.** The player starts in a cave home next to Fernhollow camp.
-3. **Navigation.** A minimap, and region level ranges on the region banner and the world map.
+1. **World structure.** Continents, regions, themes and level bands (see "World: continents"). Done.
+2. **Cave start.** The player starts in a cave home next to Fernhollow camp. Done.
+3. **Navigation.** A minimap, and region level ranges on the region banner and the world map. Done.
 4. **Quests.** The main progression, which gives the world its direction.
 5. **Species by period.** Each continent hosts the species of its period. Fossil dig sites, dex filters per period.
 6. **Scale-egg catching.** An egg made of scales replaces the Amber Lure.
@@ -40,9 +40,10 @@ Open:
 
 ## Maps and navigation UI
 
-- Minimap in a screen corner showing the current region and nearby exits.
-- A key (and touch button) that opens the full world map: continents, regions, the player's position and each region's level range.
-- Map data could come straight from the Tiled maps, plus a hand-drawn world overview per continent.
+Built: a minimap with the nearby exits, a key and a touch button for the world map, and level ranges on the region banner and the world map.
+
+- Still open: a hand-drawn world overview per continent, on top of the map painted from the Tiled maps.
+- Once there are several continents, the world map could switch between them.
 
 ## Quests
 
