@@ -1,3 +1,4 @@
+import type { CharacterId } from "../../../src/content/characters";
 import type { Direction } from "../../../src/domain/world/direction";
 import type { TileName } from "../tileset";
 import type { Exit } from "./ZoneBuilder";
@@ -25,6 +26,14 @@ export interface ZoneInteraction {
   readonly textKey: string;
 }
 
+/** Someone standing in the zone; see `src/content/characters.ts`. */
+export interface ZoneCharacter {
+  readonly character: CharacterId;
+  readonly x: number;
+  readonly y: number;
+  readonly facing: Direction;
+}
+
 /** A named part of a zone, announced when the player walks into it. */
 export interface ZoneArea {
   readonly name: string;
@@ -47,6 +56,7 @@ export interface ZoneBlueprint {
   readonly warps: readonly ZoneWarp[];
   readonly signs: readonly ZoneInteraction[];
   readonly rests: readonly ZoneInteraction[];
+  readonly characters: readonly ZoneCharacter[];
   readonly areas: readonly ZoneArea[];
 }
 

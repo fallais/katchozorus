@@ -75,6 +75,7 @@ export function fernhollowCave(): ZoneBlueprint {
     ],
     signs: [{ ...painting, textKey: "fernhollow-cave.painting" }],
     rests: [{ ...bed, textKey: "fernhollow-cave.bed" }],
+    characters: [],
     areas: [],
   };
 }

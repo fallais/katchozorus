@@ -39,11 +39,11 @@ export const CHARACTERS = [
     text: {
       en: {
         name: "Warden Ossa",
-        idle: "From up here I see every trail in the fen. Lately, they are empty.",
+        idle: "Every trail in the fen leads past this fire. Lately, nobody walks them.",
       },
       fr: {
         name: "La gardienne Ossa",
-        idle: "D'ici, je vois tous les sentiers du marais. Ces temps-ci, ils sont vides.",
+        idle: "Tous les sentiers du marais passent par ce feu. Ces temps-ci, personne ne les emprunte.",
       },
     },
   },
@@ -56,3 +56,9 @@ const byId: ReadonlyMap<string, CharacterContent> = new Map(
 );
 
 export const findCharacter = (id: string): CharacterContent | undefined => byId.get(id);
+
+export function getCharacter(id: string): CharacterContent {
+  const character = byId.get(id);
+  if (character === undefined) throw new Error(`Unknown character: ${id}`);
+  return character;
+}

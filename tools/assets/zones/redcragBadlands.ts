@@ -112,6 +112,7 @@ export function redcragBadlands(): ZoneBlueprint {
       { x: at(4, 10)[0], y: at(4, 10)[1], textKey: "redcrag.fire" },
     ],
     rests: [{ x: at(4, 3)[0], y: at(4, 3)[1], textKey: "redcrag.lodge" }],
+    characters: [],
     areas: [
       { name: "Redcrag", x: CAMP[0] - 3, y: CAMP[1] - 1, width: 19, height: 15 },
       { name: "Smoking Rift", x: 48, y: 0, width: 20, height: 13 },

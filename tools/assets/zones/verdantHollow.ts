@@ -10,6 +10,11 @@ const HEIGHT = 44;
 const CAMP: Point = [23, 26];
 const at = (dx: number, dy: number): Point => [CAMP[0] + dx, CAMP[1] + dy];
 
+/** Tavo keeps watch just outside the camp gate. */
+const TAVO: Point = [CAMP[0] + 10, CAMP[1] - 1];
+/** Elder Ysa crouches on the bank of the ford, over the tracks. */
+const YSA: Point = [36, 14];
+
 /** Top-left corner of the rock the player's cave is dug into, just east of the camp. */
 const OUTCROP_AT: Point = [43, 26];
 /** The cave mouth, in the middle of the outcrop's bottom row. */
@@ -97,6 +102,8 @@ export function verdantHollow(): ZoneBlueprint {
     .stamp(at(3, 8), HUT, PREFAB_LEGEND)
     .put("sign", at(5, -2))
     .reserve(at(4, -3), [3, 3])
+    .reserve(TAVO, [1, 1])
+    .reserve(YSA, [1, 1])
     .stamp(OUTCROP_AT, OUTCROP, PREFAB_LEGEND)
     .put("path", [CAVE_MOUTH[0], CAVE_MOUTH[1] + 1]);
 
@@ -143,6 +150,10 @@ export function verdantHollow(): ZoneBlueprint {
       { x: hunters[0], y: hunters[1], textKey: "fernhollow.hunters" },
     ],
     rests: [],
+    characters: [
+      { character: "tavo", x: TAVO[0], y: TAVO[1], facing: "left" },
+      { character: "ysa", x: YSA[0], y: YSA[1], facing: "left" },
+    ],
     areas: [{ name: "Fernhollow", x: CAMP[0] - 1, y: CAMP[1] - 3, width: 21, height: 17 }],
   };
 }

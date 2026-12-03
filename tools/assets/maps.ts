@@ -94,6 +94,12 @@ function buildObjects(zone: ZoneBlueprint) {
     ...zone.spawns.map((s) => point(s.name, "spawn", s.x, s.y, [property("facing", s.facing)])),
     ...zone.signs.map((s) => point("", "sign", s.x, s.y, [property("textKey", s.textKey)])),
     ...zone.rests.map((r) => point("", "rest", r.x, r.y, [property("textKey", r.textKey)])),
+    ...zone.characters.map((c) =>
+      point("", "character", c.x, c.y, [
+        property("character", c.character),
+        property("facing", c.facing),
+      ]),
+    ),
     ...zone.areas.map((a) => ({
       ...rectangle(a.x, a.y, a.width, a.height),
       name: a.name,

@@ -138,6 +138,7 @@ export function mirefen(): ZoneBlueprint {
       ...rockslide.map((x) => ({ x, y: 1, textKey: "mirefen.rockslide" })),
     ],
     rests: [{ x: at(4, 3)[0], y: at(4, 3)[1], textKey: "mossbank.shelter" }],
+    characters: [{ character: "ossa", x: at(12, 8)[0], y: at(12, 8)[1], facing: "down" }],
     areas: [{ name: "Mossbank", x: CAMP[0] - 1, y: CAMP[1] - 1, width: 19, height: 15 }],
   };
 }

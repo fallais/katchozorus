@@ -63,6 +63,7 @@ export function saltreefCoast(): ZoneBlueprint {
       { x: 27, y: 15, textKey: "saltreef.rock" },
     ],
     rests: [],
+    characters: [],
     areas: [],
   };
 }
