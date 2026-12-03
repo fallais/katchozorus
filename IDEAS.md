@@ -11,7 +11,7 @@ Built in this order:
 3. **Navigation.** A minimap, and region level ranges on the region banner and the world map.
 4. **Quests.** The main progression, which gives the world its direction.
 5. **Species by period.** Each continent hosts the species of its period. Fossil dig sites, dex filters per period.
-6. **Scale catching.** A scale replaces the Amber Lure.
+6. **Scale-egg catching.** An egg made of scales replaces the Amber Lure.
 7. **Professions and crafting.**
 8. **More continents.** One per period.
 9. **Multiplayer.**
@@ -60,11 +60,12 @@ Every dex entry already records its period ("Late Jurassic, ~155–145 million y
 - Fossil dig sites per period, for reviving creatures from fossils.
 - Dex filters and completion rewards per period.
 
-## Catching: scale instead of lure
+## Catching: scale egg instead of lure
 
-The catching item becomes a scale (écaille) instead of the Amber Lure.
+The catching item becomes an egg made of scales (écailles) instead of the Amber Lure.
 
 - It comes in silver and gold. What the metal changes is still open: catch rate, or which creatures it can hold.
+- Open: what catching an adult into an egg means in the story, for example a protective shell it curls into.
 - It could link to reviving creatures from fossils.
 
 ## Professions and crafting
