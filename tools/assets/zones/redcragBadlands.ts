@@ -70,6 +70,7 @@ export function redcragBadlands(): ZoneBlueprint {
         [27, 30],
         [24, 38],
         [28, 42],
+        [28, 49],
       ],
       { ...trail, radius: 0.8 },
     );
@@ -96,14 +97,18 @@ export function redcragBadlands(): ZoneBlueprint {
     map: "mirefen",
     spawn: "from-redcrag-badlands",
   });
+  const south = link(zone.exit("south", "red-trail", 28), "from-longneck-plains", {
+    map: "longneck-plains",
+    spawn: "from-redcrag-badlands",
+  });
   return {
     id: "redcrag-badlands",
     name: "Redcrag Badlands",
     encounterTable: "redcrag-badlands",
     ground: "red-earth",
     tiles: zone.rows(),
-    spawns: [west.spawn],
-    warps: [west.warp],
+    spawns: [west.spawn, south.spawn],
+    warps: [west.warp, south.warp],
     signs: [
       { x: 47, y: 21, textKey: "redcrag.gate" },
       { x: 56, y: 6, textKey: "redcrag.rift" },
@@ -112,7 +117,7 @@ export function redcragBadlands(): ZoneBlueprint {
       { x: at(4, 10)[0], y: at(4, 10)[1], textKey: "redcrag.fire" },
     ],
     rests: [{ x: at(4, 3)[0], y: at(4, 3)[1], textKey: "redcrag.lodge" }],
-    characters: [],
+    characters: [{ character: "varga", x: at(6, 6)[0], y: at(6, 6)[1], facing: "left" }],
     areas: [
       { name: "Redcrag", x: CAMP[0] - 3, y: CAMP[1] - 1, width: 19, height: 15 },
       { name: "Smoking Rift", x: 48, y: 0, width: 20, height: 13 },

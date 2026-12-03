@@ -11,7 +11,7 @@
   "tileheight": 32,
   "compressionlevel": -1,
   "nextlayerid": 4,
-  "nextobjectid": 16,
+  "nextobjectid": 18,
   "properties": [
     {
       "name": "name",
@@ -2916,6 +2916,30 @@
         },
         {
           "id": 13,
+          "x": 1184,
+          "y": 864,
+          "width": 608,
+          "height": 416,
+          "rotation": 0,
+          "visible": true,
+          "name": "Far Lake",
+          "type": "area",
+          "properties": []
+        },
+        {
+          "id": 14,
+          "x": 800,
+          "y": 0,
+          "width": 320,
+          "height": 224,
+          "rotation": 0,
+          "visible": true,
+          "name": "North Trail",
+          "type": "area",
+          "properties": []
+        },
+        {
+          "id": 15,
           "x": 896,
           "y": 1376,
           "width": 96,
@@ -2938,7 +2962,7 @@
           ]
         },
         {
-          "id": 14,
+          "id": 16,
           "x": 0,
           "y": 640,
           "width": 32,
@@ -2961,7 +2985,7 @@
           ]
         },
         {
-          "id": 15,
+          "id": 17,
           "x": 1888,
           "y": 640,
           "width": 32,
@@ -5652,10 +5676,10 @@
       "name": "overworld",
       "image": "../tilesets/overworld.png",
       "imagewidth": 256,
-      "imageheight": 256,
+      "imageheight": 288,
       "tilewidth": 32,
       "tileheight": 32,
-      "tilecount": 62,
+      "tilecount": 71,
       "columns": 8,
       "margin": 0,
       "spacing": 0,
@@ -6056,6 +6080,46 @@
         },
         {
           "id": 59,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 62,
+          "properties": [
+            {
+              "name": "encounter",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 68,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 69,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 70,
           "properties": [
             {
               "name": "collides",

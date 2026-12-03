@@ -56,6 +56,26 @@ const LAURASIA = createContinent({
       width: 64,
       height: 44,
     }),
+    region({
+      mapId: "longneck-plains",
+      name: "Longneck Plains",
+      theme: "plains",
+      interiors: [],
+      x: 118,
+      y: 48,
+      width: 66,
+      height: 44,
+    }),
+    region({
+      mapId: "greypine-heights",
+      name: "Greypine Heights",
+      theme: "highland",
+      interiors: [],
+      x: 184,
+      y: 40,
+      width: 60,
+      height: 48,
+    }),
   ],
 });
 

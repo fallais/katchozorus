@@ -1,0 +1,148 @@
+import { HUT, PREFAB_LEGEND } from "./prefabs";
+import { link, type ZoneBlueprint } from "./zone";
+import { ZoneBuilder, type Point } from "./ZoneBuilder";
+
+const WIDTH = 66;
+const HEIGHT = 44;
+
+/** Top-left corner of the Drumstone palisade, whose gates face the herd trails west and east. */
+const CAMP: Point = [30, 15];
+const at = (dx: number, dy: number): Point => [CAMP[0] + dx, CAMP[1] + dy];
+
+/** Hadu keeps watch in the middle of the camp; the drum stone stands outside its east gate. */
+const HADU: Point = at(7, 7);
+const DRUM: Point = [44, 20];
+
+const DRUMSTONE = [
+  "#############",
+  "#===========#",
+  "#===========#",
+  "#===========#",
+  "#===========#",
+  "#===========#",
+  "=============",
+  "=============",
+  "#===========#",
+  "#===========#",
+  "#===========#",
+  "#############",
+];
+
+/** Where a stream of the scattered herd has wandered off to, and where the old ford crosses. */
+const FORD: Point = [16, 29];
+const GROVE: Point = [52, 34];
+
+/** Open fern plains crossed by long-neck herds, with Drumstone camp between their trails. */
+export function longneckPlains(): ZoneBlueprint {
+  const zone = new ZoneBuilder(WIDTH, HEIGHT, "grass", 5)
+    .border("conifer-base", 2, 3)
+    .blob([12, 10], [9, 6], "bracken", { only: ["grass"] })
+    .blob([50, 9], [9, 5], "bracken", { only: ["grass"] })
+    .blob([30, 36], [11, 5], "bracken", { only: ["grass"] })
+    .blob([8, 37], [5, 4], "bracken", { only: ["grass"] })
+    .blob([57, 22], [5, 4], "bracken", { only: ["grass"] })
+    .trail(
+      [
+        [-2, 18],
+        [7, 22],
+        [14, 28],
+        [17, 34],
+        [14, 46],
+      ],
+      { tile: "water", radius: 1.4, fray: { tile: "sand-tufts", on: ["grass", "bracken"] } },
+    )
+    .blob(FORD, [3, 2], "shallows", { only: ["water"], roughness: 0.2 });
+
+  const herdTrail = { tile: "tracks", radius: 1.2, keep: ["shallows"] } as const;
+  zone
+    .trail(
+      [
+        [26, -1],
+        [27, 6],
+        [32, 12],
+        [36, 15],
+      ],
+      { ...herdTrail, radius: 1 },
+    )
+    .trail(
+      [
+        [30, 22],
+        [23, 23],
+        [18, 27],
+        [16, 29],
+        [12, 33],
+      ],
+      herdTrail,
+    )
+    .trail(
+      [
+        [42, 22],
+        [50, 23],
+        [58, 24],
+        [67, 24],
+      ],
+      herdTrail,
+    )
+    .trail(
+      [
+        [50, 23],
+        [51, 28],
+        [GROVE[0] - 3, GROVE[1] - 1],
+      ],
+      { ...herdTrail, radius: 0.8 },
+    );
+
+  zone
+    .stamp(CAMP, DRUMSTONE, PREFAB_LEGEND)
+    .stamp(at(1, 1), HUT, PREFAB_LEGEND)
+    .stamp(at(7, 1), HUT, PREFAB_LEGEND)
+    .stamp(at(1, 8), HUT, PREFAB_LEGEND)
+    .put("boulder", DRUM)
+    .reserve([DRUM[0] - 1, DRUM[1] - 1], [3, 3])
+    .put("campfire", at(10, 9))
+    .put("sign", [27, 21])
+    .reserve([26, 20], [3, 3]);
+
+  zone
+    .scatter("cycad", {
+      on: ["grass"],
+      density: 0.3,
+      within: [GROVE[0] - 7, GROVE[1] - 5, 14, 10],
+    })
+    .scatter("cycad", { on: ["grass"], density: 0.025 })
+    .scatter("conifer-base", { on: ["grass"], density: 0.012, clearance: 2 })
+    .scatter("boulder", { on: ["grass"], density: 0.006 })
+    .scatter("ferns", { on: ["grass"], density: 0.05, clearance: 0 })
+    .scatter("horsetails", { on: ["grass"], density: 0.03, clearance: 0 });
+
+  const north = link(zone.exit("north", "tracks", 26), "from-redcrag-badlands", {
+    map: "redcrag-badlands",
+    spawn: "from-longneck-plains",
+  });
+  const east = link(zone.exit("east", "tracks", 24), "from-greypine-heights", {
+    map: "greypine-heights",
+    spawn: "from-longneck-plains",
+  });
+  return {
+    id: "longneck-plains",
+    name: "Longneck Plains",
+    encounterTable: "longneck-plains",
+    ground: "grass",
+    tiles: zone.rows(),
+    spawns: [north.spawn, east.spawn],
+    warps: [north.warp, east.warp],
+    signs: [
+      { x: 27, y: 21, textKey: "drumstone.camp" },
+      { x: DRUM[0], y: DRUM[1], textKey: "drumstone.drum" },
+      { x: at(10, 9)[0], y: at(10, 9)[1], textKey: "drumstone.fire" },
+      { x: at(9, 3)[0], y: at(9, 3)[1], textKey: "drumstone.hut" },
+    ],
+    rests: [{ x: at(3, 3)[0], y: at(3, 3)[1], textKey: "drumstone.shelter" }],
+    characters: [{ character: "hadu", x: HADU[0], y: HADU[1], facing: "down" }],
+    areas: [
+      { name: "Drumstone", x: CAMP[0] - 1, y: CAMP[1] - 1, width: 15, height: 14 },
+      { name: "Bonewater Ford", x: FORD[0] - 5, y: FORD[1] - 4, width: 10, height: 8 },
+      { name: "Cycad Grove", x: GROVE[0] - 8, y: GROVE[1] - 6, width: 16, height: 12 },
+    ],
+  };
+}

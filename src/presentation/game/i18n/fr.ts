@@ -119,6 +119,28 @@ export const fr: Messages = {
       "redcrag.fire": "De la viande grésille sur le feu. Une chasseuse t'écarte de sa part.",
       "redcrag.rift":
         "Une fumée brûlante s'échappe des fissures du sol. Impossible d'aller plus loin.",
+      "saltreef.hut": "La hutte de Ketu. Des chapelets de poissons sèchent au vent de la mer.",
+      "saltreef.hammock":
+        "Un hamac de palmes tressées pend à l'ombre. Ton équipe somnole au bruit des vagues...",
+      "drumstone.camp":
+        "DRUMSTONE\nCamp des gardiens de troupeaux. Quand le tambour de pierre résonne, les géants rentrent.",
+      "drumstone.drum":
+        "Une pierre creuse, polie par les maillets. Son grondement porte d'un bout à l'autre de la plaine.",
+      "drumstone.fire":
+        "Des noix de cycas grillent dans les braises. Quelqu'un compte des encoches sur un os.",
+      "drumstone.hut":
+        "Des rangées de cordelettes nouées pendent à l'intérieur : un nœud par petit né cette année.",
+      "drumstone.shelter":
+        "L'abri des gardiens de troupeaux. Ton équipe s'endort au grondement du troupeau...",
+      "coldspring.camp":
+        "COLDSPRING\nGuetteurs des hauteurs. Parle bas : les pins portent chaque son.",
+      "coldspring.lodge":
+        "Une hutte chauffée par la source chaude qui coule sous le plancher. Ton équipe se repose...",
+      "coldspring.fire": "La résine de pin crépite dans le feu et emplit le camp d'une odeur âcre.",
+      "coldspring.paintings":
+        "Les murs sont couverts de peintures fraîches de créatures, chacune dans ses vraies couleurs.",
+      "greypine.signal":
+        "Le feu de signal des guetteurs. D'ici, les plaines, les falaises rouges et la fumée au-delà s'étendent à tes pieds.",
     },
   },
   battle: {

@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { NEW_GAME } from "@/content/newGame";
+import { QUESTS } from "@/content/quests";
 import { REGIONS, WORLD } from "@/content/world";
 import { continentOf, findRegion, onContinent } from "@/domain/world/continent";
 import { DIRECTIONS } from "@/domain/world/direction";
@@ -285,6 +286,26 @@ describe("shipped maps", () => {
         const dx = Math.max(from.x - to.x, 0, to.x - (from.x + warp.width - 1));
         const dy = Math.max(from.y - to.y, 0, to.y - (from.y + warp.height - 1));
         expect(dx + dy, `${id} → ${warp.targetMapId}`).toBeLessThanOrEqual(2);
+      }
+    }
+  });
+
+  it("has every place a quest sends the player to, reachable from the map's spawns", () => {
+    for (const quest of QUESTS) {
+      for (const objective of quest.objectives) {
+        if (objective.kind !== "visit") continue;
+        const map = maps.get(objective.mapId);
+        expect(map, `${quest.id}: ${objective.mapId}`).toBeDefined();
+        if (map === undefined) continue;
+        const area = map.areas.find((candidate) => candidate.name === objective.area);
+        expect(area, `${quest.id}: ${objective.area}`).toBeDefined();
+        const reached = [...map.spawns.values()].some((spawn) =>
+          [...reachableFrom(map, spawn)].some((key) => {
+            const [x = -1, y = -1] = key.split(",").map(Number);
+            return areaAt(map, x, y) === area;
+          }),
+        );
+        expect(reached, `${quest.id}: ${objective.area}`).toBe(true);
       }
     }
   });

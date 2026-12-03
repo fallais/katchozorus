@@ -53,6 +53,31 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "gorgonops", minLevel: 14, maxLevel: 15, weight: 7 },
     ],
   },
+  "longneck-plains": {
+    rate: 0.12,
+    slots: [
+      { speciesId: "dryosaurus", minLevel: 15, maxLevel: 17, weight: 26 },
+      { speciesId: "ornitholestes", minLevel: 15, maxLevel: 17, weight: 22 },
+      { speciesId: "pterodactylus", minLevel: 15, maxLevel: 18, weight: 16 },
+      { speciesId: "camptosaurus", minLevel: 16, maxLevel: 18, weight: 14 },
+      { speciesId: "gargoyleosaurus", minLevel: 16, maxLevel: 19, weight: 10 },
+      { speciesId: "kentrosaurus", minLevel: 17, maxLevel: 19, weight: 7 },
+      { speciesId: "camarasaurus", minLevel: 18, maxLevel: 19, weight: 3 },
+      { speciesId: "torvosaurus", minLevel: 19, maxLevel: 19, weight: 2 },
+    ],
+  },
+  "greypine-heights": {
+    rate: 0.12,
+    slots: [
+      { speciesId: "anchiornis", minLevel: 19, maxLevel: 21, weight: 25 },
+      { speciesId: "heterodontosaurus", minLevel: 19, maxLevel: 21, weight: 22 },
+      { speciesId: "guanlong", minLevel: 20, maxLevel: 22, weight: 18 },
+      { speciesId: "huayangosaurus", minLevel: 20, maxLevel: 22, weight: 14 },
+      { speciesId: "scelidosaurus", minLevel: 21, maxLevel: 23, weight: 10 },
+      { speciesId: "yi", minLevel: 21, maxLevel: 23, weight: 6 },
+      { speciesId: "monolophosaurus", minLevel: 22, maxLevel: 23, weight: 5 },
+    ],
+  },
 } as const satisfies Readonly<Record<string, ContentEncounterTable>>;
 
 export type EncounterTableId = keyof typeof ENCOUNTER_TABLES;

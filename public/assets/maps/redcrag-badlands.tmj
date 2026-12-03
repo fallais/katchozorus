@@ -11,7 +11,7 @@
   "tileheight": 32,
   "compressionlevel": -1,
   "nextlayerid": 4,
-  "nextobjectid": 11,
+  "nextobjectid": 14,
   "properties": [
     {
       "name": "name",
@@ -2783,7 +2783,7 @@
         36,
         51,
         51,
-        36,
+        51,
         36,
         36,
         36,
@@ -2919,7 +2919,7 @@
         36,
         36,
         36,
-        51,
+        36,
         51,
         36,
         36,
@@ -2988,8 +2988,8 @@
         39,
         36,
         36,
-        36,
-        36,
+        51,
+        51,
         36,
         36,
         36,
@@ -3056,24 +3056,24 @@
         39,
         39,
         39,
+        51,
+        51,
+        36,
+        36,
+        36,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        36,
+        40,
+        40,
         36,
         40,
         36,
         36,
-        36,
-        39,
-        39,
-        39,
-        39,
-        39,
-        39,
-        36,
-        40,
-        40,
-        36,
-        40,
-        36,
-        36,
         39,
         39,
         39,
@@ -3124,6 +3124,8 @@
         39,
         39,
         39,
+        51,
+        51,
         39,
         39,
         39,
@@ -3190,6 +3192,8 @@
         39,
         39,
         39,
+        51,
+        51,
         39,
         39,
         39,
@@ -3256,11 +3260,7 @@
         39,
         39,
         39,
-        39,
-        39,
-        39,
-        39,
-        39,
+        51,
         39,
         39,
         39,
@@ -3333,6 +3333,25 @@
         },
         {
           "id": 2,
+          "name": "from-longneck-plains",
+          "type": "spawn",
+          "point": true,
+          "x": 912,
+          "y": 1488,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "up"
+            }
+          ]
+        },
+        {
+          "id": 3,
           "name": "",
           "type": "sign",
           "point": true,
@@ -3351,7 +3370,7 @@
           ]
         },
         {
-          "id": 3,
+          "id": 4,
           "name": "",
           "type": "sign",
           "point": true,
@@ -3370,7 +3389,7 @@
           ]
         },
         {
-          "id": 4,
+          "id": 5,
           "name": "",
           "type": "sign",
           "point": true,
@@ -3389,7 +3408,7 @@
           ]
         },
         {
-          "id": 5,
+          "id": 6,
           "name": "",
           "type": "sign",
           "point": true,
@@ -3408,7 +3427,7 @@
           ]
         },
         {
-          "id": 6,
+          "id": 7,
           "name": "",
           "type": "sign",
           "point": true,
@@ -3427,7 +3446,7 @@
           ]
         },
         {
-          "id": 7,
+          "id": 8,
           "name": "",
           "type": "rest",
           "point": true,
@@ -3446,7 +3465,31 @@
           ]
         },
         {
-          "id": 8,
+          "id": 9,
+          "name": "",
+          "type": "character",
+          "point": true,
+          "x": 1808,
+          "y": 752,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "character",
+              "type": "string",
+              "value": "varga"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ]
+        },
+        {
+          "id": 10,
           "x": 1504,
           "y": 512,
           "width": 608,
@@ -3458,7 +3501,7 @@
           "properties": []
         },
         {
-          "id": 9,
+          "id": 11,
           "x": 1536,
           "y": 0,
           "width": 640,
@@ -3470,7 +3513,7 @@
           "properties": []
         },
         {
-          "id": 10,
+          "id": 12,
           "x": 0,
           "y": 768,
           "width": 32,
@@ -3484,6 +3527,29 @@
               "name": "targetMap",
               "type": "string",
               "value": "mirefen"
+            },
+            {
+              "name": "targetSpawn",
+              "type": "string",
+              "value": "from-redcrag-badlands"
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "x": 896,
+          "y": 1504,
+          "width": 32,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "name": "",
+          "type": "warp",
+          "properties": [
+            {
+              "name": "targetMap",
+              "type": "string",
+              "value": "longneck-plains"
             },
             {
               "name": "targetSpawn",
@@ -6785,10 +6851,10 @@
       "name": "overworld",
       "image": "../tilesets/overworld.png",
       "imagewidth": 256,
-      "imageheight": 256,
+      "imageheight": 288,
       "tilewidth": 32,
       "tileheight": 32,
-      "tilecount": 62,
+      "tilecount": 71,
       "columns": 8,
       "margin": 0,
       "spacing": 0,
@@ -7189,6 +7255,46 @@
         },
         {
           "id": 59,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 62,
+          "properties": [
+            {
+              "name": "encounter",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 68,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 69,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 70,
           "properties": [
             {
               "name": "collides",

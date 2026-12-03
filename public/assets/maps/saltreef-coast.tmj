@@ -11,7 +11,7 @@
   "tileheight": 32,
   "compressionlevel": -1,
   "nextlayerid": 4,
-  "nextobjectid": 5,
+  "nextobjectid": 8,
   "properties": [
     {
       "name": "name",
@@ -1455,11 +1455,11 @@
         21,
         21,
         21,
-        21,
-        20,
-        20,
-        20,
-        20,
+        1,
+        1,
+        1,
+        1,
+        1,
         20,
         20,
         20,
@@ -1511,11 +1511,11 @@
         21,
         21,
         21,
-        21,
-        20,
-        20,
-        20,
-        45,
+        9,
+        10,
+        10,
+        10,
+        11,
         20,
         20,
         20,
@@ -1567,11 +1567,11 @@
         21,
         21,
         21,
-        21,
-        20,
-        20,
-        20,
-        20,
+        12,
+        13,
+        14,
+        13,
+        12,
         20,
         20,
         20,
@@ -2571,6 +2571,68 @@
         },
         {
           "id": 4,
+          "name": "",
+          "type": "sign",
+          "point": true,
+          "x": 656,
+          "y": 880,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "textKey",
+              "type": "string",
+              "value": "saltreef.hut"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "name": "",
+          "type": "rest",
+          "point": true,
+          "x": 688,
+          "y": 880,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "textKey",
+              "type": "string",
+              "value": "saltreef.hammock"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "name": "",
+          "type": "character",
+          "point": true,
+          "x": 784,
+          "y": 784,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "character",
+              "type": "string",
+              "value": "ketu"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ]
+        },
+        {
+          "id": 7,
           "x": 1760,
           "y": 704,
           "width": 32,
@@ -4031,11 +4093,11 @@
         0,
         0,
         0,
-        0,
-        0,
-        0,
-        0,
-        44,
+        9,
+        10,
+        10,
+        10,
+        11,
         0,
         0,
         0,
@@ -5085,10 +5147,10 @@
       "name": "overworld",
       "image": "../tilesets/overworld.png",
       "imagewidth": 256,
-      "imageheight": 256,
+      "imageheight": 288,
       "tilewidth": 32,
       "tileheight": 32,
-      "tilecount": 62,
+      "tilecount": 71,
       "columns": 8,
       "margin": 0,
       "spacing": 0,
@@ -5489,6 +5551,46 @@
         },
         {
           "id": 59,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 62,
+          "properties": [
+            {
+              "name": "encounter",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 68,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 69,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 70,
           "properties": [
             {
               "name": "collides",

@@ -117,6 +117,25 @@ export const en = {
       "redcrag.hut": "Spears are being sharpened inside. Nobody looks up.",
       "redcrag.fire": "Meat sizzles on the fire. A hunter waves you away from her share.",
       "redcrag.rift": "Hot smoke pours from cracks in the earth. It's far too dangerous to go on.",
+      "saltreef.hut": "Ketu's hut. Strings of drying fish sway in the sea wind.",
+      "saltreef.hammock":
+        "A hammock of woven palm hangs in the shade. Your team dozes to the sound of the waves...",
+      "drumstone.camp":
+        "DRUMSTONE\nHerd-keepers' camp. When the stone drum sounds, the giants come home.",
+      "drumstone.drum":
+        "A hollow stone, worn smooth by mallets. Its boom carries across the whole plain.",
+      "drumstone.fire":
+        "Cycad nuts roast in the embers. Someone is counting tally marks on a bone.",
+      "drumstone.hut": "Rows of knotted cords hang inside, one knot for every calf born this year.",
+      "drumstone.shelter": "The herd-keepers' shelter. Your team sleeps to the hum of the herd...",
+      "coldspring.camp":
+        "COLDSPRING\nWatchers of the heights. Speak softly: the pines carry every sound.",
+      "coldspring.lodge": "A lodge warmed by the hot spring under its floor. Your team rests...",
+      "coldspring.fire": "Pine resin crackles in the fire and fills the camp with a sharp smell.",
+      "coldspring.paintings":
+        "The walls are covered in fresh paintings of creatures, each one in its true colours.",
+      "greypine.signal":
+        "The watchers' signal fire. From here the plains, the red cliffs and the smoke beyond all lie below you.",
     },
   },
   battle: {

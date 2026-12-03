@@ -1,4 +1,6 @@
 import { fernhollowCave } from "./fernhollowCave";
+import { greypineHeights } from "./greypineHeights";
+import { longneckPlains } from "./longneckPlains";
 import { mirefen } from "./mirefen";
 import { redcragBadlands } from "./redcragBadlands";
 import { saltreefCoast } from "./saltreefCoast";
@@ -11,4 +13,6 @@ export const ZONES: readonly ZoneBlueprint[] = [
   mirefen(),
   saltreefCoast(),
   redcragBadlands(),
+  longneckPlains(),
+  greypineHeights(),
 ];

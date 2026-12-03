@@ -9,8 +9,8 @@ Built in this order:
 1. **World structure.** Continents, regions, themes and level bands (see "World: continents"). Done.
 2. **Cave start.** The player starts in a cave home next to Fernhollow camp. Done.
 3. **Navigation.** A minimap, and region level ranges on the region banner and the world map. Done.
-4. **Quests.** The main progression, which gives the world its direction. Started: the system and the first chain.
-5. **Species by period.** Each continent hosts the species of its period. Fossil dig sites, dex filters per period.
+4. **Quests.** The main progression, which gives the world its direction. Started: the system, place objectives, and the Red Cliffs story up to its climax.
+5. **Species by period.** Each continent hosts the species of its period. Fossil dig sites, dex filters per period. Started: Longneck Plains and Greypine Heights host only Jurassic species.
 6. **Scale-egg catching.** An egg made of scales replaces the Amber Lure.
 7. **Professions and crafting.**
 8. **More continents.** One per period.
@@ -51,25 +51,36 @@ Decided:
 
 - Quests lead the player through every region, like the zone quests of a large online RPG, and speed up experience. They stay optional: they never close off a place, and a player who would rather battle alone can ignore them all.
 - Every quest is a small written scene, tied to the Jurassic, its dinosaurs and the tribe's life. No "kill 10 rats" without a reason in the story.
-- Built: quests unlock in chains, objectives to beat or tame creatures (by species and map), rewards (experience for every standing team member, money, items), characters with markers (! new, ? hand in, grey ? waiting), conversations, a quest log in the start menu, and the first chain in Verdant Hollow.
+- Built: quests unlock in chains, objectives to beat or tame creatures (by species and map) or to reach a named place, rewards (experience for every standing team member, money, items), characters with markers (! new, ? hand in, grey ? waiting), conversations, a quest log in the start menu, and the first chain in Verdant Hollow.
 
 ### Main story: the Red Cliffs (Laurasia)
 
 An Allosaurus has come down from the red cliffs of Redcrag and is pushing creatures out of their homes. Each region tells part of why.
 
 1. **Verdant Hollow (Lv 2–5), built.** Before Dawn (Tavo sends you after Elder Ysa), Small Teeth (beat 4 Compsognathus, which turn out to be fleeing), A Second Partner (tame a creature), Word for the Warden (carry the news to Mirefen).
-2. **Mirefen (Lv 5–9).** Warden Ossa says the herds left the fen three nights ago.
-   - Empty Reeds: follow the herds' trail and find where they went (Lystrosaurus gathered at the far lake).
-   - Stuck in the Mud: a young Diplocaulus is caught in the deep mud the stampede churned up; free it.
-   - The Rockslide: Ossa thinks the beast's passing brought down the rocks over the north trail. Look for its tracks in the rubble.
-   - Smoke from the East: Ossa sends you to the Redcrag hunters, who know the cliffs.
+2. **Mirefen (Lv 5–9), built.** Warden Ossa says the herds left the fen three nights ago.
+   - Empty Reeds: follow the herds' trail to the Far Lake, where the Lystrosaurus huddle facing away from the cliffs.
+   - Stuck in the Mud: a young Diplocaulus is caught in the deep mud the stampede churned up; tame it to bring it out.
+   - The Rockslide: Ossa thinks the beast's passing brought down the rocks over the north trail. Its tracks in the rubble turn east.
+   - Smoke from the East: Ossa sends you to Chieftain Varga of the Redcrag hunters, who know the cliffs.
 3. **Saltreef Coast (Lv 8–12).** A side road: something big has been eating stranded fish on the shore at night.
-   - Fishers ask you to find out what. Not the Allosaurus: a starving pack of Rhamphorhynchus that lost their cliff nests to it.
+   - Night Thieves, built: Ketu the fisher asks you to find out what. Not the Allosaurus: a starving pack of Rhamphorhynchus that lost their cliff nests to it.
+   - Eye of the Deep, built: the Ichthyosaurus come close to shore because they follow fish driven in by warming deep water. The sea is waking too.
    - The spiral shells in the rocks (ammonites) lead to the first fossil dig, as a lead-in to fossils (roadmap step 5).
 4. **Redcrag Badlands (Lv 11–15).** The hunters want to kill the beast; the player's tribe wants to understand it.
-   - Prove yourself to the hunters (beat a Gorgonops, win a share of the fire).
-   - The smoking rift: the earth is waking up in the canyon, and the heat drove the Allosaurus out. The beast is not the real threat.
-   - Climax: face the Allosaurus in a set battle. Then choose: tame it, drive it away, or lead it to new hunting grounds.
+   - A Share of the Fire, built: prove yourself to the hunters by beating a Gorgonops.
+   - The Smoking Rift, built: the earth is waking up in the canyon, and the heat drove the Allosaurus out. The beast is not the real threat.
+   - Where the Giants Went, built: the long-necks fled south and the beast followed; Varga sends you to the herd-keepers.
+5. **Longneck Plains (Lv 15–19), built.** Herd-keeper Hadu at Drumstone follows the long-neck herds.
+   - Night Raiders: Ornitholestes packs panic the herd at night; beat five.
+   - Counting Heads: count the stragglers at Bonewater Ford and the Cycad Grove. The herd's old bull is missing, and the beast's tracks follow him east.
+   - The Long Tracks: Hadu sends you to Ilka the Watcher in the heights.
+6. **Greypine Heights (Lv 19–23), built.** Ilka paints every creature that passes, in its true colours.
+   - Signal Fire: from Signal Ridge, the beast and the old bull are seen walking west side by side, heading home to the burning cliffs.
+   - Crested Raiders: Guanlong came down from the peaks while the beast was there; beat four.
+   - Painted Wings: tame an Anchiornis so Ilka can paint it.
+7. **Back to Redcrag.** Ilka's last words point back to Varga.
+   - Climax: face the Allosaurus in a set battle. Then choose: tame it, drive it away, or lead it to new hunting grounds. The old bull is there too.
    - The rift as the way to the next continent and period: an ending that opens the next chapter.
 
 ### Side quests by region
@@ -81,7 +92,7 @@ An Allosaurus has come down from the red cliffs of Redcrag and is pushing creatu
 
 ### Mechanics to add as the quests need them
 
-- Objective kinds: reach a place (area), deliver items, see a species, win a battle with a given species in the team, gather and craft (with professions), dig a fossil (with fossils).
+- Objective kinds: deliver items, see a species, win a battle with a given species in the team, gather and craft (with professions), dig a fossil (with fossils).
 - Set battles: a fixed creature and level, started from a conversation or a place, that cannot be fled. Needed for the Allosaurus.
 - Choices: answers that change the next quest or the ending of a chain.
 - The world reacting: characters moving after a chain (Ysa back in camp), tracks drawn on the ground at the ford, the rockslide cleared later in the story.

@@ -1,8 +1,13 @@
+import { HUT, PREFAB_LEGEND } from "./prefabs";
 import { link, type ZoneBlueprint } from "./zone";
-import { ZoneBuilder } from "./ZoneBuilder";
+import { ZoneBuilder, type Point } from "./ZoneBuilder";
 
 const WIDTH = 56;
 const HEIGHT = 44;
+
+/** Ketu's hut stands on the sand at the end of the trail. */
+const HUT_AT: Point = [19, 25];
+const KETU: Point = [24, 24];
 
 /** A palm-lined beach where the jungle meets a warm, shallow sea. */
 export function saltreefCoast(): ZoneBlueprint {
@@ -36,7 +41,9 @@ export function saltreefCoast(): ZoneBlueprint {
     .put("sand-boulder", [27, 15])
     .reserve([26, 14], [3, 3])
     .put("sign", [34, 20])
-    .reserve([33, 19], [3, 3]);
+    .reserve([33, 19], [3, 3])
+    .stamp(HUT_AT, HUT, PREFAB_LEGEND)
+    .reserve([KETU[0] - 1, KETU[1] - 1], [3, 3]);
 
   zone
     .scatter("palm-base", { on: ["sand"], density: 0.06 })
@@ -61,9 +68,10 @@ export function saltreefCoast(): ZoneBlueprint {
     signs: [
       { x: 34, y: 20, textKey: "saltreef.shore" },
       { x: 27, y: 15, textKey: "saltreef.rock" },
+      { x: HUT_AT[0] + 1, y: HUT_AT[1] + 2, textKey: "saltreef.hut" },
     ],
-    rests: [],
-    characters: [],
+    rests: [{ x: HUT_AT[0] + 2, y: HUT_AT[1] + 2, textKey: "saltreef.hammock" }],
+    characters: [{ character: "ketu", x: KETU[0], y: KETU[1], facing: "left" }],
     areas: [],
   };
 }

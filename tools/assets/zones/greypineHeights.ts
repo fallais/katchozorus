@@ -1,0 +1,121 @@
+import { HUT, PREFAB_LEGEND } from "./prefabs";
+import { link, type ZoneBlueprint } from "./zone";
+import { ZoneBuilder, type Point } from "./ZoneBuilder";
+
+const WIDTH = 60;
+const HEIGHT = 48;
+
+/** Top-left corner of the Coldspring palisade, in a clearing, with gates on both trails. */
+const CAMP: Point = [14, 26];
+const at = (dx: number, dy: number): Point => [CAMP[0] + dx, CAMP[1] + dy];
+
+const COLDSPRING = [
+  "#############",
+  "#===========#",
+  "#===========#",
+  "#===========#",
+  "=============",
+  "=============",
+  "#===========#",
+  "#===========#",
+  "#############",
+];
+
+/** The ridge top where the watchers keep their signal fire. */
+const SIGNAL: Point = [46, 7];
+
+/** Pine forest on granite slopes, with Coldspring in a clearing and a signal ridge above. */
+export function greypineHeights(): ZoneBlueprint {
+  const zone = new ZoneBuilder(WIDTH, HEIGHT, "needles", 6)
+    .border("granite", 2, 4)
+    .blob([45, 9], [12, 8], "granite", { roughness: 0.3 })
+    .blob([30, 18], [5, 4], "granite")
+    .blob([44, 36], [6, 5], "granite")
+    .blob(SIGNAL, [4, 2], "needles", { only: ["granite"], roughness: 0.2 })
+    .blob([20, 30], [11, 7], "grass", { roughness: 0.3 })
+    .blob([30, 9], [7, 4], "bracken", { only: ["needles"] })
+    .blob([10, 12], [6, 4], "bracken", { only: ["needles"] })
+    .blob([36, 30], [6, 4], "bracken", { only: ["needles"] })
+    .blob([24, 41], [8, 3], "bracken", { only: ["needles"] })
+    .trail(
+      [
+        [38, -2],
+        [36, 8],
+        [38, 18],
+        [34, 26],
+        [36, 36],
+        [33, 50],
+      ],
+      { tile: "water", radius: 1.1, fray: { tile: "needle-fray", on: ["needles", "bracken"] } },
+    )
+    .blob([35, 25], [2, 1.5], "shallows", { only: ["water"], roughness: 0.1 });
+
+  const trail = {
+    tile: "path",
+    radius: 1,
+    fray: { tile: "needle-fray", on: ["needles", "bracken"] },
+    keep: ["shallows"],
+  } as const;
+  zone
+    .trail(
+      [
+        [-1, 32],
+        [6, 31],
+        [14, 31],
+      ],
+      trail,
+    )
+    .trail(
+      [
+        [26, 30],
+        [30, 27],
+        [35, 25],
+        [40, 22],
+        [42, 16],
+        [SIGNAL[0] - 2, SIGNAL[1] + 2],
+      ],
+      { ...trail, radius: 0.8 },
+    );
+
+  zone
+    .stamp(CAMP, COLDSPRING, PREFAB_LEGEND)
+    .stamp(at(1, 1), HUT, PREFAB_LEGEND)
+    .stamp(at(7, 1), HUT, PREFAB_LEGEND)
+    .put("campfire", at(10, 7))
+    .put("sign", [11, 29])
+    .reserve([10, 28], [3, 3])
+    .put("campfire", SIGNAL)
+    .reserve([SIGNAL[0] - 3, SIGNAL[1] - 2], [7, 5]);
+
+  zone
+    .scatter("pine-base", { on: ["needles"], density: 0.2 })
+    .scatter("granite-boulder", { on: ["needles"], density: 0.012 })
+    .scatter("conifer-base", { on: ["grass"], density: 0.03, clearance: 2 })
+    .scatter("ferns", { on: ["grass"], density: 0.06, clearance: 0 });
+
+  const west = link(zone.exit("west", "path", 32), "from-longneck-plains", {
+    map: "longneck-plains",
+    spawn: "from-greypine-heights",
+  });
+  return {
+    id: "greypine-heights",
+    name: "Greypine Heights",
+    encounterTable: "greypine-heights",
+    ground: "grass",
+    tiles: zone.rows(),
+    spawns: [west.spawn],
+    warps: [west.warp],
+    signs: [
+      { x: 11, y: 29, textKey: "coldspring.camp" },
+      { x: at(10, 7)[0], y: at(10, 7)[1], textKey: "coldspring.fire" },
+      { x: at(9, 3)[0], y: at(9, 3)[1], textKey: "coldspring.paintings" },
+      { x: SIGNAL[0], y: SIGNAL[1], textKey: "greypine.signal" },
+    ],
+    rests: [{ x: at(3, 3)[0], y: at(3, 3)[1], textKey: "coldspring.lodge" }],
+    characters: [{ character: "ilka", x: at(6, 6)[0], y: at(6, 6)[1], facing: "down" }],
+    areas: [
+      { name: "Coldspring", x: CAMP[0] - 1, y: CAMP[1] - 1, width: 15, height: 11 },
+      { name: "Signal Ridge", x: SIGNAL[0] - 6, y: SIGNAL[1] - 4, width: 12, height: 9 },
+    ],
+  };
+}
