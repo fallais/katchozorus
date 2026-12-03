@@ -30,7 +30,7 @@ Browser Game Boy–style creature-collecting RPG with prehistoric animals. Next.
 
 - Comments: only when the _why_ is not obvious from the code. Never restate what code does, no banner or decorative comments.
 - No extra Markdown files (no ARCHITECTURE.md, NOTES.md, CHANGELOG.md, etc.). Only `README.md`, `IDEAS.md` (the user's backlog of game ideas) and this file.
-- README stays short: what it is, prerequisites, setup, scripts. Nothing else.
+- README stays short: what it is, screenshots, prerequisites, setup, scripts. Nothing else.
 
 ## Commands
 

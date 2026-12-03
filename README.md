@@ -2,6 +2,14 @@
 
 A browser-based, handheld-style creature-collecting RPG starring dinosaurs and other prehistoric animals.
 
+<p align="center">
+  <img src=".github/screenshots/overworld.png" alt="The player outside their cave, next to Fernhollow camp" width="100%">
+</p>
+<p align="center">
+  <img src=".github/screenshots/cave.png" alt="The torchlit cave where the journey starts" width="49%">
+  <img src=".github/screenshots/battle.png" alt="A battle against a wild Pteranodon" width="49%">
+</p>
+
 ## Prerequisites
 
 - Node.js 22+
