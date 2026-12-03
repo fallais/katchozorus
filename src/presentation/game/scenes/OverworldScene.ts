@@ -1,7 +1,9 @@
 import { Cameras, Scene, Scenes, type GameObjects, type Tilemaps } from "phaser";
 import { OVERHEAD_LAYER_PROPERTY } from "@/application/ports/WorldMapDecoder";
 import { catalog } from "@/content/catalog";
+import { WORLD } from "@/content/world";
 import type { BattleState } from "@/domain/battle/battle";
+import { continentOf, regionOf } from "@/domain/world/continent";
 import type { Direction } from "@/domain/world/direction";
 import { levelRange } from "@/domain/world/encounter";
 import type { PlayerLocation } from "@/domain/world/location";
@@ -28,6 +30,7 @@ import {
 import { Darkness } from "../overworld/Darkness";
 import { legCoversFor, type LegCovers } from "../overworld/legCovers";
 import { lightSourcesIn, type LightSource } from "../overworld/lights";
+import { Minimap } from "../overworld/Minimap";
 import { TILESET } from "../sprites/sheetLayouts";
 import { signText, t } from "../i18n/language";
 import { FONT_LAYOUT } from "../text/fontLayout";
@@ -74,6 +77,7 @@ export class OverworldScene extends Scene implements StepListener {
   private banner: GameObjects.Container | null = null;
   private area: Area | undefined;
   private darkness: Darkness | null = null;
+  private minimap: Minimap | null = null;
   private playerBody!: GameObjects.Sprite;
 
   constructor(
@@ -114,9 +118,14 @@ export class OverworldScene extends Scene implements StepListener {
     }
     this.dialog = new DialogBox(this);
     this.recordLocation(start);
+    this.minimap = this.createMinimap();
+    this.minimap?.show(start);
 
     this.cameras.main.startFollow(rig.body, true);
-    onViewResize(this, () => this.fitCamera(tilemap));
+    onViewResize(this, () => {
+      this.fitCamera(tilemap);
+      this.minimap?.place(this.scale.width);
+    });
     this.showBanner(this.world.name, this.wildLevels());
     this.cameras.main.fadeIn(FADE_MS);
   }
@@ -150,6 +159,7 @@ export class OverworldScene extends Scene implements StepListener {
   }
 
   onStepFinished(position: TilePosition, terrain: Terrain): void {
+    this.minimap?.show(position);
     this.recordLocation({ ...position, facing: this.walker.facing });
     this.announceArea(position);
     const warp = warpAt(this.world, position.x, position.y);
@@ -166,6 +176,17 @@ export class OverworldScene extends Scene implements StepListener {
     if (terrain !== "encounter" || this.world.encounterTableId === null) return;
     const battle = this.sessions.current.encounter(this.world.encounterTableId);
     if (battle) this.startBattle(battle);
+  }
+
+  /** Only regions get one: interiors are small, and in the dark there is nothing to map. */
+  private createMinimap(): Minimap | null {
+    if (this.world.dark) return null;
+    const continent = continentOf(WORLD, this.world.id);
+    const region = continent === undefined ? undefined : regionOf(continent, this.world.id);
+    if (continent === undefined || region === undefined || region.mapId !== this.world.id) {
+      return null;
+    }
+    return new Minimap(this, continent.id, region, this.world.warps);
   }
 
   private resolveEntry({ mapId, entry }: OverworldData): TilePosition & { facing: Direction } {
