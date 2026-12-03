@@ -1,7 +1,15 @@
 import type { Localized } from "@/domain/shared/language";
 
 /** Outfits a character can be drawn in; each has its own sprite sheet. */
-export const CHARACTER_LOOKS = ["hunter", "elder", "warden"] as const;
+export const CHARACTER_LOOKS = [
+  "hunter",
+  "elder",
+  "warden",
+  "fisher",
+  "chief",
+  "herder",
+  "scout",
+] as const;
 export type CharacterLook = (typeof CHARACTER_LOOKS)[number];
 
 export interface CharacterText {
@@ -44,6 +52,62 @@ export const CHARACTERS = [
       fr: {
         name: "La gardienne Ossa",
         idle: "Tous les sentiers du marais passent par ce feu. Ces temps-ci, personne ne les emprunte.",
+      },
+    },
+  },
+  {
+    id: "ketu",
+    look: "fisher",
+    text: {
+      en: {
+        name: "Ketu",
+        idle: "The tide brings something new every morning. Mostly seaweed.",
+      },
+      fr: {
+        name: "Ketu",
+        idle: "La marée apporte du nouveau chaque matin. Surtout des algues.",
+      },
+    },
+  },
+  {
+    id: "varga",
+    look: "chief",
+    text: {
+      en: {
+        name: "Chieftain Varga",
+        idle: "Redcrag feeds those who hunt. Everyone else, sit downwind.",
+      },
+      fr: {
+        name: "La cheffe Varga",
+        idle: "Redcrag nourrit ceux qui chassent. Les autres, asseyez-vous sous le vent.",
+      },
+    },
+  },
+  {
+    id: "hadu",
+    look: "herder",
+    text: {
+      en: {
+        name: "Herd-keeper Hadu",
+        idle: "Listen. When the ground hums like that, the herd is calm.",
+      },
+      fr: {
+        name: "Hadu, gardien des troupeaux",
+        idle: "Écoute. Quand le sol vibre comme ça, le troupeau est calme.",
+      },
+    },
+  },
+  {
+    id: "ilka",
+    look: "scout",
+    text: {
+      en: {
+        name: "Ilka the Watcher",
+        idle: "From up here you can see three days' walk in every direction. Nothing moves that I don't see.",
+      },
+      fr: {
+        name: "Ilka la guetteuse",
+        idle: "D'ici, on voit à trois jours de marche dans toutes les directions. Rien ne bouge sans que je le voie.",
       },
     },
   },
