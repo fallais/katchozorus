@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { facedCharacter, facedInteraction, neighbor, planStep } from "./movement";
+import { facedCharacter, facedInteraction, facedSetBattle, neighbor, planStep } from "./movement";
 import type { WorldMap } from "./worldMap";
 
 const map: WorldMap = {
@@ -12,6 +12,7 @@ const map: WorldMap = {
   warps: [],
   interactions: [{ x: 1, y: 0, textKey: "hi", effect: "read" }],
   characters: [{ x: 0, y: 0, id: "elder", facing: "down" }],
+  setBattles: [{ id: "beast", x: 1, y: 1, width: 2, height: 1, facing: "left" }],
   areas: [],
   encounterTableId: null,
   dark: false,
@@ -42,6 +43,20 @@ describe("planStep", () => {
     expect(planStep(map, { x: 0, y: 1 }, "up")).toEqual({ kind: "blocked" });
   });
 
+  it("is blocked by a set battle's creature only while it waits there", () => {
+    expect(planStep(map, { x: 0, y: 1 }, "right", new Set(["beast"]))).toEqual({
+      kind: "blocked",
+    });
+    expect(planStep(map, { x: 2, y: 0 }, "down", new Set(["beast"]))).toEqual({
+      kind: "blocked",
+    });
+    expect(planStep(map, { x: 0, y: 1 }, "right", new Set(["other"]))).toEqual({
+      kind: "walk",
+      to: { x: 1, y: 1 },
+      terrain: "walkable",
+    });
+  });
+
   it("is blocked by solid tiles and map edges", () => {
     expect(planStep(map, { x: 1, y: 1 }, "up")).toEqual({ kind: "blocked" });
     expect(planStep(map, { x: 0, y: 0 }, "left")).toEqual({ kind: "blocked" });
@@ -61,5 +76,18 @@ describe("facedInteraction", () => {
     expect(facedInteraction(map, { x: 1, y: 1 }, "up")?.textKey).toBe("hi");
     expect(facedInteraction(map, { x: 0, y: 0 }, "right")?.textKey).toBe("hi");
     expect(facedInteraction(map, { x: 1, y: 1 }, "down")).toBeUndefined();
+  });
+});
+
+describe("facedSetBattle", () => {
+  it("finds a waiting creature from any side of the space it fills", () => {
+    const waiting = new Set(["beast"]);
+    expect(facedSetBattle(map, { x: 0, y: 1 }, "right", waiting)?.id).toBe("beast");
+    expect(facedSetBattle(map, { x: 2, y: 0 }, "down", waiting)?.id).toBe("beast");
+    expect(facedSetBattle(map, { x: 0, y: 1 }, "up", waiting)).toBeUndefined();
+  });
+
+  it("finds nothing once the creature has gone", () => {
+    expect(facedSetBattle(map, { x: 0, y: 1 }, "right", new Set())).toBeUndefined();
   });
 });

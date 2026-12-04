@@ -1,7 +1,13 @@
-import type { CreatureObjective, Quest, VisitObjective } from "@/domain/quest/quest";
+import type {
+  CreatureObjective,
+  Quest,
+  SetBattleObjective,
+  VisitObjective,
+} from "@/domain/quest/quest";
 import type { Localized } from "@/domain/shared/language";
 import type { CharacterId } from "./characters";
 import type { ItemId } from "./items";
+import type { SetBattleId } from "./setBattles";
 import type { SpeciesId } from "./species";
 
 export interface QuestText {
@@ -15,10 +21,14 @@ export interface QuestText {
   readonly reminder: string;
   /** What the character the quest is handed in to says, one message per entry. */
   readonly complete: readonly string[];
+  /** Said instead of `complete` when the player tamed the quest's set battle creature. */
+  readonly completeIfTamed?: readonly string[];
 }
 
 type ContentObjective =
-  (CreatureObjective & { readonly speciesId: SpeciesId | null }) | VisitObjective;
+  | (CreatureObjective & { readonly speciesId: SpeciesId | null })
+  | VisitObjective
+  | (SetBattleObjective & { readonly setBattleId: SetBattleId });
 
 export interface QuestContent extends Quest {
   readonly giverId: CharacterId;
@@ -31,8 +41,10 @@ export interface QuestContent extends Quest {
 /**
  * The Red Cliffs story: giant tracks near Fernhollow lead into the fen, where the warden names the
  * beast; the hunters of Redcrag show that a rift drove it from its den; the herd-keepers and the
- * watcher of the heights find it walking home beside the herd's lost bull. The Saltreef chain is a
- * side road that hints the sea is waking too. Quests appear in story order.
+ * watcher of the heights find it walking home beside the herd's lost bull. Back at the rift, the
+ * player faces the beast before the hunters' spears do, and the bull shows there is a road through
+ * the smoke. The Saltreef chain is a side road that hints the sea is waking too. Quests appear in
+ * story order.
  */
 export const QUESTS: readonly QuestContent[] = [
   {
@@ -892,6 +904,165 @@ export const QUESTS: readonly QuestContent[] = [
           "Ne bouge pas, petit... Corps gris, ailes noires rayées de blanc, et cette crête, rouge comme la braise.",
           "Voilà. Quoi que la faille fasse à ce pays, les tribus sauront ce qui vivait ici.",
           "Un jour, Varga devra entendre ce que tu as vu d'ici. La bête et le vieux mâle rentrent chez eux, et chez eux, ça brûle.",
+        ],
+      },
+    },
+  },
+  {
+    id: "home-is-burning",
+    giverId: "ilka",
+    turnInId: "varga",
+    requires: ["painted-wings"],
+    level: 23,
+    objectives: [],
+    reward: { xp: 1450, money: 300, items: {} },
+    text: {
+      en: {
+        title: "Home Is Burning",
+        offer: [
+          "My walls are full, and my paints are dry. There's only one thing left to do with what we've seen.",
+          "The beast and the old bull are walking into the red cliffs, and Varga's hunters will be waiting there with spears.",
+          "Go back to Redcrag and tell Varga everything: the bull, the beast, the smoke. She might listen to someone who has walked the whole way.",
+        ],
+        accepted:
+          "Down the west trail, across the plains, then north into the canyons. Don't stop to admire the view.",
+        summary:
+          "The beast and the herd's old bull are heading back to the burning cliffs. Return to Chieftain Varga at Redcrag, in the Redcrag Badlands, and tell her what you have seen.",
+        reminder: "Varga is at Redcrag, north of the plains. Go, before her hunters do.",
+        complete: [
+          "You again. And you've walked a long way, by the dust on you.",
+          "The old bull from Drumstone, and the beast beside him, walking home through our canyons... My scouts saw them last night, heading for the rift.",
+          "My hunters have sharpened spears for three days. They go up to the rift at dawn. So sit, and tell me why I shouldn't let them.",
+        ],
+      },
+      fr: {
+        title: "La maison brûle",
+        offer: [
+          "Mes murs sont pleins et mes couleurs sont sèches. Il ne reste qu'une chose à faire de ce qu'on a vu.",
+          "La bête et le vieux mâle marchent vers les falaises rouges, et les chasseurs de Varga les y attendront avec leurs lances.",
+          "Retourne à Redcrag et raconte tout à Varga : le vieux mâle, la bête, la fumée. Elle écoutera peut-être quelqu'un qui a fait tout le chemin.",
+        ],
+        accepted:
+          "Descends par le sentier ouest, traverse les plaines, puis remonte au nord dans les canyons. Ne t'arrête pas pour admirer la vue.",
+        summary:
+          "La bête et le vieux mâle du troupeau retournent vers les falaises en feu. Retourne voir la cheffe Varga à Redcrag, dans les Redcrag Badlands, et raconte-lui ce que tu as vu.",
+        reminder: "Varga est à Redcrag, au nord des plaines. Vas-y avant ses chasseurs.",
+        complete: [
+          "Encore toi. Et tu as fait du chemin, vu la poussière sur toi.",
+          "Le vieux mâle de Drumstone, et la bête à côté de lui, qui rentrent chez eux par nos canyons... Mes éclaireurs les ont vus cette nuit, en route vers la faille.",
+          "Mes chasseurs aiguisent leurs lances depuis trois jours. Ils montent à la faille à l'aube. Alors assieds-toi, et dis-moi pourquoi je devrais les en empêcher.",
+        ],
+      },
+    },
+  },
+  {
+    id: "before-the-spears",
+    giverId: "varga",
+    turnInId: "varga",
+    requires: ["home-is-burning"],
+    level: 25,
+    objectives: [{ kind: "setBattle", setBattleId: "rift-allosaurus", count: 1 }],
+    reward: { xp: 2200, money: 600, items: { "fern-salve": 4 } },
+    text: {
+      en: {
+        title: "Before the Spears",
+        offer: [
+          "You followed that beast from the fen to the heights. You know it better than any of my hunters.",
+          "So here is my offer. Go up to the rift tonight, before the spears, and face it. If it walks away, or walks with you, nobody dies at dawn.",
+          "If it puts you on the ground, my hunters do it our way. Don't make me give that order.",
+        ],
+        accepted:
+          "Sleep in the lodge first; your team will need its strength. Then take the north-east trail into the ash. It won't run from you, so don't run from it.",
+        summary:
+          "Chieftain Varga's hunters will kill the beast at dawn. Face it first at the Smoking Rift in the Redcrag Badlands, beat it or tame it, then return to Varga.",
+        reminder:
+          "The beast waits at the rift, where the trail turns to ash. Get there before dawn.",
+        complete: [
+          "My hunters watched from the ridge. They say you stood your ground, and so did it, until it couldn't.",
+          "Then it limped into the smoke, and the old bull walked in after it. Into the smoke! Nobody goes in there.",
+          "Unless there's a way through. Hadu's bull has walked these lands for sixty summers. If he went in, he knows where it comes out.",
+          "I've told my hunters to put their spears away. There's nothing left up there to hunt.",
+        ],
+        completeIfTamed: [
+          "My hunters say you went up alone and came down with the beast at your heels, like a dog behind a hunter. I've never seen anything like it.",
+          "The old bull didn't wait for you. At first light he walked into the smoke, alone, and he hasn't come out.",
+          "A bull that old doesn't walk into fire to die. There must be a way through, and he knows where it comes out.",
+          "Keep your beast close. Whatever woke the earth up there is still awake.",
+        ],
+      },
+      fr: {
+        title: "Avant les lances",
+        offer: [
+          "Tu as suivi cette bête du marais jusqu'aux hauteurs. Tu la connais mieux qu'aucun de mes chasseurs.",
+          "Alors voici mon offre. Monte à la faille cette nuit, avant les lances, et affronte-la. Si elle s'en va, ou si elle te suit, personne ne meurt à l'aube.",
+          "Si elle te met à terre, mes chasseurs feront à leur manière. Ne m'oblige pas à donner cet ordre.",
+        ],
+        accepted:
+          "Dors d'abord à la loge : ton équipe aura besoin de ses forces. Puis prends le sentier nord-est jusqu'à la cendre. Elle ne fuira pas devant toi, alors ne fuis pas devant elle.",
+        summary:
+          "Les chasseurs de la cheffe Varga tueront la bête à l'aube. Affronte-la avant eux à la Smoking Rift, dans les Redcrag Badlands, bats-la ou apprivoise-la, puis retourne voir Varga.",
+        reminder:
+          "La bête attend à la faille, là où le sentier devient cendre. Arrive avant l'aube.",
+        complete: [
+          "Mes chasseurs regardaient depuis la crête. Ils disent que tu as tenu bon, et elle aussi, jusqu'à ce qu'elle ne puisse plus.",
+          "Puis elle est entrée dans la fumée en boitant, et le vieux mâle l'a suivie. Dans la fumée ! Personne ne va là-dedans.",
+          "Sauf s'il y a un passage. Le vieux mâle de Hadu parcourt ces terres depuis soixante étés. S'il est entré, il sait par où on ressort.",
+          "J'ai dit à mes chasseurs de ranger leurs lances. Il n'y a plus rien à chasser là-haut.",
+        ],
+        completeIfTamed: [
+          "Mes chasseurs disent que personne ne t'accompagnait là-haut, et qu'au retour la bête marchait sur tes talons, comme un chien derrière un chasseur. Je n'ai jamais rien vu de pareil.",
+          "Le vieux mâle ne t'a pas attendu. Aux premières lueurs, il est entré dans la fumée, seul, et il n'en est pas ressorti.",
+          "Un mâle aussi vieux n'entre pas dans le feu pour mourir. Il y a forcément un passage, et il sait par où on ressort.",
+          "Garde ta bête près de toi. Ce qui a réveillé la terre là-haut est toujours éveillé.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-long-necks-road",
+    giverId: "varga",
+    turnInId: "ysa",
+    requires: ["before-the-spears"],
+    level: 25,
+    objectives: [],
+    reward: { xp: 1600, money: 500, items: { "amber-lure": 5 } },
+    text: {
+      en: {
+        title: "The Long-Necks' Road",
+        offer: [
+          "Your elder at Fernhollow, Ysa. She painted the long-necks on your cave wall, didn't she? Every tribe has heard of those paintings.",
+          "Ask her what the old songs say about the giants and the smoke. If the old bull knew a way through, maybe our grandmothers did too.",
+          "Go home, hunter. You've earned the walk.",
+        ],
+        accepted:
+          "West through the fen, then south into the jungle. Your elder will be by her river.",
+        summary:
+          "The old bull walked into the rift's smoke as if he knew a way through. Go home to Verdant Hollow and ask Elder Ysa what the old songs say.",
+        reminder: "Ysa is in Verdant Hollow, at the river ford, where all of this started.",
+        complete: [
+          "You've come back taller. Sit with me, here, where we found the first tracks.",
+          "The painting in our cave shows giants walking out of the fire. My grandmother sang that they came from beyond the red cliffs, by a road through the smoke, from a land where the world is older and the beasts are stranger.",
+          "I thought it was a song for children. But the ground never lies, little one. If the old bull walked that road, it is still there.",
+          "Rest now. When the smoke thins, the road will be waiting, and so will whatever lives at the end of it.",
+        ],
+      },
+      fr: {
+        title: "La route des long-cous",
+        offer: [
+          "Ton ancienne, à Fernhollow, Ysa. C'est elle qui a peint les long-cous sur le mur de votre grotte, non ? Toutes les tribus ont entendu parler de ces peintures.",
+          "Demande-lui ce que disent les vieux chants sur les géants et la fumée. Si le vieux mâle connaissait un passage, nos grand-mères le connaissaient peut-être aussi.",
+          "Rentre chez toi. Tu as bien mérité la route.",
+        ],
+        accepted:
+          "À l'ouest à travers le marais, puis au sud dans la jungle. Ton ancienne sera près de sa rivière.",
+        summary:
+          "Le vieux mâle est entré dans la fumée de la faille comme s'il connaissait un passage. Rentre à Verdant Hollow et demande à l'ancienne Ysa ce que disent les vieux chants.",
+        reminder: "Ysa est à Verdant Hollow, au gué de la rivière, là où tout a commencé.",
+        complete: [
+          "Tu as grandi, ça se voit. Assieds-toi avec moi, ici, là où on a trouvé les premières traces.",
+          "La peinture de notre grotte montre des géants qui sortent du feu. Ma grand-mère chantait qu'ils venaient d'au-delà des falaises rouges, par une route à travers la fumée, d'un pays où le monde est plus vieux et les bêtes plus étranges.",
+          "Je croyais que c'était une chanson pour les enfants. Mais le sol ne ment jamais, petit. Si le vieux mâle a pris cette route, elle existe encore.",
+          "Repose-toi. Quand la fumée se dissipera, la route t'attendra, et ce qui vit au bout aussi.",
         ],
       },
     },

@@ -1,8 +1,9 @@
 import { CREATURE_TYPE_NAMES } from "@/content/creatureTypes";
-import { getItem, getMove, getQuest, getSpecies } from "@/content/catalog";
+import { getItem, getMove, getQuest, getSetBattle, getSpecies } from "@/content/catalog";
 import { getCharacter, type CharacterText } from "@/content/characters";
 import type { ItemText } from "@/content/items";
 import type { QuestText } from "@/content/quests";
+import type { SetBattleText } from "@/content/setBattles";
 import type { SpeciesText } from "@/content/species/define";
 import type { CreatureType } from "@/domain/creature/creatureType";
 import type { GeologicSpan } from "@/domain/creature/geologicTime";
@@ -43,6 +44,8 @@ export const typeNames = (types: readonly CreatureType[]): string =>
 export const characterText = (id: string): CharacterText => getCharacter(id).text[current];
 
 export const questText = (id: string): QuestText => getQuest(id).text[current];
+
+export const setBattleText = (id: string): SetBattleText => getSetBattle(id).text[current];
 
 export const moveName = (moveId: string): string => getMove(moveId).name[current];
 

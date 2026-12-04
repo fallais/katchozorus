@@ -3,10 +3,11 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { NEW_GAME } from "@/content/newGame";
 import { QUESTS } from "@/content/quests";
+import { SET_BATTLES } from "@/content/setBattles";
 import { REGIONS, WORLD } from "@/content/world";
 import { continentOf, findRegion, onContinent } from "@/domain/world/continent";
 import { DIRECTIONS } from "@/domain/world/direction";
-import { neighbor, planStep } from "@/domain/world/movement";
+import { facedSetBattle, neighbor, planStep } from "@/domain/world/movement";
 import type { TilePosition, WorldMap } from "@/domain/world/worldMap";
 import { areaAt, terrainAt, warpAt } from "@/domain/world/worldMap";
 import { tiledMapDecoder } from "./tiledMapDecoder";
@@ -177,6 +178,58 @@ describe("tiledMapDecoder", () => {
     expect(decodeErrors(withCharacter(8, 8))).toContainEqual(expect.stringContaining("warp"));
   });
 
+  it("reads set battles, and rejects unknown or misplaced ones", () => {
+    const withSetBattle = (x: number, y: number, extra: Record<string, unknown> = {}) =>
+      fixture({
+        layers: [
+          ...fixture().layers.filter((layer) => layer.type === "tilelayer"),
+          {
+            type: "objectgroup",
+            name: "objects",
+            objects: [
+              {
+                id: 1,
+                type: "warp",
+                x: 0,
+                y: 0,
+                width: 16,
+                height: 16,
+                properties: [prop("targetMap", "elsewhere"), prop("targetSpawn", "door")],
+              },
+              {
+                id: 2,
+                type: "setBattle",
+                x,
+                y,
+                width: 16,
+                height: 16,
+                properties: [prop("setBattle", "rift-allosaurus"), prop("facing", "left")],
+                ...extra,
+              },
+            ],
+          },
+        ],
+      });
+    expect(decodeOk(withSetBattle(0, 16)).setBattles).toEqual([
+      { id: "rift-allosaurus", x: 0, y: 1, width: 1, height: 1, facing: "left" },
+    ]);
+    expect(decodeErrors(withSetBattle(16, 0))).toContainEqual(expect.stringContaining("blocked"));
+    expect(decodeErrors(withSetBattle(0, 0))).toContainEqual(expect.stringContaining("warp"));
+    expect(decodeErrors(withSetBattle(32, 16, { width: 32 }))).toContainEqual(
+      expect.stringContaining("outside the map"),
+    );
+    expect(
+      decodeErrors(withSetBattle(0, 16, { properties: [prop("setBattle", "nobody")] })),
+    ).toContainEqual(expect.stringContaining('known "setBattle"'));
+    expect(
+      decodeErrors(
+        withSetBattle(0, 16, {
+          properties: [prop("setBattle", "rift-allosaurus"), prop("facing", "up")],
+        }),
+      ),
+    ).toContainEqual(expect.stringContaining('"facing" left or right'));
+  });
+
   it("reads whether a map is dark", () => {
     const dark = (value: string | boolean) =>
       fixture({ properties: [prop("name", "X"), prop("dark", value)] });
@@ -213,13 +266,17 @@ describe("tiledMapDecoder", () => {
 });
 
 /** Tiles a player can walk to from `start`, keyed "x,y". */
-function reachableFrom(map: WorldMap, start: TilePosition): ReadonlySet<string> {
+function reachableFrom(
+  map: WorldMap,
+  start: TilePosition,
+  waiting: ReadonlySet<string> = new Set(),
+): ReadonlySet<string> {
   const key = ({ x, y }: TilePosition) => `${x},${y}`;
   const seen = new Set([key(start)]);
   const queue = [start];
   for (let next = queue.shift(); next; next = queue.shift()) {
     for (const direction of DIRECTIONS) {
-      const plan = planStep(map, next, direction);
+      const plan = planStep(map, next, direction, waiting);
       if (plan.kind === "walk" && !seen.has(key(plan.to))) {
         seen.add(key(plan.to));
         queue.push(plan.to);
@@ -335,4 +392,26 @@ describe("shipped maps", () => {
       }
     }
   });
+
+  it.each(SET_BATTLES.map((setBattle) => setBattle.id))(
+    "places %s once, where it can be faced without cutting off any exit",
+    (id) => {
+      const placed = [...maps.values()].filter((map) => map.setBattles.some((s) => s.id === id));
+      expect(placed, id).toHaveLength(1);
+      const map = placed[0];
+      if (map === undefined) return;
+      const waiting = new Set([id]);
+      for (const [name, spawn] of map.spawns) {
+        const reachable = reachableFrom(map, spawn, waiting);
+        for (const warp of map.warps) {
+          expect(reachable.has(`${warp.x},${warp.y}`), `${name} → ${warp.targetMapId}`).toBe(true);
+        }
+        const faceable = [...reachable].some((key) => {
+          const [x = -1, y = -1] = key.split(",").map(Number);
+          return DIRECTIONS.some((direction) => facedSetBattle(map, { x, y }, direction, waiting));
+        });
+        expect(faceable, `${name} → ${id}`).toBe(true);
+      }
+    },
+  );
 });

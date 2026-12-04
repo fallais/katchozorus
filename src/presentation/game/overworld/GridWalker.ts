@@ -69,6 +69,8 @@ export class GridWalker {
     start: TilePosition,
     facing: Direction,
     private readonly listener: StepListener,
+    /** The set battles whose creatures stand in the way right now. */
+    private readonly waitingSetBattles: () => ReadonlySet<string>,
   ) {
     this.sprite = rig.body;
     rig.body.setOrigin(0.5, 1);
@@ -129,7 +131,7 @@ export class GridWalker {
       return;
     }
 
-    const plan = planStep(this.map, this.position, direction);
+    const plan = planStep(this.map, this.position, direction, this.waitingSetBattles());
     if (plan.kind === "blocked") {
       this.blockedDirection = direction;
       this.walkedLastFrame = false;

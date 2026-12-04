@@ -22,6 +22,8 @@ export const LIGHT_SPRITE = { radius: 64 } as const;
 
 export const CREATURE_SHEET = {
   frameSize: 128,
+  /** Creatures are drawn facing left, standing on this row of their frame. */
+  feetRow: 120,
   stages: GROWTH_STAGES,
 } as const;
 

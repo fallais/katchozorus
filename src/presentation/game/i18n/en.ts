@@ -88,6 +88,7 @@ export const en = {
   },
   overworld: {
     rested: "Your team is fully rested!",
+    tooWornOutToFace: "Your team is too worn out to face it. Rest first.",
     signs: {
       "fernhollow.camp": "FERNHOLLOW\nA camp at the jungle's edge. Fossils sleep under every fern.",
       "fernhollow.elder":
@@ -142,6 +143,8 @@ export const en = {
   battle: {
     commands: { fight: "Fight", bag: "Bag", team: "Team", run: "Run" },
     wildAppears: (name: string): string => `A wild ${name} blocks your way!`,
+    standsItsGround: (name: string): string => `${name} will not give way!`,
+    cannotFlee: "There's no running from this one!",
     wildName: (name: string): string => `Wild ${name}`,
     goOut: (name: string): string => `Go, ${name}!`,
     comeBack: (name: string): string => `Come back, ${name}!`,
@@ -304,6 +307,8 @@ export const en = {
         `Tame ${species === null ? "wild creatures" : `wild ${species}`}: ${done}/${count}`,
       visit: (area: string, done: number, count: number): string =>
         `Reach ${area}: ${done}/${count}`,
+      setBattle: (species: string, done: number, count: number): string =>
+        `Beat or tame the ${species}: ${done}/${count}`,
       reportTo: (name: string): string => `Report to ${name}.`,
     },
   },

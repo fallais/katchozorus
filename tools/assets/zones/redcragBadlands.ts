@@ -118,6 +118,9 @@ export function redcragBadlands(): ZoneBlueprint {
     ],
     rests: [{ x: at(4, 3)[0], y: at(4, 3)[1], textKey: "redcrag.lodge" }],
     characters: [{ character: "varga", x: at(6, 6)[0], y: at(6, 6)[1], facing: "left" }],
+    setBattles: [
+      { setBattle: "rift-allosaurus", x: 59, y: 8, width: 3, height: 1, facing: "left" },
+    ],
     areas: [
       { name: "Redcrag", x: CAMP[0] - 3, y: CAMP[1] - 1, width: 19, height: 15 },
       { name: "Smoking Rift", x: 48, y: 0, width: 20, height: 13 },

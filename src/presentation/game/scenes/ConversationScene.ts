@@ -94,7 +94,10 @@ export class ConversationScene extends Scene {
 
   private async handIn(questId: string): Promise<void> {
     const text = questText(questId);
-    for (const line of text.complete) await this.say(line);
+    const tamed = this.sessions.current.questOutcome(questId) === "caught";
+    const lines =
+      tamed && text.completeIfTamed !== undefined ? text.completeIfTamed : text.complete;
+    for (const line of lines) await this.say(line);
     const granted = this.sessions.current.completeQuest(questId);
     await this.say(t().quests.completed(text.title));
     if (granted.money > 0) await this.say(t().quests.money(t().number(granted.money)));

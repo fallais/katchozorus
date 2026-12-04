@@ -1,4 +1,5 @@
 import {
+  startSetBattle,
   startWildBattle,
   WILD_TRAINER_ID,
   type BattleAction,
@@ -6,6 +7,12 @@ import {
   type BattleState,
   type TurnResult,
 } from "@/domain/battle/battle";
+import {
+  isSetBattleWaiting,
+  questSetBattleOutcome,
+  recordSetBattleOutcome,
+  type SetBattleOutcome,
+} from "@/domain/battle/setBattle";
 import { resolveTurn } from "@/domain/battle/turn";
 import type { Catalog } from "@/domain/catalog";
 import { createCreature, isFainted, replaceMove } from "@/domain/creature/creature";
@@ -56,6 +63,9 @@ export interface GameSessionDependencies {
   readonly saves: GameSaves;
   readonly rules: GameRules;
 }
+
+/** Why a set battle could not start. */
+export type SetBattleError = "notWaiting" | "teamWornOut";
 
 export interface NewGame {
   readonly playerName: string;
@@ -179,6 +189,44 @@ export class GameSession {
     });
   }
 
+  /** The set battles whose creatures wait for the player right now. */
+  waitingSetBattles(): ReadonlySet<string> {
+    const { quests, flags } = this.current;
+    return new Set(
+      this.deps.catalog.allSetBattles
+        .filter((setBattle) => isSetBattleWaiting(setBattle, quests, flags))
+        .map((setBattle) => setBattle.id),
+    );
+  }
+
+  startSetBattle(setBattleId: string): Result<BattleState, SetBattleError> {
+    const { catalog, ids } = this.deps;
+    const setBattle = catalog.allSetBattles.find((candidate) => candidate.id === setBattleId);
+    if (setBattle === undefined) throw new Error(`Unknown set battle: ${setBattleId}`);
+    if (!isSetBattleWaiting(setBattle, this.current.quests, this.current.flags)) {
+      return err("notWaiting");
+    }
+    if (!this.current.party.some((creature) => !isFainted(creature))) return err("teamWornOut");
+    const creature = createCreature({
+      uid: ids.next(),
+      species: catalog.species(setBattle.speciesId),
+      level: setBattle.level,
+      originalTrainerId: WILD_TRAINER_ID,
+    });
+    this.current = markSeen(this.current, creature.speciesId);
+    return ok(
+      startSetBattle(
+        {
+          trainerId: this.current.player.trainerId,
+          party: this.current.party,
+          inventory: this.current.inventory,
+          wild: creature,
+        },
+        setBattle.id,
+      ),
+    );
+  }
+
   playTurn(battle: BattleState, action: BattleAction): Result<TurnResult, BattleActionError> {
     return resolveTurn(battle, action, { catalog: this.deps.catalog, rng: this.deps.rng });
   }
@@ -195,7 +243,15 @@ export class GameSession {
     this.current = conclusion.data;
     const kind: "defeat" | "catch" | null =
       conclusion.outcome === "won" ? "defeat" : conclusion.outcome === "caught" ? "catch" : null;
-    if (kind !== null) this.recordQuestEvent({ kind, speciesId: battle.wild.speciesId, mapId });
+    if (kind === null) return conclusion;
+    this.recordQuestEvent({ kind, speciesId: battle.wild.speciesId, mapId });
+    const { setBattleId } = battle;
+    if (setBattleId !== null) {
+      const outcome: SetBattleOutcome = kind === "defeat" ? "won" : "caught";
+      const flags = recordSetBattleOutcome(this.current.flags, setBattleId, outcome);
+      this.current = { ...this.current, flags };
+      this.recordQuestEvent({ kind: "setBattle", setBattleId });
+    }
     return conclusion;
   }
 
@@ -214,6 +270,11 @@ export class GameSession {
   /** What a character has to say about quests right now. */
   questTalk(characterId: string): QuestTalk {
     return questTalk(this.current.quests, this.deps.catalog.allQuests, characterId);
+  }
+
+  /** How the player overcame the set battle a quest asked for, which can change how it ends. */
+  questOutcome(questId: string): SetBattleOutcome | null {
+    return questSetBattleOutcome(this.deps.catalog.quest(questId), this.current.flags);
   }
 
   acceptQuest(questId: string): void {

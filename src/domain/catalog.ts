@@ -1,3 +1,4 @@
+import type { SetBattle } from "./battle/setBattle";
 import type { Move } from "./creature/move";
 import type { Species } from "./creature/species";
 import type { Item } from "./item/item";
@@ -14,6 +15,7 @@ export interface Catalog {
   quest(id: string): Quest;
   /** In story order. */
   readonly allQuests: readonly Quest[];
+  readonly allSetBattles: readonly SetBattle[];
   /** Free move used when a creature cannot afford any of its own. */
   readonly exhaustedMoveId: string;
 }

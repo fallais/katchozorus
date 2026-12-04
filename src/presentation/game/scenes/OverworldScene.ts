@@ -7,7 +7,7 @@ import { continentOf, regionOf } from "@/domain/world/continent";
 import { opposite, type Direction } from "@/domain/world/direction";
 import { levelRange } from "@/domain/world/encounter";
 import type { PlayerLocation } from "@/domain/world/location";
-import { facedCharacter, facedInteraction } from "@/domain/world/movement";
+import { facedCharacter, facedInteraction, facedSetBattle } from "@/domain/world/movement";
 import {
   areaAt,
   warpAt,
@@ -34,8 +34,9 @@ import { legCoversFor, type LegCovers } from "../overworld/legCovers";
 import { lightSourcesIn, type LightSource } from "../overworld/lights";
 import { Minimap } from "../overworld/Minimap";
 import { questMarker } from "../overworld/questMarkers";
+import { WaitingCreatures } from "../overworld/WaitingCreatures";
 import { TILESET } from "../sprites/sheetLayouts";
-import { signText, t } from "../i18n/language";
+import { setBattleText, signText, t } from "../i18n/language";
 import { FONT_LAYOUT } from "../text/fontLayout";
 import { addText } from "../text/pixelFont";
 import { DialogBox } from "../ui/DialogBox";
@@ -84,6 +85,9 @@ export class OverworldScene extends Scene implements StepListener {
   private minimap: Minimap | null = null;
   private playerBody!: GameObjects.Sprite;
   private cast!: Cast;
+  private creatures!: WaitingCreatures;
+  /** The set battles whose creatures stand on the map right now. */
+  private waiting: ReadonlySet<string> = new Set();
 
   constructor(
     private readonly services: GameServices,
@@ -116,7 +120,17 @@ export class OverworldScene extends Scene implements StepListener {
     this.playerBody = rig.body;
     this.cast = new Cast(this, this.world.characters);
     this.showQuestMarkers();
-    this.walker = new GridWalker(rig, this.world, legCovers, start, start.facing, this);
+    this.creatures = new WaitingCreatures(this, this.world.setBattles);
+    this.showWaitingCreatures();
+    this.walker = new GridWalker(
+      rig,
+      this.world,
+      legCovers,
+      start,
+      start.facing,
+      this,
+      () => this.waiting,
+    );
     if (this.world.dark) {
       this.darkness = new Darkness(this, tilemap.widthInPixels, tilemap.heightInPixels, lights);
     } else {
@@ -160,6 +174,16 @@ export class OverworldScene extends Scene implements StepListener {
     const character = facedCharacter(this.world, this.walker.position, this.walker.facing);
     if (character) {
       this.talkTo(character);
+      return;
+    }
+    const setBattle = facedSetBattle(
+      this.world,
+      this.walker.position,
+      this.walker.facing,
+      this.waiting,
+    );
+    if (setBattle) {
+      this.challenge(setBattle.id);
       return;
     }
     const interaction = facedInteraction(this.world, this.walker.position, this.walker.facing);
@@ -238,8 +262,33 @@ export class OverworldScene extends Scene implements StepListener {
       return;
     }
     this.showQuestMarkers();
+    this.showWaitingCreatures();
     this.transitioning = false;
     this.cameras.main.fadeIn(FADE_MS);
+  }
+
+  /** The creature has its say, one message at a time, and then the battle starts. */
+  private challenge(setBattleId: string): void {
+    this.hideBanner();
+    const lines = setBattleText(setBattleId).challenge;
+    const sayFrom = (index: number): void => {
+      const line = lines[index];
+      if (line === undefined) this.fightSetBattle(setBattleId);
+      else this.dialog.open(line, () => sayFrom(index + 1));
+    };
+    sayFrom(0);
+  }
+
+  private fightSetBattle(setBattleId: string): void {
+    const battle = this.sessions.current.startSetBattle(setBattleId);
+    if (battle.ok) this.startBattle(battle.value);
+    else if (battle.error === "teamWornOut") this.dialog.open(t().overworld.tooWornOutToFace);
+    else this.showWaitingCreatures();
+  }
+
+  private showWaitingCreatures(): void {
+    this.waiting = this.sessions.current.waitingSetBattles();
+    this.creatures.show(this.waiting);
   }
 
   private interactionText(key: string): string {
@@ -254,6 +303,7 @@ export class OverworldScene extends Scene implements StepListener {
     this.events.once(Scenes.Events.RESUME, () => {
       this.cast.turn(character.id, character.facing);
       this.showQuestMarkers();
+      this.showWaitingCreatures();
     });
     const data: ConversationData = { characterId: character.id };
     this.scene.launch(SCENE_KEYS.conversation, data);

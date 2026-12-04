@@ -20,8 +20,15 @@ export interface VisitObjective {
   readonly count: 1;
 }
 
+/** Overcome a set battle, by beating the creature or taming it. */
+export interface SetBattleObjective {
+  readonly kind: "setBattle";
+  readonly setBattleId: string;
+  readonly count: 1;
+}
+
 /** Something the player must do while a quest is active. */
-export type QuestObjective = CreatureObjective | VisitObjective;
+export type QuestObjective = CreatureObjective | VisitObjective | SetBattleObjective;
 
 export interface QuestReward {
   /** Given to every party member still standing. */
@@ -57,7 +64,8 @@ export type QuestStatus = "locked" | "available" | "active" | "ready" | "complet
 /** What happened in the world that may count towards objectives. */
 export type QuestEvent =
   | { readonly kind: CreatureObjective["kind"]; readonly speciesId: string; readonly mapId: string }
-  | { readonly kind: "visit"; readonly mapId: string; readonly area: string };
+  | { readonly kind: "visit"; readonly mapId: string; readonly area: string }
+  | { readonly kind: "setBattle"; readonly setBattleId: string };
 
 export const isCompleted = (log: QuestLog, questId: string): boolean =>
   log[questId]?.state === "completed";
@@ -91,7 +99,10 @@ function counts(objective: QuestObjective, event: QuestEvent): boolean {
       event.kind === "visit" && objective.mapId === event.mapId && objective.area === event.area
     );
   }
-  if (event.kind === "visit") return false;
+  if (objective.kind === "setBattle") {
+    return event.kind === "setBattle" && objective.setBattleId === event.setBattleId;
+  }
+  if (event.kind === "visit" || event.kind === "setBattle") return false;
   return (
     objective.kind === event.kind &&
     (objective.speciesId === null || objective.speciesId === event.speciesId) &&

@@ -23,6 +23,8 @@ export interface BattleState {
   /** Party uids that faced the wild creature; those still standing share the experience reward. */
   readonly participants: readonly string[];
   readonly failedFlees: number;
+  /** The set battle being fought, which cannot be fled; `null` for a wild encounter. */
+  readonly setBattleId: string | null;
   readonly phase: BattlePhase;
   readonly outcome: BattleOutcome | null;
 }
@@ -41,7 +43,8 @@ export type BattleActionError =
   | "invalidSwitch"
   | "itemNotOwned"
   | "invalidTarget"
-  | "noEffect";
+  | "noEffect"
+  | "cannotFlee";
 
 export type BattleEvent =
   | { readonly kind: "switched"; readonly partyIndex: number }
@@ -101,7 +104,18 @@ export interface NewWildBattle {
   readonly wild: Creature;
 }
 
-export function startWildBattle({ trainerId, party, inventory, wild }: NewWildBattle): BattleState {
+export function startWildBattle(battle: NewWildBattle): BattleState {
+  return startBattle(battle, null);
+}
+
+export function startSetBattle(battle: NewWildBattle, setBattleId: string): BattleState {
+  return startBattle(battle, setBattleId);
+}
+
+function startBattle(
+  { trainerId, party, inventory, wild }: NewWildBattle,
+  setBattleId: string | null,
+): BattleState {
   const activeIndex = party.findIndex((creature) => !isFainted(creature));
   const active = party[activeIndex];
   if (active === undefined)
@@ -114,6 +128,7 @@ export function startWildBattle({ trainerId, party, inventory, wild }: NewWildBa
     inventory,
     participants: [active.uid],
     failedFlees: 0,
+    setBattleId,
     phase: "choose",
     outcome: null,
   };
@@ -131,6 +146,9 @@ export function affordableMoves(creature: Creature, catalog: Catalog): readonly 
     .map((id) => catalog.move(id))
     .filter((move) => move.staminaCost <= creature.stamina);
 }
+
+/** Set battles must be seen through; only wild encounters can be fled. */
+export const canFlee = (state: BattleState): boolean => state.setBattleId === null;
 
 export function canSwitchTo(state: BattleState, partyIndex: number): boolean {
   const target = state.party[partyIndex];

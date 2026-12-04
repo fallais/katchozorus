@@ -5,6 +5,7 @@ import type { Theme } from "@/content/themes";
 import {
   activeCreature,
   affordableMoves,
+  canFlee,
   canSwitchTo,
   itemUseError,
   teachMove,
@@ -142,7 +143,12 @@ export class BattleScene extends Scene {
     await this.flow.tween({ targets: wild, x: wildX, duration: 500, ease: "Cubic.Out" });
     this.huds.wild.show(this.state.wild);
     this.huds.wild.container.setVisible(true);
-    await this.say(t().battle.wildAppears(creatureName(this.state.wild)));
+    const name = creatureName(this.state.wild);
+    await this.say(
+      this.state.setBattleId === null
+        ? t().battle.wildAppears(name)
+        : t().battle.standsItsGround(name),
+    );
     await this.sendOut(activeCreature(this.state));
   }
 
@@ -195,7 +201,9 @@ export class BattleScene extends Scene {
         return index === null ? null : { kind: "switch", partyIndex: index };
       }
       default:
-        return { kind: "run" };
+        if (canFlee(this.state)) return { kind: "run" };
+        await this.say(t().battle.cannotFlee);
+        return null;
     }
   }
 

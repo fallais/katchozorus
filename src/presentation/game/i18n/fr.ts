@@ -83,6 +83,7 @@ export const fr: Messages = {
   },
   overworld: {
     rested: "Ton équipe est en pleine forme !",
+    tooWornOutToFace: "Ton équipe est trop épuisée pour l'affronter. Repose-toi d'abord.",
     signs: {
       "fernhollow.camp":
         "FERNHOLLOW\nUn camp à l'orée de la jungle. Des fossiles dorment sous chaque fougère.",
@@ -146,6 +147,8 @@ export const fr: Messages = {
   battle: {
     commands: { fight: "Attaque", bag: "Sac", team: "Équipe", run: "Fuite" },
     wildAppears: (name) => `Un ${name} sauvage te barre la route !`,
+    standsItsGround: (name) => `${name} refuse de céder le passage !`,
+    cannotFlee: "Impossible de fuir ce combat !",
     wildName: (name) => `${name} sauvage`,
     goOut: (name) => `À toi, ${name} !`,
     comeBack: (name) => `Reviens, ${name} !`,
@@ -301,6 +304,7 @@ export const fr: Messages = {
       catch: (species, done, count) =>
         `Apprivoiser ${species === null ? "une créature sauvage" : `un ${species} sauvage`} : ${done}/${count}`,
       visit: (area, done, count) => `Atteindre ${area} : ${done}/${count}`,
+      setBattle: (species, done, count) => `Battre ou apprivoiser un ${species} : ${done}/${count}`,
       reportTo: (name) => `Retourne voir ${name}.`,
     },
   },

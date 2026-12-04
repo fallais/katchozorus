@@ -13,6 +13,7 @@ import { EXHAUSTED_MOVE_ID, MOVES } from "./moves";
 import { NEW_GAME } from "./newGame";
 import { CHARACTERS } from "./characters";
 import { QUESTS } from "./quests";
+import { SET_BATTLES } from "./setBattles";
 import { SPECIES, STARTER_SPECIES_IDS } from "./species";
 import { WORLD } from "./world";
 
@@ -146,7 +147,8 @@ describe("quests", () => {
     for (const quest of QUESTS) {
       for (const objective of quest.objectives) {
         expect(objective.count, quest.id).toBeGreaterThan(0);
-        if (objective.kind === "visit" || objective.mapId === null) continue;
+        if (objective.kind === "visit" || objective.kind === "setBattle") continue;
+        if (objective.mapId === null) continue;
         const table = Object.hasOwn(ENCOUNTER_TABLES, objective.mapId)
           ? ENCOUNTER_TABLES[objective.mapId as keyof typeof ENCOUNTER_TABLES]
           : undefined;
@@ -170,12 +172,52 @@ describe("quests", () => {
     }
   });
 
+  it("only have a tamed ending when they ask for a set battle", () => {
+    for (const quest of QUESTS) {
+      const asksForSetBattle = quest.objectives.some((objective) => objective.kind === "setBattle");
+      for (const language of LANGUAGES) {
+        const tamed = quest.text[language].completeIfTamed;
+        if (tamed !== undefined) expect(asksForSetBattle, quest.id).toBe(true);
+        if (asksForSetBattle) expect(tamed?.length ?? 0, quest.id).toBeGreaterThan(0);
+      }
+    }
+  });
+
   it("are all offered by someone, and every character has a name", () => {
     expect(unique(CHARACTERS.map((character) => character.id))).toBe(true);
     const ids = CHARACTERS.map((character) => character.id);
     for (const quest of QUESTS) {
       expect(ids).toContain(quest.giverId);
       expect(ids).toContain(quest.turnInId);
+    }
+  });
+});
+
+describe("set battles", () => {
+  it("have unique ids, and each waits for a quest that asks for it", () => {
+    expect(unique(SET_BATTLES.map((setBattle) => setBattle.id))).toBe(true);
+    for (const setBattle of SET_BATTLES) {
+      const quest = QUESTS.find((candidate) => candidate.id === setBattle.questId);
+      const asked = quest?.objectives.some(
+        (objective) => objective.kind === "setBattle" && objective.setBattleId === setBattle.id,
+      );
+      expect(asked, setBattle.id).toBe(true);
+    }
+  });
+
+  it("are tougher than the quest that leads to them, within the level cap", () => {
+    for (const setBattle of SET_BATTLES) {
+      const quest = QUESTS.find((candidate) => candidate.id === setBattle.questId);
+      expect(setBattle.level, setBattle.id).toBeGreaterThanOrEqual(quest?.level ?? MAX_LEVEL);
+      expect(setBattle.level, setBattle.id).toBeLessThanOrEqual(MAX_LEVEL);
+    }
+  });
+
+  it("say something before the battle in every language", () => {
+    for (const setBattle of SET_BATTLES) {
+      for (const language of LANGUAGES) {
+        expect(setBattle.text[language].challenge.length, setBattle.id).toBeGreaterThan(0);
+      }
     }
   });
 });

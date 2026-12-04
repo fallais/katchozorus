@@ -8,6 +8,7 @@ import { err, ok, type Result } from "../shared/result";
 import { chance, type Rng } from "../shared/random";
 import {
   activeCreature,
+  canFlee,
   affordableMoves,
   canSwitchTo,
   itemUseError,
@@ -56,7 +57,7 @@ export function validateAction(
     case "switch":
       return canSwitchTo(state, action.partyIndex) ? null : "invalidSwitch";
     case "run":
-      return null;
+      return canFlee(state) ? null : "cannotFlee";
   }
 }
 

@@ -113,6 +113,29 @@ describe("recordQuestEvent for places", () => {
   });
 });
 
+describe("recordQuestEvent for set battles", () => {
+  const showdown = quest({
+    id: "showdown",
+    objectives: [{ kind: "setBattle", setBattleId: "beast", count: 1 }],
+  });
+
+  it("counts overcoming the named set battle", () => {
+    const log = recordQuestEvent(acceptQuest({}, showdown), [showdown], {
+      kind: "setBattle",
+      setBattleId: "beast",
+    });
+    expect(questStatus(log, showdown)).toBe("ready");
+  });
+
+  it("ignores other set battles and ordinary battles", () => {
+    const log = acceptQuest({}, showdown);
+    expect(recordQuestEvent(log, [showdown], { kind: "setBattle", setBattleId: "other" })).toBe(
+      log,
+    );
+    expect(recordQuestEvent(log, [showdown], defeat("compy"))).toBe(log);
+  });
+});
+
 describe("objectiveProgress", () => {
   it("pairs each objective with what is done, nothing before accepting and all once completed", () => {
     const hunt = quest();

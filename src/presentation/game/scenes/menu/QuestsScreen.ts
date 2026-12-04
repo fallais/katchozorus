@@ -1,5 +1,5 @@
 import type { GameObjects } from "phaser";
-import { getSpecies } from "@/content/catalog";
+import { getSetBattle, getSpecies } from "@/content/catalog";
 import {
   objectiveProgress,
   questStatus,
@@ -105,6 +105,10 @@ export class QuestsScreen {
 function objectiveLine(objective: QuestObjective, done: number): string {
   const log = t().quests.log;
   if (objective.kind === "visit") return log.visit(objective.area, done, objective.count);
+  if (objective.kind === "setBattle") {
+    const { speciesId } = getSetBattle(objective.setBattleId);
+    return log.setBattle(getSpecies(speciesId).name, done, objective.count);
+  }
   const species = objective.speciesId === null ? null : getSpecies(objective.speciesId).name;
   return log[objective.kind](species, done, objective.count);
 }

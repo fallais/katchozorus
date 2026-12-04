@@ -1,4 +1,5 @@
 import type { CharacterId } from "../../../src/content/characters";
+import type { SetBattleId } from "../../../src/content/setBattles";
 import type { Direction } from "../../../src/domain/world/direction";
 import type { TileName } from "../tileset";
 import type { Exit } from "./ZoneBuilder";
@@ -34,6 +35,16 @@ export interface ZoneCharacter {
   readonly facing: Direction;
 }
 
+/** Where a set battle's creature waits; see `src/content/setBattles.ts`. */
+export interface ZoneSetBattle {
+  readonly setBattle: SetBattleId;
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+  readonly facing: "left" | "right";
+}
+
 /** A named part of a zone, announced when the player walks into it. */
 export interface ZoneArea {
   readonly name: string;
@@ -57,6 +68,7 @@ export interface ZoneBlueprint {
   readonly signs: readonly ZoneInteraction[];
   readonly rests: readonly ZoneInteraction[];
   readonly characters: readonly ZoneCharacter[];
+  readonly setBattles?: readonly ZoneSetBattle[];
   readonly areas: readonly ZoneArea[];
 }
 

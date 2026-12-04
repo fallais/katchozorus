@@ -51,7 +51,17 @@ const catalog = makeCatalog({
       objectives: [{ kind: "visit", mapId: "town", area: "Lookout", count: 1 }],
       reward: { xp: 0, money: 10, items: {} },
     },
+    {
+      id: "showdown",
+      giverId: "chief",
+      turnInId: "chief",
+      requires: [],
+      level: 6,
+      objectives: [{ kind: "setBattle", setBattleId: "beast", count: 1 }],
+      reward: { xp: 0, money: 10, items: {} },
+    },
   ],
+  setBattles: [{ id: "beast", speciesId: "wildling", level: 7, questId: "showdown" }],
 });
 const rules: GameRules = {
   starterLevel: 5,
@@ -193,6 +203,66 @@ describe("GameSession", () => {
     expect(game.enterArea("Lookout")).toBe(true);
     expect(game.questTalk("warden").ready.map((quest) => quest.id)).toEqual(["scout"]);
     expect(game.enterArea("Lookout")).toBe(false);
+  });
+
+  describe("set battles", () => {
+    const startBeast = (game: GameSession) => {
+      const battle = game.startSetBattle("beast");
+      if (!battle.ok) throw new Error(battle.error);
+      return battle.value;
+    };
+
+    it("keep their creature away until the quest is under way", () => {
+      const game = newGame();
+      expect(game.waitingSetBattles()).toEqual(new Set());
+      expect(game.startSetBattle("beast")).toEqual(err("notWaiting"));
+      game.acceptQuest("showdown");
+      expect(game.waitingSetBattles()).toEqual(new Set(["beast"]));
+    });
+
+    it("start a battle against the set creature, which cannot be fled", () => {
+      const game = newGame();
+      game.acceptQuest("showdown");
+      const battle = startBeast(game);
+      expect(battle.setBattleId).toBe("beast");
+      expect(battle.wild).toMatchObject({ speciesId: "wildling", level: 7 });
+      expect(game.data.dex.seen).toContain("wildling");
+      expect(game.playTurn(battle, { kind: "run" })).toEqual(err("cannotFlee"));
+    });
+
+    it.each([
+      ["won", "won"],
+      ["caught", "caught"],
+    ] as const)("send the creature away for good once %s", (outcome, recorded) => {
+      const game = newGame();
+      game.acceptQuest("showdown");
+      game.finishBattle({ ...startBeast(game), phase: "ended", outcome });
+      expect(game.waitingSetBattles()).toEqual(new Set());
+      expect(game.questTalk("chief").ready.map((quest) => quest.id)).toEqual(["showdown"]);
+      expect(game.questOutcome("showdown")).toBe(recorded);
+    });
+
+    it("keep the creature waiting after a lost battle", () => {
+      const game = newGame();
+      game.acceptQuest("showdown");
+      game.finishBattle({ ...startBeast(game), phase: "ended", outcome: "lost" });
+      expect(game.waitingSetBattles()).toEqual(new Set(["beast"]));
+      expect(game.questOutcome("showdown")).toBeNull();
+    });
+
+    it("refuse to start when no team member can fight", () => {
+      const data = newGame().data;
+      const exhausted = GameSession.resume(dependencies(), {
+        ...data,
+        party: data.party.map((c) => ({ ...c, hp: 0 })),
+      });
+      exhausted.acceptQuest("showdown");
+      expect(exhausted.startSetBattle("beast")).toEqual(err("teamWornOut"));
+    });
+
+    it("reject unknown set battles", () => {
+      expect(() => newGame().startSetBattle("nobody")).toThrow("Unknown set battle");
+    });
   });
 
   it("refuses to hand in a quest that is not finished", () => {

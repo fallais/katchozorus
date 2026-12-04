@@ -2,12 +2,14 @@ import { z } from "zod";
 import { OVERHEAD_LAYER_PROPERTY, type WorldMapDecoder } from "@/application/ports/WorldMapDecoder";
 import { findCharacter } from "@/content/characters";
 import { ENCOUNTER_TABLES } from "@/content/encounters";
+import { findSetBattle } from "@/content/setBattles";
 import { err, ok } from "@/domain/shared/result";
 import { DIRECTIONS } from "@/domain/world/direction";
 import type {
   Area,
   Interaction,
   MapCharacter,
+  MapSetBattle,
   Spawn,
   Terrain,
   Warp,
@@ -132,6 +134,9 @@ function buildTerrain(map: TiledMap, fail: (message: string) => void): Terrain[]
   });
 }
 
+const covers = (warp: Warp, x: number, y: number): boolean =>
+  x >= warp.x && y >= warp.y && x < warp.x + warp.width && y < warp.y + warp.height;
+
 export const tiledMapDecoder: WorldMapDecoder = {
   decode(mapId, raw) {
     const parsed = tiledMapSchema.safeParse(raw);
@@ -155,6 +160,7 @@ export const tiledMapDecoder: WorldMapDecoder = {
     const warps: Warp[] = [];
     const interactions: Interaction[] = [];
     const characters: MapCharacter[] = [];
+    const setBattles: MapSetBattle[] = [];
     const areas: Area[] = [];
 
     for (const layer of map.layers) {
@@ -207,6 +213,23 @@ export const tiledMapDecoder: WorldMapDecoder = {
             else characters.push({ ...position, id: characterId, facing });
             break;
           }
+          case "setBattle": {
+            const id = stringProperty(object.properties, "setBattle");
+            const facing = findProperty(object.properties, "facing");
+            const width = Math.round(object.width / map.tilewidth);
+            const height = Math.round(object.height / map.tileheight);
+            if (!id || findSetBattle(id) === undefined) {
+              fail(`${where}: setBattle needs a known "setBattle"`);
+            } else if (setBattles.some((other) => other.id === id)) {
+              fail(`${where}: set battle "${id}" is placed twice`);
+            } else if (facing !== "left" && facing !== "right") {
+              fail(`${where}: setBattle needs "facing" left or right`);
+            } else if (width < 1 || height < 1) fail(`${where}: setBattle needs a size`);
+            else if (position.x + width > map.width || position.y + height > map.height) {
+              fail(`${where}: setBattle extends outside the map`);
+            } else setBattles.push({ ...position, width, height, id, facing });
+            break;
+          }
           case "area": {
             const width = Math.round(object.width / map.tilewidth);
             const height = Math.round(object.height / map.tileheight);
@@ -237,10 +260,19 @@ export const tiledMapDecoder: WorldMapDecoder = {
       const { x, y, id } = character;
       if (terrain[y * map.width + x] === "blocked")
         fail(`character "${id}" stands on a blocked tile`);
-      const onWarp = warps.some(
-        (warp) => x >= warp.x && y >= warp.y && x < warp.x + warp.width && y < warp.y + warp.height,
-      );
+      const onWarp = warps.some((warp) => covers(warp, x, y));
       if (onWarp) fail(`character "${id}" stands on a warp`);
+    }
+    for (const setBattle of setBattles) {
+      for (let y = setBattle.y; y < setBattle.y + setBattle.height; y += 1) {
+        for (let x = setBattle.x; x < setBattle.x + setBattle.width; x += 1) {
+          const where = `set battle "${setBattle.id}" at ${x},${y}`;
+          if (terrain[y * map.width + x] === "blocked") fail(`${where} stands on a blocked tile`);
+          if (warps.some((warp) => covers(warp, x, y))) fail(`${where} stands on a warp`);
+          if (characters.some((c) => c.x === x && c.y === y))
+            fail(`${where} stands on a character`);
+        }
+      }
     }
     if (errors.length > 0 || !name) return err(errors);
 
@@ -254,6 +286,7 @@ export const tiledMapDecoder: WorldMapDecoder = {
       warps,
       interactions,
       characters,
+      setBattles,
       areas,
       encounterTableId,
       dark: dark === true,

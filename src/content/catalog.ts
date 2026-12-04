@@ -3,6 +3,7 @@ import { ENCOUNTER_TABLES, type EncounterTableId } from "./encounters";
 import { ITEMS, type ItemContent } from "./items";
 import { EXHAUSTED_MOVE_ID, MOVES, type MoveContent } from "./moves";
 import { findQuest, QUESTS, type QuestContent } from "./quests";
+import { findSetBattle, SET_BATTLES, type SetBattleContent } from "./setBattles";
 import { SPECIES } from "./species";
 import type { SpeciesContent } from "./species/define";
 
@@ -27,6 +28,8 @@ export const getSpecies = (id: string): SpeciesContent => orThrow(findSpecies(id
 export const getMove = (id: string): MoveContent => orThrow(findMove(id), "move", id);
 export const getItem = (id: string): ItemContent => orThrow(findItem(id), "item", id);
 export const getQuest = (id: string): QuestContent => orThrow(findQuest(id), "quest", id);
+export const getSetBattle = (id: string): SetBattleContent =>
+  orThrow(findSetBattle(id), "set battle", id);
 
 export const catalog: Catalog = {
   species: getSpecies,
@@ -37,5 +40,6 @@ export const catalog: Catalog = {
     Object.hasOwn(ENCOUNTER_TABLES, id) ? ENCOUNTER_TABLES[id as EncounterTableId] : undefined,
   quest: getQuest,
   allQuests: QUESTS,
+  allSetBattles: SET_BATTLES,
   exhaustedMoveId: EXHAUSTED_MOVE_ID,
 };

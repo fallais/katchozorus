@@ -34,6 +34,18 @@ export interface MapCharacter extends TilePosition {
   readonly facing: Direction;
 }
 
+/**
+ * Where a set battle's creature waits. It fills the rectangle, blocking it, only while it is there:
+ * see `isSetBattleWaiting`.
+ */
+export interface MapSetBattle extends TilePosition {
+  readonly id: string;
+  readonly width: number;
+  readonly height: number;
+  /** Which way the creature looks. */
+  readonly facing: "left" | "right";
+}
+
 /** A named part of a map, such as a camp, announced when the player walks into it. */
 export interface Area extends TilePosition {
   readonly name: string;
@@ -53,6 +65,7 @@ export interface WorldMap {
   readonly warps: readonly Warp[];
   readonly interactions: readonly Interaction[];
   readonly characters: readonly MapCharacter[];
+  readonly setBattles: readonly MapSetBattle[];
   /** Checked in order; the first area containing a tile is the one it belongs to. */
   readonly areas: readonly Area[];
   readonly encounterTableId: string | null;
@@ -97,6 +110,16 @@ export function areaAt(map: WorldMap, x: number, y: number): Area | undefined {
 
 export function characterAt(map: WorldMap, x: number, y: number): MapCharacter | undefined {
   return map.characters.find((character) => character.x === x && character.y === y);
+}
+
+/** The set battle whose creature fills this tile, among those waiting right now. */
+export function setBattleAt(
+  map: WorldMap,
+  x: number,
+  y: number,
+  waiting: ReadonlySet<string>,
+): MapSetBattle | undefined {
+  return map.setBattles.find((setBattle) => waiting.has(setBattle.id) && covers(setBattle, x, y));
 }
 
 export function interactionAt(map: WorldMap, x: number, y: number): Interaction | undefined {

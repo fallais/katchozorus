@@ -1,3 +1,4 @@
+import type { SetBattle } from "../battle/setBattle";
 import type { Catalog } from "../catalog";
 import type { Move } from "../creature/move";
 import type { Species } from "../creature/species";
@@ -85,6 +86,7 @@ export interface CatalogContents {
   readonly items?: readonly Item[];
   readonly encounterTables?: Readonly<Record<string, EncounterTable>>;
   readonly quests?: readonly Quest[];
+  readonly setBattles?: readonly SetBattle[];
 }
 
 /** In-memory catalog; the exhausted move is always included. */
@@ -106,6 +108,7 @@ export function makeCatalog(contents: CatalogContents = {}): Catalog {
     encounterTable: (id) => (Object.hasOwn(tables, id) ? tables[id] : undefined),
     quest: byId("quest", contents.quests ?? []),
     allQuests: contents.quests ?? [],
+    allSetBattles: contents.setBattles ?? [],
     exhaustedMoveId: EXHAUSTED_MOVE.id,
   };
 }

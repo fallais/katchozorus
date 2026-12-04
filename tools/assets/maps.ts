@@ -101,6 +101,12 @@ function buildObjects(zone: ZoneBlueprint) {
         property("facing", c.facing),
       ]),
     ),
+    ...(zone.setBattles ?? []).map((b) => ({
+      ...rectangle(b.x, b.y, b.width, b.height),
+      name: "",
+      type: "setBattle",
+      properties: [property("setBattle", b.setBattle), property("facing", b.facing)],
+    })),
     ...zone.areas.map((a) => ({
       ...rectangle(a.x, a.y, a.width, a.height),
       name: a.name,

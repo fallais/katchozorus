@@ -13,6 +13,7 @@ import {
 } from "../testing/fixtures";
 import type { Rng } from "../shared/random";
 import {
+  startSetBattle,
   startWildBattle,
   teachMove,
   type BattleAction,
@@ -105,6 +106,10 @@ describe("startWildBattle", () => {
 
   it("refuses to start when every creature has collapsed", () => {
     expect(() => battle([{ ...creature(SLOW, "a"), hp: 0 }], creature(SLOW, "wild"))).toThrow();
+  });
+
+  it("is a wild encounter, not a set battle", () => {
+    expect(battle([creature(SLOW, "a")], creature(SLOW, "wild")).setBattleId).toBeNull();
   });
 });
 
@@ -262,6 +267,33 @@ describe("resolveTurn: running", () => {
     expect(events[0]).toEqual({ kind: "fleeAttempt", escaped: false });
     expect(sidesUsingMoves(events)).toEqual(["wild"]);
     expect(state.failedFlees).toBe(1);
+  });
+});
+
+describe("resolveTurn: set battles", () => {
+  const setBattle = startSetBattle(
+    {
+      trainerId: "me",
+      party: [creature(FAST, "a")],
+      inventory: { lure: 1 },
+      wild: creature(SLOW, "wild"),
+    },
+    "beast",
+  );
+
+  it("cannot be fled", () => {
+    expect(resolveTurn(setBattle, { kind: "run" }, { catalog, rng: constantRng(0) })).toEqual({
+      ok: false,
+      error: "cannotFlee",
+    });
+  });
+
+  it("can still be won or end in taming", () => {
+    expect(setBattle.setBattleId).toBe("beast");
+    expect(
+      play(setBattle, { kind: "item", itemId: "lure", targetIndex: null }, constantRng(0)).state
+        .outcome,
+    ).toBe("caught");
   });
 });
 

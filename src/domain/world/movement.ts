@@ -2,7 +2,9 @@ import type { Direction } from "./direction";
 import {
   characterAt,
   interactionAt,
+  setBattleAt,
   type MapCharacter,
+  type MapSetBattle,
   terrainAt,
   type Interaction,
   type Terrain,
@@ -26,11 +28,24 @@ export type StepPlan =
   | { readonly kind: "blocked" }
   | { readonly kind: "walk"; readonly to: TilePosition; readonly terrain: Terrain };
 
-export function planStep(map: WorldMap, from: TilePosition, direction: Direction): StepPlan {
+const NONE_WAITING: ReadonlySet<string> = new Set();
+
+/** `waiting` holds the set battles whose creatures stand on the map right now. */
+export function planStep(
+  map: WorldMap,
+  from: TilePosition,
+  direction: Direction,
+  waiting: ReadonlySet<string> = NONE_WAITING,
+): StepPlan {
   const to = neighbor(from, direction);
   const terrain = terrainAt(map, to.x, to.y);
-  if (terrain === "blocked" || characterAt(map, to.x, to.y) !== undefined)
+  if (
+    terrain === "blocked" ||
+    characterAt(map, to.x, to.y) !== undefined ||
+    setBattleAt(map, to.x, to.y, waiting) !== undefined
+  ) {
     return { kind: "blocked" };
+  }
   return { kind: "walk", to, terrain };
 }
 
@@ -41,6 +56,16 @@ export function facedCharacter(
 ): MapCharacter | undefined {
   const target = neighbor(from, direction);
   return characterAt(map, target.x, target.y);
+}
+
+export function facedSetBattle(
+  map: WorldMap,
+  from: TilePosition,
+  direction: Direction,
+  waiting: ReadonlySet<string>,
+): MapSetBattle | undefined {
+  const target = neighbor(from, direction);
+  return setBattleAt(map, target.x, target.y, waiting);
 }
 
 export function facedInteraction(

@@ -11,7 +11,7 @@
   "tileheight": 32,
   "compressionlevel": -1,
   "nextlayerid": 4,
-  "nextobjectid": 14,
+  "nextobjectid": 15,
   "properties": [
     {
       "name": "name",
@@ -3490,6 +3490,29 @@
         },
         {
           "id": 10,
+          "x": 1888,
+          "y": 256,
+          "width": 96,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "name": "",
+          "type": "setBattle",
+          "properties": [
+            {
+              "name": "setBattle",
+              "type": "string",
+              "value": "rift-allosaurus"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ]
+        },
+        {
+          "id": 11,
           "x": 1504,
           "y": 512,
           "width": 608,
@@ -3501,7 +3524,7 @@
           "properties": []
         },
         {
-          "id": 11,
+          "id": 12,
           "x": 1536,
           "y": 0,
           "width": 640,
@@ -3513,7 +3536,7 @@
           "properties": []
         },
         {
-          "id": 12,
+          "id": 13,
           "x": 0,
           "y": 768,
           "width": 32,
@@ -3536,7 +3559,7 @@
           ]
         },
         {
-          "id": 13,
+          "id": 14,
           "x": 896,
           "y": 1504,
           "width": 32,
