@@ -9,6 +9,10 @@ export const CHARACTER_LOOKS = [
   "chief",
   "herder",
   "scout",
+  "reedcutter",
+  "huntress",
+  "veteran",
+  "stonereader",
 ] as const;
 export type CharacterLook = (typeof CHARACTER_LOOKS)[number];
 
@@ -108,6 +112,62 @@ export const CHARACTERS = [
       fr: {
         name: "Ilka la guetteuse",
         idle: "D'ici, on voit à trois jours de marche dans toutes les directions. Rien ne bouge sans que je le voie.",
+      },
+    },
+  },
+  {
+    id: "ren",
+    look: "reedcutter",
+    text: {
+      en: {
+        name: "Ren",
+        idle: "Mm? I wasn't asleep. I was listening to the reeds. With my eyes shut.",
+      },
+      fr: {
+        name: "Ren",
+        idle: "Hein ? Je ne dormais pas. J'écoutais les roseaux. Les yeux fermés.",
+      },
+    },
+  },
+  {
+    id: "sefa",
+    look: "huntress",
+    text: {
+      en: {
+        name: "Sefa",
+        idle: "This share is spoken for. Go and hunt your own.",
+      },
+      fr: {
+        name: "Sefa",
+        idle: "Cette part est déjà prise. Va chasser la tienne.",
+      },
+    },
+  },
+  {
+    id: "kell",
+    look: "veteran",
+    text: {
+      en: {
+        name: "Old Kell",
+        idle: "From this ledge I can see every trail in the canyon. My legs can't walk them any more, but my eyes still can.",
+      },
+      fr: {
+        name: "Le vieux Kell",
+        idle: "De ce rebord, je vois tous les sentiers du canyon. Mes jambes ne peuvent plus les parcourir, mais mes yeux, si.",
+      },
+    },
+  },
+  {
+    id: "maren",
+    look: "stonereader",
+    text: {
+      en: {
+        name: "Maren the Stone-Reader",
+        idle: "Split a stone along its grain and it opens like a book. Most pages are empty. Not all.",
+      },
+      fr: {
+        name: "Maren, liseuse de pierres",
+        idle: "Fends une pierre dans le sens du grain et elle s'ouvre comme un livre. La plupart des pages sont vides. Pas toutes.",
       },
     },
   },
