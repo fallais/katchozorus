@@ -1,42 +1,7 @@
-import type {
-  CreatureObjective,
-  Quest,
-  SetBattleObjective,
-  VisitObjective,
-} from "@/domain/quest/quest";
-import type { Localized } from "@/domain/shared/language";
-import type { CharacterId } from "./characters";
-import type { ItemId } from "./items";
-import type { SetBattleId } from "./setBattles";
-import type { SpeciesId } from "./species";
+import type { QuestContent } from "./questContent";
+import { STILLWATER_QUESTS } from "./stillwaterQuests";
 
-export interface QuestText {
-  readonly title: string;
-  /** What the giver says to offer it, one message per entry. */
-  readonly offer: readonly string[];
-  readonly accepted: string;
-  /** Shown in the quest log. */
-  readonly summary: string;
-  /** What the character waiting for the player says while the quest is under way. */
-  readonly reminder: string;
-  /** What the character the quest is handed in to says, one message per entry. */
-  readonly complete: readonly string[];
-  /** Said instead of `complete` when the player tamed the quest's set battle creature. */
-  readonly completeIfTamed?: readonly string[];
-}
-
-type ContentObjective =
-  | (CreatureObjective & { readonly speciesId: SpeciesId | null })
-  | VisitObjective
-  | (SetBattleObjective & { readonly setBattleId: SetBattleId });
-
-export interface QuestContent extends Quest {
-  readonly giverId: CharacterId;
-  readonly turnInId: CharacterId;
-  readonly objectives: readonly ContentObjective[];
-  readonly reward: Quest["reward"] & { readonly items: Partial<Readonly<Record<ItemId, number>>> };
-  readonly text: Localized<QuestText>;
-}
+export type { QuestContent, QuestText } from "./questContent";
 
 /**
  * The Red Cliffs story: giant tracks near Fernhollow lead into the fen, where the warden names the
@@ -46,7 +11,7 @@ export interface QuestContent extends Quest {
  * the smoke. The Saltreef chain is a side road that hints the sea is waking too. Quests appear in
  * story order.
  */
-export const QUESTS: readonly QuestContent[] = [
+const RED_CLIFFS: readonly QuestContent[] = [
   {
     id: "before-dawn",
     giverId: "tavo",
@@ -1068,6 +1033,9 @@ export const QUESTS: readonly QuestContent[] = [
     },
   },
 ];
+
+/** Every quest, each chain in story order; a quest only ever requires quests listed before it. */
+export const QUESTS: readonly QuestContent[] = [...RED_CLIFFS, ...STILLWATER_QUESTS];
 
 const byId: ReadonlyMap<string, QuestContent> = new Map(QUESTS.map((quest) => [quest.id, quest]));
 

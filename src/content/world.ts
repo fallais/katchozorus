@@ -76,6 +76,16 @@ const LAURASIA = createContinent({
       width: 60,
       height: 48,
     }),
+    region({
+      mapId: "stillwater-lagoon",
+      name: "Stillwater Lagoon",
+      theme: "shore",
+      interiors: [],
+      x: 184,
+      y: 0,
+      width: 60,
+      height: 40,
+    }),
   ],
 });
 

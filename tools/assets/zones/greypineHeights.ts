@@ -24,6 +24,9 @@ const COLDSPRING = [
 /** The ridge top where the watchers keep their signal fire. */
 const SIGNAL: Point = [46, 7];
 
+/** Where the trail beside the river climbs out of the heights, towards the lagoon. */
+const GORGE_X = 31;
+
 /** Pine forest on granite slopes, with Coldspring in a clearing and a signal ridge above. */
 export function greypineHeights(): ZoneBlueprint {
   const zone = new ZoneBuilder(WIDTH, HEIGHT, "needles", 6)
@@ -75,6 +78,15 @@ export function greypineHeights(): ZoneBlueprint {
         [SIGNAL[0] - 2, SIGNAL[1] + 2],
       ],
       { ...trail, radius: 0.8 },
+    )
+    .trail(
+      [
+        [34, 26],
+        [32, 19],
+        [31, 10],
+        [GORGE_X, -1],
+      ],
+      { ...trail, radius: 0.9 },
     );
 
   zone
@@ -97,14 +109,18 @@ export function greypineHeights(): ZoneBlueprint {
     map: "longneck-plains",
     spawn: "from-greypine-heights",
   });
+  const north = link(zone.exit("north", "path", GORGE_X), "from-stillwater-lagoon", {
+    map: "stillwater-lagoon",
+    spawn: "from-greypine-heights",
+  });
   return {
     id: "greypine-heights",
     name: "Greypine Heights",
     encounterTable: "greypine-heights",
     ground: "grass",
     tiles: zone.rows(),
-    spawns: [west.spawn],
-    warps: [west.warp],
+    spawns: [west.spawn, north.spawn],
+    warps: [west.warp, north.warp],
     signs: [
       { x: 11, y: 29, textKey: "coldspring.camp" },
       { x: at(10, 7)[0], y: at(10, 7)[1], textKey: "coldspring.fire" },

@@ -6874,10 +6874,10 @@
       "name": "overworld",
       "image": "../tilesets/overworld.png",
       "imagewidth": 256,
-      "imageheight": 288,
+      "imageheight": 320,
       "tilewidth": 32,
       "tileheight": 32,
-      "tilecount": 71,
+      "tilecount": 74,
       "columns": 8,
       "margin": 0,
       "spacing": 0,
@@ -7318,6 +7318,26 @@
         },
         {
           "id": 70,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 71,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 73,
           "properties": [
             {
               "name": "collides",

@@ -142,6 +142,22 @@ export const fr: Messages = {
         "Les murs sont couverts de peintures fraîches de créatures, chacune dans ses vraies couleurs.",
       "greypine.signal":
         "Le feu de signal des guetteurs. D'ici, les plaines, les falaises rouges et la fumée au-delà s'étendent à tes pieds.",
+      "flatstone.camp":
+        "FLATSTONE\nLiseurs de pierres de la lagune. Attention où tu marches : certaines pierres sont plus vieilles que la mer.",
+      "flatstone.hut":
+        "Une hutte de bois flotté et de palmes. Ton équipe s'endort au murmure de l'eau immobile...",
+      "flatstone.maren":
+        "La hutte de Maren. Des pierres fendues s'empilent jusqu'au toit, chacune marquée sur la tranche du lieu où on l'a trouvée.",
+      "flatstone.fire":
+        "Des poissons cuisent sur une pierre plate posée sur les braises. La pierre est plus vieille que les poissons.",
+      "flatstone.slab-bird":
+        "Une pierre fendue. À l'intérieur, une petite créature aux ailes de plumes, aux doigts griffus et à la longue queue osseuse, chaque plume nettement imprimée.",
+      "flatstone.slab-fish":
+        "Une pierre fendue. Tout un banc de minuscules poissons y repose, tous tournés du même côté, comme morts dans un seul souffle.",
+      "flatstone.slab-crawler":
+        "Une pierre fendue. La piste d'une créature semblable à un crabe y serpente et s'arrête sur la créature elle-même, là où elle s'est couchée.",
+      "stillwater.gate":
+        "Des rochers effondrés bouchent la Reef Gate. Par les fissures, on entend la mer, mais elle n'atteint plus la lagune.",
     },
   },
   battle: {

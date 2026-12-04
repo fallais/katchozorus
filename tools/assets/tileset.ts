@@ -24,6 +24,7 @@ import {
   redTrail,
   sand,
   sandTufts,
+  slabs,
   tracks,
 } from "./tiles/ground";
 import {
@@ -42,9 +43,11 @@ import {
 } from "./tiles/plants";
 import {
   boulder,
+  fossilSlab,
   granite,
   GRANITE_STONE,
   GREY_STONE,
+  limestone,
   mesa,
   RED_STONE,
   ribs,
@@ -161,6 +164,9 @@ export const TILES = [
     collides: true,
     draw: boulder(needles, PALETTE.needles, GRANITE_STONE),
   },
+  { name: "limestone", collides: true, draw: limestone },
+  { name: "slabs", draw: slabs },
+  { name: "fossil-slab", collides: true, draw: fossilSlab(slabs, PALETTE.limestone) },
 ] as const satisfies readonly TileDefinition[];
 
 export type TileName = (typeof TILES)[number]["name"];

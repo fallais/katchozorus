@@ -1,7 +1,7 @@
 import { noise, Painter } from "../painter";
 import { INK, PALETTE } from "../palette";
 import { mix, type PixelImage, type Rgba } from "../pixelImage";
-import { arcs, S, speckledGround } from "./common";
+import { arcs, cellsAt, S, speckledGround } from "./common";
 
 export function grass(tile: PixelImage): void {
   speckledGround(tile, 11, PALETTE.grass, PALETTE.grassDark, PALETTE.grassLight);
@@ -217,5 +217,34 @@ export function needles(tile: PixelImage): void {
   ] as const) {
     tile.fillRect(x, y, 3, 2, PALETTE.trunk);
     tile.set(x + 1, y, PALETTE.needlesLight);
+  }
+}
+
+const SLAB_SEEDS: readonly (readonly [number, number])[] = [
+  [7, 6],
+  [23, 5],
+  [15, 16],
+  [4, 24],
+  [27, 22],
+  [17, 29],
+];
+
+/** Pavement of flat limestone plates, worn smooth, with thin dark joints between them. */
+export function slabs(tile: PixelImage): void {
+  for (let y = 0; y < S; y += 1) {
+    for (let x = 0; x < S; x += 1) {
+      const { nearest, offsetX, offsetY, edge } = cellsAt(x, y, SLAB_SEEDS);
+      const plate =
+        nearest % 2 === 0 ? PALETTE.limestone : mix(PALETTE.limestone, PALETTE.sand, 0.4);
+      const color =
+        edge < 1
+          ? mix(PALETTE.limestoneDark, INK, 0.2)
+          : edge < 2 && offsetX + offsetY < 0
+            ? PALETTE.limestoneLight
+            : noise(x, y, 223) < 0.05
+              ? PALETTE.limestoneDark
+              : plate;
+      tile.set(x, y, color);
+    }
   }
 }

@@ -138,6 +138,22 @@ export const en = {
         "The walls are covered in fresh paintings of creatures, each one in its true colours.",
       "greypine.signal":
         "The watchers' signal fire. From here the plains, the red cliffs and the smoke beyond all lie below you.",
+      "flatstone.camp":
+        "FLATSTONE\nStone-readers of the lagoon. Mind where you step: some stones are older than the sea.",
+      "flatstone.hut":
+        "A hut of driftwood and palm. Your team sleeps to the hush of still water...",
+      "flatstone.maren":
+        "Maren's hut. Split stones are stacked to the roof, each with a scratch on its edge saying where it was found.",
+      "flatstone.fire":
+        "Fish bake on a flat stone over the coals. The stone is older than the fish.",
+      "flatstone.slab-bird":
+        "A split stone. Inside, a small creature with feathered wings, clawed fingers and a long bony tail, every feather pressed sharp.",
+      "flatstone.slab-fish":
+        "A split stone. A whole shoal of tiny fish lies inside, all facing the same way, as if they died in a single breath.",
+      "flatstone.slab-crawler":
+        "A split stone. A crab-like creature's trail winds across it and stops at the creature itself, right where it lay down.",
+      "stillwater.gate":
+        "Fallen rock fills the Reef Gate. Through the cracks you can hear the sea, but it no longer reaches the lagoon.",
     },
   },
   battle: {

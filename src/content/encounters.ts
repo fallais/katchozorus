@@ -73,9 +73,21 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "heterodontosaurus", minLevel: 19, maxLevel: 21, weight: 22 },
       { speciesId: "guanlong", minLevel: 20, maxLevel: 22, weight: 18 },
       { speciesId: "huayangosaurus", minLevel: 20, maxLevel: 22, weight: 14 },
+      { speciesId: "limusaurus", minLevel: 20, maxLevel: 23, weight: 12 },
       { speciesId: "scelidosaurus", minLevel: 21, maxLevel: 23, weight: 10 },
       { speciesId: "yi", minLevel: 21, maxLevel: 23, weight: 6 },
       { speciesId: "monolophosaurus", minLevel: 22, maxLevel: 23, weight: 5 },
+    ],
+  },
+  "stillwater-lagoon": {
+    rate: 0.12,
+    slots: [
+      { speciesId: "archaeopteryx", minLevel: 24, maxLevel: 26, weight: 24 },
+      { speciesId: "juravenator", minLevel: 24, maxLevel: 26, weight: 22 },
+      { speciesId: "dimorphodon", minLevel: 24, maxLevel: 27, weight: 16 },
+      { speciesId: "machimosaurus", minLevel: 25, maxLevel: 27, weight: 15 },
+      { speciesId: "plesiosaurus", minLevel: 25, maxLevel: 28, weight: 13 },
+      { speciesId: "ceratosaurus", minLevel: 26, maxLevel: 28, weight: 10 },
     ],
   },
 } as const satisfies Readonly<Record<string, ContentEncounterTable>>;

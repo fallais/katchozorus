@@ -35,6 +35,28 @@ export const SET_BATTLES = [
       },
     },
   },
+  {
+    id: "trapped-liopleurodon",
+    speciesId: "liopleurodon",
+    level: 29,
+    questId: "the-shadow-under-the-rafts",
+    text: {
+      en: {
+        challenge: [
+          "The water by the rockfall goes flat and quiet. Even the waves stop slapping the stones.",
+          "A shadow longer than three rafts slides under the surface, turns, and comes back.",
+          "The Liopleurodon heaves its head out of the shallows. It has nowhere left to go, and it knows it.",
+        ],
+      },
+      fr: {
+        challenge: [
+          "Près de l'éboulement, l'eau devient lisse et silencieuse. Même les vagues cessent de battre les pierres.",
+          "Une ombre plus longue que trois radeaux glisse sous la surface, fait demi-tour et revient.",
+          "Le Liopleurodon sort la tête des hauts-fonds. Il n'a plus nulle part où aller, et il le sait.",
+        ],
+      },
+    },
+  },
 ] as const satisfies readonly SetBattleContent[];
 
 export type SetBattleId = (typeof SET_BATTLES)[number]["id"];

@@ -112,4 +112,7 @@ export const PALETTE = {
   graniteDark: hex("#6a6a76"),
   graniteLight: hex("#c2c0c4"),
   granitePink: hex("#b8a2a0"),
+  limestone: hex("#d8d0b4"),
+  limestoneDark: hex("#a89e80"),
+  limestoneLight: hex("#eee8d2"),
 } as const;

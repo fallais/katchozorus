@@ -92,6 +92,68 @@ export function granite(tile: PixelImage): void {
   joints.line([5, 24], [6, 30], 1, mix(PALETTE.graniteDark, INK, 0.4));
 }
 
+/** Lagoon limestone splits into thick, even plates; each ledge is lit on its upper lip. */
+export function limestone(tile: PixelImage): void {
+  const turn = (value: number) => (2 * Math.PI * value) / S;
+  for (let y = 0; y < S; y += 1) {
+    for (let x = 0; x < S; x += 1) {
+      const shifted = y + Math.round(Math.sin(turn(x + 3)));
+      const inPlate = ((shifted % 8) + 8) % 8;
+      const grain = noise(x, y, 211);
+      const face = grain < 0.06 ? PALETTE.limestoneDark : PALETTE.limestone;
+      const color =
+        inPlate === 0
+          ? PALETTE.limestoneLight
+          : inPlate === 7
+            ? mix(PALETTE.limestoneDark, INK, 0.3)
+            : inPlate === 6
+              ? PALETTE.limestoneDark
+              : face;
+      tile.set(x, y, color);
+    }
+  }
+  const joint = mix(PALETTE.limestoneDark, INK, 0.2);
+  const joints = new Painter(tile);
+  joints.line([7, 2], [7, 5], 1, joint);
+  joints.line([22, 10], [22, 13], 1, joint);
+  joints.line([13, 18], [13, 21], 1, joint);
+  joints.line([27, 26], [27, 29], 1, joint);
+}
+
+/** A split plate of limestone propped on the ground, with a small skeleton pressed into it. */
+export function fossilSlab(drawGround: Draw, groundColor: Rgba): Draw {
+  return (tile) => {
+    drawGround(tile);
+    new Painter(tile).ellipse([16, 27], 14, 4, mix(groundColor, INK, 0.35));
+    const slab = new PixelImage(S, S);
+    const p = new Painter(slab);
+    p.polygon(
+      [
+        [3, 26],
+        [4, 9],
+        [9, 5],
+        [27, 4],
+        [29, 8],
+        [28, 26],
+      ],
+      PALETTE.limestone,
+    );
+    shadeVolume(slab, { highlightDepth: 2, shadowDepth: 3 });
+    const print = mix(PALETTE.limestoneDark, INK, 0.25);
+    p.line([8, 18], [14, 15], 1, print);
+    p.line([14, 15], [22, 16], 1, print);
+    p.line([22, 16], [26, 11], 1, print);
+    p.ellipse([7, 18], 2, 1.5, print);
+    for (const x of [15, 17, 19]) p.line([x, 14], [x, 18], 1, print);
+    p.line([16, 16], [13, 21], 1, print);
+    p.line([20, 16], [21, 21], 1, print);
+    p.line([12, 13], [9, 9], 1, print);
+    p.line([10, 10], [14, 8], 1, print);
+    outline(slab);
+    tile.blit(slab, 0, 0);
+  };
+}
+
 export const GRANITE_STONE: StoneColors = { face: PALETTE.granite, crack: PALETTE.graniteDark };
 
 interface StoneColors {
