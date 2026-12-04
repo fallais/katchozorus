@@ -7,7 +7,7 @@ import type { SaveData } from "@/domain/save/saveData";
 import { err, ok, type Result } from "@/domain/shared/result";
 import { decodeSave, describeDecodeError, encodeSave } from "./saveCodec";
 
-export const LOCAL_SAVE_KEY = "saurix.save";
+export const LOCAL_SAVE_KEY = "katchozorus.save";
 
 export type KeyValueStorage = Pick<Storage, "getItem" | "setItem">;
 

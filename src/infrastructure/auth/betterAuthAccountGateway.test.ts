@@ -17,7 +17,7 @@ function serving(respond: (url: URL) => Response | Promise<Response>) {
     return respond(new URL(request.url));
   };
   const gateway = createBetterAuthAccountGateway({
-    baseURL: "http://saurix.test",
+    baseURL: "http://katchozorus.test",
     fetch: fetchImpl,
   });
   return { calls, gateway };
@@ -31,7 +31,7 @@ describe("Better Auth account gateway", () => {
       json({ user: { id: "u1", email: "ada@example.test" }, session: { id: "s1" } }),
     );
     expect(await gateway.current()).toEqual(ok({ email: "ada@example.test" }));
-    expect(calls[0]?.url).toBe("http://saurix.test/api/auth/get-session");
+    expect(calls[0]?.url).toBe("http://katchozorus.test/api/auth/get-session");
   });
 
   it("reads a signed-out visitor", async () => {
@@ -42,7 +42,7 @@ describe("Better Auth account gateway", () => {
     const { gateway, calls } = serving(() => json({ status: true }));
     expect(await gateway.sendSignInLink("ada@example.test", "fr")).toEqual(ok(undefined));
     expect(calls[0]).toMatchObject({
-      url: "http://saurix.test/api/auth/sign-in/magic-link",
+      url: "http://katchozorus.test/api/auth/sign-in/magic-link",
       method: "POST",
       body: {
         email: "ada@example.test",
@@ -82,7 +82,10 @@ describe("Better Auth account gateway", () => {
   it("signs out", async () => {
     const { gateway, calls } = serving(() => json({ success: true }));
     expect(await gateway.signOut()).toEqual(ok(undefined));
-    expect(calls[0]).toMatchObject({ url: "http://saurix.test/api/auth/sign-out", method: "POST" });
+    expect(calls[0]).toMatchObject({
+      url: "http://katchozorus.test/api/auth/sign-out",
+      method: "POST",
+    });
   });
 });
 
@@ -100,14 +103,14 @@ describe("takeSignInFailure", () => {
 
   it("detects a failed link and cleans the address bar", () => {
     const h = history();
-    const href = "http://saurix.test/?signIn=failed&error=INVALID_TOKEN&keep=1";
+    const href = "http://katchozorus.test/?signIn=failed&error=INVALID_TOKEN&keep=1";
     expect(takeSignInFailure({ href }, h)).toBe(true);
-    expect(h.replaced).toEqual(["http://saurix.test/?keep=1"]);
+    expect(h.replaced).toEqual(["http://katchozorus.test/?keep=1"]);
   });
 
   it("leaves ordinary visits alone", () => {
     const h = history();
-    expect(takeSignInFailure({ href: "http://saurix.test/?error=x" }, h)).toBe(false);
+    expect(takeSignInFailure({ href: "http://katchozorus.test/?error=x" }, h)).toBe(false);
     expect(h.replaced).toEqual([]);
   });
 });

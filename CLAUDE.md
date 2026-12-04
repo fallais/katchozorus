@@ -1,6 +1,6 @@
 @AGENTS.md
 
-# Saurix
+# Katchozorus
 
 Browser Game Boy–style creature-collecting RPG with prehistoric animals. Next.js 16 (App Router) + Phaser 4 + TypeScript, Postgres via Drizzle, Better Auth (magic link), pnpm.
 

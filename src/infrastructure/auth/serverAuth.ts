@@ -2,7 +2,7 @@ import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { magicLink } from "better-auth/plugins/magic-link";
 import type { ServerEnv } from "../config/serverEnv";
-import type { SaurixDatabase } from "../db/database";
+import type { GameDatabase } from "../db/database";
 import { schema } from "../db/schema";
 import { emailLanguage, magicLinkEmail } from "../mail/magicLinkEmail";
 import type { Mailer } from "../mail/smtpMailer";
@@ -10,14 +10,14 @@ import type { Mailer } from "../mail/smtpMailer";
 export const MAGIC_LINK_MINUTES = 15;
 
 interface ServerAuthDependencies {
-  readonly db: SaurixDatabase;
+  readonly db: GameDatabase;
   readonly env: ServerEnv;
   readonly mailer: Mailer;
 }
 
 export function createServerAuth({ db, env, mailer }: ServerAuthDependencies) {
   return betterAuth({
-    appName: "Saurix",
+    appName: "Katchozorus",
     baseURL: env.BETTER_AUTH_URL,
     secret: env.BETTER_AUTH_SECRET,
     database: drizzleAdapter(db, { provider: "pg", schema }),

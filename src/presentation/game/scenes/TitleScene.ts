@@ -63,7 +63,7 @@ export class TitleScene extends Scene {
     this.flow = new SceneFlow(this, this.controls);
     this.savedGame = this.services.loadSavedGame();
 
-    const logo = addText(this, 0, 28, "SAURIX", UI_COLORS.paper).setScale(LOGO_SCALE);
+    const logo = addText(this, 0, 28, "KATCHOZORUS", UI_COLORS.paper).setScale(LOGO_SCALE);
     logo.setX(Math.floor((SCREEN_WIDTH - logo.width) / 2));
 
     const size = CREATURE_SHEET.frameSize;

@@ -2,10 +2,10 @@ import { eq, lte, sql } from "drizzle-orm";
 import type { AccountSaveStore } from "@/application/ports/AccountSaveStore";
 import { err, ok } from "@/domain/shared/result";
 import { decodeSave, describeDecodeError, encodeSave } from "../save/saveCodec";
-import type { SaurixDatabase } from "./database";
+import type { GameDatabase } from "./database";
 import { save } from "./schema";
 
-export function createDrizzleAccountSaveStore(db: SaurixDatabase): AccountSaveStore {
+export function createDrizzleAccountSaveStore(db: GameDatabase): AccountSaveStore {
   const savedAtOf = async (accountId: string): Promise<number | undefined> => {
     const [row] = await db
       .select({ savedAt: save.savedAt })

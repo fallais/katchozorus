@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { emailLanguage, magicLinkEmail } from "./magicLinkEmail";
 
-const URL = "https://saurix.test/api/auth/magic-link/verify?token=abc&callbackURL=%2F";
+const URL = "https://katchozorus.test/api/auth/magic-link/verify?token=abc&callbackURL=%2F";
 
 describe("magic link email", () => {
   it("contains the link in both the text and HTML parts", () => {
@@ -12,7 +12,7 @@ describe("magic link email", () => {
   });
 
   it("is written in the player's language", () => {
-    expect(magicLinkEmail(URL, "fr", 15).subject).toBe("Ton lien de connexion à Saurix");
+    expect(magicLinkEmail(URL, "fr", 15).subject).toBe("Ton lien de connexion à Katchozorus");
   });
 
   it("escapes markup in the link", () => {

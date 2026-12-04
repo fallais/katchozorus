@@ -13,10 +13,11 @@ import { createHttpCloudSaveRepository } from "@/infrastructure/save/httpCloudSa
 import { createLocalSaveRepository } from "@/infrastructure/save/localSaveRepository";
 import { createLocalSettingsRepository } from "@/infrastructure/settings/localSettingsRepository";
 import { preferredLanguage } from "@/infrastructure/settings/preferredLanguage";
+import { FORMER_KEYS, withRenamedKeys } from "@/infrastructure/storage/renamedKeys";
 import type { GameServices } from "@/presentation/game/GameServices";
 
 export function createGameServices(): GameServices {
-  const storage = () => window.localStorage;
+  const storage = withRenamedKeys(() => window.localStorage, FORMER_KEYS);
   const settings = createLocalSettingsRepository(storage);
   const dependencies: GameSessionDependencies = {
     catalog,

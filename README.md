@@ -1,4 +1,4 @@
-# Saurix
+# Katchozorus
 
 A browser-based, handheld-style creature-collecting RPG starring dinosaurs and other prehistoric animals.
 

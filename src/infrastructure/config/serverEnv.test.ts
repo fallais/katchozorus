@@ -2,11 +2,11 @@ import { describe, expect, it } from "vitest";
 import { readServerEnv } from "./serverEnv";
 
 const valid = {
-  DATABASE_URL: "postgres://saurix:saurix@127.0.0.1:5433/saurix",
+  DATABASE_URL: "postgres://katchozorus:katchozorus@127.0.0.1:5433/katchozorus",
   BETTER_AUTH_SECRET: "x".repeat(32),
   BETTER_AUTH_URL: "http://localhost:3000",
   SMTP_URL: "smtp://127.0.0.1:1025",
-  MAIL_FROM: "Saurix <no-reply@saurix.test>",
+  MAIL_FROM: "Katchozorus <no-reply@katchozorus.test>",
 };
 
 describe("server env", () => {

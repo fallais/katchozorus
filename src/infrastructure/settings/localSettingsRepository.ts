@@ -4,7 +4,7 @@ import { LANGUAGES } from "@/domain/shared/language";
 import { err, ok } from "@/domain/shared/result";
 import type { StorageProvider } from "../save/localSaveRepository";
 
-export const LOCAL_SETTINGS_KEY = "saurix.settings";
+export const LOCAL_SETTINGS_KEY = "katchozorus.settings";
 
 const settingsSchema = z.object({ language: z.enum(LANGUAGES) });
 

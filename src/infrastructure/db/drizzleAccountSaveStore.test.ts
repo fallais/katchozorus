@@ -5,14 +5,14 @@ import { migrate } from "drizzle-orm/pglite/migrator";
 import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { ok } from "@/domain/shared/result";
 import { sampleSave } from "../save/testing/sampleSave";
-import type { SaurixDatabase } from "./database";
+import type { GameDatabase } from "./database";
 import { createDrizzleAccountSaveStore } from "./drizzleAccountSaveStore";
 import { save, schema, user } from "./schema";
 
 const MIGRATIONS = new URL("../../../drizzle", import.meta.url).pathname;
 
 const pg = drizzle(new PGlite(), { schema });
-const db: SaurixDatabase = pg;
+const db: GameDatabase = pg;
 
 beforeAll(() => migrate(pg, { migrationsFolder: MIGRATIONS }));
 

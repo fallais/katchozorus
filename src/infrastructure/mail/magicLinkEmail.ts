@@ -21,16 +21,16 @@ interface EmailText {
 
 const TEXT: Localized<EmailText> = {
   en: {
-    subject: "Your Saurix sign-in link",
-    intro: "Use this link to sign in to Saurix and back up your saved game:",
-    button: "Sign in to Saurix",
+    subject: "Your Katchozorus sign-in link",
+    intro: "Use this link to sign in to Katchozorus and back up your saved game:",
+    button: "Sign in to Katchozorus",
     expiry: (minutes) => `The link works once and expires in ${minutes} minutes.`,
     ignore: "If you did not ask for it, you can ignore this email.",
   },
   fr: {
-    subject: "Ton lien de connexion à Saurix",
-    intro: "Utilise ce lien pour te connecter à Saurix et sauvegarder ta partie en ligne :",
-    button: "Se connecter à Saurix",
+    subject: "Ton lien de connexion à Katchozorus",
+    intro: "Utilise ce lien pour te connecter à Katchozorus et sauvegarder ta partie en ligne :",
+    button: "Se connecter à Katchozorus",
     expiry: (minutes) => `Le lien ne fonctionne qu'une fois et expire dans ${minutes} minutes.`,
     ignore: "Si tu ne l'as pas demandé, tu peux ignorer cet e-mail.",
   },
