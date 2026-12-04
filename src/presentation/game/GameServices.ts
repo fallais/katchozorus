@@ -9,8 +9,10 @@ import type { Result } from "@/domain/shared/result";
 /** Everything the game needs from outside the presentation layer, injected by the composition root. */
 export interface GameServices {
   readonly worldMaps: WorldMapDecoder;
-  /** The optional online account that backs saves up. */
-  readonly account: AccountGateway;
+  /** Where the game's files are served from, ending with a slash. */
+  readonly assetsBaseUrl: string;
+  /** The optional online account that backs saves up; `null` in builds without accounts. */
+  readonly account: AccountGateway | null;
   /** True once if the page was opened from a sign-in link that no longer works. */
   takeSignInFailure(): boolean;
   /** Never fails: falls back to defaults when nothing usable is stored. */

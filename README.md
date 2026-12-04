@@ -2,6 +2,8 @@
 
 A browser-based, handheld-style creature-collecting RPG starring dinosaurs and other prehistoric animals.
 
+**[Play the demo](https://fallais.github.io/saurix/)**: the whole game, with saves kept in your browser.
+
 <p align="center">
   <img src=".github/screenshots/overworld.png" alt="The player outside their cave, next to Fernhollow camp" width="100%">
 </p>
@@ -39,6 +41,7 @@ Arrows/WASD move · Z or Space = A · X or Esc = B (hold to run) · Enter = Star
 | ------------------ | --------------------------------------- |
 | `pnpm dev`         | Start the dev server                    |
 | `pnpm build`       | Production build                        |
+| `pnpm build:demo`  | Static demo without accounts, in `out/` |
 | `pnpm test`        | Run unit tests                          |
 | `pnpm check`       | Typecheck, lint, format check and tests |
 | `pnpm format`      | Format the codebase                     |

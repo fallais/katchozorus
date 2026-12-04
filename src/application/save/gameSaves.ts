@@ -3,14 +3,20 @@ import { err, ok, type Result } from "@/domain/shared/result";
 import type { CloudSaveRepository, CloudUploadError } from "../ports/CloudSaveRepository";
 import type { SaveLoadError, SaveRepository, SaveWriteError } from "../ports/SaveRepository";
 
-/** What happened to the account copy when the game was saved. */
+/**
+ * What happened to the account copy when the game was saved. `signedOut` also covers builds that
+ * have no online accounts at all.
+ */
 export type CloudBackup = "synced" | "signedOut" | "unreachable" | "newerElsewhere" | "rejected";
 
 export interface SaveReceipt {
   readonly cloud: CloudBackup;
 }
 
-/** The game's saves: always on this device, and also on the player's account when signed in. */
+/**
+ * The game's saves: always on this device, and also on the player's account when signed in.
+ * Without a cloud repository, as in the static demo, they stay on the device.
+ */
 export interface GameSaves {
   /** The newest of the device and account copies; `null` when neither exists. */
   load(): Promise<Result<SaveData | null, SaveLoadError>>;
@@ -24,7 +30,11 @@ const BACKUP_BY_ERROR: Readonly<Record<CloudUploadError["kind"], CloudBackup>> =
   newerExists: "newerElsewhere",
 };
 
-export function createGameSaves(device: SaveRepository, cloud: CloudSaveRepository): GameSaves {
+export function createGameSaves(
+  device: SaveRepository,
+  cloud: CloudSaveRepository | null,
+): GameSaves {
+  if (cloud === null) return deviceOnly(device);
   return {
     async load() {
       const [local, remote] = await Promise.all([device.load(), cloud.load()]);
@@ -42,6 +52,16 @@ export function createGameSaves(device: SaveRepository, cloud: CloudSaveReposito
       const backup: CloudBackup = remote.ok ? "synced" : BACKUP_BY_ERROR[remote.error.kind];
       if (!local.ok && backup !== "synced") return err(local.error);
       return ok({ cloud: backup });
+    },
+  };
+}
+
+function deviceOnly(device: SaveRepository): GameSaves {
+  return {
+    load: () => device.load(),
+    async save(data) {
+      const local = await device.save(data);
+      return local.ok ? ok({ cloud: "signedOut" }) : err(local.error);
     },
   };
 }

@@ -44,6 +44,7 @@ export function createGame(
     banner: false,
     disableContextMenu: true,
     audio: { noAudio: true },
+    loader: { baseURL: services.assetsBaseUrl },
     scale: { mode: Scale.NONE, autoCenter: Scale.NO_CENTER },
     scene: [
       new BootScene(),

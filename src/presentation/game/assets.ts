@@ -4,7 +4,8 @@ import { THEMES, type Theme } from "@/content/themes";
 import { REGIONS, WORLD } from "@/content/world";
 import { findRegion } from "@/domain/world/continent";
 
-const BASE = "/assets";
+/** Relative to the loader's base URL, so the game can be served from a sub-path. */
+const BASE = "assets";
 
 export const MAP_IDS: readonly string[] = REGIONS.flatMap((region) => [
   region.mapId,

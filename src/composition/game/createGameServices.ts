@@ -1,4 +1,5 @@
 import { GameSession, type GameSessionDependencies } from "@/application/game/GameSession";
+import { createGameSaves } from "@/application/save/gameSaves";
 import { loadSettings } from "@/application/settings/loadSettings";
 import { catalog } from "@/content/catalog";
 import { NEW_GAME } from "@/content/newGame";
@@ -6,9 +7,9 @@ import {
   createBetterAuthAccountGateway,
   takeSignInFailure,
 } from "@/infrastructure/auth/betterAuthAccountGateway";
+import { readClientEnv } from "@/infrastructure/config/clientEnv";
 import { tiledMapDecoder } from "@/infrastructure/maps/tiledMapDecoder";
 import { createRuntimeRng, cryptoIdGenerator, systemClock } from "@/infrastructure/runtime/runtime";
-import { createGameSaves } from "@/application/save/gameSaves";
 import { createHttpCloudSaveRepository } from "@/infrastructure/save/httpCloudSaveRepository";
 import { createLocalSaveRepository } from "@/infrastructure/save/localSaveRepository";
 import { createLocalSettingsRepository } from "@/infrastructure/settings/localSettingsRepository";
@@ -17,6 +18,11 @@ import { FORMER_KEYS, withRenamedKeys } from "@/infrastructure/storage/renamedKe
 import type { GameServices } from "@/presentation/game/GameServices";
 
 export function createGameServices(): GameServices {
+  const env = readClientEnv({
+    NEXT_PUBLIC_EDITION: process.env.NEXT_PUBLIC_EDITION,
+    NEXT_PUBLIC_BASE_PATH: process.env.NEXT_PUBLIC_BASE_PATH,
+  });
+  const online = env.NEXT_PUBLIC_EDITION === "full";
   const storage = withRenamedKeys(() => window.localStorage, FORMER_KEYS);
   const settings = createLocalSettingsRepository(storage);
   const dependencies: GameSessionDependencies = {
@@ -26,14 +32,15 @@ export function createGameServices(): GameServices {
     clock: systemClock,
     saves: createGameSaves(
       createLocalSaveRepository(storage),
-      createHttpCloudSaveRepository((input, init) => fetch(input, init)),
+      online ? createHttpCloudSaveRepository((input, init) => fetch(input, init)) : null,
     ),
     rules: NEW_GAME,
   };
-  let signInFailed = takeSignInFailure(window.location, window.history);
+  let signInFailed = online && takeSignInFailure(window.location, window.history);
   return {
     worldMaps: tiledMapDecoder,
-    account: createBetterAuthAccountGateway(),
+    assetsBaseUrl: `${env.NEXT_PUBLIC_BASE_PATH}/`,
+    account: online ? createBetterAuthAccountGateway() : null,
     takeSignInFailure: () => {
       const failed = signInFailed;
       signInFailed = false;

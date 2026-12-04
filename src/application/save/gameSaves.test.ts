@@ -142,4 +142,26 @@ describe("game saves", () => {
       expect(await saves.save(saveAt(1))).toEqual(err(BLOCKED));
     });
   });
+
+  describe("without online accounts", () => {
+    it("loads the device copy", async () => {
+      const device = new FakeDevice();
+      device.loaded = ok(saveAt(3));
+      expect(await createGameSaves(device, null).load()).toEqual(ok(saveAt(3)));
+    });
+
+    it("saves on the device only", async () => {
+      const device = new FakeDevice();
+      expect(await createGameSaves(device, null).save(saveAt(1))).toEqual(
+        ok({ cloud: "signedOut" }),
+      );
+      expect(device.written).toEqual([saveAt(1)]);
+    });
+
+    it("fails when the device blocks storage", async () => {
+      const device = new FakeDevice();
+      device.writeError = BLOCKED;
+      expect(await createGameSaves(device, null).save(saveAt(1))).toEqual(err(BLOCKED));
+    });
+  });
 });

@@ -21,7 +21,7 @@ export class OptionsScreen {
 
   constructor(
     private readonly context: MenuContext,
-    private readonly account: AccountGateway,
+    private readonly account: AccountGateway | null,
     private readonly textEntry: TextEntry,
   ) {
     const { scene } = context;
@@ -47,19 +47,29 @@ export class OptionsScreen {
     const { flow } = this.context;
     this.menu.select(0);
     this.panel.setVisible(true);
+    const account = this.account;
     try {
       prompt(this.context, t().menu.options.checking);
-      let status = await this.account.current();
+      let status: AccountStatus = account === null ? ok(null) : await account.current();
+      const rows = ROWS.filter(
+        (row) =>
+          (row !== "fullScreen" || document.fullscreenEnabled) &&
+          (row !== "account" || account !== null),
+      );
       for (;;) {
         const signedIn = status.ok ? status.value : null;
-        const rows = ROWS.filter((row) => row !== "fullScreen" || document.fullscreenEnabled);
         this.menu.setItems(rows.map((row) => this.label(row, signedIn)));
         prompt(this.context, this.describe(status));
         const index = await flow.choose(this.menu, true);
         const row: Row = index === null ? "back" : (rows[index] ?? "back");
         if (row === "back") return;
         if (row === "fullScreen") await this.toggleFullScreen();
-        else status = signedIn === null ? await this.signIn(status) : await this.signOut(status);
+        else if (account !== null) {
+          status =
+            signedIn === null
+              ? await this.signIn(account, status)
+              : await this.signOut(account, status);
+        }
       }
     } finally {
       this.panel.setVisible(false);
@@ -90,7 +100,7 @@ export class OptionsScreen {
   }
 
   /** Sends a sign-in link; the account only changes once the player opens it, which reloads the game. */
-  private async signIn(status: AccountStatus): Promise<AccountStatus> {
+  private async signIn(account: AccountGateway, status: AccountStatus): Promise<AccountStatus> {
     const { flow, yesNo } = this.context;
     const text = t().account;
     prompt(this.context, t().menu.options.signInQuestion);
@@ -102,16 +112,16 @@ export class OptionsScreen {
     });
     if (email === null || email === "") return status;
     prompt(this.context, text.sending);
-    const sent = await this.account.sendSignInLink(email, currentLanguage());
+    const sent = await account.sendSignInLink(email, currentLanguage());
     await say(this.context, sent.ok ? text.linkSent(email) : text[sent.error.kind]);
     return status;
   }
 
-  private async signOut(status: AccountStatus): Promise<AccountStatus> {
+  private async signOut(account: AccountGateway, status: AccountStatus): Promise<AccountStatus> {
     const { flow, yesNo } = this.context;
     prompt(this.context, t().menu.options.signOutQuestion);
     if (!(await yesNo.ask(flow, false))) return status;
-    const result = await this.account.signOut();
+    const result = await account.signOut();
     if (!result.ok) {
       await say(this.context, t().account[result.error.kind]);
       return status;
