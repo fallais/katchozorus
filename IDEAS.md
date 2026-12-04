@@ -9,7 +9,7 @@ Built in this order:
 1. **World structure.** Continents, regions, themes and level bands (see "World: continents"). Done.
 2. **Cave start.** The player starts in a cave home next to Fernhollow camp. Done.
 3. **Navigation.** A minimap, and region level ranges on the region banner and the world map. Done.
-4. **Quests.** The main progression, which gives the world its direction. Started: the system, place objectives, and the Red Cliffs story up to its climax.
+4. **Quests.** The main progression, which gives the world its direction. Started: the system, place objectives, set battles, and the whole Red Cliffs story.
 5. **Species by period.** Each continent hosts the species of its period. Fossil dig sites, dex filters per period. Started: Longneck Plains and Greypine Heights host only Jurassic species.
 6. **Scale-egg catching.** An egg made of scales replaces the Amber Lure.
 7. **Professions and crafting.**
@@ -79,9 +79,10 @@ An Allosaurus has come down from the red cliffs of Redcrag and is pushing creatu
    - Signal Fire: from Signal Ridge, the beast and the old bull are seen walking west side by side, heading home to the burning cliffs.
    - Crested Raiders: Guanlong came down from the peaks while the beast was there; beat four.
    - Painted Wings: tame an Anchiornis so Ilka can paint it.
-7. **Back to Redcrag.** Ilka's last words point back to Varga.
-   - Climax: face the Allosaurus in a set battle. Then choose: tame it, drive it away, or lead it to new hunting grounds. The old bull is there too.
-   - The rift as the way to the next continent and period: an ending that opens the next chapter.
+7. **Back to Redcrag (Lv 23–26), built.** Ilka's last words point back to Varga.
+   - Home Is Burning: Ilka sends you to warn Varga, whose hunters go up to the rift at dawn.
+   - Before the Spears: face the Allosaurus at the Smoking Rift first, in a set battle (Lv 26). Beating it or taming it are both endings, and Varga tells a different one: beaten, it limps into the smoke with the old bull behind it; tamed, it follows you and the bull goes on alone. Either way the bull knows a road through the smoke.
+   - The Long-Necks' Road: back home, Ysa's cave painting and her grandmother's song tell of giants who came through the smoke from a land where the world is older: the way to the next continent and period.
 
 ### Side quests by region
 
@@ -93,8 +94,8 @@ An Allosaurus has come down from the red cliffs of Redcrag and is pushing creatu
 ### Mechanics to add as the quests need them
 
 - Objective kinds: deliver items, see a species, win a battle with a given species in the team, gather and craft (with professions), dig a fossil (with fossils).
-- Set battles: a fixed creature and level, started from a conversation or a place, that cannot be fled. Needed for the Allosaurus.
-- Choices: answers that change the next quest or the ending of a chain.
+- Set battles, built: a fixed creature and level waiting on the map while its quest is under way, that cannot be fled and leaves once beaten or tamed.
+- Choices: answers that change the next quest or the ending of a chain. Built so far: a set battle's outcome (beaten or tamed) picks how its quest ends.
 - The world reacting: characters moving after a chain (Ysa back in camp), tracks drawn on the ground at the ford, the rockslide cleared later in the story.
 - Guidance: quest givers and targets on the minimap and the world map, one tracked quest shown on the overworld, abandoning a quest.
 - Repeatable hunts for players who like farming: a daily task board in each camp, small rewards, never needed for the story.
@@ -104,7 +105,6 @@ An Allosaurus has come down from the red cliffs of Redcrag and is pushing creatu
 ### Open
 
 - Should the main story ever open a place (the rockslide north of Mirefen), or should every place stay open and only the story point the way?
-- Can the Allosaurus be tamed, and what happens to the region if it is?
 - The currency's name for rewards ("Your purse grows by 50" for now): shells, amber, something else?
 - Fainted team members get no quest experience. Keep that, or reward the whole team?
 
