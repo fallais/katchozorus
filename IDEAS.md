@@ -9,8 +9,8 @@ Built in this order:
 1. **World structure.** Continents, regions, themes and level bands (see "World: continents"). Done.
 2. **Cave start.** The player starts in a cave home next to Fernhollow camp. Done.
 3. **Navigation.** A minimap, and region level ranges on the region banner and the world map. Done.
-4. **Quests.** The main progression, which gives the world its direction. Started: the system, place objectives, set battles, and the whole Red Cliffs story.
-5. **Species by period.** Each continent hosts the species of its period. Fossil dig sites, dex filters per period. Started: Longneck Plains and Greypine Heights host only Jurassic species.
+4. **Quests.** The main progression, which gives the world its direction. Started: the system, place objectives, set battles, the whole Red Cliffs story, the Stillwater Lagoon chain and the first side quests.
+5. **Species by period.** Each continent hosts the species of its period. Fossil dig sites, dex filters per period. Started: Longneck Plains, Greypine Heights and Stillwater Lagoon host only Jurassic species.
 6. **Scale-egg catching.** An egg made of scales replaces the Amber Lure.
 7. **Professions and crafting.**
 8. **More continents.** One per period.
@@ -84,12 +84,25 @@ An Allosaurus has come down from the red cliffs of Redcrag and is pushing creatu
    - Before the Spears: face the Allosaurus at the Smoking Rift first, in a set battle (Lv 26). Beating it or taming it are both endings, and Varga tells a different one: beaten, it limps into the smoke with the old bull behind it; tamed, it follows you and the bull goes on alone. Either way the bull knows a road through the smoke.
    - The Long-Necks' Road: back home, Ysa's cave painting and her grandmother's song tell of giants who came through the smoke from a land where the world is older: the way to the next continent and period.
 
+### Stillwater Lagoon (Lv 24–28), built
+
+North of Greypine Heights, through the river gorge. Flatstone's stone-readers split the lagoon's limestone and find creatures kept inside: a lead-in to fossils.
+
+- Feathers in Stone: Ilka can't paint a split stone with a feathered creature in it, so she sends you to whoever split it, Maren the Stone-Reader.
+- Stone-Birds: tame an Archaeopteryx so Maren can hold a living one beside the stone.
+- The Reef Gate: the tide has stopped coming in. The waking earth shook a rockfall into the lagoon's only channel to the sea, and something big is trapped inside.
+- Shell-Crackers: starving Machimosaurus crawl ashore at night; beat three.
+- The Shadow Under the Rafts: face the trapped Liopleurodon by the Gate (set battle, Lv 29) so Flatstone can dig it open. Beaten, it leaves with the returning tide; tamed, it follows you.
+- Stone and Colour: carry Maren's finest stone-bird to Ilka, to hang beside her paintings.
+
 ### Side quests by region
 
-- **Verdant Hollow:** the half-carved bone flute by the campfire (find who carved it, a short story about a lost hunter); the cave painting of long-necked giants (Ysa tells the legend; later a Brachiosaurus herd crosses the region); the drying racks (gather herbs once professions exist).
-- **Mirefen:** wake the snorer in the locked hut, who turns out to be a scout with news; the trader's stock grows as you bring him dried fish and amber; the biting flies (catch a Meganeura to keep them away).
-- **Saltreef Coast:** a fisher needs an Ichthyosaurus seen up close; collect spiral shells for a necklace; a storm washes a strange creature ashore.
-- **Redcrag Badlands:** spear-makers need flint from the rift's edge; the hunter who would not share her meat; an old hunter's last trophy hunt.
+Built: The Unfinished Flute, Stings in the Reeds and A Finished Song (Tavo's brother Ren, the Mossbank snorer, who carved the bone flute); Washed Ashore (a storm strands a Plesiosaurus on Ketu's beach, set battle); Her Own Share and The Last Trophy (Sefa feeds her proud grandfather Old Kell, who wants to see Old Scar the Postosuchus beaten, set battle); Lost Teeth (Ilka painted young and adult Limusaurus as two creatures).
+
+- **Verdant Hollow:** the cave painting of long-necked giants (Ysa tells the legend; later a Brachiosaurus herd crosses the region); the drying racks (gather herbs once professions exist).
+- **Mirefen:** the trader's stock grows as you bring him dried fish and amber; the biting flies (catch a Meganeura to keep them away).
+- **Saltreef Coast:** a fisher needs an Ichthyosaurus seen up close; collect spiral shells for a necklace.
+- **Redcrag Badlands:** spear-makers need flint from the rift's edge.
 
 ### Mechanics to add as the quests need them
 

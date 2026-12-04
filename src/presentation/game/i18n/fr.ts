@@ -102,7 +102,8 @@ export const fr: Messages = {
         "MOSSBANK\nUn camp au sec au cœur du marais, là où tous les sentiers se croisent.",
       "mossbank.shelter":
         "Un refuge de garde, ouvert à tous les voyageurs. Ton équipe se repose près du feu...",
-      "mossbank.house": "Le rabat de la porte est noué. Quelqu'un ronfle bruyamment à l'intérieur.",
+      "mossbank.house":
+        "La hutte de Ren. Une moustiquaire pleine de trous pend au-dessus du lit. Personne ne pourrait dormir là-dessous.",
       "mossbank.trader":
         "La hutte d'un marchand. Coquillages, ambre et poissons séchés pendent en rangs bien droits.",
       "mossbank.fire": "La fumée des roseaux éloigne les mouches qui piquent. Enfin, presque.",

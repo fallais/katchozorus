@@ -36,6 +36,50 @@ export const SET_BATTLES = [
     },
   },
   {
+    id: "stranded-plesiosaurus",
+    speciesId: "plesiosaurus",
+    level: 13,
+    questId: "washed-ashore",
+    text: {
+      en: {
+        challenge: [
+          "A long neck rises out of the wet sand and sways towards you. The creature's flippers are caked with sand.",
+          "It has been dragging itself towards the waves all night and has barely moved.",
+          "The Plesiosaurus hisses and snaps. It is too frightened to let anyone near.",
+        ],
+      },
+      fr: {
+        challenge: [
+          "Un long cou se dresse hors du sable mouillé et se balance vers toi. Les nageoires de la créature sont couvertes de sable.",
+          "Elle se traîne vers les vagues depuis la nuit et n'a presque pas avancé.",
+          "Le Plesiosaurus siffle et claque des mâchoires. Il a trop peur pour laisser quiconque approcher.",
+        ],
+      },
+    },
+  },
+  {
+    id: "old-scar",
+    speciesId: "postosuchus",
+    level: 17,
+    questId: "the-last-trophy",
+    text: {
+      en: {
+        challenge: [
+          "At the end of the gully, a long scaly back lies across the trail like a fallen log.",
+          "Then the log stands up. A pale old scar runs from its jaw to its shoulder, where Kell's spear struck it thirty summers ago.",
+          "Old Scar looks at you, then up at the ledge where Kell is watching. It opens its jaws.",
+        ],
+      },
+      fr: {
+        challenge: [
+          "Au bout du ravin, un long dos écailleux barre le sentier comme un tronc couché.",
+          "Puis le tronc se lève. Une vieille cicatrice pâle court de sa mâchoire à son épaule, là où la lance de Kell l'a frappé il y a trente étés.",
+          "Vieille-Balafre te regarde, puis lève les yeux vers le rebord d'où Kell observe. Elle ouvre la gueule.",
+        ],
+      },
+    },
+  },
+  {
     id: "trapped-liopleurodon",
     speciesId: "liopleurodon",
     level: 29,

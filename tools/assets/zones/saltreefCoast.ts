@@ -8,6 +8,8 @@ const HEIGHT = 44;
 /** Ketu's hut stands on the sand at the end of the trail. */
 const HUT_AT: Point = [19, 25];
 const KETU: Point = [24, 24];
+/** Where the storm left a sea creature stranded, south of the hut. */
+const STRANDED: Point = [19, 33];
 
 /** A palm-lined beach where the jungle meets a warm, shallow sea. */
 export function saltreefCoast(): ZoneBlueprint {
@@ -43,7 +45,9 @@ export function saltreefCoast(): ZoneBlueprint {
     .put("sign", [34, 20])
     .reserve([33, 19], [3, 3])
     .stamp(HUT_AT, HUT, PREFAB_LEGEND)
-    .reserve([KETU[0] - 1, KETU[1] - 1], [3, 3]);
+    .reserve([KETU[0] - 1, KETU[1] - 1], [3, 3])
+    .put("sand", STRANDED, [STRANDED[0] + 1, STRANDED[1]])
+    .reserve([STRANDED[0] - 2, STRANDED[1] - 2], [6, 5]);
 
   zone
     .scatter("palm-base", { on: ["sand"], density: 0.06 })
@@ -72,6 +76,16 @@ export function saltreefCoast(): ZoneBlueprint {
     ],
     rests: [{ x: HUT_AT[0] + 2, y: HUT_AT[1] + 2, textKey: "saltreef.hammock" }],
     characters: [{ character: "ketu", x: KETU[0], y: KETU[1], facing: "left" }],
+    setBattles: [
+      {
+        setBattle: "stranded-plesiosaurus",
+        x: STRANDED[0],
+        y: STRANDED[1],
+        width: 2,
+        height: 1,
+        facing: "left",
+      },
+    ],
     areas: [],
   };
 }

@@ -9,6 +9,10 @@ const HEIGHT = 48;
 const CAMP: Point = [50, 17];
 const at = (dx: number, dy: number): Point => [CAMP[0] + dx, CAMP[1] + dy];
 
+/** Old Kell's ledge above the south trail, and the dead-end gully where Old Scar sleeps. */
+const KELL: Point = [31, 31];
+const SCAR: Point = [11, 32];
+
 const REDCRAG = [
   "%%%%%%%%%%%%%%%",
   "%_____________%",
@@ -66,6 +70,15 @@ export function redcragBadlands(): ZoneBlueprint {
     )
     .trail(
       [
+        [16, 22],
+        [14, 27],
+        [11, 31],
+        [SCAR[0], SCAR[1] + 1],
+      ],
+      { ...trail, radius: 0.8 },
+    )
+    .trail(
+      [
         [26, 22],
         [27, 30],
         [24, 38],
@@ -85,7 +98,12 @@ export function redcragBadlands(): ZoneBlueprint {
     .put("red-sign", [47, 21])
     .reserve([46, 19], [3, 11])
     .put("ash-boulder", [56, 6])
-    .reserve([55, 5], [3, 3]);
+    .reserve([55, 5], [3, 3])
+    .put("red-earth", KELL, [KELL[0] - 1, KELL[1]], [KELL[0], KELL[1] + 1])
+    .put("skull", [KELL[0] + 1, KELL[1] - 1])
+    .reserve([KELL[0] - 2, KELL[1] - 2], [5, 5])
+    .put("red-earth", SCAR, [SCAR[0] + 1, SCAR[1]])
+    .reserve([SCAR[0] - 2, SCAR[1] - 2], [6, 5]);
 
   zone
     .scatter("red-boulder", { on: ["red-earth"], density: 0.025 })
@@ -117,13 +135,20 @@ export function redcragBadlands(): ZoneBlueprint {
       { x: at(4, 10)[0], y: at(4, 10)[1], textKey: "redcrag.fire" },
     ],
     rests: [{ x: at(4, 3)[0], y: at(4, 3)[1], textKey: "redcrag.lodge" }],
-    characters: [{ character: "varga", x: at(6, 6)[0], y: at(6, 6)[1], facing: "left" }],
+    characters: [
+      { character: "varga", x: at(6, 6)[0], y: at(6, 6)[1], facing: "left" },
+      { character: "sefa", x: at(3, 10)[0], y: at(3, 10)[1], facing: "right" },
+      { character: "kell", x: KELL[0], y: KELL[1], facing: "left" },
+    ],
     setBattles: [
       { setBattle: "rift-allosaurus", x: 59, y: 8, width: 3, height: 1, facing: "left" },
+      { setBattle: "old-scar", x: SCAR[0], y: SCAR[1], width: 2, height: 1, facing: "right" },
     ],
     areas: [
       { name: "Redcrag", x: CAMP[0] - 3, y: CAMP[1] - 1, width: 19, height: 15 },
       { name: "Smoking Rift", x: 48, y: 0, width: 20, height: 13 },
+      { name: "Kell's Ledge", x: KELL[0] - 3, y: KELL[1] - 3, width: 7, height: 6 },
+      { name: "Scar Gully", x: SCAR[0] - 5, y: SCAR[1] - 5, width: 11, height: 9 },
     ],
   };
 }

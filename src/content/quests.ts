@@ -1,4 +1,5 @@
 import type { QuestContent } from "./questContent";
+import { SIDE_QUESTS } from "./sideQuests";
 import { STILLWATER_QUESTS } from "./stillwaterQuests";
 
 export type { QuestContent, QuestText } from "./questContent";
@@ -1035,7 +1036,11 @@ const RED_CLIFFS: readonly QuestContent[] = [
 ];
 
 /** Every quest, each chain in story order; a quest only ever requires quests listed before it. */
-export const QUESTS: readonly QuestContent[] = [...RED_CLIFFS, ...STILLWATER_QUESTS];
+export const QUESTS: readonly QuestContent[] = [
+  ...RED_CLIFFS,
+  ...STILLWATER_QUESTS,
+  ...SIDE_QUESTS,
+];
 
 const byId: ReadonlyMap<string, QuestContent> = new Map(QUESTS.map((quest) => [quest.id, quest]));
 

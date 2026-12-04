@@ -104,7 +104,8 @@ export const en = {
         "MOSSBANK\nA stilt-dry camp in the heart of the fen, where every trail meets.",
       "mossbank.shelter":
         "A ranger's shelter, open to all travellers. Your team rests by the fire...",
-      "mossbank.house": "The door flap is tied shut. Someone inside is snoring loudly.",
+      "mossbank.house":
+        "Ren's hut. A fly-net full of holes hangs over the bed. Nobody could sleep under that.",
       "mossbank.trader": "A trader's hut. Shells, amber and dried fish hang in neat rows.",
       "mossbank.fire": "Reed smoke keeps the biting flies away. Mostly.",
       "mirefen.rockslide":

@@ -1,0 +1,361 @@
+import type { QuestContent } from "./questContent";
+
+/**
+ * Small stories beside the main road, each about the people of one camp: Tavo's brother and the
+ * flute he never finished, a sea creature the storm left on Ketu's beach, the old hunter Sefa
+ * feeds in secret and the beast he never caught, and the creature Ilka painted twice.
+ */
+export const SIDE_QUESTS: readonly QuestContent[] = [
+  {
+    id: "the-unfinished-flute",
+    giverId: "tavo",
+    turnInId: "ren",
+    requires: ["word-for-the-warden"],
+    level: 6,
+    objectives: [],
+    reward: { xp: 160, money: 100, items: {} },
+    text: {
+      en: {
+        title: "The Unfinished Flute",
+        offer: [
+          "You've been to the fen, haven't you? Then maybe you can do something for me.",
+          "That flute by the campfire. My brother Ren started carving it two summers ago, then went off to see the fen and never came back. Nobody's touched it since.",
+          "A trader says there's a scout at Mossbank called Ren, who sleeps more than he scouts. That sounds like my brother. Find him, and tell him the flute is still waiting.",
+        ],
+        accepted: "If he's asleep, shake him. Hard. He sleeps like a stone.",
+        summary:
+          "Tavo's brother Ren left Fernhollow two summers ago with a flute half carved. Find the scout called Ren at Mossbank, in Mirefen.",
+        reminder: "Look for Ren at Mossbank. Follow the snoring.",
+        complete: [
+          "Mm? I'm awake. I'm awake! ...Who sent you?",
+          "Tavo. Of course. Two summers, and he still guards that flute like the camp gate.",
+          "I meant to go back. Then a scorpion stung me in the reeds and I lay sick for a whole moon. Ossa nursed me, and I've scouted for her ever since.",
+          "As for the sleeping... The biting flies keep me up all night, so I sleep in the day. It makes sense if you don't think about it.",
+        ],
+      },
+      fr: {
+        title: "La flûte inachevée",
+        offer: [
+          "Tu as vu le marais, non ? Alors tu peux peut-être faire quelque chose pour moi.",
+          "La flûte près du feu de camp. Mon frère Ren a commencé à la sculpter il y a deux étés, puis il est parti voir le marais et il n'est jamais revenu. Personne n'y a touché depuis.",
+          "Un marchand dit qu'il y a un éclaireur à Mossbank, un certain Ren, qui dort plus qu'il n'éclaire. Ça ressemble à mon frère. Trouve-le, et dis-lui que la flûte l'attend toujours.",
+        ],
+        accepted: "S'il dort, secoue-le. Fort. Il dort comme une pierre.",
+        summary:
+          "Ren, le frère de Tavo, a quitté Fernhollow il y a deux étés en laissant une flûte à moitié sculptée. Trouve l'éclaireur nommé Ren à Mossbank, dans le Mirefen.",
+        reminder: "Cherche Ren à Mossbank. Suis les ronflements.",
+        complete: [
+          "Hein ? Je suis réveillé. Je suis réveillé ! ... Qui t'envoie ?",
+          "Tavo. Évidemment. Deux étés, et il garde encore cette flûte comme l'entrée du camp.",
+          "Je voulais rentrer. Puis un scorpion m'a piqué dans les roseaux et je suis resté malade toute une lune. Ossa m'a soigné, et depuis, je suis son éclaireur.",
+          "Quant au sommeil... Les mouches qui piquent me tiennent éveillé toute la nuit, alors je dors le jour. C'est logique, si on n'y réfléchit pas.",
+        ],
+      },
+    },
+  },
+  {
+    id: "stings-in-the-reeds",
+    giverId: "ren",
+    turnInId: "ren",
+    requires: ["the-unfinished-flute"],
+    level: 7,
+    objectives: [{ kind: "defeat", speciesId: "pulmonoscorpius", mapId: "mirefen", count: 3 }],
+    reward: { xp: 260, money: 0, items: { "fern-salve": 2 } },
+    text: {
+      en: {
+        title: "Stings in the Reeds",
+        offer: [
+          "Truth is, I'd have gone home long ago, but I can't make myself walk past the reed beds. Not since the sting.",
+          "The scorpions nest all along the trails, each one as long as my arm. Every time I try, my legs just stop.",
+          "If you drove a few of them off, three or so, I think I could walk it. And I'd finish that flute while I wait.",
+        ],
+        accepted: "They hide in the reeds and wait. Look before you step. I didn't.",
+        summary:
+          "Since one stung him, Ren can't face the Pulmonoscorpius that nest along the fen's trails. Beat three of them in Mirefen, then return to Ren at Mossbank.",
+        reminder: "Three scorpions, in the reeds. I'll be here. Awake. Probably.",
+        complete: [
+          "Three? You're braver than I am. Thank you.",
+          "I couldn't sleep anyway while you were out there, so I finished it. Listen.",
+          "...Well. It sounds like a goose with a cold. But it's finished.",
+        ],
+      },
+      fr: {
+        title: "Piqûres dans les roseaux",
+        offer: [
+          "À vrai dire, je serais rentré depuis longtemps, mais je n'arrive pas à passer près des roselières. Plus depuis la piqûre.",
+          "Les scorpions nichent tout le long des sentiers, chacun aussi long que mon bras. Chaque fois que j'essaie, mes jambes s'arrêtent toutes seules.",
+          "Si tu en chassais quelques-uns, trois environ, je crois que je pourrais y aller. Et je finirais la flûte en attendant.",
+        ],
+        accepted:
+          "Ils se cachent dans les roseaux et ils attendent. Regarde où tu mets les pieds. Moi, je ne l'ai pas fait.",
+        summary:
+          "Depuis que l'un d'eux l'a piqué, Ren n'ose plus affronter les Pulmonoscorpius qui nichent le long des sentiers du marais. Bats-en trois dans le Mirefen, puis retourne voir Ren à Mossbank.",
+        reminder: "Trois scorpions, dans les roseaux. Je serai là. Réveillé. Sans doute.",
+        complete: [
+          "Trois ? Tu as plus de courage que moi. Merci.",
+          "De toute façon, je ne pouvais pas dormir pendant que tu étais là-bas, alors je l'ai finie. Écoute.",
+          "... Bon. On dirait une oie enrhumée. Mais elle est finie.",
+        ],
+      },
+    },
+  },
+  {
+    id: "a-finished-song",
+    giverId: "ren",
+    turnInId: "tavo",
+    requires: ["stings-in-the-reeds"],
+    level: 7,
+    objectives: [],
+    reward: { xp: 200, money: 150, items: { "cycad-nut": 2 } },
+    text: {
+      en: {
+        title: "A Finished Song",
+        offer: [
+          "Will you take the flute to Tavo for me? I'll follow as soon as Ossa can spare me. I promise, this time.",
+          "Tell him I'm sorry I never sent word. And tell him the high note is supposed to sound like that.",
+        ],
+        accepted: "South through the fen to the jungle. Mind the reeds.",
+        summary:
+          "Ren has finished the bone flute at last. Carry it to Tavo at Fernhollow's gate, in Verdant Hollow.",
+        reminder: "Tavo is at Fernhollow's gate. Give him the flute, and my words.",
+        complete: [
+          "He finished it? Two summers late, but he finished it.",
+          "A scorpion sting, a job with the warden... and not one word sent home. That's my brother.",
+          "...Ha! It sounds like a goose with a cold. It sounds exactly like him.",
+          "Thank you. Tonight, when the camp is quiet, I'll play it. Maybe he'll hear it from the fen.",
+        ],
+      },
+      fr: {
+        title: "Une chanson terminée",
+        offer: [
+          "Tu veux bien apporter la flûte à Tavo ? Je le rejoindrai dès qu'Ossa pourra se passer de moi. Promis, cette fois.",
+          "Dis-lui que je regrette de ne jamais avoir donné de nouvelles. Et dis-lui que la note aiguë est censée sonner comme ça.",
+        ],
+        accepted: "Au sud à travers le marais, jusqu'à la jungle. Attention aux roseaux.",
+        summary:
+          "Ren a enfin terminé la flûte en os. Apporte-la à Tavo, à l'entrée de Fernhollow, à Verdant Hollow.",
+        reminder: "Tavo est à l'entrée de Fernhollow. Donne-lui la flûte, et mon message.",
+        complete: [
+          "Il l'a finie ? Avec deux étés de retard, mais il l'a finie.",
+          "Une piqûre de scorpion, un travail pour la gardienne... et pas un mot envoyé à la maison. C'est bien mon frère.",
+          "... Ha ! On dirait une oie enrhumée. On dirait exactement lui.",
+          "Merci. Ce soir, quand le camp sera calme, j'en jouerai. Il l'entendra peut-être depuis le marais.",
+        ],
+      },
+    },
+  },
+  {
+    id: "washed-ashore",
+    giverId: "ketu",
+    turnInId: "ketu",
+    requires: ["eye-of-the-deep"],
+    level: 12,
+    objectives: [{ kind: "setBattle", setBattleId: "stranded-plesiosaurus", count: 1 }],
+    reward: { xp: 520, money: 200, items: {} },
+    text: {
+      en: {
+        title: "Washed Ashore",
+        offer: [
+          "Did you hear the storm last night? The waves came right up to my door.",
+          "And they left something behind, on the beach south of my hut. A long neck, four big flippers, a body like a canoe. I've never seen one so close to shore.",
+          "It keeps trying to crawl back to the sea, but it's too heavy for the sand, and it snaps at anyone who comes near. Help it, will you? Before the sun dries it out.",
+        ],
+        accepted:
+          "Calm it down first. A frightened creature that size will take your arm off, even if it means no harm.",
+        summary:
+          "The storm left a Plesiosaurus stranded on the beach south of Ketu's hut. Face it, beat it or tame it so it can be helped, then return to Ketu.",
+        reminder: "It's on the sand south of my hut. Hurry, the sun is getting high.",
+        complete: [
+          "Once it was too tired to snap, we rolled it down to the water on palm trunks. It took us all morning.",
+          "When the first wave reached it, it just... floated. Then it was gone, out past the reef, quick as a fish.",
+          "The sea sends us stranger things every season. First the Ichthyosaurus, now this. I wonder what will come after them.",
+        ],
+        completeIfTamed: [
+          "It's in the shallows behind you, waiting like a dog on a rope. I've seen many things come out of the sea, but never that.",
+          "Let it swim in deep water when you can. It'll be happier there, and so will my nets.",
+          "The sea sends us stranger things every season. First the Ichthyosaurus, now this. I wonder what will come after them.",
+        ],
+      },
+      fr: {
+        title: "Rejeté par la mer",
+        offer: [
+          "Tu as entendu la tempête cette nuit ? Les vagues sont montées jusqu'à ma porte.",
+          "Et elles ont laissé quelque chose derrière elles, sur la plage au sud de ma hutte. Un long cou, quatre grandes nageoires, un corps comme une pirogue. Je n'en ai jamais vu un si près du rivage.",
+          "Il essaie de ramper jusqu'à la mer, mais il est trop lourd pour le sable, et il mord tous ceux qui s'approchent. Tu veux bien l'aider ? Avant que le soleil ne le dessèche.",
+        ],
+        accepted:
+          "Calme-le d'abord. Une créature de cette taille qui a peur peut t'arracher le bras, même sans le vouloir.",
+        summary:
+          "La tempête a laissé un Plesiosaurus échoué sur la plage au sud de la hutte de Ketu. Affronte-le, bats-le ou apprivoise-le pour qu'on puisse l'aider, puis retourne voir Ketu.",
+        reminder: "Il est sur le sable, au sud de ma hutte. Fais vite, le soleil monte.",
+        complete: [
+          "Une fois qu'il a été trop fatigué pour mordre, on l'a roulé jusqu'à l'eau sur des troncs de palmier. Ça nous a pris toute la matinée.",
+          "Quand la première vague l'a atteint, il s'est simplement... mis à flotter. Puis il est parti, au-delà du récif, vif comme un poisson.",
+          "La mer nous envoie des choses plus étranges à chaque saison. D'abord les Ichthyosaurus, maintenant ça. Je me demande ce qui viendra après.",
+        ],
+        completeIfTamed: [
+          "Il est dans les hauts-fonds derrière toi, à t'attendre comme un chien au bout d'une corde. J'ai vu beaucoup de choses sortir de la mer, mais jamais ça.",
+          "Laisse-le nager en eau profonde quand tu peux. Il y sera plus heureux, et mes filets aussi.",
+          "La mer nous envoie des choses plus étranges à chaque saison. D'abord les Ichthyosaurus, maintenant ça. Je me demande ce qui viendra après.",
+        ],
+      },
+    },
+  },
+  {
+    id: "her-own-share",
+    giverId: "sefa",
+    turnInId: "kell",
+    requires: ["share-of-the-fire"],
+    level: 13,
+    objectives: [],
+    reward: { xp: 450, money: 150, items: {} },
+    text: {
+      en: {
+        title: "Her Own Share",
+        offer: [
+          "You're staring at my meat. Everyone stares at my meat. It's spoken for.",
+          "...Fine. If you must know, it's for my grandfather. Old Kell was the best hunter Redcrag ever had. Now his legs won't carry him to the fire, and he's too proud to be fed in front of everyone.",
+          "So he sits on his ledge above the south trail and says he isn't hungry. Take him this share today. He might eat it if it comes from a stranger. He won't if it comes from me.",
+        ],
+        accepted:
+          "His ledge is just off the south trail, against the mesa. Don't tell him I sent it.",
+        summary:
+          "Sefa saves her share of the fire for her grandfather, Old Kell, who is too proud to eat at the fire. Take it to Kell's ledge, off the south trail in the Redcrag Badlands.",
+        reminder:
+          "Kell's ledge is off the south trail, against the mesa. Don't tell him I sent you.",
+        complete: [
+          "Hm. Meat, carried up by a stranger, cooked exactly the way my granddaughter cooks it. What a mystery.",
+          "Sit. I'm not hungry, of course. But it would be rude to waste it.",
+          "...She's a good girl. Too good. She should be eating her own share, not climbing up here with mine every night.",
+        ],
+      },
+      fr: {
+        title: "Sa propre part",
+        offer: [
+          "Tu regardes ma viande. Tout le monde regarde ma viande. Elle est déjà prise.",
+          "... Bon. Puisque tu veux savoir, elle est pour mon grand-père. Le vieux Kell était le meilleur chasseur que Redcrag ait jamais eu. Maintenant, ses jambes ne le portent plus jusqu'au feu, et il est trop fier pour qu'on le nourrisse devant tout le monde.",
+          "Alors il reste sur son rebord au-dessus du sentier sud et dit qu'il n'a pas faim. Porte-lui cette part aujourd'hui. Il la mangera peut-être si elle vient d'un inconnu. Pas si elle vient de moi.",
+        ],
+        accepted:
+          "Son rebord est juste à côté du sentier sud, contre la mesa. Ne lui dis pas que c'est moi qui t'envoie.",
+        summary:
+          "Sefa garde sa part du feu pour son grand-père, le vieux Kell, trop fier pour manger au feu. Apporte-la sur le rebord de Kell, près du sentier sud des Redcrag Badlands.",
+        reminder:
+          "Le rebord de Kell est près du sentier sud, contre la mesa. Ne lui dis pas que c'est moi qui t'envoie.",
+        complete: [
+          "Hm. De la viande, montée par un inconnu, cuite exactement comme la cuit ma petite-fille. Quel mystère.",
+          "Assieds-toi. Je n'ai pas faim, bien sûr. Mais ce serait impoli de la gâcher.",
+          "... C'est une bonne petite. Trop bonne. Elle devrait manger sa propre part, au lieu de monter ici avec la mienne tous les soirs.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-last-trophy",
+    giverId: "kell",
+    turnInId: "kell",
+    requires: ["her-own-share"],
+    level: 16,
+    objectives: [{ kind: "setBattle", setBattleId: "old-scar", count: 1 }],
+    reward: { xp: 900, money: 300, items: { "amber-lure": 3 } },
+    text: {
+      en: {
+        title: "The Last Trophy",
+        offer: [
+          "See that gully to the west, at the end of its own little trail? Something sleeps there that I've hunted for thirty summers.",
+          "A Postosuchus. My spear opened its face from jaw to shoulder the year Sefa was born, and it took the strength from my leg in return. The hunters call it Old Scar.",
+          "I can't hunt it any more. But I'd like to see it beaten once before I go. Not killed. Beaten. So it knows the old man on the ledge was a match for it. Will you hunt it for me? I'll watch from here.",
+        ],
+        accepted:
+          "Scar Gully is west of the main trail. Don't let it get behind you. That's how it got me.",
+        summary:
+          "Old Kell wants to see Old Scar, the Postosuchus he has hunted for thirty summers, beaten at last. Face it in Scar Gully, in the west of the Redcrag Badlands, then return to Kell.",
+        reminder: "Old Scar sleeps in the gully to the west. I'll be watching.",
+        complete: [
+          "I saw it all from up here. It went down. Old Scar went down!",
+          "Then it got up and limped off into the rocks, looking back at me the whole way. Good. That's how it should be.",
+          "Thirty summers. I thought I needed a trophy. Turns out I only needed to see it.",
+          "Tell Sefa to eat her own share tonight. I'll come down to the fire myself. Slowly.",
+        ],
+        completeIfTamed: [
+          "I saw it all from up here, and I still don't believe it. Old Scar, walking at your heel like a camp dog!",
+          "Thirty summers I hunted that beast, and you made it a friend in one afternoon. I don't know whether to laugh or throw my spear at you.",
+          "...I'll laugh. It's a better trophy than a skull. Every time Sefa sees it, she'll tell the story, and she'll tell it right.",
+          "Tell her to eat her own share tonight. I'll come down to the fire myself. Slowly.",
+        ],
+      },
+      fr: {
+        title: "Le dernier trophée",
+        offer: [
+          "Tu vois ce ravin à l'ouest, au bout de son petit sentier ? Il y dort une bête que je chasse depuis trente étés.",
+          "Un Postosuchus. Ma lance lui a ouvert la face de la mâchoire à l'épaule l'année de la naissance de Sefa, et en échange, il a pris la force de ma jambe. Les chasseurs l'appellent Vieille-Balafre.",
+          "Je ne peux plus la chasser. Mais j'aimerais la voir battue une fois avant de partir. Pas tuée. Battue. Qu'elle sache que le vieux du rebord était de taille. Tu veux bien la chasser pour moi ? Je regarderai d'ici.",
+        ],
+        accepted:
+          "Le Scar Gully est à l'ouest du sentier principal. Ne la laisse pas passer derrière toi. C'est comme ça qu'elle m'a eu.",
+        summary:
+          "Le vieux Kell veut voir enfin battue Vieille-Balafre, le Postosuchus qu'il chasse depuis trente étés. Affronte-la dans le Scar Gully, à l'ouest des Redcrag Badlands, puis retourne voir Kell.",
+        reminder: "Vieille-Balafre dort dans le ravin à l'ouest. Je regarderai.",
+        complete: [
+          "J'ai tout vu d'ici. Elle est tombée. Vieille-Balafre est tombée !",
+          "Puis elle s'est relevée et elle est partie en boitant dans les rochers, en me regardant tout du long. Bien. C'est comme ça que ça devait finir.",
+          "Trente étés. Je croyais avoir besoin d'un trophée. En fait, j'avais seulement besoin de la voir.",
+          "Dis à Sefa de manger sa propre part ce soir. Je descendrai au feu moi-même. Lentement.",
+        ],
+        completeIfTamed: [
+          "J'ai tout vu d'ici, et je n'y crois toujours pas. Vieille-Balafre, sur tes talons comme un chien de camp !",
+          "Trente étés que je chasse cette bête, et tu en as fait une amie en un après-midi. Je ne sais pas si je dois rire ou te lancer ma lance.",
+          "... Je vais rire. C'est un meilleur trophée qu'un crâne. Chaque fois que Sefa la verra, elle racontera l'histoire, et elle la racontera bien.",
+          "Dis-lui de manger sa propre part ce soir. Je descendrai au feu moi-même. Lentement.",
+        ],
+      },
+    },
+  },
+  {
+    id: "lost-teeth",
+    giverId: "ilka",
+    turnInId: "ilka",
+    requires: ["signal-fire"],
+    level: 21,
+    objectives: [{ kind: "defeat", speciesId: "limusaurus", mapId: "greypine-heights", count: 3 }],
+    reward: { xp: 1100, money: 0, items: { "cycad-nut": 2 } },
+    text: {
+      en: {
+        title: "Lost Teeth",
+        offer: [
+          "Something is wrong with my paintings, and it's driving me mad.",
+          "See these two? A small runner with a mouth full of teeth, and a bigger one with a bare beak. Same colours, same legs, same neck. I painted them as two different creatures.",
+          "But they run together, they feed together... Go and face some Limusaurus in the pines, three or so. Look in their mouths and tell me what you see.",
+        ],
+        accepted:
+          "They like the bracken and the wet ground. Mind your fingers: the young ones bite.",
+        summary:
+          "Ilka can't tell whether her two paintings of Limusaurus show one creature or two. Beat three Limusaurus in Greypine Heights and look closely, then report back to her.",
+        reminder: "Three Limusaurus. Look in their mouths, young and old.",
+        complete: [
+          "The young ones had teeth and the grown ones didn't? Not a single one?",
+          "So they lose their teeth as they grow, and go from snapping at beetles to grazing like a long-neck... One creature, not two!",
+          "Do you know how many paintings I'll have to redo? ...Never mind. Thank you. A painting that lies is worse than no painting at all.",
+        ],
+      },
+      fr: {
+        title: "Dents perdues",
+        offer: [
+          "Quelque chose cloche dans mes peintures, et ça me rend folle.",
+          "Tu vois ces deux-là ? Un petit coureur avec une bouche pleine de dents, et un plus grand avec un bec nu. Mêmes couleurs, mêmes pattes, même cou. Je les ai peints comme deux créatures différentes.",
+          "Mais ils courent ensemble, ils mangent ensemble... Va affronter quelques Limusaurus dans les pins, trois environ. Regarde dans leur bouche et dis-moi ce que tu vois.",
+        ],
+        accepted:
+          "Ils aiment les fougères aigles et les terrains humides. Attention à tes doigts : les jeunes mordent.",
+        summary:
+          "Ilka ne sait pas si ses deux peintures de Limusaurus montrent une créature ou deux. Bats trois Limusaurus dans les Greypine Heights en les observant de près, puis retourne la voir.",
+        reminder: "Trois Limusaurus. Regarde dans leur bouche, les jeunes comme les vieux.",
+        complete: [
+          "Les jeunes avaient des dents et les adultes non ? Pas une seule ?",
+          "Alors ils perdent leurs dents en grandissant, et passent de la chasse aux scarabées au broutage, comme un long-cou... Une seule créature, pas deux !",
+          "Tu sais combien de peintures je vais devoir refaire ? ... Peu importe. Merci. Une peinture qui ment, c'est pire que pas de peinture du tout.",
+        ],
+      },
+    },
+  },
+];

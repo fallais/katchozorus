@@ -11,7 +11,7 @@
   "tileheight": 32,
   "compressionlevel": -1,
   "nextlayerid": 4,
-  "nextobjectid": 18,
+  "nextobjectid": 19,
   "properties": [
     {
       "name": "name",
@@ -2904,6 +2904,30 @@
         },
         {
           "id": 12,
+          "name": "",
+          "type": "character",
+          "point": true,
+          "x": 1136,
+          "y": 656,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "character",
+              "type": "string",
+              "value": "ren"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ]
+        },
+        {
+          "id": 13,
           "x": 640,
           "y": 480,
           "width": 608,
@@ -2915,7 +2939,7 @@
           "properties": []
         },
         {
-          "id": 13,
+          "id": 14,
           "x": 1184,
           "y": 864,
           "width": 608,
@@ -2927,7 +2951,7 @@
           "properties": []
         },
         {
-          "id": 14,
+          "id": 15,
           "x": 800,
           "y": 0,
           "width": 320,
@@ -2939,7 +2963,7 @@
           "properties": []
         },
         {
-          "id": 15,
+          "id": 16,
           "x": 896,
           "y": 1376,
           "width": 96,
@@ -2962,7 +2986,7 @@
           ]
         },
         {
-          "id": 16,
+          "id": 17,
           "x": 0,
           "y": 640,
           "width": 32,
@@ -2985,7 +3009,7 @@
           ]
         },
         {
-          "id": 17,
+          "id": 18,
           "x": 1888,
           "y": 640,
           "width": 32,
