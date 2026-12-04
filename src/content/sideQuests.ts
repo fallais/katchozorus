@@ -1,9 +1,10 @@
 import type { QuestContent } from "./questContent";
 
 /**
- * Small stories beside the main road, each about the people of one camp: Tavo's brother and the
- * flute he never finished, a sea creature the storm left on Ketu's beach, the old hunter Sefa
- * feeds in secret and the beast he never caught, and the creature Ilka painted twice.
+ * Small stories beside the main road, each about the people of one camp: Tavo's brother, the
+ * flute he never finished and the flies that keep him awake, a sea creature the storm left on
+ * Ketu's beach, the old hunter Sefa feeds in secret and the beast he never caught, and the
+ * creature Ilka painted twice.
  */
 export const SIDE_QUESTS: readonly QuestContent[] = [
   {
@@ -140,6 +141,53 @@ export const SIDE_QUESTS: readonly QuestContent[] = [
           "Une piqûre de scorpion, un travail pour la gardienne... et pas un mot envoyé à la maison. C'est bien mon frère.",
           "... Ha ! On dirait une oie enrhumée. On dirait exactement lui.",
           "Merci. Ce soir, quand le camp sera calme, j'en jouerai. Il l'entendra peut-être depuis le marais.",
+        ],
+      },
+    },
+  },
+  {
+    id: "wings-against-the-flies",
+    giverId: "ren",
+    turnInId: "ren",
+    requires: ["a-finished-song"],
+    level: 8,
+    objectives: [{ kind: "catch", speciesId: "meganeura", mapId: "mirefen", count: 1 }],
+    reward: { xp: 320, money: 150, items: {} },
+    text: {
+      en: {
+        title: "Wings Against the Flies",
+        offer: [
+          "You again! Did Tavo laugh at the flute? Don't answer that. I have a favour to ask, and it's a selfish one.",
+          "The biting flies. Every night there's a cloud of them around my hut. Reed smoke doesn't stop them, nets don't stop them, and I haven't slept a whole night in two summers.",
+          "Meganeura eat flies by the hundred, but the wild ones stay out over the open water. Tame one and let it hunt around Mossbank for a night. A tamed creature always comes back to you by morning.",
+        ],
+        accepted:
+          "They hunt low over the reeds at dusk. Big wings, bigger eyes. You can't miss them.",
+        summary:
+          "The biting flies keep Ren awake every night. Tame a Meganeura in Mirefen so it can hunt around Mossbank for a night, then return to Ren.",
+        reminder: "A Meganeura, tamed. They hunt low over the reeds.",
+        complete: [
+          "Last night it circled my hut until dawn, snatching flies out of the air. I heard every crunch. Then I heard nothing at all, because I was asleep.",
+          "And look up. Its wild cousins followed it in. They've been hunting over the camp since sunrise.",
+          "A whole night's sleep. I feel like a new man. A new man who is going to take a nap.",
+        ],
+      },
+      fr: {
+        title: "Des ailes contre les mouches",
+        offer: [
+          "Encore toi ! Tavo a ri de la flûte ? Ne réponds pas. J'ai un service à te demander, et il est égoïste.",
+          "Les mouches qui piquent. Toutes les nuits, il y en a un nuage autour de ma hutte. La fumée des roseaux ne les arrête pas, les filets non plus, et je n'ai pas dormi une nuit entière depuis deux étés.",
+          "Les Meganeura mangent les mouches par centaines, mais les sauvages restent au-dessus de l'eau libre. Apprivoises-en une et laisse-la chasser une nuit autour de Mossbank. Une créature apprivoisée revient toujours vers toi au matin.",
+        ],
+        accepted:
+          "Elles chassent au ras des roseaux au crépuscule. De grandes ailes, des yeux encore plus grands. Impossible de les manquer.",
+        summary:
+          "Les mouches qui piquent empêchent Ren de dormir toutes les nuits. Apprivoise une Meganeura dans le Mirefen pour qu'elle chasse une nuit autour de Mossbank, puis retourne voir Ren.",
+        reminder: "Une Meganeura, apprivoisée. Elles chassent au ras des roseaux.",
+        complete: [
+          "Cette nuit, elle a tourné autour de ma hutte jusqu'à l'aube en attrapant les mouches au vol. J'ai entendu chaque craquement. Puis plus rien du tout, parce que je dormais.",
+          "Et regarde là-haut. Ses cousines sauvages l'ont suivie. Elles chassent au-dessus du camp depuis le lever du soleil.",
+          "Une nuit entière de sommeil. Je me sens un autre homme. Un autre homme qui va faire une sieste.",
         ],
       },
     },

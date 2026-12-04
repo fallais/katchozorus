@@ -97,10 +97,10 @@ North of Greypine Heights, through the river gorge. Flatstone's stone-readers sp
 
 ### Side quests by region
 
-Built: The Unfinished Flute, Stings in the Reeds and A Finished Song (Tavo's brother Ren, the Mossbank snorer, who carved the bone flute); Washed Ashore (a storm strands a Plesiosaurus on Ketu's beach, set battle); Her Own Share and The Last Trophy (Sefa feeds her proud grandfather Old Kell, who wants to see Old Scar the Postosuchus beaten, set battle); Lost Teeth (Ilka painted young and adult Limusaurus as two creatures).
+Built: The Unfinished Flute, Stings in the Reeds, A Finished Song and Wings Against the Flies (Tavo's brother Ren, the Mossbank snorer, who carved the bone flute and can't sleep for the biting flies); Washed Ashore (a storm strands a Plesiosaurus on Ketu's beach, set battle); Her Own Share and The Last Trophy (Sefa feeds her proud grandfather Old Kell, who wants to see Old Scar the Postosuchus beaten, set battle); Lost Teeth (Ilka painted young and adult Limusaurus as two creatures).
 
 - **Verdant Hollow:** the cave painting of long-necked giants (Ysa tells the legend; later a Brachiosaurus herd crosses the region); the drying racks (gather herbs once professions exist).
-- **Mirefen:** the trader's stock grows as you bring him dried fish and amber; the biting flies (catch a Meganeura to keep them away).
+- **Mirefen:** the trader's stock grows as you bring him dried fish and amber.
 - **Saltreef Coast:** a fisher needs an Ichthyosaurus seen up close; collect spiral shells for a necklace.
 - **Redcrag Badlands:** spear-makers need flint from the rift's edge.
 
