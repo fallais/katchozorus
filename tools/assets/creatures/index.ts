@@ -55,9 +55,12 @@ import { ichthyosaurus } from "./ichthyosaurus";
 import { ichthyostega } from "./ichthyostega";
 import { iguanodon } from "./iguanodon";
 import { jaekelopterus } from "./jaekelopterus";
+import { juravenator } from "./juravenator";
 import { kentrosaurus } from "./kentrosaurus";
+import { limusaurus } from "./limusaurus";
 import { liopleurodon } from "./liopleurodon";
 import { lystrosaurus } from "./lystrosaurus";
+import { machimosaurus } from "./machimosaurus";
 import { mamenchisaurus } from "./mamenchisaurus";
 import { mammuthus } from "./mammuthus";
 import { mastodonsaurus } from "./mastodonsaurus";
@@ -245,4 +248,7 @@ export const CREATURE_ART: Readonly<Record<SpeciesId, CreatureArt>> = {
   huayangosaurus,
   heterodontosaurus,
   monolophosaurus,
+  limusaurus,
+  juravenator,
+  machimosaurus,
 };

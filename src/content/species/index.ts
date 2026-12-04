@@ -119,6 +119,9 @@ import { guanlong } from "./guanlong";
 import { huayangosaurus } from "./huayangosaurus";
 import { heterodontosaurus } from "./heterodontosaurus";
 import { monolophosaurus } from "./monolophosaurus";
+import { limusaurus } from "./limusaurus";
+import { juravenator } from "./juravenator";
+import { machimosaurus } from "./machimosaurus";
 
 /** Every species in dex order. Each one lives in its own file next to this one. */
 export const SPECIES = [
@@ -243,6 +246,9 @@ export const SPECIES = [
   huayangosaurus,
   heterodontosaurus,
   monolophosaurus,
+  limusaurus,
+  juravenator,
+  machimosaurus,
 ] as const;
 
 export type SpeciesId = (typeof SPECIES)[number]["id"];
