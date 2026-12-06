@@ -14,6 +14,7 @@ export const CHARACTER_LOOKS = [
   "veteran",
   "stonereader",
   "apprentice",
+  "tidereader",
 ] as const;
 export type CharacterLook = (typeof CHARACTER_LOOKS)[number];
 
@@ -183,6 +184,20 @@ export const CHARACTERS = [
       fr: {
         name: "Pell",
         idle: "Hadu dit qu'une bonne gardienne sait compter le troupeau les yeux fermés. Moi, je compte les yeux ouverts. Deux fois.",
+      },
+    },
+  },
+  {
+    id: "ondi",
+    look: "tidereader",
+    text: {
+      en: {
+        name: "Ondi the Tide-Reader",
+        idle: "The sea breathes in, the sea breathes out. Lately it breathes out a little further every time.",
+      },
+      fr: {
+        name: "Ondi, liseuse de marées",
+        idle: "La mer inspire, la mer expire. Ces temps-ci, elle expire un peu plus loin à chaque fois.",
       },
     },
   },
