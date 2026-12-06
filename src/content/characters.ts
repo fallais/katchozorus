@@ -13,6 +13,7 @@ export const CHARACTER_LOOKS = [
   "huntress",
   "veteran",
   "stonereader",
+  "apprentice",
 ] as const;
 export type CharacterLook = (typeof CHARACTER_LOOKS)[number];
 
@@ -168,6 +169,20 @@ export const CHARACTERS = [
       fr: {
         name: "Maren, liseuse de pierres",
         idle: "Fends une pierre dans le sens du grain et elle s'ouvre comme un livre. La plupart des pages sont vides. Pas toutes.",
+      },
+    },
+  },
+  {
+    id: "pell",
+    look: "apprentice",
+    text: {
+      en: {
+        name: "Pell",
+        idle: "Hadu says a good keeper can count the herd with her eyes shut. I count with them open. Twice.",
+      },
+      fr: {
+        name: "Pell",
+        idle: "Hadu dit qu'une bonne gardienne sait compter le troupeau les yeux fermés. Moi, je compte les yeux ouverts. Deux fois.",
       },
     },
   },
