@@ -41,6 +41,17 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "nothosaurus", minLevel: 11, maxLevel: 12, weight: 5 },
     ],
   },
+  "tidewalk-isle": {
+    rate: 0.12,
+    slots: [
+      { speciesId: "compsognathus", minLevel: 12, maxLevel: 14, weight: 24 },
+      { speciesId: "europasaurus", minLevel: 13, maxLevel: 16, weight: 22 },
+      { speciesId: "perisphinctes", minLevel: 12, maxLevel: 15, weight: 18 },
+      { speciesId: "rhamphorhynchus", minLevel: 12, maxLevel: 15, weight: 14 },
+      { speciesId: "dilophosaurus", minLevel: 14, maxLevel: 16, weight: 12 },
+      { speciesId: "juravenator", minLevel: 14, maxLevel: 16, weight: 10 },
+    ],
+  },
   "redcrag-badlands": {
     rate: 0.12,
     slots: [

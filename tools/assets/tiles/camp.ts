@@ -1,8 +1,7 @@
 import { noise, outline, Painter, shadeVolume } from "../painter";
 import { INK, PALETTE } from "../palette";
-import { mix, PixelImage, type Rgba } from "../pixelImage";
+import { hex, mix, PixelImage, type Rgba } from "../pixelImage";
 import { box, S, type Draw } from "./common";
-import { path } from "./ground";
 
 /** One tier of a thatched roof; stacked tiers overlap like real thatch. */
 export function thatch(edge: "left" | "middle" | "right"): Draw {
@@ -116,10 +115,15 @@ export function sign(drawGround: Draw, groundColor: Rgba): Draw {
 }
 
 /** A ring of stones round crossed logs and a fire. Blocks movement; used as a resting spot. */
-export function campfire(tile: PixelImage): void {
-  path(tile);
-  const p = new Painter(tile);
-  p.ellipse([16, 24], 13, 6, mix(PALETTE.path, INK, 0.3));
+export function campfire(drawGround: Draw, groundColor: Rgba): Draw {
+  return (tile) => {
+    drawGround(tile);
+    new Painter(tile).ellipse([16, 24], 13, 6, mix(groundColor, INK, 0.3));
+    fireAndStones(tile);
+  };
+}
+
+function fireAndStones(tile: PixelImage): void {
   const fire = new PixelImage(S, S);
   const f = new Painter(fire);
   f.line([7, 26], [25, 20], 3, PALETTE.log);
@@ -157,4 +161,30 @@ export function campfire(tile: PixelImage): void {
   shadeVolume(stones, { highlightDepth: 1, shadowDepth: 1 });
   outline(stones);
   tile.blit(stones, 0, 0);
+}
+
+const DRIFTWOOD = { face: hex("#a89c88"), light: hex("#cfc6b2"), dark: hex("#7a6e5c") } as const;
+
+/** A post of bleached driftwood standing in the sand, notched each year at the lowest tide. */
+export function tidePost(drawGround: Draw, groundColor: Rgba): Draw {
+  return (tile) => {
+    drawGround(tile);
+    new Painter(tile).ellipse([16, 29], 8, 2.5, mix(groundColor, INK, 0.35));
+    const post = new PixelImage(S, S);
+    box(post, 11, 0, 10, 30, DRIFTWOOD.face, DRIFTWOOD.light, DRIFTWOOD.dark);
+    const notch = mix(DRIFTWOOD.dark, INK, 0.45);
+    for (const [y, width] of [
+      [3, 5],
+      [5, 5],
+      [7, 5],
+      [9, 6],
+      [12, 6],
+      [16, 7],
+      [21, 8],
+    ] as const) {
+      post.fillRect(12, y, width, 1, notch);
+    }
+    outline(post);
+    tile.blit(post, 0, 0);
+  };
 }

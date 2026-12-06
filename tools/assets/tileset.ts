@@ -11,7 +11,16 @@ import {
   caveWall,
   torch,
 } from "./tiles/cave";
-import { campfire, hutDoor, hutWindow, logWall, palisade, sign, thatch } from "./tiles/camp";
+import {
+  campfire,
+  hutDoor,
+  hutWindow,
+  logWall,
+  palisade,
+  sign,
+  thatch,
+  tidePost,
+} from "./tiles/camp";
 import {
   ash,
   cinder,
@@ -25,6 +34,7 @@ import {
   redTrail,
   sand,
   sandTufts,
+  shells,
   slabs,
   tracks,
 } from "./tiles/ground";
@@ -132,7 +142,7 @@ export const TILES = [
   { name: "red-boulder", collides: true, draw: boulder(redEarth, PALETTE.redEarth, RED_STONE) },
   { name: "skull", collides: true, draw: skull },
   { name: "ribs", collides: true, draw: ribs },
-  { name: "campfire", collides: true, draw: campfire },
+  { name: "campfire", collides: true, draw: campfire(path, PALETTE.path) },
   { name: "palm-top", draw: PALM.top },
   { name: "palm-base", collides: true, draw: PALM.base },
   { name: "tree-fern-top", draw: TREE_FERN.top },
@@ -169,6 +179,9 @@ export const TILES = [
   { name: "slabs", draw: slabs },
   { name: "fossil-slab", collides: true, draw: fossilSlab(slabs, PALETTE.limestone) },
   { name: "nest", draw: nest },
+  { name: "shells", draw: shells },
+  { name: "tide-post", collides: true, draw: tidePost(sand, PALETTE.sand) },
+  { name: "shell-campfire", collides: true, draw: campfire(shells, PALETTE.sandLight) },
 ] as const satisfies readonly TileDefinition[];
 
 export type TileName = (typeof TILES)[number]["name"];

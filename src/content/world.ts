@@ -27,6 +27,16 @@ const LAURASIA = createContinent({
       height: 44,
     }),
     region({
+      mapId: "tidewalk-isle",
+      name: "Tidewalk Isle",
+      theme: "shore",
+      interiors: [],
+      x: 0,
+      y: 46,
+      width: 54,
+      height: 40,
+    }),
+    region({
       mapId: "mirefen",
       name: "Mirefen",
       theme: "marsh",

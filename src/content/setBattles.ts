@@ -101,6 +101,28 @@ export const SET_BATTLES = [
       },
     },
   },
+  {
+    id: "tidewalk-megalosaurus",
+    speciesId: "megalosaurus",
+    level: 17,
+    questId: "the-big-prints",
+    text: {
+      en: {
+        challenge: [
+          "A line of huge three-toed prints climbs out of the sea and ends at a heap of driftwood.",
+          "The heap breathes. A great scaly head lifts out of it, still crusted with salt from the crossing.",
+          "The Megalosaurus gets to its feet. It looks past you, towards the island's long-necks, and growls.",
+        ],
+      },
+      fr: {
+        challenge: [
+          "Une ligne d'énormes empreintes à trois doigts sort de la mer et s'arrête au pied d'un tas de bois flotté.",
+          "Le tas respire. Une grande tête écailleuse s'en dresse, encore croûtée du sel de la traversée.",
+          "Le Megalosaurus se relève. Il regarde derrière toi, vers les long-cous de l'île, et gronde.",
+        ],
+      },
+    },
+  },
 ] as const satisfies readonly SetBattleContent[];
 
 export type SetBattleId = (typeof SET_BATTLES)[number]["id"];

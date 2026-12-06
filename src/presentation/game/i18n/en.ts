@@ -157,6 +157,17 @@ export const en = {
         "A split stone. A crab-like creature's trail winds across it and stops at the creature itself, right where it lay down.",
       "stillwater.gate":
         "Fallen rock fills the Reef Gate. Through the cracks you can hear the sea, but it no longer reaches the lagoon.",
+      "shellmound.camp":
+        "SHELLMOUND\nHome of the shell-folk. Every shell in this hill was somebody's dinner.",
+      "shellmound.fire": "Shellfish steam open on hot stones. The empty shells go on the mound.",
+      "shellmound.hut":
+        "Strings of shells hang in the doorway and clack in the sea wind. Nobody here has ever seen a tall tree.",
+      "shellmound.shelter":
+        "A hut of driftwood and woven palm. Your team sleeps to the hush of the tide going out...",
+      "tidewalk.post":
+        "A post of bleached driftwood, notched from top to bottom: one notch for every year's lowest tide. The notches step down slowly at first, then faster and faster.",
+      "tidewalk.cropwood":
+        "This tree has been stripped bare up to the height of a hut. Above that line, its fronds are thick and green. Every tree in the wood is the same.",
       "stillwater.bitter":
         "The water here is clear and dead still, and it smells of salt. On the bottom, fish lie whole, as if asleep. Nothing has come to eat them.",
     },

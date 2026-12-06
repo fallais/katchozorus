@@ -10,7 +10,7 @@ Built in this order:
 2. **Cave start.** The player starts in a cave home next to Fernhollow camp. Done.
 3. **Navigation.** A minimap, and region level ranges on the region banner and the world map. Done.
 4. **Quests.** The main progression, which gives the world its direction. Started: the system, place objectives, set battles, the whole Red Cliffs story, the Stillwater Lagoon chain and the first side quests.
-5. **Species by period.** Each continent hosts the species of its period. Fossil dig sites, dex filters per period. Started: Longneck Plains, Greypine Heights and Stillwater Lagoon host only Jurassic species.
+5. **Species by period.** Each continent hosts the species of its period. Fossil dig sites, dex filters per period. Started: Longneck Plains, Greypine Heights, Stillwater Lagoon and Tidewalk Isle host only Jurassic species.
 6. **Scale-egg catching.** An egg made of scales replaces the Amber Lure.
 7. **Professions and crafting.**
 8. **More continents.** One per period.
@@ -94,6 +94,17 @@ North of Greypine Heights, through the river gorge. Flatstone's stone-readers sp
 - Shell-Crackers: starving Machimosaurus crawl ashore at night; beat three.
 - The Shadow Under the Rafts: face the trapped Liopleurodon by the Gate (set battle, Lv 29) so Flatstone can dig it open. Beaten, it leaves with the returning tide; tamed, it follows you.
 - Stone and Colour: carry Maren's finest stone-bird to Ilka, to hang beside her paintings.
+
+### Tidewalk Isle (Lv 12–16), built
+
+South of Ketu's hut, the falling tide has uncovered a sandbar to an island whose long-necks (Europasaurus) shrank to fit it. The sea kept it safe; now mainland hunters cross on every dry day.
+
+- Across the Tidewalk: Ketu sends you over his grandfather's sandbar to find the shell-folk of Shellmound and Ondi the Tide-Reader.
+- The Cropped Wood: every tree in the long-necks' wood is stripped bare to the height of a hut. The island made them small.
+- Strangers on the Sand: Dilophosaurus from the mainland hunt the young long-necks; beat three.
+- The Big Prints: a Megalosaurus crossed in the night (set battle, Lv 17). Beaten, it swims back to the mainland; tamed, it follows you.
+- When the Sea Goes Out: the tide post's notches step down faster every year. One day the island will join the mainland; Ondi sends word to Ketu, who will be Shellmound's neighbour.
+- Small Wonder (side): tame a Europasaurus and show it to Hadu, so the mainland remembers the island's long-necks.
 
 ### Side quests by region
 

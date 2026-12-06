@@ -11,6 +11,15 @@ const KETU: Point = [24, 24];
 /** Where the storm left a sea creature stranded, south of the hut. */
 const STRANDED: Point = [19, 33];
 
+/** The tidewalk: a sandbar the falling tide has uncovered, from the beach to the island south. */
+const TIDEWALK: readonly Point[] = [
+  [25, 26],
+  [24, 31],
+  [23, 36],
+  [18, 40],
+  [15, 44],
+];
+
 /** A palm-lined beach where the jungle meets a warm, shallow sea. */
 export function saltreefCoast(): ZoneBlueprint {
   const zone = new ZoneBuilder(WIDTH, HEIGHT, "grass", 3)
@@ -39,6 +48,8 @@ export function saltreefCoast(): ZoneBlueprint {
         keep: ["sand", "sand-tufts"],
       },
     )
+    .trail(TIDEWALK, { tile: "sand", radius: 1.8, fray: { tile: "shallows", on: ["water"] } })
+    .trail(TIDEWALK, { tile: "path", radius: 0.9 })
     .put("palm-base", [10, 9])
     .put("sand-boulder", [27, 15])
     .reserve([26, 14], [3, 3])
@@ -61,14 +72,18 @@ export function saltreefCoast(): ZoneBlueprint {
     map: "mirefen",
     spawn: "from-saltreef-coast",
   });
+  const south = link(zone.exit("south", "path", 15), "from-tidewalk-isle", {
+    map: "tidewalk-isle",
+    spawn: "from-saltreef-coast",
+  });
   return {
     id: "saltreef-coast",
     name: "Saltreef Coast",
     encounterTable: "saltreef-coast",
     ground: "grass",
     tiles: zone.rows(),
-    spawns: [east.spawn],
-    warps: [east.warp],
+    spawns: [east.spawn, south.spawn],
+    warps: [east.warp, south.warp],
     signs: [
       { x: 34, y: 20, textKey: "saltreef.shore" },
       { x: 27, y: 15, textKey: "saltreef.rock" },

@@ -1,6 +1,6 @@
-import { noise, Painter } from "../painter";
+import { noise, outline, Painter } from "../painter";
 import { INK, PALETTE } from "../palette";
-import { mix, type PixelImage, type Rgba } from "../pixelImage";
+import { mix, PixelImage, type Rgba } from "../pixelImage";
 import { arcs, cellsAt, S, speckledGround } from "./common";
 
 export function grass(tile: PixelImage): void {
@@ -265,4 +265,40 @@ export function nest(tile: PixelImage): void {
   shard([14, 13], 2);
   shard([24, 9], 3);
   shard([4, 24], 2);
+}
+
+/** Ground heaped from generations of opened shells, bleached pale and crunching underfoot. */
+export function shells(tile: PixelImage): void {
+  speckledGround(tile, 241, PALETTE.sandLight, PALETTE.sand, PALETTE.bone);
+  const layer = new PixelImage(S, S);
+  const p = new Painter(layer);
+  const ribs = mix(PALETTE.boneDark, INK, 0.25);
+  const scallop = (x: number, y: number, color: Rgba): void => {
+    p.polygon(
+      [
+        [x - 4, y],
+        [x - 3, y - 3],
+        [x, y - 4],
+        [x + 3, y - 3],
+        [x + 4, y],
+        [x + 1, y + 2],
+        [x - 1, y + 2],
+      ],
+      color,
+    );
+    for (const dx of [-2, 0, 2]) layer.set(x + dx, y - 1, ribs);
+    layer.set(x, y - 3, ribs);
+  };
+  scallop(7, 8, PALETTE.shell);
+  scallop(23, 14, PALETTE.bone);
+  scallop(11, 25, PALETTE.bone);
+  for (const [x, y] of [
+    [26, 27],
+    [18, 4],
+  ] as const) {
+    p.ellipse([x, y], 2, 2, PALETTE.bone);
+    layer.set(x, y, ribs);
+  }
+  outline(layer);
+  tile.blit(layer, 0, 0);
 }

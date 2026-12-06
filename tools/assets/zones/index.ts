@@ -5,6 +5,7 @@ import { mirefen } from "./mirefen";
 import { redcragBadlands } from "./redcragBadlands";
 import { saltreefCoast } from "./saltreefCoast";
 import { stillwaterLagoon } from "./stillwaterLagoon";
+import { tidewalkIsle } from "./tidewalkIsle";
 import { verdantHollow } from "./verdantHollow";
 import type { ZoneBlueprint } from "./zone";
 
@@ -17,4 +18,5 @@ export const ZONES: readonly ZoneBlueprint[] = [
   longneckPlains(),
   greypineHeights(),
   stillwaterLagoon(),
+  tidewalkIsle(),
 ];

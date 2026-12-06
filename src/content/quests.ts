@@ -1,6 +1,7 @@
 import type { QuestContent } from "./questContent";
 import { SIDE_QUESTS } from "./sideQuests";
 import { STILLWATER_QUESTS } from "./stillwaterQuests";
+import { TIDEWALK_QUESTS } from "./tidewalkQuests";
 
 export type { QuestContent, QuestText } from "./questContent";
 
@@ -1039,6 +1040,7 @@ const RED_CLIFFS: readonly QuestContent[] = [
 export const QUESTS: readonly QuestContent[] = [
   ...RED_CLIFFS,
   ...STILLWATER_QUESTS,
+  ...TIDEWALK_QUESTS,
   ...SIDE_QUESTS,
 ];
 

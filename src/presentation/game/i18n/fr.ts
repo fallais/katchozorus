@@ -161,6 +161,18 @@ export const fr: Messages = {
         "Une pierre fendue. La piste d'une créature semblable à un crabe y serpente et s'arrête sur la créature elle-même, là où elle s'est couchée.",
       "stillwater.gate":
         "Des rochers effondrés bouchent la Reef Gate. Par les fissures, on entend la mer, mais elle n'atteint plus la lagune.",
+      "shellmound.camp":
+        "SHELLMOUND\nChez le peuple des coquillages. Chaque coquille de cette colline a été le dîner de quelqu'un.",
+      "shellmound.fire":
+        "Des coquillages s'ouvrent à la vapeur sur des pierres brûlantes. Les coquilles vides vont sur la colline.",
+      "shellmound.hut":
+        "Des colliers de coquillages pendent à l'entrée et s'entrechoquent au vent de la mer. Personne ici n'a jamais vu un grand arbre.",
+      "shellmound.shelter":
+        "Une hutte de bois flotté et de palmes tressées. Ton équipe s'endort au murmure de la marée qui descend...",
+      "tidewalk.post":
+        "Un poteau de bois flotté blanchi, entaillé de haut en bas : une encoche pour la marée la plus basse de chaque année. Les encoches descendent lentement d'abord, puis de plus en plus vite.",
+      "tidewalk.cropwood":
+        "Cet arbre a été dénudé jusqu'à la hauteur d'une hutte. Au-dessus, ses frondes sont épaisses et vertes. Tous les arbres du bois sont pareils.",
       "stillwater.bitter":
         "Ici, l'eau est claire et parfaitement immobile, et elle sent le sel. Au fond, des poissons reposent entiers, comme endormis. Rien n'est venu les manger.",
     },
