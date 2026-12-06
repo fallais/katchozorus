@@ -248,3 +248,21 @@ export function slabs(tile: PixelImage): void {
     }
   }
 }
+
+/** A scraped hollow in warm sand, its eggs hatched: shards of thick shell lie around the rim. */
+export function nest(tile: PixelImage): void {
+  sand(tile);
+  const p = new Painter(tile);
+  p.ellipse([16, 17], 11, 7, PALETTE.sandLight);
+  p.ellipse([16, 18], 9, 5, PALETTE.sandDark);
+  p.ellipse([16, 19], 6, 3, mix(PALETTE.sandDark, INK, 0.2));
+  const shard = (at: readonly [number, number], width: number): void => {
+    tile.fillRect(at[0], at[1], width, 2, PALETTE.bone);
+    tile.fillRect(at[0], at[1] + 2, width, 1, mix(PALETTE.boneDark, INK, 0.3));
+  };
+  shard([8, 15], 4);
+  shard([19, 20], 3);
+  shard([14, 13], 2);
+  shard([24, 9], 3);
+  shard([4, 24], 2);
+}

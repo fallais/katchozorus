@@ -3,8 +3,9 @@ import type { QuestContent } from "./questContent";
 /**
  * Small stories beside the main road, each about the people of one camp: Tavo's brother, the
  * flute he never finished and the flies that keep him awake, a sea creature the storm left on
- * Ketu's beach, the old hunter Sefa feeds in secret and the beast he never caught, and the
- * creature Ilka painted twice.
+ * Ketu's beach, the old hunter Sefa feeds in secret and the beast he never caught, the creature
+ * Ilka painted twice, and the herd-keepers' apprentice who finds out where long-neck calves come
+ * from.
  */
 export const SIDE_QUESTS: readonly QuestContent[] = [
   {
@@ -402,6 +403,152 @@ export const SIDE_QUESTS: readonly QuestContent[] = [
           "Les jeunes avaient des dents et les adultes non ? Pas une seule ?",
           "Alors ils perdent leurs dents en grandissant, et passent de la chasse aux scarabées au broutage, comme un long-cou... Une seule créature, pas deux !",
           "Tu sais combien de peintures je vais devoir refaire ? ... Peu importe. Merci. Une peinture qui ment, c'est pire que pas de peinture du tout.",
+        ],
+      },
+    },
+  },
+  {
+    id: "knots-without-calves",
+    giverId: "pell",
+    turnInId: "pell",
+    requires: ["night-raiders"],
+    level: 17,
+    objectives: [{ kind: "visit", mapId: "longneck-plains", area: "Warm Sands", count: 1 }],
+    reward: { xp: 820, money: 150, items: {} },
+    text: {
+      en: {
+        title: "Knots Without Calves",
+        offer: [
+          "See this bone? One notch for every calf that joined the herd this season. Hadu ties the same count into his cords.",
+          "Generations of knots hang in that hut, and nobody has ever seen a long-neck born. The calves just walk out of the bracken one day, already as tall as a hut. Hadu says the herd keeps its secrets.",
+          "But I've watched the mothers. In the dry moon they slip off south of the camp, one at a time, and come back with sand on their bellies. Go and see where they go. I can't leave the fire: I'm on tally.",
+        ],
+        accepted:
+          "South of the camp, before the bracken. If you find a calf, don't wake it. They kick.",
+        summary:
+          "Nobody at Drumstone has ever seen a long-neck born, but Pell has seen the mothers slip away south of the camp. Look around the Warm Sands, south of Drumstone in the Longneck Plains, then return to Pell.",
+        reminder: "The Warm Sands, south of the camp, just before the bracken. Go and look!",
+        complete: [
+          "Hollows in the sand, and shards of shell as thick as my thumbnail? Eggs?",
+          "The giants come out of eggs? Eggs no bigger than my head?",
+          "And the mothers dig a hole, lay them, cover them over and walk back to the herd. Nobody sits on them. Nobody waits.",
+          "...You said some of the hollows were still smooth. Not hatched yet. I want to see it.",
+        ],
+      },
+      fr: {
+        title: "Des nœuds sans naissances",
+        offer: [
+          "Tu vois cet os ? Une encoche pour chaque petit qui a rejoint le troupeau cette saison. Hadu fait le même compte avec les nœuds de ses cordes.",
+          "Des générations de nœuds pendent dans cette hutte, et personne n'a jamais vu naître un long-cou. Les petits sortent des fougères un beau jour, déjà aussi hauts qu'une hutte. Hadu dit que le troupeau garde ses secrets.",
+          "Mais j'ai observé les mères. À la lune sèche, elles s'éclipsent au sud du camp, une par une, et reviennent avec du sable sur le ventre. Va voir où elles vont. Je ne peux pas quitter le feu : c'est moi qui compte.",
+        ],
+        accepted:
+          "Au sud du camp, avant les fougères. Si tu trouves un petit, ne le réveille pas. Ça rue.",
+        summary:
+          "Personne à Drumstone n'a jamais vu naître un long-cou, mais Pell a vu les mères s'éclipser au sud du camp. Inspecte les Warm Sands, au sud de Drumstone dans les Longneck Plains, puis retourne voir Pell.",
+        reminder: "Les Warm Sands, au sud du camp, juste avant les fougères. Va voir !",
+        complete: [
+          "Des creux dans le sable, et des éclats de coquille épais comme mon ongle ? Des œufs ?",
+          "Les géants sortent d'œufs ? D'œufs pas plus gros que ma tête ?",
+          "Et les mères creusent un trou, pondent, recouvrent tout et retournent au troupeau. Personne ne les couve. Personne n'attend.",
+          "... Tu as dit que certains creux étaient encore lisses. Pas encore éclos. Je veux voir ça.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-run-to-the-bracken",
+    giverId: "pell",
+    turnInId: "pell",
+    requires: ["knots-without-calves"],
+    level: 18,
+    objectives: [
+      { kind: "defeat", speciesId: "ornitholestes", mapId: "longneck-plains", count: 3 },
+    ],
+    reward: { xp: 940, money: 0, items: { "fern-salve": 3 } },
+    text: {
+      en: {
+        title: "The Run to the Bracken",
+        offer: [
+          "I sat by the nests all night. Near dawn the sand started to twitch, as if something was scratching its way up from underneath.",
+          "But I wasn't the only one waiting. Ornitholestes, a whole pack, lying flat in the bracken with their eyes on the sand. Hadu thought they came for the herd. They came for this.",
+          "The next nests will open at first light. When the little ones run for the bracken, the pack will be in the way. Drive off three of them and give the calves a clear run.",
+        ],
+        accepted: "I'll count from the camp gate. Every one that makes it gets a notch.",
+        summary:
+          "An Ornitholestes pack waits at the Warm Sands for the long-neck eggs to hatch. Beat three Ornitholestes in the Longneck Plains so the hatchlings can reach the bracken, then return to Pell.",
+        reminder: "Three of the pack. The nests open at first light.",
+        complete: [
+          "I saw them! Little grey things no longer than my arm, all legs and neck. They pushed up out of the sand and ran, straight for the bracken, every one.",
+          "Nineteen notches. Nineteen made it.",
+          "...Not one of them looked back. Not for the nest, not for a mother. They just knew where to run.",
+          "They'll hide in there until they're big enough to keep up with the herd. That's why the calves are already half grown when they come to us. I have to tell Hadu.",
+        ],
+      },
+      fr: {
+        title: "La course aux fougères",
+        offer: [
+          "J'ai veillé près des nids toute la nuit. Vers l'aube, le sable s'est mis à frémir, comme si quelque chose grattait pour remonter.",
+          "Mais je n'étais pas la seule à attendre. Des Ornitholestes, toute une meute, couchés à plat dans les fougères, les yeux sur le sable. Hadu croyait qu'ils en voulaient au troupeau. C'est pour ça qu'ils venaient.",
+          "Les prochains nids s'ouvriront aux premières lueurs. Quand les petits fileront vers les fougères, la meute leur barrera la route. Chasses-en trois, et laisse le champ libre aux petits.",
+        ],
+        accepted:
+          "Je compterai depuis l'entrée du camp. Chacun qui arrive au bout aura son encoche.",
+        summary:
+          "Une meute d'Ornitholestes guette l'éclosion des œufs de long-cous aux Warm Sands. Bats trois Ornitholestes dans les Longneck Plains pour que les petits atteignent les fougères, puis retourne voir Pell.",
+        reminder: "Trois de la meute. Les nids s'ouvrent aux premières lueurs.",
+        complete: [
+          "Je les ai vus ! De petites choses grises pas plus longues que mon bras, tout en pattes et en cou. Ils ont percé le sable et ils ont couru, droit vers les fougères, tous.",
+          "Dix-neuf encoches. Dix-neuf ont réussi.",
+          "... Pas un ne s'est retourné. Ni vers le nid, ni vers une mère. Ils savaient où courir, c'est tout.",
+          "Ils vont se cacher là-dedans jusqu'à être assez grands pour suivre le troupeau. Voilà pourquoi les petits sont déjà à moitié grands quand ils arrivent chez nous. Il faut que je le dise à Hadu.",
+        ],
+      },
+    },
+  },
+  {
+    id: "a-knot-for-each",
+    giverId: "pell",
+    turnInId: "hadu",
+    requires: ["the-run-to-the-bracken"],
+    level: 18,
+    objectives: [],
+    reward: { xp: 700, money: 300, items: { "cycad-nut": 2 } },
+    text: {
+      en: {
+        title: "A Knot for Each",
+        offer: [
+          "Will you tell Hadu? He'll believe it from you. From me, he'll say I fell asleep at the fire and dreamed it.",
+          "Here, take this shard of shell. Show it to him.",
+        ],
+        accepted:
+          "He's in the middle of the camp, listening to the ground. Don't tell him I was out all night.",
+        summary:
+          "Long-neck calves hatch from eggs buried in the Warm Sands and grow up alone in the bracken. Bring Pell's shard of shell to Hadu at Drumstone and tell him what you saw.",
+        reminder: "Hadu's in the middle of the camp. Show him the shell.",
+        complete: [
+          "A shard of shell, still gritty with warm sand. So that's where they come from.",
+          "Since I was younger than Pell, I've tied a knot for every calf that walked out of the bracken, and I never once asked where it walked in from.",
+          "The long-necks bury their eggs and leave them. The calves hatch alone, hide alone and grow alone, and only then do they come and find the herd. That's the long-necks' way.",
+          "It isn't ours. Pell! I know you're listening. From now on the tally is yours, and it starts at the sands. Somebody should count them from the beginning.",
+        ],
+      },
+      fr: {
+        title: "Un nœud pour chacun",
+        offer: [
+          "Tu veux bien le dire à Hadu ? Toi, il te croira. Moi, il dira que je me suis endormie près du feu et que j'ai rêvé.",
+          "Tiens, prends cet éclat de coquille. Montre-le-lui.",
+        ],
+        accepted:
+          "Il est au milieu du camp, à écouter le sol. Ne lui dis pas que j'ai passé la nuit dehors.",
+        summary:
+          "Les petits des long-cous éclosent d'œufs enfouis dans les Warm Sands et grandissent seuls dans les fougères. Apporte l'éclat de coquille de Pell à Hadu, à Drumstone, et raconte-lui ce que tu as vu.",
+        reminder: "Hadu est au milieu du camp. Montre-lui la coquille.",
+        complete: [
+          "Un éclat de coquille, encore plein de sable chaud. C'est donc de là qu'ils viennent.",
+          "Depuis que je suis plus jeune que Pell, je fais un nœud pour chaque petit sorti des fougères, et je ne me suis jamais demandé d'où il venait.",
+          "Les long-cous enterrent leurs œufs et s'en vont. Les petits éclosent seuls, se cachent seuls, grandissent seuls, et c'est seulement après qu'ils viennent trouver le troupeau. C'est la manière des long-cous.",
+          "Ce n'est pas la nôtre. Pell ! Je sais que tu écoutes. Désormais, c'est toi qui comptes, et le compte commence aux sables. Il faut bien que quelqu'un les compte depuis le début.",
         ],
       },
     },

@@ -134,6 +134,8 @@ export const fr: Messages = {
         "Des rangées de cordelettes nouées pendent à l'intérieur : un nœud par petit né cette année.",
       "drumstone.shelter":
         "L'abri des gardiens de troupeaux. Ton équipe s'endort au grondement du troupeau...",
+      "longneck.nest":
+        "Un creux gratté dans le sable chaud, entouré d'éclats de coquille épaisse. De petites traces en sortent, toutes vers le sud, vers les fougères.",
       "coldspring.camp":
         "COLDSPRING\nGuetteurs des hauteurs. Parle bas : les pins portent chaque son.",
       "coldspring.lodge":

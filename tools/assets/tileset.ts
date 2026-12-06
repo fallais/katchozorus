@@ -18,6 +18,7 @@ import {
   fray,
   grass,
   mud,
+  nest,
   needles,
   path,
   redEarth,
@@ -167,6 +168,7 @@ export const TILES = [
   { name: "limestone", collides: true, draw: limestone },
   { name: "slabs", draw: slabs },
   { name: "fossil-slab", collides: true, draw: fossilSlab(slabs, PALETTE.limestone) },
+  { name: "nest", draw: nest },
 ] as const satisfies readonly TileDefinition[];
 
 export type TileName = (typeof TILES)[number]["name"];

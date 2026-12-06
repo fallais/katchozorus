@@ -131,6 +131,8 @@ export const en = {
         "Cycad nuts roast in the embers. Someone is counting tally marks on a bone.",
       "drumstone.hut": "Rows of knotted cords hang inside, one knot for every calf born this year.",
       "drumstone.shelter": "The herd-keepers' shelter. Your team sleeps to the hum of the herd...",
+      "longneck.nest":
+        "A hollow scraped into the warm sand, ringed with shards of thick shell. Small tracks lead out of it, every one heading south into the bracken.",
       "coldspring.camp":
         "COLDSPRING\nWatchers of the heights. Speak softly: the pines carry every sound.",
       "coldspring.lodge": "A lodge warmed by the hot spring under its floor. Your team rests...",

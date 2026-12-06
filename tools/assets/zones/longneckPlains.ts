@@ -11,6 +11,8 @@ const at = (dx: number, dy: number): Point => [CAMP[0] + dx, CAMP[1] + dy];
 
 /** Hadu keeps watch in the middle of the camp; the drum stone stands outside its east gate. */
 const HADU: Point = at(7, 7);
+/** Pell sits by the fire, counting calves on a tally bone. */
+const PELL: Point = at(9, 9);
 const DRUM: Point = [44, 20];
 
 const DRUMSTONE = [
@@ -32,6 +34,12 @@ const DRUMSTONE = [
 const FORD: Point = [16, 29];
 const GROVE: Point = [52, 34];
 
+/** Warm sand south of the camp, where the long-necks bury their eggs next to the bracken. */
+const SANDS: Point = [35, 30];
+/** The hatched nest the player can look into; the others lie around it. */
+const OPEN_NEST: Point = [35, 31];
+const NESTS: readonly Point[] = [[31, 29], [33, 30], OPEN_NEST, [37, 29], [39, 30]];
+
 /** Open fern plains crossed by long-neck herds, with Drumstone camp between their trails. */
 export function longneckPlains(): ZoneBlueprint {
   const zone = new ZoneBuilder(WIDTH, HEIGHT, "grass", 5)
@@ -51,7 +59,9 @@ export function longneckPlains(): ZoneBlueprint {
       ],
       { tile: "water", radius: 1.4, fray: { tile: "sand-tufts", on: ["grass", "bracken"] } },
     )
-    .blob(FORD, [3, 2], "shallows", { only: ["water"], roughness: 0.2 });
+    .blob(FORD, [3, 2], "shallows", { only: ["water"], roughness: 0.2 })
+    .blob(SANDS, [7, 2], "sand", { only: ["grass"], roughness: 0.25 })
+    .put("nest", ...NESTS);
 
   const herdTrail = { tile: "tracks", radius: 1.2, keep: ["shallows"] } as const;
   zone
@@ -113,7 +123,8 @@ export function longneckPlains(): ZoneBlueprint {
     .scatter("conifer-base", { on: ["grass"], density: 0.012, clearance: 2 })
     .scatter("boulder", { on: ["grass"], density: 0.006 })
     .scatter("ferns", { on: ["grass"], density: 0.05, clearance: 0 })
-    .scatter("horsetails", { on: ["grass"], density: 0.03, clearance: 0 });
+    .scatter("horsetails", { on: ["grass"], density: 0.03, clearance: 0 })
+    .scatter("sand-tufts", { on: ["sand"], density: 0.1, clearance: 0 });
 
   const north = link(zone.exit("north", "tracks", 26), "from-redcrag-badlands", {
     map: "redcrag-badlands",
@@ -136,13 +147,18 @@ export function longneckPlains(): ZoneBlueprint {
       { x: DRUM[0], y: DRUM[1], textKey: "drumstone.drum" },
       { x: at(10, 9)[0], y: at(10, 9)[1], textKey: "drumstone.fire" },
       { x: at(9, 3)[0], y: at(9, 3)[1], textKey: "drumstone.hut" },
+      { x: OPEN_NEST[0], y: OPEN_NEST[1], textKey: "longneck.nest" },
     ],
     rests: [{ x: at(3, 3)[0], y: at(3, 3)[1], textKey: "drumstone.shelter" }],
-    characters: [{ character: "hadu", x: HADU[0], y: HADU[1], facing: "down" }],
+    characters: [
+      { character: "hadu", x: HADU[0], y: HADU[1], facing: "down" },
+      { character: "pell", x: PELL[0], y: PELL[1], facing: "right" },
+    ],
     areas: [
       { name: "Drumstone", x: CAMP[0] - 1, y: CAMP[1] - 1, width: 15, height: 14 },
       { name: "Bonewater Ford", x: FORD[0] - 5, y: FORD[1] - 4, width: 10, height: 8 },
       { name: "Cycad Grove", x: GROVE[0] - 8, y: GROVE[1] - 6, width: 16, height: 12 },
+      { name: "Warm Sands", x: SANDS[0] - 8, y: SANDS[1] - 1, width: 17, height: 5 },
     ],
   };
 }
