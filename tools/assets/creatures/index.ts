@@ -61,6 +61,8 @@ import { limusaurus } from "./limusaurus";
 import { liopleurodon } from "./liopleurodon";
 import { lystrosaurus } from "./lystrosaurus";
 import { machimosaurus } from "./machimosaurus";
+import { europasaurus } from "./europasaurus";
+import { perisphinctes } from "./perisphinctes";
 import { mamenchisaurus } from "./mamenchisaurus";
 import { mammuthus } from "./mammuthus";
 import { mastodonsaurus } from "./mastodonsaurus";
@@ -251,4 +253,6 @@ export const CREATURE_ART: Readonly<Record<SpeciesId, CreatureArt>> = {
   limusaurus,
   juravenator,
   machimosaurus,
+  europasaurus,
+  perisphinctes,
 };
