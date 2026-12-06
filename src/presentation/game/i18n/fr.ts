@@ -161,6 +161,8 @@ export const fr: Messages = {
         "Une pierre fendue. La piste d'une créature semblable à un crabe y serpente et s'arrête sur la créature elle-même, là où elle s'est couchée.",
       "stillwater.gate":
         "Des rochers effondrés bouchent la Reef Gate. Par les fissures, on entend la mer, mais elle n'atteint plus la lagune.",
+      "stillwater.bitter":
+        "Ici, l'eau est claire et parfaitement immobile, et elle sent le sel. Au fond, des poissons reposent entiers, comme endormis. Rien n'est venu les manger.",
     },
   },
   battle: {

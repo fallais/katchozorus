@@ -39,6 +39,9 @@ const SLABS: readonly (readonly [Point, string])[] = [
 /** Where the rockfall closes the lagoon's only channel to the sea. */
 const GATE_X = 33;
 
+/** A flat rock on the east shore, over the stillest water, where the dead lie whole. */
+const BITTER_ROCK: Point = [44, 17];
+
 /** The tiles of row `y` from `from` to `to`, inclusive. */
 const span = (from: number, to: number, y: number): Point[] =>
   Array.from({ length: to - from + 1 }, (_, i): Point => [from + i, y]);
@@ -73,7 +76,8 @@ export function stillwaterLagoon(): ZoneBlueprint {
     .put("limestone", ...span(GATE_X - 6, GATE_X + 6, 4))
     .put("sand-boulder", ...span(GATE_X - 1, GATE_X + 1, 5))
     .put("shallows", ...[6, 7, 8].flatMap((y) => span(GATE_X - 1, GATE_X + 1, y)))
-    .put("palm-base", [21, 15], [37, 17]);
+    .put("palm-base", [21, 15], [37, 17])
+    .put("sand-boulder", BITTER_ROCK);
 
   const trail = {
     tile: "path",
@@ -138,6 +142,7 @@ export function stillwaterLagoon(): ZoneBlueprint {
       { x: fire[0], y: fire[1], textKey: "flatstone.fire" },
       ...SLABS.map(([[x, y], textKey]) => ({ x, y, textKey })),
       { x: GATE_X + 1, y: 5, textKey: "stillwater.gate" },
+      { x: BITTER_ROCK[0], y: BITTER_ROCK[1], textKey: "stillwater.bitter" },
     ],
     rests: [{ x: at(4, 3)[0], y: at(4, 3)[1], textKey: "flatstone.hut" }],
     characters: [{ character: "maren", x: at(10, 6)[0], y: at(10, 6)[1], facing: "down" }],
@@ -154,6 +159,7 @@ export function stillwaterLagoon(): ZoneBlueprint {
     areas: [
       { name: "Flatstone", x: CAMP[0] - 1, y: CAMP[1] - 1, width: 21, height: 12 },
       { name: "Reef Gate", x: GATE_X - 9, y: 2, width: 19, height: 9 },
+      { name: "Bitter Shallows", x: 40, y: 12, width: 11, height: 10 },
     ],
   };
 }

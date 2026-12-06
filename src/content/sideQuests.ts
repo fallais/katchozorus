@@ -4,8 +4,8 @@ import type { QuestContent } from "./questContent";
  * Small stories beside the main road, each about the people of one camp: Tavo's brother, the
  * flute he never finished and the flies that keep him awake, a sea creature the storm left on
  * Ketu's beach, the old hunter Sefa feeds in secret and the beast he never caught, the creature
- * Ilka painted twice, and the herd-keepers' apprentice who finds out where long-neck calves come
- * from.
+ * Ilka painted twice, the herd-keepers' apprentice who finds out where long-neck calves come
+ * from, and a stone holding a creature's last walk, which Maren sends to Ysa to be read.
  */
 export const SIDE_QUESTS: readonly QuestContent[] = [
   {
@@ -549,6 +549,147 @@ export const SIDE_QUESTS: readonly QuestContent[] = [
           "Depuis que je suis plus jeune que Pell, je fais un nœud pour chaque petit sorti des fougères, et je ne me suis jamais demandé d'où il venait.",
           "Les long-cous enterrent leurs œufs et s'en vont. Les petits éclosent seuls, se cachent seuls, grandissent seuls, et c'est seulement après qu'ils viennent trouver le troupeau. C'est la manière des long-cous.",
           "Ce n'est pas la nôtre. Pell ! Je sais que tu écoutes. Désormais, c'est toi qui comptes, et le compte commence aux sables. Il faut bien que quelqu'un les compte depuis le début.",
+        ],
+      },
+    },
+  },
+  {
+    id: "bitter-water",
+    giverId: "maren",
+    turnInId: "maren",
+    requires: ["stone-and-colour"],
+    level: 27,
+    objectives: [{ kind: "visit", mapId: "stillwater-lagoon", area: "Bitter Shallows", count: 1 }],
+    reward: { xp: 1700, money: 250, items: {} },
+    text: {
+      en: {
+        title: "Bitter Water",
+        offer: [
+          "Every stone I split tells me the same strange thing, and I've only just heard it.",
+          "On any beach, a dead fish is gone by morning. Crabs pick it clean, flyers carry it off, the tide breaks it up. But in my stones, everything is whole. Every fin, every scale, every feather. As if nothing ever came to eat them.",
+          "The east shore of the lagoon, where the water is stillest. Everyone keeps away from it, me included, and I couldn't tell you why. Go and look into it, and tell me what lies on the bottom.",
+        ],
+        accepted: "Look, but don't drink. Nobody drinks from that side. That much I do know.",
+        summary:
+          "The creatures in Flatstone's split stones are always whole, as if nothing came to eat them. Look into the Bitter Shallows, on the east shore of Stillwater Lagoon, then return to Maren.",
+        reminder: "The Bitter Shallows, on the east shore. Look, don't drink.",
+        complete: [
+          "Fish lying whole on the bottom, and not a crab or a worm near them? Not even weed?",
+          "Then nothing lives down there at all. The deep water is too salty and too still. Even now the tide is back, it only stirs the top. Whatever sinks into it, nothing comes to eat. The mud covers it over, and in time the mud turns to stone.",
+          "So the lagoon isn't still. It's holding its breath. And everything in my stones fell into that breath and was kept.",
+        ],
+      },
+      fr: {
+        title: "L'eau amère",
+        offer: [
+          "Chaque pierre que je fends me dit la même chose étrange, et je viens seulement de l'entendre.",
+          "Sur n'importe quelle plage, un poisson mort a disparu au matin. Les crabes le nettoient, les volants l'emportent, la marée le brise. Mais dans mes pierres, tout est entier. Chaque nageoire, chaque écaille, chaque plume. Comme si rien n'était jamais venu les manger.",
+          "La rive est de la lagune, là où l'eau est la plus immobile. Tout le monde l'évite, moi comprise, et je serais incapable de dire pourquoi. Va regarder dedans, et dis-moi ce qu'il y a au fond.",
+        ],
+        accepted:
+          "Regarde, mais ne bois pas. Personne ne boit de ce côté-là. Ça, au moins, je le sais.",
+        summary:
+          "Les créatures des pierres fendues de Flatstone sont toujours entières, comme si rien n'était venu les manger. Regarde dans les Bitter Shallows, sur la rive est de Stillwater Lagoon, puis retourne voir Maren.",
+        reminder: "Les Bitter Shallows, sur la rive est. Regarde, ne bois pas.",
+        complete: [
+          "Des poissons entiers au fond, et pas un crabe ni un ver autour ? Pas même une algue ?",
+          "Alors rien ne vit là-dessous. L'eau profonde est trop salée et trop immobile. Même maintenant que la marée est revenue, elle ne remue que la surface. Ce qui coule là, rien ne vient le manger. La vase le recouvre, et avec le temps, la vase devient pierre.",
+          "La lagune n'est donc pas immobile. Elle retient son souffle. Et tout ce qu'il y a dans mes pierres est tombé dans ce souffle et y a été gardé.",
+        ],
+      },
+    },
+  },
+  {
+    id: "a-trail-with-an-end",
+    giverId: "maren",
+    turnInId: "ysa",
+    requires: ["bitter-water"],
+    level: 27,
+    objectives: [],
+    reward: { xp: 1400, money: 300, items: {} },
+    text: {
+      en: {
+        title: "A Trail With an End",
+        offer: [
+          "I split a stone this morning that I can't stop looking at. A little shelled crawler, like the one by the wall, but this time its whole trail is on the slab, from the first step to where it lay down.",
+          "I know now why it lay down: it walked into the bitter water. But I read stones, not trails. Ilka says the elder of your camp reads tracks better than anyone alive.",
+          "Will you carry it to her? It's heavy, and it's the best stone I've ever split. Ask her to read it for me. All of it, to the end.",
+        ],
+        accepted:
+          "Wrap it in the hide and carry it flat. If it cracks, I'll walk south myself and tell her whose fault it was.",
+        summary:
+          "Maren has split a stone holding a crawler's whole last trail, from its first step to where it lay down. Carry it to Elder Ysa at the river ford in Verdant Hollow and ask her to read it.",
+        reminder: "Ysa, at the river ford in Verdant Hollow. Carry it flat.",
+        complete: [
+          "A stone with a trail in it? Set it down. Gently. Let me look.",
+          "Small feet, many of them, and a tail that dragged. See how even the first steps are, and how straight? It knew where it was going.",
+          "Here it starts to turn. Here the steps grow short, and here it turns again, as if it was looking for a way out. Here the tail stops lifting.",
+          "And here it lay down.",
+          "I have followed tracks for forty summers, little one, and lost nearly every trail to a river or bare rock. This is the first one I have ever read all the way to its end.",
+        ],
+      },
+      fr: {
+        title: "Une piste qui a une fin",
+        offer: [
+          "J'ai fendu ce matin une pierre que je n'arrive pas à quitter des yeux. Un petit rampeur à carapace, comme celui près du mur, mais cette fois, toute sa piste est sur la dalle, du premier pas jusqu'à l'endroit où il s'est couché.",
+          "Je sais maintenant pourquoi il s'est couché : il est entré dans l'eau amère. Mais moi, je lis les pierres, pas les pistes. Ilka dit que l'ancienne de ton camp lit les traces mieux que personne.",
+          "Tu veux bien la lui apporter ? Elle est lourde, et c'est la plus belle pierre que j'aie jamais fendue. Demande-lui de la lire pour moi. Entièrement, jusqu'au bout.",
+        ],
+        accepted:
+          "Enveloppe-la dans la peau et porte-la à plat. Si elle se fend, je descendrai moi-même lui dire à qui la faute.",
+        summary:
+          "Maren a fendu une pierre qui contient toute la dernière piste d'un rampeur, du premier pas jusqu'à l'endroit où il s'est couché. Apporte-la à l'ancienne Ysa, au gué de Verdant Hollow, et demande-lui de la lire.",
+        reminder: "Ysa, au gué de Verdant Hollow. Porte-la à plat.",
+        complete: [
+          "Une pierre avec une piste dedans ? Pose-la. Doucement. Laisse-moi regarder.",
+          "De petites pattes, beaucoup, et une queue qui traînait. Tu vois comme les premiers pas sont réguliers, et droits ? Il savait où il allait.",
+          "Ici, il commence à tourner. Ici, les pas raccourcissent, et ici, il tourne encore, comme s'il cherchait une sortie. Ici, la queue ne se soulève plus.",
+          "Et ici, il s'est couché.",
+          "Je suis des traces depuis quarante étés, petit, et j'ai perdu presque toutes les pistes dans une rivière ou sur la roche nue. C'est la première que je lis jusqu'à sa fin.",
+        ],
+      },
+    },
+  },
+  {
+    id: "where-it-was-going",
+    giverId: "ysa",
+    turnInId: "maren",
+    requires: ["a-trail-with-an-end"],
+    level: 28,
+    objectives: [],
+    reward: { xp: 1600, money: 400, items: { "amber-lure": 3 } },
+    text: {
+      en: {
+        title: "Where It Was Going",
+        offer: [
+          "Take it back to the stone-reader, and tell her what I read, every step of it.",
+          "And tell her one more thing. You say she scratches on every stone's edge where she found it, and which way the reef lay? Then look: its last turn was towards the reef. It didn't lie down because it gave up. Whatever it was, it was trying to get back to the sea.",
+        ],
+        accepted:
+          "North, and north again. Carry it flat, and walk slower than you did on the way here.",
+        summary:
+          "Elder Ysa has read the crawler's trail to its end. Carry the stone back to Maren at Flatstone, in Stillwater Lagoon, along with Ysa's reading.",
+        reminder: "Back to the stone-reader, all the way north. Tell her every step.",
+        complete: [
+          "Its last turn was towards the reef? At the very end?",
+          "I've held that stone for days and never saw it. Your elder read it in an afternoon. Maybe I should split fewer stones and look longer at the ones I have.",
+          "I scratch on each stone's edge the place where it was found. On this one, I'll scratch where it was going.",
+        ],
+      },
+      fr: {
+        title: "Là où il allait",
+        offer: [
+          "Rapporte-la à la liseuse de pierres, et répète-lui ce que j'ai lu, pas à pas.",
+          "Et dis-lui encore une chose. Tu dis qu'elle entaille sur le bord de chaque pierre l'endroit où elle l'a trouvée, et de quel côté était le récif ? Alors regarde : son dernier virage allait vers le récif. Il ne s'est pas couché parce qu'il abandonnait. Quoi qu'il ait été, il essayait de retourner à la mer.",
+        ],
+        accepted: "Au nord, et encore au nord. Porte-la à plat, et marche moins vite qu'à l'aller.",
+        summary:
+          "L'ancienne Ysa a lu la piste du rampeur jusqu'à sa fin. Rapporte la pierre à Maren, à Flatstone dans Stillwater Lagoon, avec la lecture d'Ysa.",
+        reminder: "Retourne voir la liseuse de pierres, tout au nord. Raconte-lui chaque pas.",
+        complete: [
+          "Son dernier virage allait vers le récif ? Tout à la fin ?",
+          "J'ai tenu cette pierre des jours entiers sans le voir. Ton ancienne l'a lue en un après-midi. Je devrais peut-être fendre moins de pierres et regarder plus longtemps celles que j'ai.",
+          "Sur le bord de chaque pierre, j'entaille l'endroit où je l'ai trouvée. Sur celle-ci, j'entaillerai l'endroit où il allait.",
         ],
       },
     },

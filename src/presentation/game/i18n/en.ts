@@ -157,6 +157,8 @@ export const en = {
         "A split stone. A crab-like creature's trail winds across it and stops at the creature itself, right where it lay down.",
       "stillwater.gate":
         "Fallen rock fills the Reef Gate. Through the cracks you can hear the sea, but it no longer reaches the lagoon.",
+      "stillwater.bitter":
+        "The water here is clear and dead still, and it smells of salt. On the bottom, fish lie whole, as if asleep. Nothing has come to eat them.",
     },
   },
   battle: {
