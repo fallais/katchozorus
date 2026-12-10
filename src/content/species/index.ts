@@ -126,6 +126,7 @@ import { europasaurus } from "./europasaurus";
 import { perisphinctes } from "./perisphinctes";
 import { ceratodus } from "./ceratodus";
 import { fruitafossor } from "./fruitafossor";
+import { belemnotheutis } from "./belemnotheutis";
 
 /** Every species in dex order. Each one lives in its own file next to this one. */
 export const SPECIES = [
@@ -257,6 +258,7 @@ export const SPECIES = [
   perisphinctes,
   ceratodus,
   fruitafossor,
+  belemnotheutis,
 ] as const;
 
 export type SpeciesId = (typeof SPECIES)[number]["id"];

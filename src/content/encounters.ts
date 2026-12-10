@@ -97,6 +97,7 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "juravenator", minLevel: 24, maxLevel: 26, weight: 22 },
       { speciesId: "dimorphodon", minLevel: 24, maxLevel: 27, weight: 16 },
       { speciesId: "machimosaurus", minLevel: 25, maxLevel: 27, weight: 15 },
+      { speciesId: "belemnotheutis", minLevel: 24, maxLevel: 27, weight: 14 },
       { speciesId: "plesiosaurus", minLevel: 25, maxLevel: 28, weight: 13 },
       { speciesId: "ceratosaurus", minLevel: 26, maxLevel: 28, weight: 10 },
     ],

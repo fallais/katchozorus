@@ -65,6 +65,7 @@ import { europasaurus } from "./europasaurus";
 import { perisphinctes } from "./perisphinctes";
 import { ceratodus } from "./ceratodus";
 import { fruitafossor } from "./fruitafossor";
+import { belemnotheutis } from "./belemnotheutis";
 import { mamenchisaurus } from "./mamenchisaurus";
 import { mammuthus } from "./mammuthus";
 import { mastodonsaurus } from "./mastodonsaurus";
@@ -259,4 +260,5 @@ export const CREATURE_ART: Readonly<Record<SpeciesId, CreatureArt>> = {
   perisphinctes,
   ceratodus,
   fruitafossor,
+  belemnotheutis,
 };
