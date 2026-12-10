@@ -10,8 +10,13 @@ const repository = (load: SettingsRepository["load"]): SettingsRepository => ({
 
 describe("loadSettings", () => {
   it("returns stored settings", async () => {
-    const stored = repository(() => Promise.resolve(ok({ language: "fr" as const })));
-    expect(await loadSettings(stored, { language: "en" })).toEqual({ language: "fr" });
+    const stored = repository(() =>
+      Promise.resolve(ok({ language: "fr" as const, musicVolume: 2 })),
+    );
+    expect(await loadSettings(stored, { language: "en", musicVolume: 4 })).toEqual({
+      language: "fr",
+      musicVolume: 2,
+    });
   });
 
   it("falls back to the defaults when nothing is stored or storage fails", async () => {
@@ -19,7 +24,8 @@ describe("loadSettings", () => {
     const broken = repository(() =>
       Promise.resolve(err({ kind: "unavailable" as const, detail: "blocked" })),
     );
-    expect(await loadSettings(empty, { language: "fr" })).toEqual({ language: "fr" });
-    expect(await loadSettings(broken, { language: "en" })).toEqual({ language: "en" });
+    const defaults = { language: "fr" as const, musicVolume: 4 };
+    expect(await loadSettings(empty, defaults)).toEqual(defaults);
+    expect(await loadSettings(broken, defaults)).toEqual(defaults);
   });
 });

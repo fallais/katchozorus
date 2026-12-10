@@ -293,6 +293,7 @@ export const en = {
     options: {
       checking: "Checking your account...",
       fullScreen: (on: boolean): string => `Full screen: ${on ? "on" : "off"}`,
+      music: (percent: number): string => `Music: ${percent === 0 ? "off" : `${percent}%`}`,
       fullScreenFailed: "The browser did not allow full screen.",
       back: "Back",
       signInQuestion: "Back your game up online? You will get a sign-in link by email.",

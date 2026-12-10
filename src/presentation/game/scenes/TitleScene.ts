@@ -1,12 +1,14 @@
 import { Cameras, Scene, type GameObjects } from "phaser";
 import type { GameSession } from "@/application/game/GameSession";
 import type { SaveLoadError } from "@/application/ports/SaveRepository";
+import { TITLE_MUSIC } from "@/content/music";
 import { STARTER_SPECIES_IDS } from "@/content/species";
 import { LANGUAGES } from "@/domain/shared/language";
 import type { Result } from "@/domain/shared/result";
 import type { GameServices } from "../GameServices";
 import type { InputController } from "../input/InputController";
 import type { SessionStore } from "../SessionStore";
+import type { SettingsStore } from "../SettingsStore";
 import { creatureKey } from "../assets";
 import { SCREEN_WIDTH } from "../display";
 import { stageFrame } from "../sprites/creatureFrame";
@@ -53,6 +55,7 @@ export class TitleScene extends Scene {
     private readonly services: GameServices,
     private readonly controls: InputController,
     private readonly sessions: SessionStore,
+    private readonly preferences: SettingsStore,
   ) {
     super(SCENE_KEYS.title);
   }
@@ -61,6 +64,7 @@ export class TitleScene extends Scene {
     centreStage(this);
     this.elapsed = 0;
     this.flow = new SceneFlow(this, this.controls);
+    this.services.music.play(TITLE_MUSIC);
     this.savedGame = this.services.loadSavedGame();
 
     const logo = addText(this, 0, 28, "KATCHOZORUS", UI_COLORS.paper).setScale(LOGO_SCALE);
@@ -133,8 +137,7 @@ export class TitleScene extends Scene {
     setLanguage(next);
     this.prompt.setText(t().title.pressStart);
     this.centre(this.prompt);
-    // A failed write only means the choice is not remembered next time; the switch still applies.
-    await this.services.saveSettings({ language: next });
+    await this.preferences.update({ language: next });
   }
 
   private waitForStart(): Promise<void> {

@@ -296,6 +296,7 @@ export const fr: Messages = {
     options: {
       checking: "Vérification du compte...",
       fullScreen: (on) => `Plein écran : ${on ? "oui" : "non"}`,
+      music: (percent) => `Musique : ${percent === 0 ? "non" : `${percent} %`}`,
       fullScreenFailed: "Le navigateur a refusé le plein écran.",
       back: "Retour",
       signInQuestion:

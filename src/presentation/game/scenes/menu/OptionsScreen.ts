@@ -1,7 +1,9 @@
 import type { GameObjects } from "phaser";
 import type { Account, AccountError, AccountGateway } from "@/application/ports/AccountGateway";
+import { nextVolumeStep, volumeOfStep } from "@/application/settings/volume";
 import { ok, type Result } from "@/domain/shared/result";
 import { currentLanguage, t } from "../../i18n/language";
+import type { SettingsStore } from "../../SettingsStore";
 import { FONT_LAYOUT } from "../../text/fontLayout";
 import { Menu } from "../../ui/Menu";
 import type { TextEntry } from "../../ui/TextEntry";
@@ -10,17 +12,18 @@ import { prompt, say, type MenuContext } from "./MenuContext";
 import { MENU_DEPTH, MENU_LAYOUT } from "./menuLayout";
 
 const PANEL = { width: 300, rowHeight: 28, padding: 18 } as const;
-const ROWS = ["fullScreen", "account", "back"] as const;
+const ROWS = ["music", "fullScreen", "account", "back"] as const;
 type Row = (typeof ROWS)[number];
 type AccountStatus = Result<Account | null, AccountError>;
 
-/** Settings that belong to the device rather than the save: full screen and the online backup. */
+/** Settings that belong to the device rather than the save: music, full screen and the online backup. */
 export class OptionsScreen {
   private readonly menu: Menu;
   private readonly panel: GameObjects.Container;
 
   constructor(
     private readonly context: MenuContext,
+    private readonly preferences: SettingsStore,
     private readonly account: AccountGateway | null,
     private readonly textEntry: TextEntry,
   ) {
@@ -63,7 +66,11 @@ export class OptionsScreen {
         const index = await flow.choose(this.menu, true);
         const row: Row = index === null ? "back" : (rows[index] ?? "back");
         if (row === "back") return;
-        if (row === "fullScreen") await this.toggleFullScreen();
+        if (row === "music") {
+          await this.preferences.update({
+            musicVolume: nextVolumeStep(this.preferences.current.musicVolume),
+          });
+        } else if (row === "fullScreen") await this.toggleFullScreen();
         else if (account !== null) {
           status =
             signedIn === null
@@ -78,6 +85,10 @@ export class OptionsScreen {
 
   private label(row: Row, signedIn: Account | null): string {
     const text = t();
+    if (row === "music") {
+      const percent = Math.round(volumeOfStep(this.preferences.current.musicVolume) * 100);
+      return text.menu.options.music(percent);
+    }
     if (row === "fullScreen")
       return text.menu.options.fullScreen(document.fullscreenElement !== null);
     if (row === "account") return signedIn === null ? text.account.signIn : text.account.signOut;

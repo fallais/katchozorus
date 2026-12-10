@@ -1,6 +1,7 @@
 import { Cameras, Scene, Scenes, type GameObjects, type Tilemaps } from "phaser";
 import { OVERHEAD_LAYER_PROPERTY } from "@/application/ports/WorldMapDecoder";
 import { catalog } from "@/content/catalog";
+import { musicOfTheme } from "@/content/music";
 import { WORLD } from "@/content/world";
 import type { BattleState } from "@/domain/battle/battle";
 import { continentOf, regionOf } from "@/domain/world/continent";
@@ -106,6 +107,7 @@ export class OverworldScene extends Scene implements StepListener {
       throw new Error(`Cannot load map "${data.mapId}":\n${decoded.error.join("\n")}`);
     }
     this.world = decoded.value;
+    this.services.music.play(musicOfTheme(themeOf(data.mapId)));
     const start = this.resolveEntry(data);
     this.area = areaAt(this.world, start.x, start.y);
 

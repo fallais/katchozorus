@@ -1,5 +1,6 @@
 import type { GameSession } from "@/application/game/GameSession";
 import type { AccountGateway } from "@/application/ports/AccountGateway";
+import type { MusicPlayer } from "@/application/ports/MusicPlayer";
 import type { SaveLoadError } from "@/application/ports/SaveRepository";
 import type { SettingsError } from "@/application/ports/SettingsRepository";
 import type { WorldMapDecoder } from "@/application/ports/WorldMapDecoder";
@@ -13,6 +14,7 @@ export interface GameServices {
   readonly assetsBaseUrl: string;
   /** The optional online account that backs saves up; `null` in builds without accounts. */
   readonly account: AccountGateway | null;
+  readonly music: MusicPlayer;
   /** True once if the page was opened from a sign-in link that no longer works. */
   takeSignInFailure(): boolean;
   /** Never fails: falls back to defaults when nothing usable is stored. */

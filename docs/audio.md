@@ -6,17 +6,17 @@
 - Music follows the region theme (jungle, marsh, shore, badlands, plains, highland), not each region.
 - Licenses must allow selling the game: CC0, CC-BY or OGA-BY only. No NC, no ND, no AI-generated tracks. Every track is credited in-game, with "excerpt" when trimmed.
 - Format: Opus in WebM only, no AAC fallback. Music stereo at 48 kbps; sound effects mono in one sprite file. Raise the music bitrate if flutes or strings sound harsh in game.
-- Loading: the Boot scene loads the main theme and the sound-effect sprite. A theme's music loads the first time the player reaches it. Web Audio keeps only the playing track and the one crossfading in, for gapless loops without the memory cost.
+- Loading: music downloads only when it is about to play, and not at all while the music volume is off. Web Audio keeps only the playing track and the one fading out, for gapless loops without the memory cost. The sound-effect sprite, once there is one, loads in the Boot scene.
 - YouTube claims: Scott Buckley and Alexander Nakarada tracks can trigger copyright claims on videos of the game unless the credit is in the video description.
 
 ## Chosen
 
-| Use | Track | License | Notes |
-|---|---|---|---|
-| Main theme, menus | [Bumba Crossing](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500031), Kevin MacLeod | CC-BY 4.0 | First 2:27 only, faded out; it turns energetic after |
+| Use                                       | Track                                                                                                                              | License   | Notes                                                       |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | --------- | ----------------------------------------------------------- |
+| Main theme, menus                         | [Bumba Crossing](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500031), Kevin MacLeod                           | CC-BY 4.0 | First 2:27 only, faded out; it turns energetic after        |
 | Jungle (Verdant Hollow, the start region) | [Tranquil Fields (Peaceful, Loop Ready)](https://creatorchords.com/music/tranquil-fields-peaceful-loop-ready/), Alexander Nakarada | CC-BY 4.0 | Ready to loop. A paid license ($20) only removes the credit |
-| Highland | [Borealis](https://www.scottbuckley.com.au/library/borealis/), Scott Buckley | CC-BY 4.0 | |
-| Badlands or plains | [Invocation](https://www.scottbuckley.com.au/library/invocation/), Scott Buckley | CC-BY 4.0 | Solemn. A gentle swell from 1:20 to 2:16, no cut needed |
+| Highland                                  | [Borealis](https://www.scottbuckley.com.au/library/borealis/), Scott Buckley                                                       | CC-BY 4.0 |                                                             |
+| Badlands or plains                        | [Invocation](https://www.scottbuckley.com.au/library/invocation/), Scott Buckley                                                   | CC-BY 4.0 | Solemn. A gentle swell from 1:20 to 2:16, no cut needed     |
 
 Credit lines asked by the artists:
 

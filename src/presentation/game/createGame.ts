@@ -6,6 +6,7 @@ import { fitViewport, SCREEN_HEIGHT, SCREEN_WIDTH } from "./display";
 import type { InputController } from "./input/InputController";
 import { bindKeyboard } from "./input/keyboard";
 import { SessionStore } from "./SessionStore";
+import { SettingsStore } from "./SettingsStore";
 import { BattleScene } from "./scenes/BattleScene";
 import { BootScene } from "./scenes/BootScene";
 import { ConversationScene } from "./scenes/ConversationScene";
@@ -34,6 +35,7 @@ export function createGame(
 ): GameHandle {
   setLanguage(settings.language);
   const sessions = new SessionStore();
+  const preferences = new SettingsStore(settings, services);
   const game = new Game({
     type: AUTO,
     parent,
@@ -48,11 +50,11 @@ export function createGame(
     scale: { mode: Scale.NONE, autoCenter: Scale.NO_CENTER },
     scene: [
       new BootScene(),
-      new TitleScene(services, input, sessions),
+      new TitleScene(services, input, sessions, preferences),
       new StarterScene(services, input, sessions),
       new OverworldScene(services, input, sessions),
       new BattleScene(input, sessions),
-      new StartMenuScene(services, input, sessions, textEntry),
+      new StartMenuScene(services, input, sessions, preferences, textEntry),
       new WorldMapScene(input, sessions),
       new ConversationScene(input, sessions),
     ],
@@ -77,6 +79,7 @@ export function createGame(
 
   return {
     destroy() {
+      services.music.play(null);
       stopWatching();
       unbindKeyboard();
       game.events.off(Core.Events.PRE_STEP, input.update, input);

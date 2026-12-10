@@ -2,6 +2,7 @@ import { Scene, type GameObjects } from "phaser";
 import type { GameServices } from "../../GameServices";
 import type { InputController } from "../../input/InputController";
 import type { SessionStore } from "../../SessionStore";
+import type { SettingsStore } from "../../SettingsStore";
 import { t } from "../../i18n/language";
 import { Menu } from "../../ui/Menu";
 import { addMessageBox } from "../../ui/MessageBox";
@@ -44,6 +45,7 @@ export class StartMenuScene extends Scene {
     private readonly services: GameServices,
     private readonly controls: InputController,
     private readonly sessions: SessionStore,
+    private readonly preferences: SettingsStore,
     private readonly textEntry: TextEntry,
   ) {
     super(SCENE_KEYS.menu);
@@ -86,7 +88,7 @@ export class StartMenuScene extends Scene {
       dex: new DexScreen(context, new DexEntryScreen(context)),
       bag: new BagScreen(context),
       save: new SaveScreen(context),
-      options: new OptionsScreen(context, this.services.account, this.textEntry),
+      options: new OptionsScreen(context, this.preferences, this.services.account, this.textEntry),
     };
     this.createRoot();
     this.run().catch(reportError);

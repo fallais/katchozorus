@@ -1,12 +1,17 @@
 import { z } from "zod";
 import type { SettingsRepository } from "@/application/ports/SettingsRepository";
+import { DEFAULT_MUSIC_VOLUME, VOLUME_STEPS } from "@/application/settings/volume";
 import { LANGUAGES } from "@/domain/shared/language";
 import { err, ok } from "@/domain/shared/result";
 import type { StorageProvider } from "../save/localSaveRepository";
 
 export const LOCAL_SETTINGS_KEY = "katchozorus.settings";
 
-const settingsSchema = z.object({ language: z.enum(LANGUAGES) });
+/** Settings stored before music existed have no volume, and get the default one. */
+const settingsSchema = z.object({
+  language: z.enum(LANGUAGES),
+  musicVolume: z.number().int().min(0).max(VOLUME_STEPS).default(DEFAULT_MUSIC_VOLUME),
+});
 
 const describe = (error: unknown): string =>
   error instanceof Error ? error.message : String(error);

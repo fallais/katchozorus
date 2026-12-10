@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { DEFAULT_MUSIC_VOLUME } from "@/application/settings/volume";
 import type { KeyValueStorage } from "../save/localSaveRepository";
 import { createLocalSettingsRepository, LOCAL_SETTINGS_KEY } from "./localSettingsRepository";
 
@@ -16,14 +17,24 @@ describe("local settings repository", () => {
     const storage = memory();
     const settings = createLocalSettingsRepository(() => storage);
     expect(await settings.load()).toEqual({ ok: true, value: null });
-    await settings.save({ language: "fr" });
-    expect(await settings.load()).toEqual({ ok: true, value: { language: "fr" } });
+    await settings.save({ language: "fr", musicVolume: 2 });
+    expect(await settings.load()).toEqual({ ok: true, value: { language: "fr", musicVolume: 2 } });
   });
 
-  it("rejects unknown languages and damaged data", async () => {
+  it("gives settings stored before music existed the default volume", async () => {
+    const storage = memory();
+    storage.setItem(LOCAL_SETTINGS_KEY, '{"language":"fr"}');
+    const settings = createLocalSettingsRepository(() => storage);
+    expect(await settings.load()).toEqual({
+      ok: true,
+      value: { language: "fr", musicVolume: DEFAULT_MUSIC_VOLUME },
+    });
+  });
+
+  it("rejects unknown languages, volumes out of range and damaged data", async () => {
     const storage = memory();
     const settings = createLocalSettingsRepository(() => storage);
-    for (const raw of ['{"language":"xx"}', "{oops"]) {
+    for (const raw of ['{"language":"xx"}', '{"language":"fr","musicVolume":9}', "{oops"]) {
       storage.setItem(LOCAL_SETTINGS_KEY, raw);
       const loaded = await settings.load();
       expect(loaded.ok === false && loaded.error.kind).toBe("unreadable");

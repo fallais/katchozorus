@@ -1,12 +1,16 @@
 import { GameSession, type GameSessionDependencies } from "@/application/game/GameSession";
 import { createGameSaves } from "@/application/save/gameSaves";
 import { loadSettings } from "@/application/settings/loadSettings";
+import { DEFAULT_MUSIC_VOLUME } from "@/application/settings/volume";
 import { catalog } from "@/content/catalog";
 import { NEW_GAME } from "@/content/newGame";
 import {
   createBetterAuthAccountGateway,
   takeSignInFailure,
 } from "@/infrastructure/auth/betterAuthAccountGateway";
+import { createHttpMusicSource } from "@/infrastructure/audio/httpMusicSource";
+import { createMusicPlayer } from "@/infrastructure/audio/musicPlayer";
+import { webAudioOutput } from "@/infrastructure/audio/webAudioOutput";
 import { readClientEnv } from "@/infrastructure/config/clientEnv";
 import { tiledMapDecoder } from "@/infrastructure/maps/tiledMapDecoder";
 import { createRuntimeRng, cryptoIdGenerator, systemClock } from "@/infrastructure/runtime/runtime";
@@ -36,18 +40,29 @@ export function createGameServices(): GameServices {
     ),
     rules: NEW_GAME,
   };
+  const assetsBaseUrl = `${env.NEXT_PUBLIC_BASE_PATH}/`;
+  const music = createMusicPlayer({
+    fetchTrack: createHttpMusicSource(assetsBaseUrl, (url) => fetch(url)),
+    output: webAudioOutput(window, () => new AudioContext(), reportError),
+    report: (trackId, error) =>
+      reportError(new Error(`Music "${trackId}" could not play`, { cause: error })),
+  });
   let signInFailed = online && takeSignInFailure(window.location, window.history);
   return {
     worldMaps: tiledMapDecoder,
-    assetsBaseUrl: `${env.NEXT_PUBLIC_BASE_PATH}/`,
+    assetsBaseUrl,
     account: online ? createBetterAuthAccountGateway() : null,
+    music,
     takeSignInFailure: () => {
       const failed = signInFailed;
       signInFailed = false;
       return failed;
     },
     loadSettings: () =>
-      loadSettings(settings, { language: preferredLanguage(navigator.languages) }),
+      loadSettings(settings, {
+        language: preferredLanguage(navigator.languages),
+        musicVolume: DEFAULT_MUSIC_VOLUME,
+      }),
     saveSettings: (value) => settings.save(value),
     loadSavedGame: () => GameSession.load(dependencies),
     startNewGame: (starterSpeciesId) =>
