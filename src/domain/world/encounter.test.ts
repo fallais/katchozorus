@@ -12,22 +12,42 @@ const table: EncounterTable = {
 
 describe("rollEncounter", () => {
   it("returns nothing when the encounter roll fails", () => {
-    expect(rollEncounter(table, sequenceRng(0.1))).toBeNull();
+    expect(rollEncounter(table, null, sequenceRng(0.1))).toBeNull();
   });
 
   it("picks a weighted slot and a level within its range", () => {
-    expect(rollEncounter(table, sequenceRng(0.05, 0.5, 0.999))).toEqual({
+    expect(rollEncounter(table, null, sequenceRng(0.05, 0.5, 0.999))).toEqual({
       speciesId: "common",
       level: 4,
     });
-    expect(rollEncounter(table, sequenceRng(0.05, 0.95, 0))).toEqual({
+    expect(rollEncounter(table, null, sequenceRng(0.05, 0.95, 0))).toEqual({
       speciesId: "rare",
       level: 5,
     });
   });
 
   it("returns nothing for empty tables", () => {
-    expect(rollEncounter({ rate: 1, slots: [] }, sequenceRng())).toBeNull();
+    expect(rollEncounter({ rate: 1, slots: [] }, null, sequenceRng())).toBeNull();
+  });
+});
+
+describe("habitats", () => {
+  const lake: EncounterTable = {
+    ...table,
+    habitats: { Shore: [{ speciesId: "wader", minLevel: 6, maxLevel: 7, weight: 1 }] },
+  };
+
+  it("turns up a habitat's own creatures in its grass, and the map's elsewhere", () => {
+    expect(rollEncounter(lake, "Shore", sequenceRng(0.05, 0.5, 0))).toEqual({
+      speciesId: "wader",
+      level: 6,
+    });
+    expect(rollEncounter(lake, "Village", sequenceRng(0.05, 0.5, 0))?.speciesId).toBe("common");
+    expect(rollEncounter(lake, null, sequenceRng(0.05, 0.5, 0))?.speciesId).toBe("common");
+  });
+
+  it("counts every habitat in the map's level range", () => {
+    expect(levelRange(lake)).toEqual({ min: 2, max: 7 });
   });
 });
 

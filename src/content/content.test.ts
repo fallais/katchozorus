@@ -13,6 +13,7 @@ import {
 } from "@/domain/profession/profession";
 import { LANGUAGES } from "@/domain/shared/language";
 import { continentOf } from "@/domain/world/continent";
+import { allSlots } from "@/domain/world/encounter";
 import { findSpecies } from "./catalog";
 import { ENCOUNTER_TABLES } from "./encounters";
 import { GATHER_NODES } from "./gatherNodes";
@@ -200,7 +201,7 @@ describe("encounter tables", () => {
   it.each(Object.entries(ENCOUNTER_TABLES))("%s has valid slots", (_, table) => {
     expect(table.rate).toBeGreaterThan(0);
     expect(table.rate).toBeLessThanOrEqual(1);
-    for (const slot of table.slots) {
+    for (const slot of allSlots(table)) {
       expect(slot.minLevel).toBeGreaterThanOrEqual(1);
       expect(slot.maxLevel).toBeGreaterThanOrEqual(slot.minLevel);
       expect(slot.weight).toBeGreaterThan(0);
@@ -235,7 +236,7 @@ describe("quests", () => {
           : undefined;
         expect(table, `${quest.id}: ${objective.mapId}`).toBeDefined();
         if (objective.speciesId === null) continue;
-        const species = table?.slots.map((slot) => slot.speciesId) ?? [];
+        const species = table === undefined ? [] : allSlots(table).map((slot) => slot.speciesId);
         expect(species, quest.id).toContain(objective.speciesId);
       }
     }
@@ -257,7 +258,9 @@ describe("quests", () => {
 
   it("only ask to show creatures that live somewhere", () => {
     const living = new Set<string>(
-      Object.values(ENCOUNTER_TABLES).flatMap((table) => table.slots.map((slot) => slot.speciesId)),
+      Object.values(ENCOUNTER_TABLES).flatMap((table) =>
+        allSlots(table).map((slot) => slot.speciesId),
+      ),
     );
     for (const quest of QUESTS) {
       for (const objective of quest.objectives) {

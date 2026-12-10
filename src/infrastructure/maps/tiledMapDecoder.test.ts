@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { ENCOUNTER_TABLES } from "@/content/encounters";
 import { GATHER_NODES } from "@/content/gatherNodes";
 import { NEW_GAME } from "@/content/newGame";
 import { QUESTS } from "@/content/quests";
@@ -9,7 +10,7 @@ import { REGIONS, WORLD } from "@/content/world";
 import { continentOf, findRegion, onContinent } from "@/domain/world/continent";
 import { DIRECTIONS } from "@/domain/world/direction";
 import { facedSetBattle, neighbor, planStep } from "@/domain/world/movement";
-import type { MapCharacter, TilePosition, WorldMap } from "@/domain/world/worldMap";
+import type { Area, MapCharacter, TilePosition, WorldMap } from "@/domain/world/worldMap";
 import { areaAt, terrainAt, warpAt } from "@/domain/world/worldMap";
 import { tiledMapDecoder } from "./tiledMapDecoder";
 
@@ -329,6 +330,16 @@ describe("tiledMapDecoder", () => {
   });
 });
 
+/** Whether some encounter grass belongs to the area, not to an earlier one overlapping it. */
+function hasGrass(map: WorldMap, area: Area): boolean {
+  for (let y = area.y; y < area.y + area.height; y += 1) {
+    for (let x = area.x; x < area.x + area.width; x += 1) {
+      if (areaAt(map, x, y) === area && terrainAt(map, x, y) === "encounter") return true;
+    }
+  }
+  return false;
+}
+
 /** Tiles a player can walk to from `start`, keyed "x,y". */
 function reachableFrom(
   map: WorldMap,
@@ -463,6 +474,18 @@ describe("shipped maps", () => {
           return reachable.has(`${from.x},${from.y}`);
         });
         expect(faceable, `${name} → ${spot.id}`).toBe(true);
+      }
+    }
+  });
+
+  it("gives every habitat an area with grass to meet its creatures in", () => {
+    for (const [tableId, table] of Object.entries(ENCOUNTER_TABLES)) {
+      const users = [...maps.values()].filter((map) => map.encounterTableId === tableId);
+      for (const habitat of Object.keys("habitats" in table ? table.habitats : {})) {
+        const grassy = users.some((map) =>
+          map.areas.some((area) => area.name === habitat && hasGrass(map, area)),
+        );
+        expect(grassy, `${tableId}: ${habitat}`).toBe(true);
       }
     }
   });

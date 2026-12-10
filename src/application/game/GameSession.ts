@@ -192,14 +192,17 @@ export class GameSession {
     this.current = { ...this.current, player: { ...this.current.player, ...location } };
   }
 
-  /** Rolls for a wild creature after a step in encounter terrain. Returns the battle to fight, if any. */
-  encounter(encounterTableId: string): BattleState | null {
+  /**
+   * Rolls for a wild creature after a step in encounter terrain, in the named area of the map the
+   * step ended in, if any. Returns the battle to fight, if any.
+   */
+  encounter(encounterTableId: string, area: string | null): BattleState | null {
     const { catalog, rng, ids } = this.deps;
     if (!this.current.party.some((creature) => !isFainted(creature))) return null;
     const table = catalog.encounterTable(encounterTableId);
     if (table === undefined) throw new Error(`Unknown encounter table: ${encounterTableId}`);
 
-    const rolled = rollEncounter(table, rng);
+    const rolled = rollEncounter(table, area, rng);
     if (rolled === null) return null;
     const wild = createCreature({
       uid: ids.next(),

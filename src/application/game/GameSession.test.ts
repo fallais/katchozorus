@@ -181,7 +181,7 @@ describe("GameSession", () => {
 
   it("starts a wild battle when the encounter roll succeeds and records the sighting", () => {
     const game = withRng(constantRng(0.1));
-    const battle = game.encounter("meadow");
+    const battle = game.encounter("meadow", null);
     expect(battle?.wild).toMatchObject({
       speciesId: "wildling",
       level: 3,
@@ -191,22 +191,22 @@ describe("GameSession", () => {
   });
 
   it("returns no battle when the roll fails, or when no creature can fight", () => {
-    expect(withRng(constantRng(0.9)).encounter("meadow")).toBeNull();
+    expect(withRng(constantRng(0.9)).encounter("meadow", null)).toBeNull();
     const data = newGame().data;
     const exhausted = GameSession.resume(dependencies(), {
       ...data,
       party: data.party.map((c) => ({ ...c, hp: 0 })),
     });
-    expect(exhausted.encounter("meadow")).toBeNull();
+    expect(exhausted.encounter("meadow", null)).toBeNull();
   });
 
   it("rejects unknown encounter tables", () => {
-    expect(() => newGame().encounter("nowhere")).toThrow("Unknown encounter table");
+    expect(() => newGame().encounter("nowhere", null)).toThrow("Unknown encounter table");
   });
 
   it("applies the outcome of a finished battle", () => {
     const game = withRng(constantRng(0));
-    const battle = game.encounter("meadow");
+    const battle = game.encounter("meadow", null);
     if (battle === null) throw new Error("Expected an encounter");
     const turn = game.playTurn(battle, { kind: "run" });
     if (!turn.ok) throw new Error(turn.error);
@@ -219,7 +219,7 @@ describe("GameSession", () => {
     game.acceptQuest("hunt");
     expect(game.openQuests().map((quest) => quest.id)).toEqual(["hunt"]);
     const finish = (outcome: "won" | "caught" | "fled") => {
-      const battle = game.encounter("meadow");
+      const battle = game.encounter("meadow", null);
       if (battle === null) throw new Error("Expected an encounter");
       game.finishBattle({ ...battle, phase: "ended", outcome });
     };

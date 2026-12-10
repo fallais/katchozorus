@@ -40,6 +40,10 @@ Built: a minimap with the nearby exits, a key and a touch button for the world m
 - Still open: a hand-drawn world overview per continent, on top of the map painted from the Tiled maps.
 - Once there are several continents, the world map could switch between them.
 
+## Habitats
+
+Built: a named area of a region can have wildlife of its own, so the land reads as more than one patch of grass. In Verdant Hollow, Dimorphodon and Ceratodus live on the Broadwater shore, and Scelidosaurus and Fruitafossor on the dry Cycad Terraces; the fern thickets elsewhere hold Compsognathus, Dryosaurus and Heterodontosaurus, with a rare Cryolophosaurus anywhere.
+
 ## Species: period
 
 Every dex entry already records its period ("Late Jurassic, ~155–145 million years ago"). Options:

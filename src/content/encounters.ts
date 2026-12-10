@@ -6,16 +6,31 @@ interface ContentEncounterTable extends EncounterTable {
 }
 
 export const ENCOUNTER_TABLES = {
+  // The fern thickets everywhere else; the lake shore and the dry terraces have wildlife of their own.
   "verdant-hollow": {
     rate: 0.12,
     slots: [
       { speciesId: "compsognathus", minLevel: 2, maxLevel: 4, weight: 40 },
-      { speciesId: "protoceratops", minLevel: 3, maxLevel: 5, weight: 25 },
-      { speciesId: "pteranodon", minLevel: 3, maxLevel: 5, weight: 15 },
-      { speciesId: "dimetrodon", minLevel: 4, maxLevel: 5, weight: 12 },
+      { speciesId: "dryosaurus", minLevel: 3, maxLevel: 5, weight: 30 },
+      { speciesId: "heterodontosaurus", minLevel: 3, maxLevel: 5, weight: 25 },
       { speciesId: "cryolophosaurus", minLevel: 5, maxLevel: 5, weight: 5 },
-      { speciesId: "ankylosaurus", minLevel: 5, maxLevel: 5, weight: 3 },
     ],
+    habitats: {
+      Broadwater: [
+        { speciesId: "dimorphodon", minLevel: 3, maxLevel: 5, weight: 35 },
+        { speciesId: "compsognathus", minLevel: 2, maxLevel: 4, weight: 25 },
+        { speciesId: "ceratodus", minLevel: 3, maxLevel: 5, weight: 20 },
+        { speciesId: "dryosaurus", minLevel: 3, maxLevel: 5, weight: 15 },
+        { speciesId: "cryolophosaurus", minLevel: 5, maxLevel: 5, weight: 5 },
+      ],
+      "Cycad Terraces": [
+        { speciesId: "scelidosaurus", minLevel: 3, maxLevel: 5, weight: 35 },
+        { speciesId: "heterodontosaurus", minLevel: 3, maxLevel: 5, weight: 25 },
+        { speciesId: "fruitafossor", minLevel: 2, maxLevel: 4, weight: 25 },
+        { speciesId: "compsognathus", minLevel: 2, maxLevel: 4, weight: 10 },
+        { speciesId: "cryolophosaurus", minLevel: 5, maxLevel: 5, weight: 5 },
+      ],
+    },
   },
   mirefen: {
     rate: 0.12,

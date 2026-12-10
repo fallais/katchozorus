@@ -249,7 +249,10 @@ export class OverworldScene extends Scene implements StepListener {
     }
 
     if (terrain !== "encounter" || this.world.encounterTableId === null) return;
-    const battle = this.sessions.current.encounter(this.world.encounterTableId);
+    const battle = this.sessions.current.encounter(
+      this.world.encounterTableId,
+      this.area?.name ?? null,
+    );
     if (battle) this.startBattle(battle);
   }
 
