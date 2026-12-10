@@ -1,5 +1,6 @@
 import type { GeologicPart, GeologicUnit } from "@/domain/creature/geologicTime";
 import type { GrowthStage } from "@/domain/creature/species";
+import type { PlaytimeParts } from "../text/format";
 
 const groupThousands = (digits: string, separator: string): string =>
   digits.replace(/\B(?=(\d{3})+(?!\d))/g, separator);
@@ -304,6 +305,13 @@ export const en = {
       crafts: "Crafts",
       about: "About",
       close: "Close",
+    },
+    played: {
+      title: "Time played",
+      value: ({ days, hours, minutes }: PlaytimeParts): string =>
+        [days > 0 ? `${days} d` : "", days + hours > 0 ? `${hours} h` : "", `${minutes} min`]
+          .filter((part) => part !== "")
+          .join(" "),
     },
     about: {
       music: "Music",

@@ -307,6 +307,13 @@ export const fr: Messages = {
       about: "À propos",
       close: "Fermer",
     },
+    played: {
+      title: "Temps de jeu",
+      value: ({ days, hours, minutes }) =>
+        [days > 0 ? `${days} j` : "", days + hours > 0 ? `${hours} h` : "", `${minutes} min`]
+          .filter((part) => part !== "")
+          .join(" "),
+    },
     about: {
       music: "Musique",
       excerpt: "(extrait)",
