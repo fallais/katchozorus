@@ -38,6 +38,14 @@ export const MUSIC_TRACKS = [
     source: "https://www.scottbuckley.com.au/library/borealis/",
     excerpt: false,
   }),
+  track({
+    id: "invocation",
+    title: "Invocation",
+    artist: "Scott Buckley",
+    license: "CC BY 4.0",
+    source: "https://www.scottbuckley.com.au/library/invocation/",
+    excerpt: false,
+  }),
 ] as const;
 
 export type MusicTrackId = (typeof MUSIC_TRACKS)[number]["id"];
@@ -47,6 +55,7 @@ export const TITLE_MUSIC: MusicTrackId = "bumba-crossing";
 /** Lands without a track yet stay silent rather than borrowing another land's music. */
 const THEME_MUSIC: Readonly<Partial<Record<Theme, MusicTrackId>>> = {
   jungle: "tranquil-fields",
+  plains: "invocation",
   highland: "borealis",
 };
 

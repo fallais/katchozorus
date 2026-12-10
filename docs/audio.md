@@ -16,7 +16,7 @@
 | Main theme, menus                         | [Bumba Crossing](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500031), Kevin MacLeod                           | CC-BY 4.0 | First 2:27 only, faded out; it turns energetic after        |
 | Jungle (Verdant Hollow, the start region) | [Tranquil Fields (Peaceful, Loop Ready)](https://creatorchords.com/music/tranquil-fields-peaceful-loop-ready/), Alexander Nakarada | CC-BY 4.0 | Ready to loop. A paid license ($20) only removes the credit |
 | Highland                                  | [Borealis](https://www.scottbuckley.com.au/library/borealis/), Scott Buckley                                                       | CC-BY 4.0 |                                                             |
-| Badlands or plains                        | [Invocation](https://www.scottbuckley.com.au/library/invocation/), Scott Buckley                                                   | CC-BY 4.0 | Solemn. A gentle swell from 1:20 to 2:16, no cut needed     |
+| Plains (Longneck Plains, Lastwater Basin) | [Invocation](https://www.scottbuckley.com.au/library/invocation/), Scott Buckley                                                   | CC-BY 4.0 | Solemn. A gentle swell from 1:20 to 2:16, no cut needed     |
 
 Credit lines asked by the artists:
 
@@ -40,7 +40,7 @@ Credit lines asked by the artists:
 
 ## Still to find
 
-- Themes for marsh, shore, and whichever of badlands or plains Invocation doesn't take.
+- Themes for marsh, shore and badlands.
 - Battle music: wild, trainer-style set battles, the big set battles.
 - Short jingles: catch, level up, quest done, victory.
 - Sound effects: steps, menus, hits, moves, creature cries, doors and caves.

@@ -30,4 +30,10 @@ export const MUSIC_RECIPES: Readonly<Record<MusicTrackId, MusicRecipe>> = {
     start: 2.8,
     end: 390.4,
   },
+  invocation: {
+    download: "https://www.scottbuckley.com.au/wp-content/audio/sb_invocation.mp3",
+    sha256: "51f8c7e773dac0ba292bbb2acf0e449f4b8c1b90f1eebe4bba2381384af236de",
+    start: 0.44,
+    end: 211.3,
+  },
 };
