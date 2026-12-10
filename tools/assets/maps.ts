@@ -10,12 +10,21 @@ import {
   tileIndex,
   type TileName,
 } from "./tileset";
+import { GREAT_TREE_SIZE } from "./tiles/trees";
 import { ZONES } from "./zones";
 import type { ZoneBlueprint } from "./zones/zone";
 
 const EMPTY_GID = 0;
 
 const ROOF_TILES: ReadonlySet<TileName> = new Set(["thatch-left", "thatch", "thatch-right"]);
+
+/** Drawn whole on the overhead layer, over the zone's ground: the great tree above its roots. */
+const OVERHEAD_TILES: ReadonlySet<TileName> = new Set(
+  TILES.map((tile): TileName => tile.name).filter(
+    (name) =>
+      name.startsWith("great-tree-") && !name.startsWith(`great-tree-${GREAT_TREE_SIZE.rows - 1}-`),
+  ),
+);
 
 /** Plants two tiles tall: the base blocks on the ground, the top is drawn overhead on the tile above. */
 const TALL_PLANT_TOPS: Readonly<Partial<Record<TileName, TileName>>> = {
@@ -37,10 +46,11 @@ const property = (name: string, value: string | boolean) => ({
 const gid = (name: string): number => tileIndex(name) + 1;
 
 /**
- * Tall plants put their top on the overhead layer above their base. The top row of each roof also
- * moves overhead, over the zone's ground, so the player can walk behind huts.
+ * Tall plants put their top on the overhead layer above their base. The top row of each roof and the
+ * great tree above its roots also move overhead, over the zone's ground, so the player can walk
+ * behind them.
  */
-function buildLayers(zone: ZoneBlueprint, width: number) {
+export function buildLayers(zone: Pick<ZoneBlueprint, "id" | "ground" | "tiles">, width: number) {
   const { tiles } = zone;
   const ground: number[] = [];
   const overhead = new Array<number>(width * tiles.length).fill(EMPTY_GID);
@@ -52,6 +62,11 @@ function buildLayers(zone: ZoneBlueprint, width: number) {
     row.forEach((name, x) => {
       const index = y * width + x;
       const above = tiles[y - 1]?.[x];
+      if (OVERHEAD_TILES.has(name)) {
+        ground.push(gid(zone.ground));
+        overhead[index] = gid(name);
+        return;
+      }
       if (ROOF_TILES.has(name) && (above === undefined || !ROOF_TILES.has(above))) {
         ground.push(gid(zone.ground));
         overhead[index] = gid(name);

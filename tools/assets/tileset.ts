@@ -85,7 +85,17 @@ import {
   spiralStone,
   steamVent,
 } from "./tiles/rocks";
-import { ASHEN_PINE, CONIFER, DEAD_TREE, JUNGLE_TREE, PALM, PINE, TREE_FERN } from "./tiles/trees";
+import {
+  ASHEN_PINE,
+  CONIFER,
+  DEAD_TREE,
+  GREAT_TREE_SIZE,
+  greatTree,
+  JUNGLE_TREE,
+  PALM,
+  PINE,
+  TREE_FERN,
+} from "./tiles/trees";
 import { lava, shallows, shallowsFront, water } from "./tiles/water";
 
 export const TILE_SIZE = TILESET.tileSize;
@@ -100,6 +110,18 @@ interface TileDefinition {
   readonly animation?: readonly string[];
   readonly draw: Draw;
 }
+
+type GreatTreeTile = `great-tree-${0 | 1 | 2 | 3 | 4 | 5}-${0 | 1 | 2 | 3 | 4}`;
+
+/** Only the middle of its bottom row, roots and trunk, stands in the way; the rest is overhead. */
+const GREAT_TREE_TILES = greatTree().flatMap((cells, row) =>
+  cells.map((draw, column) => {
+    const name = `great-tree-${row}-${column}` as GreatTreeTile;
+    const blocks =
+      row === GREAT_TREE_SIZE.rows - 1 && column > 0 && column < GREAT_TREE_SIZE.columns - 1;
+    return blocks ? { name, collides: true as const, draw } : { name, draw };
+  }),
+);
 
 /**
  * Order defines tile indices; append new tiles at the end so existing maps keep working. Tiles may
@@ -258,9 +280,23 @@ export const TILES = [
   { name: "driftwood-log", collides: true, draw: driftwoodLog(blackSand, PALETTE.blackSand) },
   { name: "black-sand-rack", collides: true, draw: netRack(blackSand, PALETTE.blackSand) },
   { name: "spiral-stone", collides: true, draw: spiralStone(sand, PALETTE.sand) },
+  { name: "grass-skull", collides: true, draw: skull(grass, PALETTE.grass) },
+  { name: "grass-ribs", collides: true, draw: ribs(grass, PALETTE.grass) },
+  ...GREAT_TREE_TILES,
 ] as const satisfies readonly TileDefinition[];
 
 export type TileName = (typeof TILES)[number]["name"];
+
+export function isTileName(name: string): name is TileName {
+  return TILES.some((tile) => tile.name === name);
+}
+
+/** The tile of the great tree at `row` and `column`, counted from its top-left corner. */
+export function greatTreeTile(row: number, column: number): TileName {
+  const name = `great-tree-${row}-${column}`;
+  if (!isTileName(name)) throw new Error(`The great tree has no tile at ${row},${column}`);
+  return name;
+}
 
 export function tileIndex(name: string): number {
   const index = TILES.findIndex((tile) => tile.name === name);

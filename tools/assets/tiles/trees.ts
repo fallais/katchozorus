@@ -1,7 +1,7 @@
-import { outline, Painter, speckle, type Point } from "../painter";
+import { crop, outline, Painter, speckle, type Point } from "../painter";
 import { INK, PALETTE, WHITE } from "../palette";
-import { mix, PixelImage, type Rgba } from "../pixelImage";
-import { S, twoTiles } from "./common";
+import { hex, mix, PixelImage, type Rgba } from "../pixelImage";
+import { S, twoTiles, type Draw } from "./common";
 import { ashenNeedles, clay, grass, needles, sand } from "./ground";
 
 const H = S * 2;
@@ -268,3 +268,104 @@ export const DEAD_TREE = twoTiles(clay, (canvas) => {
   outline(tree);
   canvas.blit(tree, 0, 0);
 });
+
+/** Tiles across and down covered by the great monkey-puzzle tree; only its bottom row stands on the ground. */
+export const GREAT_TREE_SIZE = { columns: 5, rows: 6 } as const;
+
+const BARK = mix(PALETTE.trunk, hex("#8a8274"), 0.45);
+const BARK_DARK = mix(PALETTE.trunkDark, hex("#4a4640"), 0.4);
+
+/**
+ * An ancient monkey-puzzle: a tall, straight trunk ringed with old branch scars, and whorls of
+ * rope-like branches spread into a flat umbrella crown. Returns one drawing per tile, by row then
+ * column; the bottom row draws grass under the roots.
+ */
+export function greatTree(): readonly (readonly Draw[])[] {
+  const { columns, rows } = GREAT_TREE_SIZE;
+  const width = columns * S;
+  const height = rows * S;
+  const middle = width / 2;
+  const canvas = new PixelImage(width, height);
+  new Painter(canvas).ellipse([middle, height - 9], 62, 7, mix(PALETTE.grass, INK, 0.35));
+
+  const trunk = new PixelImage(width, height);
+  const t = new Painter(trunk);
+  t.polygon(
+    [
+      [middle - 22, height - 3],
+      [middle - 13, height - 10],
+      [middle - 9, height - 34],
+      [middle - 4, 12],
+      [middle + 4, 12],
+      [middle + 9, height - 34],
+      [middle + 13, height - 10],
+      [middle + 22, height - 3],
+      [middle + 10, height - 5],
+      [middle + 4, height - 1],
+      [middle - 4, height - 4],
+      [middle - 11, height - 1],
+    ],
+    BARK,
+  );
+  t.polygon(
+    [
+      [middle + 1, 12],
+      [middle + 4, 12],
+      [middle + 9, height - 34],
+      [middle + 13, height - 10],
+      [middle + 4, height - 6],
+    ],
+    BARK_DARK,
+  );
+  t.rect(middle - 6, 104, 2, height - 140, mix(BARK, WHITE, 0.25));
+  for (let y = 108; y < height - 20; y += 7) {
+    const half = 6 + ((y - 12) / (height - 46)) * 3;
+    t.line([middle - half + 1, y], [middle + half - 1, y + 1], 1, BARK_DARK);
+  }
+  outline(trunk);
+  canvas.blit(trunk, 0, 0);
+
+  // Whorls of branches, widest low down, each a flat layer of rope-like foliage with drooping tips.
+  const tiers = [
+    [94, 64, 6],
+    [74, 72, 7],
+    [54, 66, 7],
+    [36, 52, 7],
+    [20, 36, 6],
+    [8, 16, 5],
+  ] as const;
+  const crown = new PixelImage(width, height);
+  const c = new Painter(crown);
+  for (const [y, rx] of tiers) {
+    for (const side of [-1, 1]) {
+      c.line([middle, y + 4], [middle + side * rx * 0.9, y + 1], 2, BARK_DARK);
+    }
+  }
+  for (const [y, rx, ry] of tiers) {
+    c.ellipse([middle + 1, y + 2], rx, ry, PALETTE.coniferDark);
+    for (const side of [-1, 1]) {
+      c.ellipse([middle + side * (rx - 5), y + ry - 1], 6, 4, PALETTE.coniferDark);
+      c.ellipse([middle + side * (rx - 6), y + ry - 2], 4, 2.5, PALETTE.conifer);
+    }
+    c.ellipse([middle, y], rx - 2, ry - 2, PALETTE.conifer);
+    for (let x = middle - rx + 6; x < middle + rx - 8; x += 5) {
+      const lift = Math.abs(x - middle) / rx;
+      const top = y - (ry - 2) * (1 - lift * lift) * 0.8;
+      c.line([x, top], [x + 3, top + 2], 1, PALETTE.coniferLight);
+    }
+  }
+  speckle(crown, 73, 0.08, 0.25);
+  outline(crown);
+  canvas.blit(crown, 0, 0);
+
+  return Array.from({ length: rows }, (_, row) =>
+    Array.from({ length: columns }, (_, column): Draw => {
+      const piece = crop(canvas, column * S, row * S, S, S);
+      if (row < rows - 1) return (tile) => tile.blit(piece, 0, 0);
+      return (tile) => {
+        grass(tile);
+        tile.blit(piece, 0, 0);
+      };
+    }),
+  );
+}
