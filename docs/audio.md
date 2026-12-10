@@ -38,10 +38,21 @@ Credit lines asked by the artists:
 - [African Desert](https://ende.app/en/song/12885-african-desert), Sascha Ende: ethnic flute, atmospheric. Check the page for AI use and license first.
 - [Free Wild Music Pack](https://tomfeldmann.itch.io/free-wild-music-pack), Tom Feldmann: CC-BY 4.0. Calm nature music, mostly piano, made to fade rather than loop.
 
+## Battle candidates
+
+One track for every battle. All Kevin MacLeod tracks below are CC-BY 4.0 on incompetech.
+
+- [Dentaneosuchus Hunt](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2500003): drums, shakers, log drums, 114 BPM, 4:07. One of three pieces inspired by dinosaurs. Even level throughout; loop before the final hit at about 4:00.
+- [Sauropod Spotting](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2500002): drums, shakers, marimba, log drums, 105 BPM, 3:45. Same dinosaur trio; the marimba echoes Bumba Crossing.
+- [Cretaceous Dawn](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2500001): drums, shakers, log drums, 96 BPM, 4:05. Third of the trio, the most even.
+- [Trouble with Tribals](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2000002): percussion, drone, voices, 135 BPM, 2:50. Loud and constant, may tire.
+- [Battle Loop](https://creatorchords.com/music/battle-loop/), Alexander Nakarada: CC-BY 4.0, 134 BPM, a ready-made 57 s loop. Tagged epic and cinematic.
+- [Mountain Emperor](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700012): taiko and gamelan, 120 BPM. More East Asian; softer from 1:30 to 2:10.
+- Also heard: the energetic second half of Bumba Crossing (from 2:27) and the epic middle of Sanctum (1:04 to 3:32). Not chosen.
+
 ## Still to find
 
 - Themes for marsh, shore and badlands.
-- Battle music: wild, trainer-style set battles, the big set battles.
 - Short jingles: catch, level up, quest done, victory.
 - Sound effects: steps, menus, hits, moves, creature cries, doors and caves.
 
