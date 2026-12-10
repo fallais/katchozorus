@@ -11,7 +11,7 @@
   "tileheight": 32,
   "compressionlevel": -1,
   "nextlayerid": 4,
-  "nextobjectid": 19,
+  "nextobjectid": 20,
   "properties": [
     {
       "name": "name",
@@ -3047,6 +3047,30 @@
         },
         {
           "id": 10,
+          "name": "",
+          "type": "character",
+          "point": true,
+          "x": 1040,
+          "y": 1168,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "character",
+              "type": "string",
+              "value": "nema"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ]
+        },
+        {
+          "id": 11,
           "name": "fern-patch-1",
           "type": "gather",
           "point": true,
@@ -3065,7 +3089,7 @@
           ]
         },
         {
-          "id": 11,
+          "id": 12,
           "name": "fern-patch-2",
           "type": "gather",
           "point": true,
@@ -3084,7 +3108,7 @@
           ]
         },
         {
-          "id": 12,
+          "id": 13,
           "name": "fern-patch-3",
           "type": "gather",
           "point": true,
@@ -3103,7 +3127,7 @@
           ]
         },
         {
-          "id": 13,
+          "id": 14,
           "name": "flint-nodule-1",
           "type": "gather",
           "point": true,
@@ -3122,7 +3146,7 @@
           ]
         },
         {
-          "id": 14,
+          "id": 15,
           "name": "flint-nodule-2",
           "type": "gather",
           "point": true,
@@ -3141,7 +3165,7 @@
           ]
         },
         {
-          "id": 15,
+          "id": 16,
           "name": "cycad-cone-1",
           "type": "gather",
           "point": true,
@@ -3160,7 +3184,7 @@
           ]
         },
         {
-          "id": 16,
+          "id": 17,
           "x": 704,
           "y": 736,
           "width": 672,
@@ -3172,7 +3196,7 @@
           "properties": []
         },
         {
-          "id": 17,
+          "id": 18,
           "x": 992,
           "y": 0,
           "width": 64,
@@ -3195,7 +3219,7 @@
           ]
         },
         {
-          "id": 18,
+          "id": 19,
           "x": 1440,
           "y": 896,
           "width": 32,

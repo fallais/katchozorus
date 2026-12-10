@@ -234,6 +234,20 @@ describe("quests", () => {
     }
   });
 
+  it("only ask to gather what a spot yields and to craft what a recipe makes", () => {
+    const gatherable = GATHER_NODES.flatMap((node) => [
+      node.yield.itemId,
+      ...(node.bonus === null ? [] : [node.bonus.itemId]),
+    ]);
+    const craftable = RECIPES.map((recipe) => recipe.output.itemId);
+    for (const quest of QUESTS) {
+      for (const objective of quest.objectives) {
+        if (objective.kind === "gather") expect(gatherable, quest.id).toContain(objective.itemId);
+        if (objective.kind === "craft") expect(craftable, quest.id).toContain(objective.itemId);
+      }
+    }
+  });
+
   it("give rewards and texts worth having", () => {
     for (const quest of QUESTS) {
       const { xp, money, items } = quest.reward;

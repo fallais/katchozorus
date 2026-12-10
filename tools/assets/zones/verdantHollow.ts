@@ -12,6 +12,8 @@ const at = (dx: number, dy: number): Point => [CAMP[0] + dx, CAMP[1] + dy];
 
 /** Tavo keeps watch just outside the camp gate. */
 const TAVO: Point = [CAMP[0] + 10, CAMP[1] - 1];
+/** Nema the healer works beside her hut, the one with herbs drying in the rafters. */
+const NEMA: Point = [CAMP[0] + 9, CAMP[1] + 10];
 /** Elder Ysa crouches on the bank of the ford, over the tracks. */
 const YSA: Point = [36, 14];
 
@@ -104,6 +106,7 @@ export function verdantHollow(): ZoneBlueprint {
     .reserve(at(4, -3), [3, 3])
     .reserve(TAVO, [1, 1])
     .reserve(YSA, [1, 1])
+    .reserve(NEMA, [1, 1])
     .stamp(OUTCROP_AT, OUTCROP, PREFAB_LEGEND)
     .put("path", [CAVE_MOUTH[0], CAVE_MOUTH[1] + 1]);
 
@@ -165,6 +168,7 @@ export function verdantHollow(): ZoneBlueprint {
     characters: [
       { character: "tavo", x: TAVO[0], y: TAVO[1], facing: "left" },
       { character: "ysa", x: YSA[0], y: YSA[1], facing: "left" },
+      { character: "nema", x: NEMA[0], y: NEMA[1], facing: "left" },
     ],
     gatherSpots: gather,
     areas: [{ name: "Fernhollow", x: CAMP[0] - 1, y: CAMP[1] - 3, width: 21, height: 17 }],
