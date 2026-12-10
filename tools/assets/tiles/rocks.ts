@@ -333,3 +333,32 @@ export function steamVent(frame: 0 | 1): Draw {
     }
   };
 }
+
+/** A block of pale limestone fallen from a headland, with a coiled stone shell set in its face. */
+export function spiralStone(drawGround: Draw, groundColor: Rgba): Draw {
+  return (tile) => {
+    boulder(drawGround, groundColor, { face: PALETTE.limestone, crack: PALETTE.limestoneDark })(
+      tile,
+    );
+    const p = new Painter(tile);
+    const center = [15, 17] as const;
+    const groove = mix(PALETTE.limestoneDark, INK, 0.55);
+    p.ellipse(center, 7, 7, PALETTE.limestoneDark);
+    p.ellipse(center, 6, 6, PALETTE.limestoneLight);
+    let previous: readonly [number, number] = center;
+    for (let turn = 0.4; turn <= 3 * Math.PI; turn += 0.25) {
+      const radius = 0.65 + turn * 0.62;
+      const point = [
+        center[0] + Math.cos(turn) * radius,
+        center[1] + Math.sin(turn) * radius,
+      ] as const;
+      p.line(previous, point, 1, groove);
+      previous = point;
+    }
+    for (let rib = 0; rib < 2 * Math.PI; rib += Math.PI / 6) {
+      const inner = [center[0] + Math.cos(rib) * 4.2, center[1] + Math.sin(rib) * 4.2] as const;
+      const outer = [center[0] + Math.cos(rib) * 5.8, center[1] + Math.sin(rib) * 5.8] as const;
+      p.line(inner, outer, 1, PALETTE.limestoneDark);
+    }
+  };
+}

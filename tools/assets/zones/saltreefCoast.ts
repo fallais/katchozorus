@@ -11,6 +11,18 @@ const KETU: Point = [24, 24];
 /** Where the storm left a sea creature stranded, south of the hut. */
 const STRANDED: Point = [19, 33];
 
+/** Asi strings her shells on the open beach north of the hut. */
+const ASI: Point = [18, 21];
+
+/** A low limestone headland at the beach's north end, with stone spirals in the blocks at its foot. */
+const HEADLAND: Point = [22, 1];
+const SPIRAL_STONES: readonly Point[] = [
+  [18, 4],
+  [22, 4],
+  [26, 4],
+];
+const SPIRAL_SIGN: Point = [22, 4];
+
 /** The tidewalk: a sandbar the falling tide has uncovered, from the beach to the island south. */
 const TIDEWALK: readonly Point[] = [
   [25, 26],
@@ -68,6 +80,15 @@ export function saltreefCoast(): ZoneBlueprint {
     .scatter("cycad", { on: ["grass"], density: 0.02 })
     .scatter("ferns", { on: ["grass"], density: 0.05, clearance: 0 });
 
+  // Laid after the scatter, so the beach's older palms and boulders keep their places.
+  zone
+    .blob(HEADLAND, [6, 2.4], "limestone", {
+      only: ["sand", "sand-tufts", "palm-base", "sand-boulder"],
+      roughness: 0.2,
+    })
+    .put("sand", ...SPIRAL_STONES.map(([x, y]): Point => [x, y + 1]))
+    .put("spiral-stone", ...SPIRAL_STONES);
+
   const east = link(zone.exit("east", "path", 22), "from-mirefen", {
     map: "mirefen",
     spawn: "from-saltreef-coast",
@@ -88,9 +109,13 @@ export function saltreefCoast(): ZoneBlueprint {
       { x: 34, y: 20, textKey: "saltreef.shore" },
       { x: 27, y: 15, textKey: "saltreef.rock" },
       { x: HUT_AT[0] + 1, y: HUT_AT[1] + 2, textKey: "saltreef.hut" },
+      { x: SPIRAL_SIGN[0], y: SPIRAL_SIGN[1], textKey: "saltreef.spirals" },
     ],
     rests: [{ x: HUT_AT[0] + 2, y: HUT_AT[1] + 2, textKey: "saltreef.hammock" }],
-    characters: [{ character: "ketu", x: KETU[0], y: KETU[1], facing: "left" }],
+    characters: [
+      { character: "ketu", x: KETU[0], y: KETU[1], facing: "left" },
+      { character: "asi", x: ASI[0], y: ASI[1], facing: "right" },
+    ],
     setBattles: [
       {
         setBattle: "stranded-plesiosaurus",
@@ -101,6 +126,6 @@ export function saltreefCoast(): ZoneBlueprint {
         facing: "left",
       },
     ],
-    areas: [],
+    areas: [{ name: "Spiral Rocks", x: HEADLAND[0] - 8, y: 0, width: 17, height: 8 }],
   };
 }

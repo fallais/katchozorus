@@ -931,4 +931,141 @@ export const SIDE_QUESTS: readonly QuestContent[] = [
       },
     },
   },
+  {
+    id: "shells-above-the-tide",
+    giverId: "asi",
+    turnInId: "asi",
+    requires: ["night-thieves"],
+    level: 10,
+    objectives: [{ kind: "visit", mapId: "saltreef-coast", area: "Spiral Rocks", count: 1 }],
+    reward: { xp: 420, money: 150, items: {} },
+    text: {
+      en: {
+        title: "Shells Above the Tide",
+        offer: [
+          "See this string? Every spiral on it came out of a rock. I pick up the blocks that fall at the foot of the headland, north up the beach, grind the stone off, and there they are, ribbed and shining.",
+          "Last storm, a big piece of the headland came down. Now you can see the cliff where it broke, and the spirals run right across the face of it in a band. Higher than the hut roof. Higher than any wave I've ever seen.",
+          "Ketu says I've counted wrong. Go and look, and tell me how high the sea would have to come to leave shells up there.",
+        ],
+        accepted: "North along the beach, where the sand ends in pale rock.",
+        summary:
+          "Asi grinds her necklace spirals out of stone blocks fallen from a headland, and its cliff shows a band of them higher than any wave. Go to the Spiral Rocks at the north end of the Saltreef Coast, then return to Asi.",
+        reminder: "North end of the beach. How high are they?",
+        complete: [
+          "Higher than the hut. I knew it.",
+          "So either the sea came up that high once, over the beach and into the jungle, or the rock was down here under the water and something pushed it up. I don't know which is stranger.",
+          "And the shells were living things when they got in there. They must have been. Nothing grows a spiral that neat by accident.",
+        ],
+      },
+      fr: {
+        title: "Des coquilles au-dessus de la marée",
+        offer: [
+          "Tu vois ce collier ? Chaque spirale est sortie d'une pierre. Je ramasse les blocs qui tombent au pied du promontoire, au nord de la plage, je ponce la roche, et elles apparaissent, côtelées et brillantes.",
+          "À la dernière tempête, un gros morceau du promontoire est tombé. Maintenant on voit la falaise là où elle a cassé, et les spirales la traversent en bande. Plus haut que le toit de la hutte. Plus haut qu'aucune vague que j'aie jamais vue.",
+          "Ketu dit que j'ai mal compté. Va voir, et dis-moi jusqu'où la mer devrait monter pour laisser des coquilles là-haut.",
+        ],
+        accepted: "Au nord le long de la plage, là où le sable finit sur de la roche pâle.",
+        summary:
+          "Asi tire les spirales de ses colliers de blocs tombés d'un promontoire, et sa falaise en montre toute une bande, plus haut qu'aucune vague. Va aux Spiral Rocks, au nord du Saltreef Coast, puis retourne voir Asi.",
+        reminder: "Au bout nord de la plage. À quelle hauteur sont-elles ?",
+        complete: [
+          "Plus haut que la hutte. Je le savais.",
+          "Alors soit la mer est montée jusque-là un jour, par-dessus la plage et jusque dans la jungle, soit la roche était ici sous l'eau et quelque chose l'a poussée vers le haut. Je ne sais pas ce qui est le plus étrange.",
+          "Et les coquilles étaient vivantes quand elles sont entrées là-dedans. Forcément. Rien ne pousse en spirale aussi nette par hasard.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-living-spiral",
+    giverId: "asi",
+    turnInId: "asi",
+    requires: ["shells-above-the-tide", "across-the-tidewalk"],
+    level: 13,
+    objectives: [{ kind: "catch", speciesId: "perisphinctes", mapId: "tidewalk-isle", count: 1 }],
+    reward: { xp: 620, money: 200, items: { "amber-lure": 2 } },
+    text: {
+      en: {
+        title: "The Living Spiral",
+        offer: [
+          "I've strung a thousand spirals and never seen one alive. Ketu has fished this coast all his life and never pulled one up.",
+          "But the shell-folk on the island live on a mound of every shell they ever opened. If anyone eats spirals, it's them. Mine are stone. Theirs would still smell of the sea.",
+          "Bring me a living one. I want to see what was inside.",
+        ],
+        accepted:
+          "Over the tidewalk while the sand's dry. Look in the warm shallows round the island.",
+        summary:
+          "Asi has never seen a living spiral-shell, but the shell-folk of Tidewalk Isle might know where they swim. Tame a Perisphinctes on Tidewalk Isle and bring it to Asi on the Saltreef Coast.",
+        reminder: "A living spiral, from the island's shallows.",
+        complete: [
+          "Oh. It's got arms. A whole ring of them round its mouth, and an eye looking straight at me.",
+          "And it only lives in the last room of the shell, the biggest one, right at the mouth. The rest are empty, sealed off one behind the other. That's how it floats: it fills them up or lets them out.",
+          "My stone ones have the same rooms. So the cliff isn't full of shells. It's full of these, the whole band, and every one of them was swimming once.",
+        ],
+      },
+      fr: {
+        title: "La spirale vivante",
+        offer: [
+          "J'ai enfilé mille spirales et je n'en ai jamais vu une vivante. Ketu pêche sur cette côte depuis toujours et n'en a jamais remonté une.",
+          "Mais le peuple des coquillages, sur l'île, vit sur un tas de toutes les coquilles qu'il a jamais ouvertes. Si quelqu'un mange des spirales, c'est eux. Les miennes sont en pierre. Les leurs sentiraient encore la mer.",
+          "Ramène-m'en une vivante. Je veux voir ce qu'il y avait dedans.",
+        ],
+        accepted:
+          "Traverse le passage pendant que le sable est sec. Cherche dans les hauts-fonds tièdes autour de l'île.",
+        summary:
+          "Asi n'a jamais vu de coquille-spirale vivante, mais le peuple des coquillages de Tidewalk Isle sait peut-être où elles nagent. Apprivoise un Perisphinctes à Tidewalk Isle et amène-le à Asi, au Saltreef Coast.",
+        reminder: "Une spirale vivante, des hauts-fonds de l'île.",
+        complete: [
+          "Oh. Elle a des bras. Toute une couronne autour de la bouche, et un œil qui me regarde droit.",
+          "Et elle ne vit que dans la dernière chambre de la coquille, la plus grande, tout au bord. Les autres sont vides, fermées l'une derrière l'autre. C'est comme ça qu'elle flotte : elle les remplit ou les vide.",
+          "Mes spirales de pierre ont les mêmes chambres. Alors la falaise n'est pas pleine de coquilles. Elle est pleine de ça, toute la bande, et chacune d'elles a nagé un jour.",
+        ],
+      },
+    },
+  },
+  {
+    id: "a-string-for-the-tide-reader",
+    giverId: "asi",
+    turnInId: "ondi",
+    requires: ["the-living-spiral", "when-the-sea-goes-out"],
+    level: 15,
+    objectives: [],
+    reward: { xp: 800, money: 300, items: { "fern-salve": 3 } },
+    text: {
+      en: {
+        title: "A String for the Tide-Reader",
+        offer: [
+          "The tide-reader on the island, Ondi. They say she cuts a notch in her post at the lowest tide every year, and the notches keep stepping down, and it's eating her up.",
+          "I've strung her something. Stone spirals, only the ones from the cliff band. Every one of them swam in a sea that stood higher than my hut.",
+          "Take it to her. Tell her the sea has gone up and down before, further than her post can count, and the spirals kept on swimming the whole time.",
+        ],
+        accepted: "Mind the knots. And tell her it's from the Saltreef Coast.",
+        summary:
+          "Asi has strung a necklace of stone spirals from the cliff band for Ondi, the tide-reader who watches the sea go out. Take it to Ondi at Shellmound, on Tidewalk Isle.",
+        reminder: "Ondi, on the island. Tell her the spirals kept swimming.",
+        complete: [
+          "For me? From the shell-stringer on the coast? ...These aren't shells. They're stone. They're as heavy as stone.",
+          "Higher than a hut, she says. So the sea once stood over that beach, and over this whole island, and the spirals swam above it. Then one day it went out, a long way, and here we all are.",
+          "I've been cutting notches as if I were counting down to something. Maybe I was only counting. I'll wear these at the tide post. Tell Asi thank you.",
+        ],
+      },
+      fr: {
+        title: "Un collier pour la liseuse de marées",
+        offer: [
+          "La liseuse de marées de l'île, Ondi. On dit qu'elle taille une encoche dans son poteau chaque année à la plus basse marée, que les encoches descendent sans arrêt, et que ça la ronge.",
+          "Je lui ai enfilé quelque chose. Des spirales de pierre, rien que celles de la bande de la falaise. Chacune a nagé dans une mer plus haute que ma hutte.",
+          "Porte-le-lui. Dis-lui que la mer est déjà montée et descendue, plus loin que son poteau ne sait compter, et que les spirales ont continué à nager tout ce temps.",
+        ],
+        accepted: "Attention aux nœuds. Et dis-lui que ça vient du Saltreef Coast.",
+        summary:
+          "Asi a enfilé pour Ondi, la liseuse de marées qui regarde la mer se retirer, un collier de spirales de pierre tirées de la falaise. Porte-le à Ondi, à Shellmound, sur Tidewalk Isle.",
+        reminder: "Ondi, sur l'île. Dis-lui que les spirales ont continué à nager.",
+        complete: [
+          "Pour moi ? De l'enfileuse de coquilles de la côte ? ... Ce ne sont pas des coquilles. C'est de la pierre. C'est lourd comme de la pierre.",
+          "Plus haut qu'une hutte, dit-elle. Alors un jour la mer a recouvert cette plage, et toute cette île, et les spirales nageaient au-dessus. Puis un jour elle s'est retirée, très loin, et nous voilà tous.",
+          "Je taillais mes encoches comme si je comptais à rebours. Peut-être que je comptais, simplement. Je les porterai au poteau des marées. Dis merci à Asi.",
+        ],
+      },
+    },
+  },
 ];

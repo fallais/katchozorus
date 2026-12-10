@@ -608,10 +608,10 @@
       "name": "overworld",
       "image": "../tilesets/overworld.png",
       "imagewidth": 256,
-      "imageheight": 448,
+      "imageheight": 480,
       "tilewidth": 32,
       "tileheight": 32,
-      "tilecount": 112,
+      "tilecount": 113,
       "columns": 8,
       "margin": 0,
       "spacing": 0,
@@ -1332,6 +1332,16 @@
         },
         {
           "id": 111,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 112,
           "properties": [
             {
               "name": "collides",

@@ -19,6 +19,7 @@ export const CHARACTER_LOOKS = [
   "nightfisher",
   "sandwarden",
   "beachcomber",
+  "shellstringer",
 ] as const;
 export type CharacterLook = (typeof CHARACTER_LOOKS)[number];
 
@@ -258,6 +259,20 @@ export const CHARACTERS = [
       fr: {
         name: "Tilo",
         idle: "Je reconnais chaque créature de cette plage à son cri. Vas-y, choisis-en une. Je te la fais.",
+      },
+    },
+  },
+  {
+    id: "asi",
+    look: "shellstringer",
+    text: {
+      en: {
+        name: "Asi the Shell-Stringer",
+        idle: "Every spiral on my strings came out of a rock. Grind off the stone and they shine like the inside of a wave.",
+      },
+      fr: {
+        name: "Asi, l'enfileuse de coquilles",
+        idle: "Chaque spirale de mes colliers est sortie d'une pierre. Ponce la roche et elles brillent comme l'intérieur d'une vague.",
       },
     },
   },

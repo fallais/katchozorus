@@ -221,6 +221,8 @@ export const fr: Messages = {
         "De la vapeur s'échappe d'une fissure cerclée de scories. Tout au fond, quelque chose rougeoie. Le sable autour est trop chaud pour qu'on y reste longtemps.",
       "emberstrand.tracks":
         "Des traces de tortues se croisent sur le sable noir : des grandes qui montent depuis la mer et redescendent, et des toutes petites qui sortent des nids enfouis, toutes tournées vers ce qui brille le plus.",
+      "saltreef.spirals":
+        "Un bloc de roche pâle tombé du promontoire. Une coquille enroulée et côtelée est prise dans sa face, changée en pierre. Au-dessus, dans la falaise cassée, toute une bande en court, plus haut qu'aucune vague.",
       "lastwater.greenline":
         "Ici, les roseaux sont encore verts. Pose la main sur le sable entre eux : il est frais, et elle en revient humide.",
       "stillwater.bitter":

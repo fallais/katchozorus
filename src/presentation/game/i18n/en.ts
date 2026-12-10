@@ -215,6 +215,8 @@ export const en = {
         "Steam breathes out of a crack ringed with cinders. Deep down, something glows. The sand around it is too hot to stand on for long.",
       "emberstrand.tracks":
         "Turtle tracks criss-cross the black sand: big ones climbing up from the sea and back down, and tiny ones from the buried nests, all heading for whatever shines brightest.",
+      "saltreef.spirals":
+        "A block of pale rock fallen from the headland. A coiled, ribbed shell is set in its face, turned to stone. Above, in the broken cliff, a band of them runs higher than any wave.",
       "lastwater.greenline":
         "The reeds here are still green. Press your hand to the sand between them: it is cool, and comes up damp.",
       "stillwater.bitter":

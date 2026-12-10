@@ -82,6 +82,7 @@ import {
   ribs,
   rockWall,
   skull,
+  spiralStone,
   steamVent,
 } from "./tiles/rocks";
 import { ASHEN_PINE, CONIFER, DEAD_TREE, JUNGLE_TREE, PALM, PINE, TREE_FERN } from "./tiles/trees";
@@ -256,6 +257,7 @@ export const TILES = [
   { name: "black-sand-tufts", draw: blackSandTufts },
   { name: "driftwood-log", collides: true, draw: driftwoodLog(blackSand, PALETTE.blackSand) },
   { name: "black-sand-rack", collides: true, draw: netRack(blackSand, PALETTE.blackSand) },
+  { name: "spiral-stone", collides: true, draw: spiralStone(sand, PALETTE.sand) },
 ] as const satisfies readonly TileDefinition[];
 
 export type TileName = (typeof TILES)[number]["name"];
