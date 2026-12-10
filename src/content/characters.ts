@@ -17,6 +17,8 @@ export const CHARACTER_LOOKS = [
   "tidereader",
   "welldigger",
   "nightfisher",
+  "sandwarden",
+  "beachcomber",
 ] as const;
 export type CharacterLook = (typeof CHARACTER_LOOKS)[number];
 
@@ -228,6 +230,34 @@ export const CHARACTERS = [
       fr: {
         name: "Joro, pêcheur de nuit",
         idle: "Nous pêchons à la lueur des torches et dormons le jour. Ces temps-ci, les jours sont aussi gris que les nuits.",
+      },
+    },
+  },
+  {
+    id: "lusa",
+    look: "sandwarden",
+    text: {
+      en: {
+        name: "Lusa the Sand-Warden",
+        idle: "One egg in ten from the turtles, and never one from the hunters' nest. That's our whole law, and it has fed us longer than anyone can count.",
+      },
+      fr: {
+        name: "Lusa, gardienne des sables",
+        idle: "Un œuf sur dix aux tortues, et jamais un seul au nid des chasseurs. C'est toute notre loi, et elle nous nourrit depuis plus longtemps que personne ne sait compter.",
+      },
+    },
+  },
+  {
+    id: "tilo",
+    look: "beachcomber",
+    text: {
+      en: {
+        name: "Tilo",
+        idle: "I can tell every creature on this beach by its call. Go on, pick one. I'll do it for you.",
+      },
+      fr: {
+        name: "Tilo",
+        idle: "Je reconnais chaque créature de cette plage à son cri. Vas-y, choisis-en une. Je te la fais.",
       },
     },
   },
