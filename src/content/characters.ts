@@ -20,6 +20,8 @@ export const CHARACTER_LOOKS = [
   "sandwarden",
   "beachcomber",
   "shellstringer",
+  "herbalist",
+  "knapper",
 ] as const;
 export type CharacterLook = (typeof CHARACTER_LOOKS)[number];
 
@@ -273,6 +275,34 @@ export const CHARACTERS = [
       fr: {
         name: "Asi, l'enfileuse de coquilles",
         idle: "Chaque spirale de mes colliers est sortie d'une pierre. Ponce la roche et elles brillent comme l'intérieur d'une vague.",
+      },
+    },
+  },
+  {
+    id: "nema",
+    look: "herbalist",
+    text: {
+      en: {
+        name: "Nema",
+        idle: "Smell that? Fern, resin, smoke. That's what a healer's hut should smell like.",
+      },
+      fr: {
+        name: "Nema",
+        idle: "Tu sens ? Fougère, résine, fumée. C'est l'odeur que doit avoir la hutte d'une guérisseuse.",
+      },
+    },
+  },
+  {
+    id: "oskel",
+    look: "knapper",
+    text: {
+      en: {
+        name: "Oskel",
+        idle: "Strike too hard and the stone breaks wrong. Strike too soft and it laughs at you.",
+      },
+      fr: {
+        name: "Oskel",
+        idle: "Frappe trop fort et la pierre casse de travers. Trop doucement, et elle se moque de toi.",
       },
     },
   },

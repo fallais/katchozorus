@@ -148,6 +148,7 @@ export function redcragBadlands(): ZoneBlueprint {
     characters: [
       { character: "varga", x: at(6, 6)[0], y: at(6, 6)[1], facing: "left" },
       { character: "sefa", x: at(3, 10)[0], y: at(3, 10)[1], facing: "right" },
+      { character: "oskel", x: at(12, 7)[0], y: at(12, 7)[1], facing: "down" },
       { character: "kell", x: KELL[0], y: KELL[1], facing: "left" },
     ],
     setBattles: [
