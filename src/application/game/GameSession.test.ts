@@ -37,7 +37,7 @@ const catalog = makeCatalog({
       bonus: null,
     }),
   ],
-  shops: [{ keeperId: "trader", stock: ["lure"] }],
+  shops: [{ keeperId: "trader", stock: [{ itemId: "lure", afterQuest: null }] }],
   recipes: [
     makeRecipe({ id: "salve", ingredients: { frond: 3 }, output: { itemId: "salve", count: 1 } }),
   ],
@@ -483,7 +483,7 @@ describe("GameSession", () => {
 
   it("buys from a character's shop, as much as the purse allows", () => {
     const game = newGame();
-    expect(game.shopOf("trader")?.stock).toEqual(["lure"]);
+    expect(game.shopOf("trader")?.wares).toEqual(["lure"]);
     expect(game.shopOf("nobody")).toBeUndefined();
     expect(game.mostAffordable("lure")).toBe(3);
     expect(game.buy("trader", "lure", 2)).toEqual({ ok: true, value: 200 });

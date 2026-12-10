@@ -1,6 +1,6 @@
 import type { GameObjects, Scene } from "phaser";
 import { getItem } from "@/content/catalog";
-import type { BuyError, Shop } from "@/domain/item/shop";
+import type { BuyError, ShopFront } from "@/domain/item/shop";
 import type { GameSession } from "@/application/game/GameSession";
 import type { InputController } from "../input/InputController";
 import { controlHints } from "../i18n/controlHints";
@@ -31,9 +31,9 @@ export class ShopPanel {
     private readonly flow: SceneFlow,
     private readonly controls: InputController,
     private readonly message: MessageBox,
-    private readonly shop: Shop,
+    private readonly shop: ShopFront,
   ) {
-    const rows = Math.min(shop.stock.length, LIST.maxRows);
+    const rows = Math.min(shop.wares.length, LIST.maxRows);
     // The title and the purse take the first two rows.
     const height = 2 * LIST.padding + (rows + 2) * LIST.rowHeight - 6;
     const top = LIST.y + LIST.padding;
@@ -52,7 +52,7 @@ export class ShopPanel {
       },
     });
     this.list.setItems(
-      shop.stock.map((itemId) => {
+      shop.wares.map((itemId) => {
         const price = t().number(getItem(itemId).price);
         return `${itemName(itemId).padEnd(NAME_COLUMN)}${price.padStart(PRICE_COLUMN)}`;
       }),
@@ -88,7 +88,7 @@ export class ShopPanel {
         this.describe(shop);
         const index = await this.flow.choose(this.list, true, () => this.describe(shop));
         if (index === null) return;
-        const itemId = shop.stock[index];
+        const itemId = shop.wares[index];
         if (itemId !== undefined) await this.buy(session, shop.keeperId, itemId);
       }
     } finally {
@@ -147,8 +147,8 @@ export class ShopPanel {
     return answer;
   }
 
-  private describe(shop: Shop): void {
-    const itemId = shop.stock[this.list.index];
+  private describe(shop: ShopFront): void {
+    const itemId = shop.wares[this.list.index];
     if (itemId !== undefined) this.message.typewriter.showInstantly(itemText(itemId).description);
   }
 

@@ -26,7 +26,9 @@ Ideas still open:
 
 Built: Duna at Greatroot sells lures, salves and nuts at each item's price. Traders only sell, and never what a profession teaches to gather.
 
-Ideas still open: one trader per capital with its own stock, stock that grows with standing in the camp (see [Quests](quests.md)).
+Built: a trader's stock can grow as the camp's quests are done.
+
+Ideas still open: one trader per capital with its own stock.
 
 ## Multiplayer
 

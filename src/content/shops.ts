@@ -1,15 +1,17 @@
-import type { Shop } from "@/domain/item/shop";
+import type { Shop, ShopShelf } from "@/domain/item/shop";
 import type { CharacterId } from "./characters";
 import type { ItemId } from "./items";
 
 interface ShopContent extends Shop {
   readonly keeperId: CharacterId;
-  readonly stock: readonly ItemId[];
+  readonly stock: readonly (ShopShelf & { readonly itemId: ItemId })[];
 }
+
+const always = (itemId: ItemId) => ({ itemId, afterQuest: null });
 
 /** Capitals have a trader. They sell what a traveller needs, never what a profession teaches. */
 export const SHOPS: readonly ShopContent[] = [
-  { keeperId: "duna", stock: ["amber-lure", "fern-salve", "cycad-nut"] },
+  { keeperId: "duna", stock: [always("amber-lure"), always("fern-salve"), always("cycad-nut")] },
 ];
 
 const byKeeper: ReadonlyMap<string, ShopContent> = new Map(

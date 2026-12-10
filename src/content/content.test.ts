@@ -330,8 +330,10 @@ describe("shops", () => {
   it("sell only priced goods a traveller uses, never a profession's materials", () => {
     expect(new Set(SHOPS.map((shop) => shop.keeperId)).size).toBe(SHOPS.length);
     for (const shop of SHOPS) {
-      expect(new Set(shop.stock).size, shop.keeperId).toBe(shop.stock.length);
-      for (const itemId of shop.stock) {
+      const itemIds = shop.stock.map((shelf) => shelf.itemId);
+      expect(new Set(itemIds).size, shop.keeperId).toBe(itemIds.length);
+      for (const { itemId, afterQuest } of shop.stock) {
+        if (afterQuest !== null) expect(QUESTS.map((quest) => quest.id)).toContain(afterQuest);
         const item = ITEMS.find((candidate) => candidate.id === itemId);
         expect(item?.price, itemId).toBeGreaterThan(0);
         expect(item?.effect.kind, itemId).not.toBe("material");

@@ -48,7 +48,7 @@ import { removeItems } from "@/domain/item/inventory";
 import { craft, craftError, type CraftError } from "@/domain/profession/crafting";
 import { gather, isSpotReady, spotKey, type GatherError } from "@/domain/profession/gathering";
 import { NO_PROFESSION_XP, SELF_TAUGHT_CAPS } from "@/domain/profession/profession";
-import { buy, mostAffordable, type BuyError, type Shop } from "@/domain/item/shop";
+import { buy, mostAffordable, shopFront, type BuyError, type ShopFront } from "@/domain/item/shop";
 import { err, ok } from "@/domain/shared/result";
 import type { Clock } from "../ports/Clock";
 import type { IdGenerator } from "../ports/IdGenerator";
@@ -353,8 +353,9 @@ export class GameSession {
   }
 
   /** The shop a character keeps, if any. */
-  shopOf(characterId: string): Shop | undefined {
-    return this.deps.catalog.shop(characterId);
+  shopOf(characterId: string): ShopFront | undefined {
+    const shop = this.deps.catalog.shop(characterId);
+    return shop === undefined ? undefined : shopFront(shop, this.current.quests);
   }
 
   /** How many of an item the player could buy right now. */

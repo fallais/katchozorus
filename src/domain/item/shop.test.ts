@@ -1,12 +1,34 @@
 import { describe, expect, it } from "vitest";
 import { makeSave } from "../testing/fixtures";
 import { MAX_ITEM_STACK, type Item } from "./item";
-import { buy, mostAffordable, type Shop } from "./shop";
+import { buy, mostAffordable, shopFront, type Shop } from "./shop";
 
 const salve: Item = { id: "salve", price: 30, effect: { kind: "restoreHp", amount: 20 } };
 const gift: Item = { id: "gift", price: 0, effect: { kind: "material" } };
 const lure: Item = { id: "lure", price: 50, effect: { kind: "lure", bonus: 1 } };
-const shop: Shop = { keeperId: "trader", stock: ["salve", "gift"] };
+const shop: Shop = {
+  keeperId: "trader",
+  stock: [
+    { itemId: "salve", afterQuest: null },
+    { itemId: "gift", afterQuest: null },
+    { itemId: "lure", afterQuest: "trust" },
+  ],
+};
+
+describe("shopFront", () => {
+  it("puts an item on sale once the quest that earns the camp's trust is completed", () => {
+    expect(shopFront(shop, {}).wares).toEqual(["salve", "gift"]);
+    expect(shopFront(shop, { trust: { state: "active", progress: [] } }).wares).toEqual([
+      "salve",
+      "gift",
+    ]);
+    expect(shopFront(shop, { trust: { state: "completed" } }).wares).toEqual([
+      "salve",
+      "gift",
+      "lure",
+    ]);
+  });
+});
 
 describe("mostAffordable", () => {
   it("is limited by the purse", () => {
@@ -32,6 +54,8 @@ describe("buy", () => {
   });
 
   it("refuses what the shop does not sell, what the player cannot pay for, and what will not fit", () => {
+    const trusted = makeSave({ money: 1000, quests: { trust: { state: "completed" } } });
+    expect(buy(trusted, shop, lure, 1).ok).toBe(true);
     expect(buy(makeSave({ money: 1000 }), shop, lure, 1)).toEqual({
       ok: false,
       error: "notInStock",
