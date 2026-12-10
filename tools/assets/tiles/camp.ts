@@ -242,3 +242,62 @@ export function netRack(drawGround: Draw, groundColor: Rgba): Draw {
     tile.blit(rack, 0, 0);
   };
 }
+
+/** A wall of bleached driftwood driven into the sand and lashed with cord, gapped and uneven. */
+export function driftwoodWall(drawGround: Draw, groundColor: Rgba): Draw {
+  return (tile) => {
+    drawGround(tile);
+    tile.fillRect(0, 27, S, 3, mix(groundColor, INK, 0.3));
+    const stakes = new PixelImage(S, S);
+    const p = new Painter(stakes);
+    for (const [x, top, width, lean] of [
+      [0, 6, 5, 1],
+      [6, 2, 6, -1],
+      [13, 7, 4, 2],
+      [18, 3, 6, 0],
+      [25, 5, 6, -1],
+    ] as const) {
+      p.polygon(
+        [
+          [x + lean, top + 2],
+          [x + lean + width / 2, top],
+          [x + lean + width, top + 3],
+          [x + width, 29],
+          [x, 29],
+        ],
+        noise(x, top, 307) < 0.5 ? DRIFTWOOD.face : DRIFTWOOD.light,
+      );
+      p.line([x + 1 + lean / 2, top + 6], [x + 1, 26], 1, DRIFTWOOD.dark);
+    }
+    shadeVolume(stakes, { highlightDepth: 1, shadowDepth: 2 });
+    for (const y of [12, 21]) {
+      for (let x = 0; x < S; x += 1) if (stakes.get(x, y)) stakes.set(x, y, PALETTE.hideDark);
+    }
+    outline(stakes);
+    tile.blit(stakes, 0, 0);
+  };
+}
+
+/** A bleached driftwood log washed up on the sand, its roots still clawing at the air. */
+export function driftwoodLog(drawGround: Draw, groundColor: Rgba): Draw {
+  return (tile) => {
+    drawGround(tile);
+    new Painter(tile).ellipse([16, 25], 14, 3, mix(groundColor, INK, 0.35));
+    const log = new PixelImage(S, S);
+    const p = new Painter(log);
+    p.line([4, 21], [25, 18], 6, DRIFTWOOD.face);
+    p.line([5, 19], [24, 16], 1, DRIFTWOOD.light);
+    p.line([6, 23], [25, 20], 1, DRIFTWOOD.dark);
+    for (const [to, width] of [
+      [[30, 9], 2],
+      [[31, 17], 2],
+      [[29, 24], 1.5],
+    ] as const) {
+      p.line([25, 18], to, width, DRIFTWOOD.face);
+    }
+    p.ellipse([4, 21], 2.5, 3, DRIFTWOOD.light);
+    p.ellipse([4, 21], 1, 1.5, DRIFTWOOD.dark);
+    outline(log);
+    tile.blit(log, 0, 0);
+  };
+}

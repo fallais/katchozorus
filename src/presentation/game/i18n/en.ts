@@ -198,6 +198,23 @@ export const en = {
         "A cone-flower, bowed under the ash. Brush it off: the cone at its heart is shut tight, and nothing sweet comes out.",
       "ashmere.bands":
         "The lake has cut its bank back into a low cliff. Thick dark lake mud, layer on layer, and between the layers, thin pale bands of old grey snow. You count eleven before the water.",
+      "driftwall.camp": "DRIFTWALL\nThe sand-watchers' camp. One egg in ten.",
+      "driftwall.fire":
+        "The fire on the seaward side is heaped high with driftwood. Someone keeps it burning all night.",
+      "driftwall.store":
+        "Baskets of grey salt and dried fish. Under them, the sand has been scooped into a smooth hollow, warm to the touch, the size of two cupped hands.",
+      "driftwall.hut":
+        "Woven mats hang in the doorway, gritty with black sand however often they're shaken.",
+      "driftwall.shelter":
+        "A hut with a floor of warm sand. Your team sleeps soundly to the sound of the waves...",
+      "driftwall.wall":
+        "The driftwood is scored with long claw marks at knee height, and the sand along the wall is trodden flat into a path, as if something walks round and round it.",
+      "emberstrand.nest":
+        "A ring of hollows in the hot black sand, each one full of long pale eggs. More than you could count before the mother on guard noticed you.",
+      "emberstrand.vent":
+        "Steam breathes out of a crack ringed with cinders. Deep down, something glows. The sand around it is too hot to stand on for long.",
+      "emberstrand.tracks":
+        "Turtle tracks criss-cross the black sand: big ones climbing up from the sea and back down, and tiny ones from the buried nests, all heading for whatever shines brightest.",
       "lastwater.greenline":
         "The reeds here are still green. Press your hand to the sand between them: it is cool, and comes up damp.",
       "stillwater.bitter":

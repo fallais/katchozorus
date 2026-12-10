@@ -167,6 +167,28 @@ export const SET_BATTLES = [
       },
     },
   },
+  {
+    id: "great-nest-lourinhanosaurus",
+    speciesId: "lourinhanosaurus",
+    level: 40,
+    questId: "the-mother-on-the-nest",
+    text: {
+      en: {
+        challenge: [
+          "Steam drifts between the clutches. In the middle of the ring, a mother lies across the warm sand with her arms tucked under her and her eyes half shut.",
+          "In Tilo's arms, Nib lifts his head and calls. Her eyes open.",
+          "The Lourinhanosaurus rises over her eggs and answers, and comes straight for the arms that are holding him.",
+        ],
+      },
+      fr: {
+        challenge: [
+          "La vapeur flotte entre les couvées. Au milieu de l'anneau, une mère est couchée en travers du sable chaud, les bras repliés sous elle, les yeux mi-clos.",
+          "Dans les bras de Tilo, Nib lève la tête et appelle. Ses yeux s'ouvrent.",
+          "Le Lourinhanosaurus se dresse au-dessus de ses œufs, répond, et fonce droit sur les bras qui le tiennent.",
+        ],
+      },
+    },
+  },
 ] as const satisfies readonly SetBattleContent[];
 
 export type SetBattleId = (typeof SET_BATTLES)[number]["id"];

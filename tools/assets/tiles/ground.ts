@@ -1,5 +1,5 @@
 import { noise, outline, Painter } from "../painter";
-import { INK, PALETTE } from "../palette";
+import { INK, PALETTE, WHITE } from "../palette";
 import { mix, PixelImage, type Rgba } from "../pixelImage";
 import { arcs, cellsAt, S, speckledGround } from "./common";
 
@@ -379,5 +379,86 @@ export function greyfall(tile: PixelImage): void {
   ] as const) {
     tile.set(x, y, PALETTE.needlesDark);
     tile.set(x + 1, y + 1, PALETTE.needlesDark);
+  }
+}
+
+/** Black sand ground from old lava, warm underfoot, glinting where the light catches it. */
+export function blackSand(tile: PixelImage): void {
+  speckledGround(tile, 281, PALETTE.blackSand, PALETTE.blackSandDark, PALETTE.blackSandLight);
+  arcs(
+    tile,
+    [
+      [4, 6],
+      [19, 3],
+      [10, 18],
+      [23, 24],
+    ],
+    7,
+    PALETTE.blackSandDark,
+  );
+  for (const [x, y] of [
+    [14, 9],
+    [27, 15],
+    [6, 25],
+    [20, 29],
+  ] as const) {
+    tile.set(x, y, PALETTE.blackSandLight);
+    tile.set(x + 1, y, mix(PALETTE.blackSandLight, PALETTE.ember, 0.25));
+  }
+}
+
+/**
+ * The trail a turtle leaves dragging itself up or down the beach: paddle scrapes either side of the
+ * furrow its shell ploughs. It runs straight down the tile, so tracks stack into one long trail.
+ */
+export function turtleTracks(tile: PixelImage): void {
+  blackSand(tile);
+  const furrow = mix(PALETTE.blackSandDark, INK, 0.35);
+  tile.fillRect(12, 0, 1, S, PALETTE.blackSandLight);
+  tile.fillRect(19, 0, 1, S, PALETTE.blackSandLight);
+  tile.fillRect(13, 0, 6, S, PALETTE.blackSandDark);
+  tile.fillRect(15, 0, 2, S, furrow);
+  for (let y = 1; y < S; y += 8) {
+    for (const [x, step] of [
+      [4, 1],
+      [25, -1],
+    ] as const) {
+      for (let i = 0; i < 4; i += 1) {
+        tile.fillRect(x + i * step, y + i, 3, 1, furrow);
+        tile.set(x + i * step + (step > 0 ? 3 : -1), y + i, PALETTE.blackSandLight);
+      }
+    }
+  }
+}
+
+/** A hollow scraped in the warm sand and filled with long pale eggs, half buried. */
+export function clutch(tile: PixelImage): void {
+  blackSand(tile);
+  const p = new Painter(tile);
+  p.ellipse([16, 18], 14, 10, PALETTE.blackSandLight);
+  p.ellipse([16, 19], 12, 8, mix(PALETTE.blackSandDark, INK, 0.2));
+  const eggs = new PixelImage(S, S);
+  const e = new Painter(eggs);
+  for (const [x, y] of [
+    [9, 17],
+    [15, 13],
+    [22, 16],
+    [12, 23],
+    [20, 23],
+  ] as const) {
+    e.ellipse([x, y], 2.5, 4, PALETTE.bone);
+    e.ellipse([x + 1, y + 1.5], 1.5, 2.5, PALETTE.boneDark);
+    e.ellipse([x - 0.5, y - 1.5], 1, 1.5, mix(PALETTE.bone, WHITE, 0.6));
+  }
+  outline(eggs, mix(PALETTE.blackSandDark, INK, 0.5));
+  tile.blit(eggs, 0, 0);
+  for (const [x, y] of [
+    [9, 21],
+    [15, 17],
+    [22, 20],
+    [12, 27],
+    [20, 27],
+  ] as const) {
+    p.ellipse([x, y], 3.5, 1.5, PALETTE.blackSand);
   }
 }

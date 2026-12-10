@@ -13,6 +13,8 @@ import {
 } from "./tiles/cave";
 import {
   campfire,
+  driftwoodLog,
+  driftwoodWall,
   hutDoor,
   hutWindow,
   logWall,
@@ -26,7 +28,9 @@ import {
 import {
   ash,
   ashenNeedles,
+  blackSand,
   cinder,
+  clutch,
   clay,
   fray,
   grass,
@@ -42,19 +46,23 @@ import {
   shells,
   slabs,
   tracks,
+  turtleTracks,
 } from "./tiles/ground";
 import {
   ASH_SCRUB,
+  blackSandTufts,
   bracken,
   brackenGround,
   buriedCycad,
   cycad,
   DRY_BRUSH,
+  duneGrassGround,
   ferns,
   fernThicket,
   fernThicketGround,
   fiddleheads,
   horsetails,
+  marramTufts,
   reedsGround,
   reedStalks,
   shrubs,
@@ -74,6 +82,7 @@ import {
   ribs,
   rockWall,
   skull,
+  steamVent,
 } from "./tiles/rocks";
 import { ASHEN_PINE, CONIFER, DEAD_TREE, JUNGLE_TREE, PALM, PINE, TREE_FERN } from "./tiles/trees";
 import { lava, shallows, shallowsFront, water } from "./tiles/water";
@@ -216,6 +225,37 @@ export const TILES = [
   },
   { name: "ashen-pine-top", draw: ASHEN_PINE.top },
   { name: "ashen-pine-base", collides: true, draw: ASHEN_PINE.base },
+  { name: "black-sand", draw: blackSand },
+  { name: "dune-grass", encounter: true, draw: duneGrassGround },
+  { name: "dune-grass-front", draw: (tile) => marramTufts(tile, ["front"]) },
+  { name: "turtle-tracks", draw: turtleTracks },
+  { name: "clutch", collides: true, draw: clutch },
+  {
+    name: "steam-vent",
+    collides: true,
+    animation: ["steam-vent", "steam-vent-2"],
+    draw: steamVent(0),
+  },
+  { name: "steam-vent-2", collides: true, draw: steamVent(1) },
+  {
+    name: "driftwood-wall",
+    collides: true,
+    draw: driftwoodWall(blackSand, PALETTE.blackSand),
+  },
+  { name: "black-sand-sign", collides: true, draw: sign(blackSand, PALETTE.blackSand) },
+  {
+    name: "black-sand-campfire",
+    collides: true,
+    draw: campfire(blackSand, PALETTE.blackSand),
+  },
+  {
+    name: "black-sand-boulder",
+    collides: true,
+    draw: boulder(blackSand, PALETTE.blackSand, GREY_STONE),
+  },
+  { name: "black-sand-tufts", draw: blackSandTufts },
+  { name: "driftwood-log", collides: true, draw: driftwoodLog(blackSand, PALETTE.blackSand) },
+  { name: "black-sand-rack", collides: true, draw: netRack(blackSand, PALETTE.blackSand) },
 ] as const satisfies readonly TileDefinition[];
 
 export type TileName = (typeof TILES)[number]["name"];

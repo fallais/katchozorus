@@ -107,6 +107,16 @@ const LAURASIA = createContinent({
       height: 44,
     }),
     region({
+      mapId: "emberstrand",
+      name: "Emberstrand",
+      theme: "shore",
+      interiors: [],
+      x: 244,
+      y: 84,
+      width: 56,
+      height: 44,
+    }),
+    region({
       mapId: "stillwater-lagoon",
       name: "Stillwater Lagoon",
       theme: "shore",

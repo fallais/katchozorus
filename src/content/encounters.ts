@@ -126,6 +126,18 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "mamenchisaurus", minLevel: 35, maxLevel: 36, weight: 5 },
     ],
   },
+  emberstrand: {
+    rate: 0.12,
+    slots: [
+      { speciesId: "plesiochelys", minLevel: 36, maxLevel: 38, weight: 22 },
+      { speciesId: "lourinhanosaurus", minLevel: 36, maxLevel: 39, weight: 20 },
+      { speciesId: "machimosaurus", minLevel: 36, maxLevel: 38, weight: 14 },
+      { speciesId: "rhamphorhynchus", minLevel: 36, maxLevel: 38, weight: 14 },
+      { speciesId: "miragaia", minLevel: 37, maxLevel: 40, weight: 13 },
+      { speciesId: "dryosaurus", minLevel: 36, maxLevel: 38, weight: 11 },
+      { speciesId: "torvosaurus", minLevel: 39, maxLevel: 40, weight: 4 },
+    ],
+  },
 } as const satisfies Readonly<Record<string, ContentEncounterTable>>;
 
 export type EncounterTableId = keyof typeof ENCOUNTER_TABLES;

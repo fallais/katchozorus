@@ -47,6 +47,9 @@ const GREYHEAD: Point = [47, 5];
 /** A slope on the mountain's foot where the wind keeps the ash thin. */
 const SLOPE: Point = [48, 17];
 
+/** Where the trail south leaves the lake shore, down the outflow towards the sea. */
+const SOUTH_TRAIL_X = 34;
+
 /** The east bank, cut back by the lake into a low cliff of ash and mud. */
 const BANDS: Point = [46, 31];
 const BANDS_ROWS = ["BBBBBB", "BBBBBB"];
@@ -144,8 +147,22 @@ export function ashmereWoods(): ZoneBlueprint {
     .scatter("ashen-pine-base", { on: ["ashen-needles"], density: 0.42 })
     .scatter("greyfall-boulder", { on: ["greyfall"], density: 0.03 });
 
+  // Cut after the scatter, so the woods' older trees and boulders keep their places.
+  zone.trail(
+    [
+      [SOUTH_TRAIL_X, 39],
+      [SOUTH_TRAIL_X, 42],
+      [SOUTH_TRAIL_X, HEIGHT],
+    ],
+    trail,
+  );
+
   const west = link(zone.exit("west", "path", WEST_TRAIL_Y), "from-greypine-heights", {
     map: "greypine-heights",
+    spawn: "from-ashmere-woods",
+  });
+  const south = link(zone.exit("south", "path", SOUTH_TRAIL_X), "from-emberstrand", {
+    map: "emberstrand",
     spawn: "from-ashmere-woods",
   });
   return {
@@ -154,8 +171,8 @@ export function ashmereWoods(): ZoneBlueprint {
     encounterTable: "ashmere-woods",
     ground: "grass",
     tiles: zone.rows(),
-    spawns: [west.spawn],
-    warps: [west.warp],
+    spawns: [west.spawn, south.spawn],
+    warps: [west.warp, south.warp],
     signs: [
       { x: CAMP_SIGN[0], y: CAMP_SIGN[1], textKey: "torchreed.camp" },
       { x: FIRE[0], y: FIRE[1], textKey: "torchreed.fire" },

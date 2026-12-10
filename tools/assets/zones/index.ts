@@ -1,4 +1,5 @@
 import { ashmereWoods } from "./ashmereWoods";
+import { emberstrand } from "./emberstrand";
 import { fernhollowCave } from "./fernhollowCave";
 import { greypineHeights } from "./greypineHeights";
 import { lastwaterBasin } from "./lastwaterBasin";
@@ -23,4 +24,5 @@ export const ZONES: readonly ZoneBlueprint[] = [
   tidewalkIsle(),
   lastwaterBasin(),
   ashmereWoods(),
+  emberstrand(),
 ];

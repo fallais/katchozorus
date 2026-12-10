@@ -204,6 +204,23 @@ export const fr: Messages = {
         "Une fleur-cône, courbée sous la cendre. Époussette-la : le cône en son cœur est fermé serré, et rien de sucré n'en sort.",
       "ashmere.bands":
         "Le lac a creusé sa berge en une petite falaise. D'épaisses couches de boue sombre, l'une sur l'autre, et entre elles, de fines bandes pâles de vieille neige grise. Tu en comptes onze avant l'eau.",
+      "driftwall.camp": "DRIFTWALL\nLe camp des guetteurs de sable. Un œuf sur dix.",
+      "driftwall.fire":
+        "Le feu côté mer est chargé de bois flotté. Quelqu'un l'entretient toute la nuit.",
+      "driftwall.store":
+        "Des paniers de sel gris et de poisson séché. Dessous, le sable a été creusé en un creux bien lisse, tiède au toucher, de la taille de deux mains jointes.",
+      "driftwall.hut":
+        "Des nattes tressées pendent à l'entrée, pleines de sable noir, même secouées tous les jours.",
+      "driftwall.shelter":
+        "Une hutte au sol de sable tiède. Ton équipe dort profondément au bruit des vagues...",
+      "driftwall.wall":
+        "Le bois flotté est strié de longues griffures à hauteur de genou, et le sable le long du mur est tassé en sentier, comme si quelque chose en faisait le tour, encore et encore.",
+      "emberstrand.nest":
+        "Un anneau de creux dans le sable noir brûlant, chacun plein de longs œufs pâles. Plus que tu ne pourrais en compter avant que la mère de garde ne te remarque.",
+      "emberstrand.vent":
+        "De la vapeur s'échappe d'une fissure cerclée de scories. Tout au fond, quelque chose rougeoie. Le sable autour est trop chaud pour qu'on y reste longtemps.",
+      "emberstrand.tracks":
+        "Des traces de tortues se croisent sur le sable noir : des grandes qui montent depuis la mer et redescendent, et des toutes petites qui sortent des nids enfouis, toutes tournées vers ce qui brille le plus.",
       "lastwater.greenline":
         "Ici, les roseaux sont encore verts. Pose la main sur le sable entre eux : il est frais, et elle en revient humide.",
       "stillwater.bitter":

@@ -2,7 +2,7 @@ import { outline, Painter, shadeVolume, speckle } from "../painter";
 import { INK, PALETTE, WHITE } from "../palette";
 import { mix, PixelImage, type Rgba } from "../pixelImage";
 import { ROW_BASELINES, S, wrapped, type PlantRow } from "./common";
-import { clay, grass, greyfall } from "./ground";
+import { blackSand, clay, grass, greyfall } from "./ground";
 
 interface FrondColors {
   readonly stem: Rgba;
@@ -317,4 +317,57 @@ export function fiddleheads(tile: PixelImage): void {
   p.line([14, 22], [17, 20], 1, PALETTE.fernLight);
   outline(shoots, PALETTE.fernDark);
   tile.blit(shoots, 0, 0);
+}
+
+/** Tough marram tufts that bind the black dunes, leaning away from the sea wind. */
+export function marramTufts(tile: PixelImage, rows: readonly PlantRow[]): void {
+  const blades = new PixelImage(S, S);
+  const p = new Painter(blades);
+  for (const row of rows) {
+    const base = ROW_BASELINES[row];
+    const offset = row === "back" ? 5 : 13;
+    const tuft = wrapped(S, (x) => {
+      for (const [dx, height, lean] of [
+        [-4, 10, -3],
+        [-2, 14, 1],
+        [0, 16, 3],
+        [2, 13, 5],
+        [4, 9, 6],
+      ] as const) {
+        p.line([x + dx, base], [x + dx + lean, base - height], 1, PALETTE.marram);
+        blades.set(Math.round(x + dx + lean), base - height, PALETTE.marramLight);
+      }
+      p.line([x - 1, base], [x + 1, base - 11], 1, PALETTE.marramDark);
+    });
+    for (let x = offset; x < S; x += 16) tuft(x);
+  }
+  outline(blades, PALETTE.marramDark);
+  tile.blit(blades, 0, 0);
+}
+
+export function duneGrassGround(tile: PixelImage): void {
+  blackSand(tile);
+  marramTufts(tile, ["back", "front"]);
+}
+
+/** A few low marram tufts on the black sand, where the dunes begin to hold together. */
+export function blackSandTufts(tile: PixelImage): void {
+  blackSand(tile);
+  const p = new Painter(tile);
+  for (const [x, y] of [
+    [7, 11],
+    [22, 7],
+    [15, 24],
+    [27, 26],
+  ] as const) {
+    for (const [dx, height, lean] of [
+      [-2, 4, -2],
+      [0, 6, 1],
+      [2, 4, 3],
+    ] as const) {
+      p.line([x + dx, y], [x + dx + lean, y - height], 1, PALETTE.marram);
+    }
+    tile.set(x + 1, y - 6, PALETTE.marramLight);
+    tile.fillRect(x - 3, y + 1, 7, 1, PALETTE.blackSandDark);
+  }
 }

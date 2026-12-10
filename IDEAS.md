@@ -9,8 +9,8 @@ Built in this order:
 1. **World structure.** Continents, regions, themes and level bands (see "World: continents"). Done.
 2. **Cave start.** The player starts in a cave home next to Fernhollow camp. Done.
 3. **Navigation.** A minimap, and region level ranges on the region banner and the world map. Done.
-4. **Quests.** The main progression, which gives the world its direction. Started: the system, place objectives, set battles, the whole Red Cliffs story, the Stillwater Lagoon, Tidewalk Isle, Lastwater Basin and Ashmere Woods chains, and the first side quests.
-5. **Species by period.** Each continent hosts the species of its period. Fossil dig sites, dex filters per period. Started: Longneck Plains, Greypine Heights, Stillwater Lagoon, Tidewalk Isle, Lastwater Basin and Ashmere Woods host only Jurassic species.
+4. **Quests.** The main progression, which gives the world its direction. Started: the system, place objectives, set battles, the whole Red Cliffs story, the Stillwater Lagoon, Tidewalk Isle, Lastwater Basin, Ashmere Woods and Emberstrand chains, and the first side quests.
+5. **Species by period.** Each continent hosts the species of its period. Fossil dig sites, dex filters per period. Started: Longneck Plains, Greypine Heights, Stillwater Lagoon, Tidewalk Isle, Lastwater Basin, Ashmere Woods and Emberstrand host only Jurassic species.
 6. **Scale-egg catching.** An egg made of scales replaces the Amber Lure.
 7. **Professions and crafting.**
 8. **More continents.** One per period.
@@ -134,6 +134,20 @@ East of Greypine Heights, a cold lake in a pine forest under the Greyhead, an ol
 - The Night Sings Again: tame the first eye-wing back and take it to Ilka, who paints it beside the grey snow on her wall.
 - The Net Thief (side): something with fur and a scaly, paddle-flat tail robs the underwater nets: a Castorocauda.
 - Kept in Grey (side): Maren gets a stone from the east that kept a glider's fur. The lake's cut bank shows eleven pale ash bands in the dark mud: eleven Quiets, and the lake came back after every one.
+
+### Emberstrand (Lv 36–40), built
+
+South of Ashmere Woods, the lake's river reaches the sea across black sand that old fire keeps warm all year, and everything on the coast comes there to lay. The sand-watchers of Driftwall live behind a wall of driftwood and keep one law: one egg in ten from the turtles, never one from the hunters' nest.
+
+- The Message Stick: Joro gets a carved stick from Driftwall that says to stay away; the sand-watchers have never said that to anyone.
+- Round the Wall: striped hunters (Lourinhanosaurus) circle the wall every night, calling; beat three. They come closest to the store hut.
+- The Great Nest: the hunters' mothers share one nest among the steam vents. One hollow is empty, and small bare footprints lead back to the camp.
+- Under the Store Hut: Lusa's son Tilo took the egg and hatched it in the warm sand under the hut. Everything on the beach leaves; he wanted one thing that stays.
+- The Same Call: tame a grown hunter to see what it does with the chick. It answers his call: the hunters were never hunting the camp, they were answering him.
+- The Mother on the Nest: hold off the mother guarding the nest (set battle, Lv 40) so Tilo can give the chick back. Beaten, she lies back down over him; tamed, another mother takes her place.
+- A New Message Stick: Tilo carves a new stick for Joro, with an open hand: come, the trade's on.
+- Toward the Brightest Light (side): turtle hatchlings crawl toward the fires the camp keeps high against the hunters, instead of toward the moon on the sea.
+- The Moon on the Water (side): with the fires out, tame a turtle mother (Plesiochelys) for Tilo, who learns that the hunters stay and the turtles go, and both are mothers.
 
 ### Side quests by region
 

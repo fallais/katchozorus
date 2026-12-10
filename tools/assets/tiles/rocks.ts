@@ -2,6 +2,7 @@ import { noise, outline, Painter, shadeVolume, speckle } from "../painter";
 import { INK, PALETTE } from "../palette";
 import { mix, PixelImage, type Rgba } from "../pixelImage";
 import { cellsAt, S, type Draw } from "./common";
+import { blackSand } from "./ground";
 
 const ROCK_STONES: readonly (readonly [number, number])[] = [
   [5, 5],
@@ -284,4 +285,51 @@ export function ashBands(tile: PixelImage): void {
   const crack = new Painter(tile);
   crack.line([9, 1], [10, 6], 1, PALETTE.lakeMudDark);
   crack.line([24, 18], [23, 26], 1, PALETTE.lakeMudDark);
+}
+
+/** Where each wisp of steam drifts on each frame, rising from the vent and thinning out. */
+const STEAM: Readonly<Record<0 | 1, readonly (readonly [x: number, y: number, r: number])[]>> = {
+  0: [
+    [15, 17, 4],
+    [17, 12, 3.5],
+    [15, 7, 3],
+    [17, 3, 2],
+  ],
+  1: [
+    [17, 17, 4],
+    [15, 12, 3.5],
+    [17, 7, 3],
+    [14, 3, 2],
+  ],
+};
+
+/** A crack in the black sand ringed with cinders, glowing deep down and breathing steam. */
+export function steamVent(frame: 0 | 1): Draw {
+  return (tile) => {
+    blackSand(tile);
+    const p = new Painter(tile);
+    p.ellipse([16, 24], 12, 5, mix(PALETTE.blackSandDark, INK, 0.3));
+    const vent = new PixelImage(S, S);
+    const v = new Painter(vent);
+    for (const [x, y] of [
+      [6, 22],
+      [10, 26],
+      [16, 27],
+      [22, 26],
+      [26, 22],
+      [21, 19],
+      [11, 19],
+    ] as const) {
+      v.ellipse([x, y], 3, 2.2, PALETTE.cinderDark);
+    }
+    v.ellipse([16, 22.5], 7, 3, INK);
+    v.ellipse([16, 23], 4.5, 1.6, mix(PALETTE.ember, INK, 0.35));
+    v.ellipse([16, 23], 2, 0.8, PALETTE.ember);
+    outline(vent);
+    tile.blit(vent, 0, 0);
+    for (const [x, y, r] of STEAM[frame]) {
+      p.ellipse([x, y], r, r * 0.8, mix(PALETTE.steam, PALETTE.blackSandLight, 0.35));
+      p.ellipse([x - 0.5, y - 0.5], r * 0.6, r * 0.5, PALETTE.steam);
+    }
+  };
 }

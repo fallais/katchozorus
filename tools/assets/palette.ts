@@ -129,4 +129,11 @@ export const PALETTE = {
   greyfallLight: hex("#d0ccc6"),
   lakeMud: hex("#5a5048"),
   lakeMudDark: hex("#433b35"),
+  blackSand: hex("#4a4442"),
+  blackSandDark: hex("#35302f"),
+  blackSandLight: hex("#6c6461"),
+  marram: hex("#a4b46a"),
+  marramDark: hex("#5e6c3a"),
+  marramLight: hex("#d0d890"),
+  steam: hex("#e8e6e0"),
 } as const;
