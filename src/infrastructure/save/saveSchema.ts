@@ -5,6 +5,7 @@ import { MAX_MOVES, MAX_NICKNAME_LENGTH, statsOf, type Creature } from "@/domain
 import { MAX_XP, xpForLevel } from "@/domain/creature/experience";
 import { MAX_LEVEL, MIN_LEVEL } from "@/domain/creature/stats";
 import { MAX_ITEM_STACK } from "@/domain/item/item";
+import { MAX_PROFESSION_XP, type ProfessionXp } from "@/domain/profession/profession";
 import type { QuestEntry } from "@/domain/quest/quest";
 import {
   MAX_MONEY,
@@ -15,7 +16,7 @@ import {
 } from "@/domain/save/saveData";
 import { DIRECTIONS } from "@/domain/world/direction";
 
-export const CURRENT_SAVE_VERSION = 3;
+export const CURRENT_SAVE_VERSION = 4;
 
 const id = z.string().min(1).max(64);
 const count = z.int().min(0);
@@ -57,6 +58,12 @@ const questEntrySchema = z.discriminatedUnion("state", [
   z.object({ state: z.literal("completed") }),
 ]) satisfies z.ZodType<QuestEntry>;
 
+const professionXp = count.max(MAX_PROFESSION_XP);
+const professionsSchema = z.object({
+  herbalism: professionXp,
+  mining: professionXp,
+}) satisfies z.ZodType<ProfessionXp>;
+
 const uniqueIds = <T extends z.ZodType<string>>(item: T) =>
   z.array(item).refine((values) => new Set(values).size === values.length, "Duplicate entries");
 
@@ -86,6 +93,8 @@ const saveDataSchema = z
       id.refine((value) => findQuest(value) !== undefined, "Unknown quest"),
       questEntrySchema,
     ),
+    professions: professionsSchema,
+    gathered: z.record(z.string().min(1).max(129), count),
   })
   .superRefine((save, ctx) => {
     const uids = [...save.party, ...save.storage].map((creature) => creature.uid);
@@ -105,6 +114,13 @@ const saveDataSchema = z
           message: "Progress does not match the quest",
         });
       }
+    }
+    if (Object.values(save.gathered).some((at) => at > save.playtimeMs)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["gathered"],
+        message: "Gathered later than the save's playtime",
+      });
     }
     const seen = new Set(save.dex.seen);
     if (save.dex.caught.some((species) => !seen.has(species))) {

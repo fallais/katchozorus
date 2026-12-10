@@ -4,11 +4,14 @@ import { CREATURE_TYPES, typeMultiplier } from "@/domain/creature/creatureType";
 import { latestMovesAt } from "@/domain/creature/creature";
 import { isValidSpan } from "@/domain/creature/geologicTime";
 import { MAX_LEVEL } from "@/domain/creature/stats";
+import { MAX_PROFESSION_LEVEL, MIN_PROFESSION_LEVEL } from "@/domain/profession/profession";
 import { LANGUAGES } from "@/domain/shared/language";
 import { continentOf } from "@/domain/world/continent";
 import { findSpecies } from "./catalog";
 import { ENCOUNTER_TABLES } from "./encounters";
+import { GATHER_NODES } from "./gatherNodes";
 import { ITEMS } from "./items";
+import { RECIPES } from "./recipes";
 import { EXHAUSTED_MOVE_ID, MOVES } from "./moves";
 import { NEW_GAME } from "./newGame";
 import { CHARACTERS } from "./characters";
@@ -115,6 +118,77 @@ describe("items", () => {
   });
 });
 
+describe("gather nodes", () => {
+  const items = new Set<string>(ITEMS.map((item) => item.id));
+
+  it("have unique ids", () => {
+    expect(unique(GATHER_NODES.map((node) => node.id))).toBe(true);
+  });
+
+  it.each(GATHER_NODES)("$id yields known items in sane amounts", (node) => {
+    expect(node.level).toBeGreaterThanOrEqual(MIN_PROFESSION_LEVEL);
+    expect(node.level).toBeLessThanOrEqual(MAX_PROFESSION_LEVEL);
+    expect(node.xp).toBeGreaterThan(0);
+    expect(node.regrowMs).toBeGreaterThan(0);
+    expect(items.has(node.yield.itemId)).toBe(true);
+    expect(node.yield.min).toBeGreaterThanOrEqual(1);
+    expect(node.yield.max).toBeGreaterThanOrEqual(node.yield.min);
+    if (node.bonus !== null) {
+      expect(items.has(node.bonus.itemId)).toBe(true);
+      expect(node.bonus.chance).toBeGreaterThan(0);
+      expect(node.bonus.chance).toBeLessThan(1);
+    }
+    for (const language of LANGUAGES) expect(node.name[language].trim()).not.toBe("");
+  });
+});
+
+describe("recipes", () => {
+  const items = new Set<string>(ITEMS.map((item) => item.id));
+
+  it("have unique ids and are listed by profession, then level", () => {
+    expect(unique(RECIPES.map((recipe) => recipe.id))).toBe(true);
+    RECIPES.forEach((recipe, i) => {
+      const next = RECIPES[i + 1];
+      if (next === undefined || next.profession !== recipe.profession) return;
+      expect(next.level, next.id).toBeGreaterThanOrEqual(recipe.level);
+    });
+    const professions = RECIPES.map((recipe) => recipe.profession);
+    const groups = professions.filter((profession, i) => profession !== professions[i - 1]);
+    expect(unique(groups)).toBe(true);
+  });
+
+  it.each(RECIPES)("$id turns gatherable materials into a usable item", (recipe) => {
+    expect(recipe.level).toBeGreaterThanOrEqual(MIN_PROFESSION_LEVEL);
+    expect(recipe.level).toBeLessThanOrEqual(MAX_PROFESSION_LEVEL);
+    expect(recipe.xp).toBeGreaterThan(0);
+    expect(items.has(recipe.output.itemId)).toBe(true);
+    expect(recipe.output.count).toBeGreaterThan(0);
+    const output = ITEMS.find((item) => item.id === recipe.output.itemId);
+    expect(output?.effect.kind).not.toBe("material");
+    const ingredients = Object.entries(recipe.ingredients);
+    expect(ingredients.length).toBeGreaterThan(0);
+    for (const [itemId, count] of ingredients) {
+      expect(Number.isInteger(count) && count > 0, itemId).toBe(true);
+      const source = GATHER_NODES.find(
+        (node) =>
+          node.yield.itemId === itemId &&
+          (node.profession !== recipe.profession || node.level <= recipe.level),
+      );
+      expect(source, `${recipe.id}: ${itemId}`).toBeDefined();
+    }
+  });
+
+  it("use every material, and every material can be gathered", () => {
+    const materials = ITEMS.filter((item) => item.effect.kind === "material").map((i) => i.id);
+    const used = new Set(RECIPES.flatMap((recipe) => Object.keys(recipe.ingredients)));
+    const gathered = new Set<string>(GATHER_NODES.map((node) => node.yield.itemId));
+    for (const material of materials) {
+      expect(used.has(material), material).toBe(true);
+      expect(gathered.has(material), material).toBe(true);
+    }
+  });
+});
+
 describe("encounter tables", () => {
   it.each(Object.entries(ENCOUNTER_TABLES))("%s has valid slots", (_, table) => {
     expect(table.rate).toBeGreaterThan(0);
@@ -147,7 +221,7 @@ describe("quests", () => {
     for (const quest of QUESTS) {
       for (const objective of quest.objectives) {
         expect(objective.count, quest.id).toBeGreaterThan(0);
-        if (objective.kind === "visit" || objective.kind === "setBattle") continue;
+        if (objective.kind !== "defeat" && objective.kind !== "catch") continue;
         if (objective.mapId === null) continue;
         const table = Object.hasOwn(ENCOUNTER_TABLES, objective.mapId)
           ? ENCOUNTER_TABLES[objective.mapId as keyof typeof ENCOUNTER_TABLES]

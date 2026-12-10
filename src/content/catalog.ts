@@ -1,8 +1,10 @@
 import type { Catalog } from "@/domain/catalog";
 import { ENCOUNTER_TABLES, type EncounterTableId } from "./encounters";
+import { findGatherNode, type GatherNodeContent } from "./gatherNodes";
 import { ITEMS, type ItemContent } from "./items";
 import { EXHAUSTED_MOVE_ID, MOVES, type MoveContent } from "./moves";
 import { findQuest, QUESTS, type QuestContent } from "./quests";
+import { findRecipe, RECIPES, type RecipeContent } from "./recipes";
 import { findSetBattle, SET_BATTLES, type SetBattleContent } from "./setBattles";
 import { SPECIES } from "./species";
 import type { SpeciesContent } from "./species/define";
@@ -30,6 +32,9 @@ export const getItem = (id: string): ItemContent => orThrow(findItem(id), "item"
 export const getQuest = (id: string): QuestContent => orThrow(findQuest(id), "quest", id);
 export const getSetBattle = (id: string): SetBattleContent =>
   orThrow(findSetBattle(id), "set battle", id);
+export const getGatherNode = (id: string): GatherNodeContent =>
+  orThrow(findGatherNode(id), "gather node", id);
+export const getRecipe = (id: string): RecipeContent => orThrow(findRecipe(id), "recipe", id);
 
 export const catalog: Catalog = {
   species: getSpecies,
@@ -41,5 +46,8 @@ export const catalog: Catalog = {
   quest: getQuest,
   allQuests: QUESTS,
   allSetBattles: SET_BATTLES,
+  gatherNode: getGatherNode,
+  recipe: getRecipe,
+  allRecipes: RECIPES,
   exhaustedMoveId: EXHAUSTED_MOVE_ID,
 };

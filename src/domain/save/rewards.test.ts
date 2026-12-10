@@ -25,6 +25,8 @@ const save = (party: readonly Creature[], overrides: Partial<SaveData> = {}): Sa
   badges: [],
   flags: {},
   quests: {},
+  professions: { herbalism: 0, mining: 0 },
+  gathered: {},
   ...overrides,
 });
 

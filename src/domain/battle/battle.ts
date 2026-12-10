@@ -2,6 +2,7 @@ import type { Catalog } from "../catalog";
 import { isFainted, replaceMove, type Creature, type GrowthEvent } from "../creature/creature";
 import type { Move } from "../creature/move";
 import { countOf } from "../item/inventory";
+import { isTending } from "../item/item";
 import { applyRestore } from "../item/restore";
 
 /** Placeholder trainer id for wild creatures; replaced by the player's id once tamed. */
@@ -42,6 +43,7 @@ export type BattleActionError =
   | "notEnoughStamina"
   | "invalidSwitch"
   | "itemNotOwned"
+  | "itemNotUsable"
   | "invalidTarget"
   | "noEffect"
   | "cannotFlee";
@@ -74,6 +76,7 @@ export type BattleEvent =
       readonly amount: number;
       readonly hp: number;
     }
+  | { readonly kind: "revived"; readonly partyIndex: number; readonly hp: number }
   | {
       readonly kind: "staminaRestored";
       readonly partyIndex: number;
@@ -165,6 +168,7 @@ export function itemUseError(
   if (countOf(state.inventory, itemId) <= 0) return "itemNotOwned";
   const { effect } = catalog.item(itemId);
   if (effect.kind === "lure") return targetIndex === null ? null : "invalidTarget";
+  if (!isTending(effect)) return "itemNotUsable";
 
   const target = targetIndex === null ? undefined : state.party[targetIndex];
   if (target === undefined) return "invalidTarget";

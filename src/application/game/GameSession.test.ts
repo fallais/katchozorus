@@ -4,7 +4,14 @@ import { statsOf } from "@/domain/creature/creature";
 import type { SaveData } from "@/domain/save/saveData";
 import { err, ok } from "@/domain/shared/result";
 import type { Rng } from "@/domain/shared/random";
-import { constantRng, makeCatalog, makeMove, makeSpecies } from "@/domain/testing/fixtures";
+import {
+  constantRng,
+  makeCatalog,
+  makeGatherNode,
+  makeMove,
+  makeRecipe,
+  makeSpecies,
+} from "@/domain/testing/fixtures";
 import type { GameSaves } from "../save/gameSaves";
 import { GameSession, type GameRules, type GameSessionDependencies } from "./GameSession";
 
@@ -19,6 +26,18 @@ const catalog = makeCatalog({
       price: 0,
       effect: { kind: "restoreHp", amount: 10 },
     },
+    { id: "frond", price: 0, effect: { kind: "material" } },
+  ],
+  gatherNodes: [
+    makeGatherNode({
+      id: "ferns",
+      regrowMs: 60_000,
+      yield: { itemId: "frond", min: 2, max: 2 },
+      bonus: null,
+    }),
+  ],
+  recipes: [
+    makeRecipe({ id: "salve", ingredients: { frond: 3 }, output: { itemId: "salve", count: 1 } }),
   ],
   encounterTables: {
     meadow: { rate: 0.5, slots: [{ speciesId: "wildling", minLevel: 3, maxLevel: 3, weight: 1 }] },
@@ -59,6 +78,18 @@ const catalog = makeCatalog({
       level: 6,
       objectives: [{ kind: "setBattle", setBattleId: "beast", count: 1 }],
       reward: { xp: 0, money: 10, items: {} },
+    },
+    {
+      id: "herbs",
+      giverId: "healer",
+      turnInId: "healer",
+      requires: [],
+      level: 2,
+      objectives: [
+        { kind: "gather", itemId: "frond", count: 3 },
+        { kind: "craft", itemId: "salve", count: 1 },
+      ],
+      reward: { xp: 0, money: 0, items: {} },
     },
   ],
   setBattles: [{ id: "beast", speciesId: "wildling", level: 7, questId: "showdown" }],
@@ -363,6 +394,54 @@ describe("GameSession", () => {
       ok: false,
       error: { kind: "unreadable", detail: "bad" },
     });
+  });
+
+  it("gathers from a spot on the current map, which then needs time to regrow", () => {
+    const game = newGame();
+    const spot = { spotId: "patch-1", nodeId: "ferns" };
+    expect(game.isSpotReady(spot)).toBe(true);
+    const gathered = game.gather(spot);
+    expect(gathered).toEqual({
+      ok: true,
+      value: { items: { frond: 2 }, xp: 10, levelBefore: 1, levelAfter: 2, questAdvanced: false },
+    });
+    expect(game.data.inventory).toMatchObject({ frond: 2 });
+    expect(game.data.gathered).toEqual({ "town/patch-1": 0 });
+    expect(game.isSpotReady(spot)).toBe(false);
+    expect(game.gather(spot)).toEqual({ ok: false, error: "regrowing" });
+    game.addPlaytime(60_000);
+    expect(game.isSpotReady(spot)).toBe(true);
+  });
+
+  it("keeps spots apart by map", () => {
+    const game = newGame();
+    const spot = { spotId: "patch-1", nodeId: "ferns" };
+    game.gather(spot);
+    game.moveTo({ mapId: "fen", x: 0, y: 0, facing: "down" });
+    expect(game.isSpotReady(spot)).toBe(true);
+  });
+
+  it("crafts from the bag and explains why a recipe cannot be made", () => {
+    const game = newGame();
+    expect(game.craftError("salve")).toBe("missingIngredients");
+    expect(game.craft("salve")).toEqual({ ok: false, error: "missingIngredients" });
+    game.gather({ spotId: "a", nodeId: "ferns" });
+    game.gather({ spotId: "b", nodeId: "ferns" });
+    expect(game.craftError("salve")).toBeNull();
+    const crafted = game.craft("salve");
+    expect(crafted.ok && crafted.value.items).toEqual({ salve: 1 });
+    expect(game.data.inventory).toMatchObject({ frond: 1, salve: 6 });
+  });
+
+  it("counts gathering and crafting towards quests", () => {
+    const game = newGame();
+    game.acceptQuest("herbs");
+    const first = game.gather({ spotId: "a", nodeId: "ferns" });
+    expect(first.ok && first.value.questAdvanced).toBe(true);
+    game.gather({ spotId: "b", nodeId: "ferns" });
+    const crafted = game.craft("salve");
+    expect(crafted.ok && crafted.value.questAdvanced).toBe(true);
+    expect(game.data.quests.herbs).toEqual({ state: "active", progress: [3, 1] });
   });
 
   it("resumes a saved game with its playtime", () => {

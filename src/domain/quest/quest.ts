@@ -27,8 +27,16 @@ export interface SetBattleObjective {
   readonly count: 1;
 }
 
+/** Gather or craft a number of one item; only what comes in while the quest is active counts. */
+export interface WorkObjective {
+  readonly kind: "gather" | "craft";
+  readonly itemId: string;
+  readonly count: number;
+}
+
 /** Something the player must do while a quest is active. */
-export type QuestObjective = CreatureObjective | VisitObjective | SetBattleObjective;
+export type QuestObjective =
+  CreatureObjective | VisitObjective | SetBattleObjective | WorkObjective;
 
 export interface QuestReward {
   /** Given to every party member still standing. */
@@ -65,7 +73,8 @@ export type QuestStatus = "locked" | "available" | "active" | "ready" | "complet
 export type QuestEvent =
   | { readonly kind: CreatureObjective["kind"]; readonly speciesId: string; readonly mapId: string }
   | { readonly kind: "visit"; readonly mapId: string; readonly area: string }
-  | { readonly kind: "setBattle"; readonly setBattleId: string };
+  | { readonly kind: "setBattle"; readonly setBattleId: string }
+  | { readonly kind: WorkObjective["kind"]; readonly itemId: string; readonly amount: number };
 
 export const isCompleted = (log: QuestLog, questId: string): boolean =>
   log[questId]?.state === "completed";
@@ -93,24 +102,36 @@ export function completeQuest(log: QuestLog, quest: Quest): QuestLog {
   return { ...log, [quest.id]: { state: "completed" } };
 }
 
-function counts(objective: QuestObjective, event: QuestEvent): boolean {
-  if (objective.kind === "visit") {
-    return (
-      event.kind === "visit" && objective.mapId === event.mapId && objective.area === event.area
-    );
+/** How far an event takes an objective. */
+function advance(objective: QuestObjective, event: QuestEvent): number {
+  switch (objective.kind) {
+    case "visit":
+      return event.kind === "visit" &&
+        objective.mapId === event.mapId &&
+        objective.area === event.area
+        ? 1
+        : 0;
+    case "setBattle":
+      return event.kind === "setBattle" && objective.setBattleId === event.setBattleId ? 1 : 0;
+    case "gather":
+    case "craft":
+      return (event.kind === "gather" || event.kind === "craft") &&
+        objective.kind === event.kind &&
+        objective.itemId === event.itemId
+        ? event.amount
+        : 0;
+    case "defeat":
+    case "catch":
+      return (event.kind === "defeat" || event.kind === "catch") &&
+        objective.kind === event.kind &&
+        (objective.speciesId === null || objective.speciesId === event.speciesId) &&
+        (objective.mapId === null || objective.mapId === event.mapId)
+        ? 1
+        : 0;
   }
-  if (objective.kind === "setBattle") {
-    return event.kind === "setBattle" && objective.setBattleId === event.setBattleId;
-  }
-  if (event.kind === "visit" || event.kind === "setBattle") return false;
-  return (
-    objective.kind === event.kind &&
-    (objective.speciesId === null || objective.speciesId === event.speciesId) &&
-    (objective.mapId === null || objective.mapId === event.mapId)
-  );
 }
 
-/** Advances every active quest's matching objectives by one, never past what they ask for. */
+/** Advances every active quest's matching objectives, never past what they ask for. */
 export function recordQuestEvent(
   log: QuestLog,
   quests: readonly Quest[],
@@ -122,7 +143,7 @@ export function recordQuestEvent(
     if (entry?.state !== "active") continue;
     const progress = quest.objectives.map((objective, i) => {
       const done = entry.progress[i] ?? 0;
-      return counts(objective, event) ? Math.min(objective.count, done + 1) : done;
+      return Math.min(objective.count, done + advance(objective, event));
     });
     if (progress.some((value, i) => value !== entry.progress[i])) {
       next = { ...next, [quest.id]: { state: "active", progress } };

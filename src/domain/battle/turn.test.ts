@@ -66,10 +66,20 @@ const nut: Item = {
   price: 0,
   effect: { kind: "restoreStamina", amount: 4 },
 };
+const tonic: Item = {
+  id: "tonic",
+  price: 0,
+  effect: { kind: "revive", hpShare: 0.5 },
+};
+const frond: Item = {
+  id: "frond",
+  price: 0,
+  effect: { kind: "material" },
+};
 const catalog = makeCatalog({
   species: [FAST, SLOW],
   moves: [nibble, bite],
-  items: [lure, salve, nut],
+  items: [lure, salve, nut, tonic, frond],
 });
 
 const creature = (species: Species, uid: string, level = 5): Creature =>
@@ -336,6 +346,30 @@ describe("resolveTurn: items", () => {
     const start = battle([member], creature(SLOW, "wild"), { nut: 1 });
     const { events } = play(start, { kind: "item", itemId: "nut", targetIndex: 0 });
     expect(events[1]).toEqual({ kind: "staminaRestored", partyIndex: 0, amount: 4, stamina: 4 });
+  });
+
+  it("revives a worn-out team member waiting on the bench", () => {
+    const resting = { ...creature(FAST, "b"), hp: 0 };
+    const start = battle([creature(FAST, "a"), resting], creature(SLOW, "wild"), { tonic: 1 });
+    const { state, events } = play(start, { kind: "item", itemId: "tonic", targetIndex: 1 });
+    const hp = Math.floor(maxOf(resting).hp / 2);
+    expect(events[1]).toEqual({ kind: "revived", partyIndex: 1, hp });
+    expect(state.party[1]?.hp).toBe(hp);
+    expect(state.inventory).toEqual({});
+  });
+
+  it("refuses revivals of creatures still standing and materials", () => {
+    const start = battle([creature(FAST, "a")], creature(SLOW, "wild"), { tonic: 1, frond: 1 });
+    const attempt = (action: BattleAction) =>
+      resolveTurn(start, action, { catalog, rng: constantRng(0.5) });
+    expect(attempt({ kind: "item", itemId: "tonic", targetIndex: 0 })).toEqual({
+      ok: false,
+      error: "noEffect",
+    });
+    expect(attempt({ kind: "item", itemId: "frond", targetIndex: 0 })).toEqual({
+      ok: false,
+      error: "itemNotUsable",
+    });
   });
 
   it("refuses items that are missing, wasted or aimed at a collapsed creature", () => {

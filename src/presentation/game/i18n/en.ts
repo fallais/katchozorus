@@ -237,7 +237,7 @@ export const en = {
       `SP ${cost}/${stamina}\n${type}\nPower ${power}`,
     typeless: "None",
     notEnoughStamina: "Not enough\nstamina!",
-    bagEmpty: "Your bag is empty.",
+    bagEmpty: "Nothing in your bag can help here.",
     bagTitle: "BAG",
     whoNext: "Who goes out next?",
     whoStepsIn: "Who should step in?",
@@ -256,6 +256,7 @@ export const en = {
     usedItem: (item: string): string => `You used a ${item}.`,
     recoveredHp: (name: string, amount: number): string => `${name} recovered ${amount} HP.`,
     regainedSp: (name: string, amount: number): string => `${name} regained ${amount} SP.`,
+    revived: (name: string, hp: number): string => `${name} is back on its feet with ${hp} HP!`,
     escaped: "You slipped away safely!",
     noEscape: "No escape this time!",
     gainedXp: (name: string, amount: number): string => `${name} gained ${amount} XP.`,
@@ -353,10 +354,13 @@ export const en = {
       money: "Money",
       empty: "Your bag is empty.",
       lureHint: "Save it for when a wild creature shows up.",
+      materialHint: "Something to craft with. Open Crafts from the menu.",
       useOnWhom: (item: string): string => `Use the ${item} on whom?`,
       recovered: (name: string, amount: number, stat: string): string =>
         `${name} recovered ${amount} ${stat}.`,
-      collapsed: (name: string): string => `${name} is too worn out. Rest at home to recover.`,
+      collapsed: (name: string): string =>
+        `${name} is too worn out. Rest in a camp, or wake it with a tonic.`,
+      revived: (name: string, hp: number): string => `${name} is back on its feet with ${hp} HP!`,
     },
     save: {
       summary: (player: string, dex: number, team: number, time: string): string =>
@@ -399,6 +403,10 @@ export const en = {
         `Reach ${area}: ${done}/${count}`,
       setBattle: (species: string, done: number, count: number): string =>
         `Beat or tame the ${species}: ${done}/${count}`,
+      gather: (item: string, done: number, count: number): string =>
+        `Gather ${item}: ${done}/${count}`,
+      craft: (item: string, done: number, count: number): string =>
+        `Make ${item}: ${done}/${count}`,
       reportTo: (name: string): string => `Report to ${name}.`,
     },
   },
