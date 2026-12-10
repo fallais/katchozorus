@@ -26,6 +26,9 @@ import { SaveScreen } from "./SaveScreen";
 import { SummaryScreen } from "./SummaryScreen";
 import { TeamScreen } from "./TeamScreen";
 import { centreStage } from "../../ui/stage";
+import { addText } from "../../text/pixelFont";
+import { UI_COLORS } from "../../ui/colors";
+import { splitPlaytime } from "../../text/format";
 
 const ENTRIES = [
   "team",
@@ -41,6 +44,7 @@ const ENTRIES = [
 ] as const;
 type Entry = (typeof ENTRIES)[number];
 const ROOT = { width: 160, rowHeight: 23, padding: 16 } as const;
+const PLAYED = { gap: 4, height: 54, padding: 12, lineHeight: 18 } as const;
 
 interface Screen {
   open(): Promise<void>;
@@ -51,6 +55,7 @@ export class StartMenuScene extends Scene {
   private flow!: SceneFlow;
   private root!: Menu;
   private rootPanel!: GameObjects.Container;
+  private played!: GameObjects.BitmapText;
   private message!: GameObjects.Container;
   private screens!: Readonly<Record<Exclude<Entry, "map" | "close">, Screen>>;
 
@@ -115,6 +120,7 @@ export class StartMenuScene extends Scene {
 
   private async run(): Promise<void> {
     for (;;) {
+      this.played.setText(t().menu.played.value(splitPlaytime(this.sessions.current.playtimeMs)));
       this.rootPanel.setVisible(true);
       const entry = await this.chooseEntry();
       if (entry === "close") break;
@@ -158,8 +164,18 @@ export class StartMenuScene extends Scene {
       capacity: ENTRIES.length,
     });
     this.root.setItems(ENTRIES.map((entry) => t().menu.entries[entry]));
+    const playedY = y + height + PLAYED.gap;
+    const textX = x + ROOT.padding;
+    const textY = playedY + PLAYED.padding;
+    this.played = addText(this, textX, textY + PLAYED.lineHeight, "");
     this.rootPanel = this.add
-      .container(0, 0, [addWindow(this, x, y, ROOT.width, height), ...this.root.objects])
+      .container(0, 0, [
+        addWindow(this, x, y, ROOT.width, height),
+        ...this.root.objects,
+        addWindow(this, x, playedY, ROOT.width, PLAYED.height),
+        addText(this, textX, textY, t().menu.played.title, UI_COLORS.muted),
+        this.played,
+      ])
       .setDepth(MENU_DEPTH.popups);
   }
 }
