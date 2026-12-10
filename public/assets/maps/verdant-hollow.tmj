@@ -11,7 +11,7 @@
   "tileheight": 32,
   "compressionlevel": -1,
   "nextlayerid": 4,
-  "nextobjectid": 13,
+  "nextobjectid": 19,
   "properties": [
     {
       "name": "name",
@@ -3047,6 +3047,120 @@
         },
         {
           "id": 10,
+          "name": "fern-patch-1",
+          "type": "gather",
+          "point": true,
+          "x": 464,
+          "y": 464,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "fern-patch"
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "name": "fern-patch-2",
+          "type": "gather",
+          "point": true,
+          "x": 1456,
+          "y": 592,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "fern-patch"
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "name": "fern-patch-3",
+          "type": "gather",
+          "point": true,
+          "x": 368,
+          "y": 976,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "fern-patch"
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "name": "flint-nodule-1",
+          "type": "gather",
+          "point": true,
+          "x": 1872,
+          "y": 432,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "flint-nodule"
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "name": "flint-nodule-2",
+          "type": "gather",
+          "point": true,
+          "x": 1616,
+          "y": 1072,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "flint-nodule"
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "name": "cycad-cone-1",
+          "type": "gather",
+          "point": true,
+          "x": 176,
+          "y": 944,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "cycad-cone"
+            }
+          ]
+        },
+        {
+          "id": 16,
           "x": 704,
           "y": 736,
           "width": 672,
@@ -3058,7 +3172,7 @@
           "properties": []
         },
         {
-          "id": 11,
+          "id": 17,
           "x": 992,
           "y": 0,
           "width": 64,
@@ -3081,7 +3195,7 @@
           ]
         },
         {
-          "id": 12,
+          "id": 18,
           "x": 1440,
           "y": 896,
           "width": 32,

@@ -1,5 +1,5 @@
 import { HUT, PREFAB_LEGEND } from "./prefabs";
-import { link, type ZoneBlueprint } from "./zone";
+import { link, type ZoneBlueprint, placeGatherSpots } from "./zone";
 import { ZoneBuilder, type Point } from "./ZoneBuilder";
 
 const WIDTH = 56;
@@ -97,6 +97,15 @@ export function saltreefCoast(): ZoneBlueprint {
     map: "tidewalk-isle",
     spawn: "from-saltreef-coast",
   });
+  const gather = placeGatherSpots(
+    zone,
+    [east.spawn.x, east.spawn.y],
+    [
+      { node: "flint-nodule", near: [30, 8], on: ["grass", "sand"], beside: ["limestone"] },
+      { node: "flint-nodule", near: [40, 30], on: ["grass", "sand"] },
+      { node: "fern-patch", near: [38, 18], on: ["grass", "ferns"] },
+    ],
+  );
   return {
     id: "saltreef-coast",
     name: "Saltreef Coast",
@@ -126,6 +135,7 @@ export function saltreefCoast(): ZoneBlueprint {
         facing: "left",
       },
     ],
+    gatherSpots: gather,
     areas: [{ name: "Spiral Rocks", x: HEADLAND[0] - 8, y: 0, width: 17, height: 8 }],
   };
 }

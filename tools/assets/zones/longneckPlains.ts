@@ -1,5 +1,5 @@
 import { HUT, PREFAB_LEGEND } from "./prefabs";
-import { link, type ZoneBlueprint } from "./zone";
+import { link, type ZoneBlueprint, placeGatherSpots } from "./zone";
 import { ZoneBuilder, type Point } from "./ZoneBuilder";
 
 const WIDTH = 66;
@@ -147,6 +147,21 @@ export function longneckPlains(): ZoneBlueprint {
     map: "lastwater-basin",
     spawn: "from-longneck-plains",
   });
+  const gather = placeGatherSpots(
+    zone,
+    [north.spawn.x, north.spawn.y],
+    [
+      { node: "cycad-cone", near: [12, 12], on: ["grass"], beside: ["cycad"] },
+      { node: "cycad-cone", near: [54, 30], on: ["grass"], beside: ["cycad"] },
+      {
+        node: "horsetail-bed",
+        near: [18, 32],
+        on: ["grass", "horsetails", "sand"],
+        beside: ["water"],
+      },
+      { node: "flint-nodule", near: [50, 10], on: ["grass"] },
+    ],
+  );
   return {
     id: "longneck-plains",
     name: "Longneck Plains",
@@ -167,6 +182,7 @@ export function longneckPlains(): ZoneBlueprint {
       { character: "hadu", x: HADU[0], y: HADU[1], facing: "down" },
       { character: "pell", x: PELL[0], y: PELL[1], facing: "right" },
     ],
+    gatherSpots: gather,
     areas: [
       { name: "Drumstone", x: CAMP[0] - 1, y: CAMP[1] - 1, width: 15, height: 14 },
       { name: "Bonewater Ford", x: FORD[0] - 5, y: FORD[1] - 4, width: 10, height: 8 },

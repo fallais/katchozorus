@@ -398,7 +398,7 @@ describe("GameSession", () => {
 
   it("gathers from a spot on the current map, which then needs time to regrow", () => {
     const game = newGame();
-    const spot = { spotId: "patch-1", nodeId: "ferns" };
+    const spot = { id: "patch-1", nodeId: "ferns" };
     expect(game.isSpotReady(spot)).toBe(true);
     const gathered = game.gather(spot);
     expect(gathered).toEqual({
@@ -415,7 +415,7 @@ describe("GameSession", () => {
 
   it("keeps spots apart by map", () => {
     const game = newGame();
-    const spot = { spotId: "patch-1", nodeId: "ferns" };
+    const spot = { id: "patch-1", nodeId: "ferns" };
     game.gather(spot);
     game.moveTo({ mapId: "fen", x: 0, y: 0, facing: "down" });
     expect(game.isSpotReady(spot)).toBe(true);
@@ -425,8 +425,8 @@ describe("GameSession", () => {
     const game = newGame();
     expect(game.craftError("salve")).toBe("missingIngredients");
     expect(game.craft("salve")).toEqual({ ok: false, error: "missingIngredients" });
-    game.gather({ spotId: "a", nodeId: "ferns" });
-    game.gather({ spotId: "b", nodeId: "ferns" });
+    game.gather({ id: "a", nodeId: "ferns" });
+    game.gather({ id: "b", nodeId: "ferns" });
     expect(game.craftError("salve")).toBeNull();
     const crafted = game.craft("salve");
     expect(crafted.ok && crafted.value.items).toEqual({ salve: 1 });
@@ -436,9 +436,9 @@ describe("GameSession", () => {
   it("counts gathering and crafting towards quests", () => {
     const game = newGame();
     game.acceptQuest("herbs");
-    const first = game.gather({ spotId: "a", nodeId: "ferns" });
+    const first = game.gather({ id: "a", nodeId: "ferns" });
     expect(first.ok && first.value.questAdvanced).toBe(true);
-    game.gather({ spotId: "b", nodeId: "ferns" });
+    game.gather({ id: "b", nodeId: "ferns" });
     const crafted = game.craft("salve");
     expect(crafted.ok && crafted.value.questAdvanced).toBe(true);
     expect(game.data.quests.herbs).toEqual({ state: "active", progress: [3, 1] });

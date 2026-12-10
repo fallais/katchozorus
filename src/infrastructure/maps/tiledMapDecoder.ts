@@ -2,6 +2,7 @@ import { z } from "zod";
 import { OVERHEAD_LAYER_PROPERTY, type WorldMapDecoder } from "@/application/ports/WorldMapDecoder";
 import { findCharacter } from "@/content/characters";
 import { ENCOUNTER_TABLES } from "@/content/encounters";
+import { findGatherNode } from "@/content/gatherNodes";
 import { findSetBattle } from "@/content/setBattles";
 import { err, ok } from "@/domain/shared/result";
 import { DIRECTIONS } from "@/domain/world/direction";
@@ -9,6 +10,7 @@ import type {
   Area,
   Interaction,
   MapCharacter,
+  MapGatherSpot,
   MapSetBattle,
   Spawn,
   Terrain,
@@ -134,8 +136,17 @@ function buildTerrain(map: TiledMap, fail: (message: string) => void): Terrain[]
   });
 }
 
-const covers = (warp: Warp, x: number, y: number): boolean =>
-  x >= warp.x && y >= warp.y && x < warp.x + warp.width && y < warp.y + warp.height;
+interface Rectangle {
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+}
+
+const coversRect = (rect: Rectangle, x: number, y: number): boolean =>
+  x >= rect.x && y >= rect.y && x < rect.x + rect.width && y < rect.y + rect.height;
+
+const covers = (warp: Warp, x: number, y: number): boolean => coversRect(warp, x, y);
 
 export const tiledMapDecoder: WorldMapDecoder = {
   decode(mapId, raw) {
@@ -161,6 +172,7 @@ export const tiledMapDecoder: WorldMapDecoder = {
     const interactions: Interaction[] = [];
     const characters: MapCharacter[] = [];
     const setBattles: MapSetBattle[] = [];
+    const gatherSpots: MapGatherSpot[] = [];
     const areas: Area[] = [];
 
     for (const layer of map.layers) {
@@ -230,6 +242,16 @@ export const tiledMapDecoder: WorldMapDecoder = {
             } else setBattles.push({ ...position, width, height, id, facing });
             break;
           }
+          case "gather": {
+            const nodeId = stringProperty(object.properties, "node");
+            if (object.name.trim() === "") fail(`${where}: gather needs a name`);
+            else if (gatherSpots.some((spot) => spot.id === object.name)) {
+              fail(`${where}: gather spot "${object.name}" is placed twice`);
+            } else if (!nodeId || findGatherNode(nodeId) === undefined) {
+              fail(`${where}: gather needs a known "node"`);
+            } else gatherSpots.push({ ...position, id: object.name, nodeId });
+            break;
+          }
           case "area": {
             const width = Math.round(object.width / map.tilewidth);
             const height = Math.round(object.height / map.tileheight);
@@ -274,6 +296,18 @@ export const tiledMapDecoder: WorldMapDecoder = {
         }
       }
     }
+    for (const spot of gatherSpots) {
+      const { x, y, id } = spot;
+      const where = `gather spot "${id}"`;
+      if (terrain[y * map.width + x] === "blocked") fail(`${where} stands on a blocked tile`);
+      if (warps.some((warp) => covers(warp, x, y))) fail(`${where} stands on a warp`);
+      if (characters.some((c) => c.x === x && c.y === y)) fail(`${where} stands on a character`);
+      if (interactions.some((i) => i.x === x && i.y === y)) fail(`${where} stands on a sign`);
+      if ([...spawns.values()].some((s) => s.x === x && s.y === y)) {
+        fail(`${where} stands on a spawn`);
+      }
+      if (setBattles.some((b) => coversRect(b, x, y))) fail(`${where} stands on a set battle`);
+    }
     if (errors.length > 0 || !name) return err(errors);
 
     const worldMap: WorldMap = {
@@ -287,6 +321,7 @@ export const tiledMapDecoder: WorldMapDecoder = {
       interactions,
       characters,
       setBattles,
+      gatherSpots,
       areas,
       encounterTableId,
       dark: dark === true,

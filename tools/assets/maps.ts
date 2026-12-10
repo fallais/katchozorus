@@ -109,6 +109,9 @@ function buildObjects(zone: ZoneBlueprint) {
       type: "setBattle",
       properties: [property("setBattle", b.setBattle), property("facing", b.facing)],
     })),
+    ...(zone.gatherSpots ?? []).map((g) =>
+      point(g.id, "gather", g.x, g.y, [property("node", g.node)]),
+    ),
     ...zone.areas.map((a) => ({
       ...rectangle(a.x, a.y, a.width, a.height),
       name: a.name,

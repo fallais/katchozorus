@@ -11,7 +11,7 @@
   "tileheight": 32,
   "compressionlevel": -1,
   "nextlayerid": 4,
-  "nextobjectid": 14,
+  "nextobjectid": 17,
   "properties": [
     {
       "name": "name",
@@ -2718,6 +2718,63 @@
         },
         {
           "id": 11,
+          "name": "flint-nodule-1",
+          "type": "gather",
+          "point": true,
+          "x": 944,
+          "y": 144,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "flint-nodule"
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "name": "flint-nodule-2",
+          "type": "gather",
+          "point": true,
+          "x": 1296,
+          "y": 976,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "flint-nodule"
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "name": "fern-patch-1",
+          "type": "gather",
+          "point": true,
+          "x": 1232,
+          "y": 656,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "fern-patch"
+            }
+          ]
+        },
+        {
+          "id": 14,
           "x": 448,
           "y": 0,
           "width": 544,
@@ -2729,7 +2786,7 @@
           "properties": []
         },
         {
-          "id": 12,
+          "id": 15,
           "x": 1760,
           "y": 704,
           "width": 32,
@@ -2752,7 +2809,7 @@
           ]
         },
         {
-          "id": 13,
+          "id": 16,
           "x": 480,
           "y": 1376,
           "width": 64,

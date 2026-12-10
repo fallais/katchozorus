@@ -1,6 +1,6 @@
 import type { TileName } from "../tileset";
 import { HUT, PREFAB_LEGEND } from "./prefabs";
-import { link, type ZoneBlueprint } from "./zone";
+import { link, type ZoneBlueprint, placeGatherSpots } from "./zone";
 import { ZoneBuilder, type Point } from "./ZoneBuilder";
 
 const WIDTH = 60;
@@ -128,6 +128,25 @@ export function stillwaterLagoon(): ZoneBlueprint {
     spawn: "from-stillwater-lagoon",
   });
   const fire = at(13, 5);
+  const gather = placeGatherSpots(
+    zone,
+    [south.spawn.x, south.spawn.y],
+    [
+      {
+        node: "horsetail-bed",
+        near: [20, 20],
+        on: ["grass", "sand"],
+        beside: ["water", "shallows"],
+      },
+      {
+        node: "horsetail-bed",
+        near: [42, 30],
+        on: ["grass", "sand"],
+        beside: ["water", "shallows"],
+      },
+      { node: "cone-flower", near: [48, 10], on: ["grass"], beside: ["cycad"] },
+    ],
+  );
   return {
     id: "stillwater-lagoon",
     name: "Stillwater Lagoon",
@@ -156,6 +175,7 @@ export function stillwaterLagoon(): ZoneBlueprint {
         facing: "right",
       },
     ],
+    gatherSpots: gather,
     areas: [
       { name: "Flatstone", x: CAMP[0] - 1, y: CAMP[1] - 1, width: 21, height: 12 },
       { name: "Reef Gate", x: GATE_X - 9, y: 2, width: 19, height: 9 },

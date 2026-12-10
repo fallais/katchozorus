@@ -11,7 +11,7 @@
   "tileheight": 32,
   "compressionlevel": -1,
   "nextlayerid": 4,
-  "nextobjectid": 15,
+  "nextobjectid": 17,
   "properties": [
     {
       "name": "name",
@@ -2390,6 +2390,44 @@
         },
         {
           "id": 10,
+          "name": "cycad-cone-1",
+          "type": "gather",
+          "point": true,
+          "x": 1136,
+          "y": 880,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "cycad-cone"
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "name": "fern-patch-1",
+          "type": "gather",
+          "point": true,
+          "x": 816,
+          "y": 944,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "fern-patch"
+            }
+          ]
+        },
+        {
+          "id": 12,
           "x": 352,
           "y": 0,
           "width": 320,
@@ -2401,7 +2439,7 @@
           "properties": []
         },
         {
-          "id": 11,
+          "id": 13,
           "x": 224,
           "y": 704,
           "width": 544,
@@ -2413,7 +2451,7 @@
           "properties": []
         },
         {
-          "id": 12,
+          "id": 14,
           "x": 576,
           "y": 352,
           "width": 640,
@@ -2425,7 +2463,7 @@
           "properties": []
         },
         {
-          "id": 13,
+          "id": 15,
           "x": 992,
           "y": 512,
           "width": 544,
@@ -2437,7 +2475,7 @@
           "properties": []
         },
         {
-          "id": 14,
+          "id": 16,
           "x": 480,
           "y": 0,
           "width": 32,

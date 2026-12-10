@@ -11,7 +11,7 @@
   "tileheight": 32,
   "compressionlevel": -1,
   "nextlayerid": 4,
-  "nextobjectid": 17,
+  "nextobjectid": 20,
   "properties": [
     {
       "name": "name",
@@ -2687,6 +2687,63 @@
         },
         {
           "id": 13,
+          "name": "horsetail-bed-1",
+          "type": "gather",
+          "point": true,
+          "x": 560,
+          "y": 784,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "horsetail-bed"
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "name": "horsetail-bed-2",
+          "type": "gather",
+          "point": true,
+          "x": 1264,
+          "y": 784,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "horsetail-bed"
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "name": "cone-flower-1",
+          "type": "gather",
+          "point": true,
+          "x": 1552,
+          "y": 336,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "cone-flower"
+            }
+          ]
+        },
+        {
+          "id": 16,
           "x": 64,
           "y": 800,
           "width": 672,
@@ -2698,7 +2755,7 @@
           "properties": []
         },
         {
-          "id": 14,
+          "id": 17,
           "x": 768,
           "y": 64,
           "width": 608,
@@ -2710,7 +2767,7 @@
           "properties": []
         },
         {
-          "id": 15,
+          "id": 18,
           "x": 1280,
           "y": 384,
           "width": 352,
@@ -2722,7 +2779,7 @@
           "properties": []
         },
         {
-          "id": 16,
+          "id": 19,
           "x": 992,
           "y": 1248,
           "width": 64,

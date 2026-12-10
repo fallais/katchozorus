@@ -11,7 +11,7 @@
   "tileheight": 32,
   "compressionlevel": -1,
   "nextlayerid": 4,
-  "nextobjectid": 20,
+  "nextobjectid": 25,
   "properties": [
     {
       "name": "name",
@@ -2751,6 +2751,101 @@
         },
         {
           "id": 13,
+          "name": "cone-flower-1",
+          "type": "gather",
+          "point": true,
+          "x": 368,
+          "y": 432,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "cone-flower"
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "name": "cone-flower-2",
+          "type": "gather",
+          "point": true,
+          "x": 976,
+          "y": 464,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "cone-flower"
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "name": "cone-flower-3",
+          "type": "gather",
+          "point": true,
+          "x": 1360,
+          "y": 1168,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "cone-flower"
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "name": "emberroot-tuft-1",
+          "type": "gather",
+          "point": true,
+          "x": 1424,
+          "y": 400,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "emberroot-tuft"
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "name": "amber-seam-1",
+          "type": "gather",
+          "point": true,
+          "x": 816,
+          "y": 1200,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "amber-seam"
+            }
+          ]
+        },
+        {
+          "id": 18,
           "x": 32,
           "y": 512,
           "width": 576,
@@ -2762,7 +2857,7 @@
           "properties": []
         },
         {
-          "id": 14,
+          "id": 19,
           "x": 608,
           "y": 608,
           "width": 832,
@@ -2774,7 +2869,7 @@
           "properties": []
         },
         {
-          "id": 15,
+          "id": 20,
           "x": 160,
           "y": 96,
           "width": 480,
@@ -2786,7 +2881,7 @@
           "properties": []
         },
         {
-          "id": 16,
+          "id": 21,
           "x": 1344,
           "y": 416,
           "width": 416,
@@ -2798,7 +2893,7 @@
           "properties": []
         },
         {
-          "id": 17,
+          "id": 22,
           "x": 1408,
           "y": 896,
           "width": 320,
@@ -2810,7 +2905,7 @@
           "properties": []
         },
         {
-          "id": 18,
+          "id": 23,
           "x": 0,
           "y": 800,
           "width": 32,
@@ -2833,7 +2928,7 @@
           ]
         },
         {
-          "id": 19,
+          "id": 24,
           "x": 1088,
           "y": 1376,
           "width": 32,

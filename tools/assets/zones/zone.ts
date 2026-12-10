@@ -1,8 +1,9 @@
 import type { CharacterId } from "../../../src/content/characters";
+import type { GatherNodeId } from "../../../src/content/gatherNodes";
 import type { SetBattleId } from "../../../src/content/setBattles";
 import type { Direction } from "../../../src/domain/world/direction";
 import type { TileName } from "../tileset";
-import type { Exit } from "./ZoneBuilder";
+import type { Exit, Point, SpotRequest, ZoneBuilder } from "./ZoneBuilder";
 
 export interface ZoneSpawn {
   readonly name: string;
@@ -45,6 +46,14 @@ export interface ZoneSetBattle {
   readonly facing: "left" | "right";
 }
 
+/** A place to gather from; see `src/content/gatherNodes.ts`. */
+export interface ZoneGatherSpot {
+  readonly id: string;
+  readonly node: GatherNodeId;
+  readonly x: number;
+  readonly y: number;
+}
+
 /** A named part of a zone, announced when the player walks into it. */
 export interface ZoneArea {
   readonly name: string;
@@ -69,6 +78,7 @@ export interface ZoneBlueprint {
   readonly rests: readonly ZoneInteraction[];
   readonly characters: readonly ZoneCharacter[];
   readonly setBattles?: readonly ZoneSetBattle[];
+  readonly gatherSpots?: readonly ZoneGatherSpot[];
   readonly areas: readonly ZoneArea[];
 }
 
@@ -85,4 +95,29 @@ export function link(
     spawn: { name: from, ...exit.arrival },
     warp: { ...exit.warp, targetMap: to.map, targetSpawn: to.spawn },
   };
+}
+
+/** A gathering spot to place, and where to look for room for it. */
+export interface GatherSpotRequest extends SpotRequest {
+  readonly node: GatherNodeId;
+}
+
+/**
+ * Places a zone's gathering spots once everything else is painted. Ids follow the node and the
+ * order of the requests, so they stay stable as long as the list does.
+ */
+export function placeGatherSpots(
+  zone: ZoneBuilder,
+  from: Point,
+  requests: readonly GatherSpotRequest[],
+): ZoneGatherSpot[] {
+  const points = zone.spots(from, requests);
+  const seen = new Map<string, number>();
+  return points.map(([x, y], i) => {
+    const request = requests[i];
+    if (request === undefined) throw new Error("A spot was placed for no request");
+    const count = (seen.get(request.node) ?? 0) + 1;
+    seen.set(request.node, count);
+    return { id: `${request.node}-${count}`, node: request.node, x, y };
+  });
 }

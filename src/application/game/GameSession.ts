@@ -39,6 +39,7 @@ import type { Result } from "@/domain/shared/result";
 import type { Rng } from "@/domain/shared/random";
 import { rollEncounter } from "@/domain/world/encounter";
 import type { PlayerLocation } from "@/domain/world/location";
+import type { MapGatherSpot } from "@/domain/world/worldMap";
 import { applyFieldItem, type FieldItemError } from "@/domain/item/fieldItems";
 import { craft, craftError, type CraftError } from "@/domain/profession/crafting";
 import { gather, isSpotReady, spotKey, type GatherError } from "@/domain/profession/gathering";
@@ -70,10 +71,7 @@ export interface GameSessionDependencies {
 export type SetBattleError = "notWaiting" | "teamWornOut";
 
 /** A gathering spot on the current map, as placed on it. */
-export interface MapSpot {
-  readonly spotId: string;
-  readonly nodeId: string;
-}
+export type MapSpot = Pick<MapGatherSpot, "id" | "nodeId">;
 
 /** What a gather or a craft brought in, and what it taught. */
 export interface WorkReport {
@@ -324,7 +322,7 @@ export class GameSession {
 
   /** Whether a spot on the current map has something to gather right now. */
   isSpotReady(spot: MapSpot): boolean {
-    const key = spotKey(this.current.player.mapId, spot.spotId);
+    const key = spotKey(this.current.player.mapId, spot.id);
     return isSpotReady(
       this.current.gathered,
       key,
@@ -335,7 +333,7 @@ export class GameSession {
 
   /** Gathers from a spot on the current map; what it brings in counts towards quests. */
   gather(spot: MapSpot): Result<WorkReport, GatherError> {
-    const key = spotKey(this.current.player.mapId, spot.spotId);
+    const key = spotKey(this.current.player.mapId, spot.id);
     const node = this.deps.catalog.gatherNode(spot.nodeId);
     const gathered = gather(this.current, key, node, this.playtimeMs, this.deps.rng);
     if (!gathered.ok) return gathered;

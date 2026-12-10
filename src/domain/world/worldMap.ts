@@ -46,6 +46,13 @@ export interface MapSetBattle extends TilePosition {
   readonly facing: "left" | "right";
 }
 
+/** A place to gather from. It stands in the way whether or not it has regrown. */
+export interface MapGatherSpot extends TilePosition {
+  /** Unique within its map. */
+  readonly id: string;
+  readonly nodeId: string;
+}
+
 /** A named part of a map, such as a camp, announced when the player walks into it. */
 export interface Area extends TilePosition {
   readonly name: string;
@@ -66,6 +73,7 @@ export interface WorldMap {
   readonly interactions: readonly Interaction[];
   readonly characters: readonly MapCharacter[];
   readonly setBattles: readonly MapSetBattle[];
+  readonly gatherSpots: readonly MapGatherSpot[];
   /** Checked in order; the first area containing a tile is the one it belongs to. */
   readonly areas: readonly Area[];
   readonly encounterTableId: string | null;
@@ -120,6 +128,10 @@ export function setBattleAt(
   waiting: ReadonlySet<string>,
 ): MapSetBattle | undefined {
   return map.setBattles.find((setBattle) => waiting.has(setBattle.id) && covers(setBattle, x, y));
+}
+
+export function gatherSpotAt(map: WorldMap, x: number, y: number): MapGatherSpot | undefined {
+  return map.gatherSpots.find((spot) => spot.x === x && spot.y === y);
 }
 
 export function interactionAt(map: WorldMap, x: number, y: number): Interaction | undefined {
