@@ -93,6 +93,18 @@ const catalog = makeCatalog({
       ],
       reward: { xp: 0, money: 0, items: {} },
     },
+    {
+      id: "gift",
+      giverId: "weaver",
+      turnInId: "weaver",
+      requires: [],
+      level: 2,
+      objectives: [
+        { kind: "deliver", itemId: "salve", count: 2 },
+        { kind: "show", speciesId: "starter", count: 1 },
+      ],
+      reward: { xp: 0, money: 5, items: {} },
+    },
   ],
   setBattles: [{ id: "beast", speciesId: "wildling", level: 7, questId: "showdown" }],
 });
@@ -226,6 +238,22 @@ describe("GameSession", () => {
     game.acceptQuest("befriend");
     finish("caught");
     expect(game.questTalk("warden").ready.map((quest) => quest.id)).toEqual(["befriend"]);
+  });
+
+  it("takes the items a quest asks to bring when it is handed in, but keeps the team", () => {
+    const game = newGame();
+    game.acceptQuest("gift");
+    expect(game.questTalk("weaver").ready.map((quest) => quest.id)).toEqual(["gift"]);
+    game.completeQuest("gift");
+    expect(game.data.inventory).toEqual({ salve: 3 });
+    expect(game.data.party.map((creature) => creature.speciesId)).toEqual(["starter"]);
+  });
+
+  it("waits for the items a quest asks to bring", () => {
+    const game = GameSession.resume(dependencies(), { ...newGame().data, inventory: { salve: 1 } });
+    game.acceptQuest("gift");
+    expect(game.questTalk("weaver").pending.map((quest) => quest.id)).toEqual(["gift"]);
+    expect(() => game.completeQuest("gift")).toThrow(/active/);
   });
 
   it("counts walking into a named place on the current map towards quests", () => {

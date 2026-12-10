@@ -453,6 +453,7 @@ export const fr: Messages = {
     placeReached: "Objectif de quête atteint",
     money: (amount) => `Ta bourse s'alourdit de ${amount}.`,
     item: (item, count) => `Tu reçois ${item} x${count}.`,
+    handedOver: (name, item, count) => `Tu donnes ${item} x${count} à ${name}.`,
     mastery: (profession, level) =>
       `${profession} peut désormais monter jusqu'au niveau ${level} !`,
     log: {
@@ -467,6 +468,8 @@ export const fr: Messages = {
       setBattle: (species, done, count) => `Battre ou apprivoiser un ${species} : ${done}/${count}`,
       gather: (item, done, count) => `Récolter : ${item} ${done}/${count}`,
       craft: (item, done, count) => `Fabriquer : ${item} ${done}/${count}`,
+      deliver: (item, done, count) => `Apporter : ${item} ${done}/${count}`,
+      show: (species, done, count) => `Avoir un ${species} dans l'équipe : ${done}/${count}`,
       reportTo: (name) => `Retourne voir ${name}.`,
     },
   },

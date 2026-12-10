@@ -460,6 +460,8 @@ export const en = {
     placeReached: "Quest objective reached",
     money: (amount: string): string => `Your purse grows by ${amount}.`,
     item: (item: string, count: number): string => `You received ${item} x${count}.`,
+    handedOver: (name: string, item: string, count: number): string =>
+      `You give ${name} ${item} x${count}.`,
     mastery: (profession: string, level: number): string =>
       `${profession} can now grow up to level ${level}!`,
     log: {
@@ -477,6 +479,10 @@ export const en = {
         `Gather ${item}: ${done}/${count}`,
       craft: (item: string, done: number, count: number): string =>
         `Make ${item}: ${done}/${count}`,
+      deliver: (item: string, done: number, count: number): string =>
+        `Bring ${item}: ${done}/${count}`,
+      show: (species: string, done: number, count: number): string =>
+        `Have a ${species} in your team: ${done}/${count}`,
       reportTo: (name: string): string => `Report to ${name}.`,
     },
   },

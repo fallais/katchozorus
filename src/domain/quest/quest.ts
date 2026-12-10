@@ -36,9 +36,33 @@ export interface WorkObjective {
   readonly count: number;
 }
 
+/** Hand items over to the turn-in character, who takes them when the quest is handed in. */
+export interface DeliverObjective {
+  readonly kind: "deliver";
+  readonly itemId: string;
+  readonly count: number;
+}
+
+/** Bring a creature of a species along in the team to show the turn-in character. */
+export interface ShowObjective {
+  readonly kind: "show";
+  readonly speciesId: string;
+  readonly count: 1;
+}
+
+/** Met by what the player holds when handing in, not by anything done while the quest is active. */
+export type HandInObjective = DeliverObjective | ShowObjective;
+
 /** Something the player must do while a quest is active. */
 export type QuestObjective =
-  CreatureObjective | VisitObjective | SetBattleObjective | WorkObjective;
+  CreatureObjective | VisitObjective | SetBattleObjective | WorkObjective | HandInObjective;
+
+/** What the player carries, against which hand-in objectives are checked. */
+export interface QuestHoldings {
+  readonly inventory: Readonly<Record<string, number>>;
+  /** The species of every creature in the team. */
+  readonly teamSpecies: readonly string[];
+}
 
 export interface QuestReward {
   /** Given to every party member still standing. */
@@ -83,27 +107,57 @@ export type QuestEvent =
 export const isCompleted = (log: QuestLog, questId: string): boolean =>
   log[questId]?.state === "completed";
 
-export function questStatus(log: QuestLog, quest: Quest): QuestStatus {
-  const entry = log[quest.id];
-  if (entry === undefined) {
-    return quest.requires.every((id) => isCompleted(log, id)) ? "available" : "locked";
+/** How much of a hand-in objective the player holds right now. */
+function held(objective: HandInObjective, holdings: QuestHoldings): number {
+  switch (objective.kind) {
+    case "deliver":
+      return Math.min(objective.count, holdings.inventory[objective.itemId] ?? 0);
+    case "show":
+      return holdings.teamSpecies.includes(objective.speciesId) ? 1 : 0;
   }
+}
+
+const isHandIn = (objective: QuestObjective): objective is HandInObjective =>
+  objective.kind === "deliver" || objective.kind === "show";
+
+function doneOf(
+  objective: QuestObjective,
+  recorded: number | undefined,
+  holdings: QuestHoldings,
+): number {
+  return isHandIn(objective) ? held(objective, holdings) : Math.min(objective.count, recorded ?? 0);
+}
+
+const offerStatus = (log: QuestLog, quest: Quest): "available" | "locked" =>
+  quest.requires.every((id) => isCompleted(log, id)) ? "available" : "locked";
+
+export function questStatus(log: QuestLog, quest: Quest, holdings: QuestHoldings): QuestStatus {
+  const entry = log[quest.id];
+  if (entry === undefined) return offerStatus(log, quest);
   if (entry.state === "completed") return "completed";
-  return quest.objectives.every((objective, i) => (entry.progress[i] ?? 0) >= objective.count)
+  return quest.objectives.every(
+    (objective, i) => doneOf(objective, entry.progress[i], holdings) >= objective.count,
+  )
     ? "ready"
     : "active";
 }
 
 export function acceptQuest(log: QuestLog, quest: Quest): QuestLog {
-  const status = questStatus(log, quest);
+  const entry = log[quest.id];
+  const status = entry === undefined ? offerStatus(log, quest) : entry.state;
   if (status !== "available") throw new Error(`Quest "${quest.id}" is ${status}, not available`);
   return { ...log, [quest.id]: { state: "active", progress: quest.objectives.map(() => 0) } };
 }
 
-export function completeQuest(log: QuestLog, quest: Quest): QuestLog {
-  const status = questStatus(log, quest);
+export function completeQuest(log: QuestLog, quest: Quest, holdings: QuestHoldings): QuestLog {
+  const status = questStatus(log, quest, holdings);
   if (status !== "ready") throw new Error(`Quest "${quest.id}" is ${status}, not ready`);
   return { ...log, [quest.id]: { state: "completed" } };
+}
+
+/** The items the turn-in character takes when the quest is handed in. */
+export function questDeliveries(quest: Quest): readonly DeliverObjective[] {
+  return quest.objectives.filter((objective) => objective.kind === "deliver");
 }
 
 /** How far an event takes an objective. */
@@ -132,6 +186,9 @@ function advance(objective: QuestObjective, event: QuestEvent): number {
         (objective.mapId === null || objective.mapId === event.mapId)
         ? 1
         : 0;
+    case "deliver":
+    case "show":
+      return 0;
   }
 }
 
@@ -166,14 +223,19 @@ export interface QuestTalk {
   readonly pending: readonly Quest[];
 }
 
-export function questTalk(log: QuestLog, quests: readonly Quest[], characterId: string): QuestTalk {
+export function questTalk(
+  log: QuestLog,
+  quests: readonly Quest[],
+  characterId: string,
+  holdings: QuestHoldings,
+): QuestTalk {
   const ready: Quest[] = [];
   const offers: Quest[] = [];
   const pending: Quest[] = [];
   for (const quest of quests) {
     const gives = quest.giverId === characterId;
     const takes = quest.turnInId === characterId;
-    const status = questStatus(log, quest);
+    const status = questStatus(log, quest, holdings);
     if (status === "ready" && takes) ready.push(quest);
     else if (status === "available" && gives) offers.push(quest);
     else if ((status === "active" || status === "ready") && (gives || takes)) pending.push(quest);
@@ -187,14 +249,18 @@ export interface ObjectiveProgress {
 }
 
 /** How far the player is with each objective; finished quests count as fully done. */
-export function objectiveProgress(log: QuestLog, quest: Quest): readonly ObjectiveProgress[] {
+export function objectiveProgress(
+  log: QuestLog,
+  quest: Quest,
+  holdings: QuestHoldings,
+): readonly ObjectiveProgress[] {
   const entry = log[quest.id];
   return quest.objectives.map((objective, i) => ({
     objective,
     done:
       entry?.state === "completed"
         ? objective.count
-        : Math.min(objective.count, entry?.progress[i] ?? 0),
+        : doneOf(objective, entry?.progress[i], holdings),
   }));
 }
 

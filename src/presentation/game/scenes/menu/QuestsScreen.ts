@@ -84,17 +84,19 @@ export class QuestsScreen {
   private describe(): void {
     const quest = this.quests[this.list.index];
     if (quest === undefined) return;
-    const log = this.context.session.data.quests;
+    const session = this.context.session;
+    const log = session.data.quests;
+    const holdings = session.questHoldings();
     const lines = [
       t().common.level(quest.level),
       "",
       ...wrapText(questText(quest.id).summary, DETAIL_CHARS),
       "",
     ];
-    if (questStatus(log, quest) === "ready") {
+    if (questStatus(log, quest, holdings) === "ready") {
       lines.push(t().quests.log.reportTo(characterText(quest.turnInId).name));
     } else {
-      for (const { objective, done } of objectiveProgress(log, quest)) {
+      for (const { objective, done } of objectiveProgress(log, quest, holdings)) {
         lines.push(...wrapText(objectiveLine(objective, done), DETAIL_CHARS));
       }
     }
@@ -113,7 +115,10 @@ function objectiveLine(objective: QuestObjective, done: number): string {
     }
     case "gather":
     case "craft":
+    case "deliver":
       return log[objective.kind](itemName(objective.itemId), done, objective.count);
+    case "show":
+      return log.show(getSpecies(objective.speciesId).name, done, objective.count);
     case "defeat":
     case "catch": {
       const species = objective.speciesId === null ? null : getSpecies(objective.speciesId).name;

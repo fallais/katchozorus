@@ -8,8 +8,12 @@ import {
   questTalk,
   recordQuestEvent,
   type Quest,
+  type QuestHoldings,
   type QuestLog,
+  questDeliveries,
 } from "./quest";
+
+const nothing: QuestHoldings = { inventory: {}, teamSpecies: [] };
 
 const quest = (overrides: Partial<Quest> = {}): Quest => ({
   id: "q",
@@ -28,17 +32,19 @@ const defeat = (speciesId: string, mapId = "hollow") =>
 describe("questStatus", () => {
   it("offers a quest once everything it requires is completed", () => {
     const second = quest({ id: "second", requires: ["first"] });
-    expect(questStatus({}, second)).toBe("locked");
-    expect(questStatus({ first: { state: "active", progress: [] } }, second)).toBe("locked");
-    expect(questStatus({ first: { state: "completed" } }, second)).toBe("available");
+    expect(questStatus({}, second, nothing)).toBe("locked");
+    expect(questStatus({ first: { state: "active", progress: [] } }, second, nothing)).toBe(
+      "locked",
+    );
+    expect(questStatus({ first: { state: "completed" } }, second, nothing)).toBe("available");
   });
 
   it("is ready once every objective is met, at once for quests without objectives", () => {
     const errand = quest({ objectives: [] });
-    expect(questStatus(acceptQuest({}, errand), errand)).toBe("ready");
+    expect(questStatus(acceptQuest({}, errand), errand, nothing)).toBe("ready");
     const hunt = quest();
-    expect(questStatus({ q: { state: "active", progress: [1] } }, hunt)).toBe("active");
-    expect(questStatus({ q: { state: "active", progress: [2] } }, hunt)).toBe("ready");
+    expect(questStatus({ q: { state: "active", progress: [1] } }, hunt, nothing)).toBe("active");
+    expect(questStatus({ q: { state: "active", progress: [2] } }, hunt, nothing)).toBe("ready");
   });
 });
 
@@ -48,13 +54,13 @@ describe("accepting and completing", () => {
     const accepted = acceptQuest({}, hunt);
     expect(accepted).toEqual({ q: { state: "active", progress: [0] } });
     const ready: QuestLog = { q: { state: "active", progress: [2] } };
-    expect(completeQuest(ready, hunt)).toEqual({ q: { state: "completed" } });
+    expect(completeQuest(ready, hunt, nothing)).toEqual({ q: { state: "completed" } });
   });
 
   it("refuses quests that are not available or not ready", () => {
     expect(() => acceptQuest({}, quest({ requires: ["other"] }))).toThrow(/locked/);
     expect(() => acceptQuest({ q: { state: "completed" } }, quest())).toThrow(/completed/);
-    expect(() => completeQuest(acceptQuest({}, quest()), quest())).toThrow(/active/);
+    expect(() => completeQuest(acceptQuest({}, quest()), quest(), nothing)).toThrow(/active/);
   });
 });
 
@@ -124,7 +130,7 @@ describe("recordQuestEvent for set battles", () => {
       kind: "setBattle",
       setBattleId: "beast",
     });
-    expect(questStatus(log, showdown)).toBe("ready");
+    expect(questStatus(log, showdown, nothing)).toBe("ready");
   });
 
   it("ignores other set battles and ordinary battles", () => {
@@ -163,14 +169,55 @@ describe("recordQuestEvent for gathering and crafting", () => {
   });
 });
 
+describe("hand-in objectives", () => {
+  const gift = quest({
+    turnInId: "weaver",
+    objectives: [
+      { kind: "deliver", itemId: "fern-frond", count: 3 },
+      { kind: "show", speciesId: "dryosaurus", count: 1 },
+    ],
+  });
+  const accepted = acceptQuest({}, gift);
+  const holding = (fronds: number, team: readonly string[]): QuestHoldings => ({
+    inventory: { "fern-frond": fronds },
+    teamSpecies: team,
+  });
+
+  it("is ready only while the bag and the team hold what it asks for", () => {
+    expect(questStatus(accepted, gift, holding(2, ["dryosaurus"]))).toBe("active");
+    expect(questStatus(accepted, gift, holding(3, ["compy"]))).toBe("active");
+    expect(questStatus(accepted, gift, holding(5, ["compy", "dryosaurus"]))).toBe("ready");
+  });
+
+  it("goes back to underway when the items leave the bag before handing in", () => {
+    expect(questStatus(accepted, gift, holding(3, ["dryosaurus"]))).toBe("ready");
+    expect(questStatus(accepted, gift, holding(1, ["dryosaurus"]))).toBe("active");
+  });
+
+  it("shows how much the player holds, never more than asked", () => {
+    expect(objectiveProgress(accepted, gift, holding(7, [])).map(({ done }) => done)).toEqual([
+      3, 0,
+    ]);
+  });
+
+  it("is not advanced by events", () => {
+    const event = { kind: "gather", itemId: "fern-frond", amount: 3 } as const;
+    expect(recordQuestEvent(accepted, [gift], event)).toBe(accepted);
+  });
+
+  it("names the items the turn-in character takes, but not the creatures shown", () => {
+    expect(questDeliveries(gift)).toEqual([{ kind: "deliver", itemId: "fern-frond", count: 3 }]);
+  });
+});
+
 describe("objectiveProgress", () => {
   it("pairs each objective with what is done, nothing before accepting and all once completed", () => {
     const hunt = quest();
     const [objective] = hunt.objectives;
-    expect(objectiveProgress({}, hunt)).toEqual([{ objective, done: 0 }]);
+    expect(objectiveProgress({}, hunt, nothing)).toEqual([{ objective, done: 0 }]);
     const active: QuestLog = { q: { state: "active", progress: [1] } };
-    expect(objectiveProgress(active, hunt)).toEqual([{ objective, done: 1 }]);
-    expect(objectiveProgress({ q: { state: "completed" } }, hunt)).toEqual([
+    expect(objectiveProgress(active, hunt, nothing)).toEqual([{ objective, done: 1 }]);
+    expect(objectiveProgress({ q: { state: "completed" } }, hunt, nothing)).toEqual([
       { objective, done: 2 },
     ]);
   });
@@ -181,16 +228,16 @@ describe("questTalk", () => {
   const hunt = quest({ id: "hunt", requires: ["errand"] });
 
   it("sorts a character's quests into hand-ins, offers and quests still underway", () => {
-    expect(questTalk({}, [errand, hunt], "elder").offers).toEqual([errand]);
+    expect(questTalk({}, [errand, hunt], "elder", nothing).offers).toEqual([errand]);
     const accepted = acceptQuest({}, errand);
-    expect(questTalk(accepted, [errand, hunt], "elder")).toEqual({
+    expect(questTalk(accepted, [errand, hunt], "elder", nothing)).toEqual({
       ready: [],
       offers: [],
       pending: [errand],
     });
-    expect(questTalk(accepted, [errand, hunt], "warden").ready).toEqual([errand]);
-    const next = acceptQuest(completeQuest(accepted, errand), hunt);
-    expect(questTalk(next, [errand, hunt], "elder").pending).toEqual([hunt]);
+    expect(questTalk(accepted, [errand, hunt], "warden", nothing).ready).toEqual([errand]);
+    const next = acceptQuest(completeQuest(accepted, errand, nothing), hunt);
+    expect(questTalk(next, [errand, hunt], "elder", nothing).pending).toEqual([hunt]);
     expect(openQuests(next, [errand, hunt])).toEqual([hunt]);
   });
 });

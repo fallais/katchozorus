@@ -20,8 +20,10 @@ import {
   acceptQuest,
   completeQuest,
   openQuests,
+  questDeliveries,
   questTalk,
   type Quest,
+  type QuestHoldings,
   recordQuestEvent,
   type QuestEvent,
   type QuestTalk,
@@ -41,6 +43,7 @@ import { rollEncounter } from "@/domain/world/encounter";
 import type { PlayerLocation } from "@/domain/world/location";
 import type { MapGatherSpot } from "@/domain/world/worldMap";
 import { applyFieldItem, type FieldItemError } from "@/domain/item/fieldItems";
+import { removeItems } from "@/domain/item/inventory";
 import { craft, craftError, type CraftError } from "@/domain/profession/crafting";
 import { gather, isSpotReady, spotKey, type GatherError } from "@/domain/profession/gathering";
 import { NO_PROFESSION_XP, SELF_TAUGHT_CAPS } from "@/domain/profession/profession";
@@ -292,7 +295,20 @@ export class GameSession {
 
   /** What a character has to say about quests right now. */
   questTalk(characterId: string): QuestTalk {
-    return questTalk(this.current.quests, this.deps.catalog.allQuests, characterId);
+    return questTalk(
+      this.current.quests,
+      this.deps.catalog.allQuests,
+      characterId,
+      this.questHoldings(),
+    );
+  }
+
+  /** What the player carries for quests that ask to bring items or creatures along. */
+  questHoldings(): QuestHoldings {
+    return {
+      inventory: this.current.inventory,
+      teamSpecies: this.current.party.map((creature) => creature.speciesId),
+    };
   }
 
   /** How the player overcame the set battle a quest asked for, which can change how it ends. */
@@ -305,10 +321,15 @@ export class GameSession {
     this.current = { ...this.current, quests: acceptQuest(this.current.quests, quest) };
   }
 
-  /** Hands in a finished quest and pays out its reward. */
+  /** Hands in a finished quest, gives up the items it asked for, and pays out its reward. */
   completeQuest(questId: string): GrantedReward {
     const quest = this.deps.catalog.quest(questId);
-    const completed = { ...this.current, quests: completeQuest(this.current.quests, quest) };
+    const quests = completeQuest(this.current.quests, quest, this.questHoldings());
+    const inventory = questDeliveries(quest).reduce(
+      (bag, { itemId, count }) => removeItems(bag, itemId, count),
+      this.current.inventory,
+    );
+    const completed = { ...this.current, quests, inventory };
     const granted = grantReward(completed, quest.reward, this.deps.catalog);
     this.current = granted.data;
     return granted;

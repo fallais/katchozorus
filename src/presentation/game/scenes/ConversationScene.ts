@@ -1,5 +1,6 @@
 import { Scene, type GameObjects } from "phaser";
 import { getQuest } from "@/content/catalog";
+import { questDeliveries } from "@/domain/quest/quest";
 import type { RewardGrowth } from "@/domain/save/rewards";
 import type { InputController } from "../input/InputController";
 import type { SessionStore } from "../SessionStore";
@@ -106,6 +107,11 @@ export class ConversationScene extends Scene {
       tamed && text.completeIfTamed !== undefined ? text.completeIfTamed : text.complete;
     for (const line of lines) await this.say(line);
     const granted = this.sessions.current.completeQuest(questId);
+    const quest = getQuest(questId);
+    const receiver = characterText(quest.turnInId).name;
+    for (const { itemId, count } of questDeliveries(quest)) {
+      await this.say(t().quests.handedOver(receiver, itemName(itemId), count));
+    }
     await this.say(t().quests.completed(text.title));
     if (granted.money > 0) await this.say(t().quests.money(t().number(granted.money)));
     for (const [itemId, count] of Object.entries(granted.items)) {
@@ -115,7 +121,7 @@ export class ConversationScene extends Scene {
       const { profession, upTo } = granted.mastery;
       await this.say(t().quests.mastery(professionName(profession), upTo));
     }
-    const xp = getQuest(questId).reward.xp;
+    const xp = quest.reward.xp;
     for (const growth of granted.growth) await this.grow(growth, xp);
   }
 

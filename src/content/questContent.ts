@@ -1,7 +1,9 @@
 import type {
   CreatureObjective,
+  DeliverObjective,
   Quest,
   SetBattleObjective,
+  ShowObjective,
   VisitObjective,
   WorkObjective,
 } from "@/domain/quest/quest";
@@ -30,7 +32,9 @@ type ContentObjective =
   | (CreatureObjective & { readonly speciesId: SpeciesId | null })
   | VisitObjective
   | (SetBattleObjective & { readonly setBattleId: SetBattleId })
-  | (WorkObjective & { readonly itemId: ItemId });
+  | (WorkObjective & { readonly itemId: ItemId })
+  | (DeliverObjective & { readonly itemId: ItemId })
+  | (ShowObjective & { readonly speciesId: SpeciesId });
 
 export interface QuestContent extends Quest {
   readonly giverId: CharacterId;

@@ -255,6 +255,17 @@ describe("quests", () => {
     }
   });
 
+  it("only ask to show creatures that live somewhere", () => {
+    const living = new Set<string>(
+      Object.values(ENCOUNTER_TABLES).flatMap((table) => table.slots.map((slot) => slot.speciesId)),
+    );
+    for (const quest of QUESTS) {
+      for (const objective of quest.objectives) {
+        if (objective.kind === "show") expect(living.has(objective.speciesId), quest.id).toBe(true);
+      }
+    }
+  });
+
   it("never ask for more skill than the masters before them can teach", () => {
     const byId = new Map(QUESTS.map((quest) => [quest.id, quest]));
     const widest = (a: ProfessionCaps, b: ProfessionCaps): ProfessionCaps => ({
