@@ -15,6 +15,7 @@ export const CHARACTER_LOOKS = [
   "stonereader",
   "apprentice",
   "tidereader",
+  "welldigger",
 ] as const;
 export type CharacterLook = (typeof CHARACTER_LOOKS)[number];
 
@@ -198,6 +199,20 @@ export const CHARACTERS = [
       fr: {
         name: "Ondi, liseuse de marées",
         idle: "La mer inspire, la mer expire. Ces temps-ci, elle expire un peu plus loin à chaque fois.",
+      },
+    },
+  },
+  {
+    id: "oru",
+    look: "welldigger",
+    text: {
+      en: {
+        name: "Oru the Well-Digger",
+        idle: "Dig where the reeds stay green the longest. The river hasn't gone, it's only gone down.",
+      },
+      fr: {
+        name: "Oru, le puisatier",
+        idle: "Creuse là où les roseaux restent verts le plus longtemps. La rivière n'est pas partie, elle est seulement descendue.",
       },
     },
   },
