@@ -14,14 +14,14 @@ const measured: LoudnessMeasurement = {
 describe("ffmpeg arguments", () => {
   it("measures the whole original when nothing is cut", () => {
     const filters = filtersOf(measureArgs("in.mp3", { download: "", sha256: "" }));
-    expect(filters).toBe("loudnorm=I=-20:TP=-1.5:LRA=11:print_format=json");
+    expect(filters).toBe("loudnorm=I=-24:TP=-1.5:LRA=11:print_format=json");
   });
 
   it("cuts and fades before measuring, so the loudness is the shipped excerpt's", () => {
     const recipe = { download: "", sha256: "", start: 2, end: 12, fadeOut: 4 };
     expect(filtersOf(measureArgs("in.mp3", recipe))).toBe(
       "atrim=start=2:end=12,asetpts=PTS-STARTPTS,afade=t=out:st=6:d=4," +
-        "loudnorm=I=-20:TP=-1.5:LRA=11:print_format=json",
+        "loudnorm=I=-24:TP=-1.5:LRA=11:print_format=json",
     );
   });
 
@@ -29,10 +29,15 @@ describe("ffmpeg arguments", () => {
     const args = encodeArgs("in.mp3", { download: "", sha256: "", start: 3 }, measured, "out.webm");
     expect(filtersOf(args)).toBe(
       "atrim=start=3,asetpts=PTS-STARTPTS," +
-        "loudnorm=I=-20:TP=-1.5:LRA=11:linear=true:measured_I=-16.50:measured_TP=-0.40" +
+        "loudnorm=I=-24:TP=-1.5:LRA=11:linear=true:measured_I=-16.50:measured_TP=-0.40" +
         ":measured_LRA=6.10:measured_thresh=-26.90:offset=0.30,aresample=48000",
     );
     expect(args).toEqual(expect.arrayContaining(["libopus", "48k", "webm", "out.webm"]));
+  });
+
+  it("trims a track's level after levelling it", () => {
+    const args = encodeArgs("in.mp3", { download: "", sha256: "", trimDb: -3 }, measured, "o.webm");
+    expect(filtersOf(args)).toMatch(/:offset=0\.30,volume=-3dB,aresample=48000$/);
   });
 
   it("refuses fades that have no end or do not fit the cut", () => {

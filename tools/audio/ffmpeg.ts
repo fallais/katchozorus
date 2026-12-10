@@ -2,7 +2,7 @@ import { z } from "zod";
 import type { MusicRecipe } from "./recipes";
 
 /** Every track is brought to the same loudness so switching lands never jumps in volume. */
-export const LOUDNESS = { integrated: -20, truePeak: -1.5, range: 11 } as const;
+export const LOUDNESS = { integrated: -24, truePeak: -1.5, range: 11 } as const;
 export const MUSIC_BITRATE = "48k";
 
 const measurementSchema = z.object({
@@ -69,7 +69,8 @@ export function encodeArgs(
     `:measured_I=${measured.input_i}:measured_TP=${measured.input_tp}` +
     `:measured_LRA=${measured.input_lra}:measured_thresh=${measured.input_thresh}` +
     `:offset=${measured.target_offset}`;
-  const filters = [...shapingFilters(recipe), normalise, "aresample=48000"];
+  const trim = recipe.trimDb === undefined ? [] : [`volume=${recipe.trimDb}dB`];
+  const filters = [...shapingFilters(recipe), normalise, ...trim, "aresample=48000"];
   return [
     ...inputArgs(source),
     "-af",

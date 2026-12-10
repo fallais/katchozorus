@@ -8,6 +8,8 @@ export interface MusicRecipe {
   readonly start?: number;
   readonly end?: number;
   readonly fadeOut?: number;
+  /** Decibels added after levelling, for tracks that sound louder than their measured loudness. */
+  readonly trimDb?: number;
 }
 
 export const MUSIC_RECIPES: Readonly<Record<MusicTrackId, MusicRecipe>> = {
@@ -18,7 +20,9 @@ export const MUSIC_RECIPES: Readonly<Record<MusicTrackId, MusicRecipe>> = {
     end: 147,
     fadeOut: 4.5,
   },
+  // Sustained pads make it sound louder than the other tracks at the same measured loudness.
   "tranquil-fields": {
+    trimDb: -3,
     download:
       "https://d19p7hqu4j8vx0.cloudfront.net/media/media/data/mp3s/Tranquil_Fields_Peaceful_-_Loop_Ready.mp3",
     sha256: "389cc7cb588f43603e5c466fd72d0157af6347a29fe6e98557593d321c4ac2ad",
