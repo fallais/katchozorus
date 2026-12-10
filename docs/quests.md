@@ -19,14 +19,15 @@ Decided:
 
 Built: The Unfinished Flute, Stings in the Reeds, A Finished Song and Wings Against the Flies (Tavo's brother Ren, the Mossbank snorer, who carved the bone flute and can't sleep for the biting flies); Washed Ashore (a storm strands a Plesiosaurus on Ketu's beach, set battle); Her Own Share and The Last Trophy (Sefa feeds her proud grandfather Old Kell, who wants to see Old Scar the Postosuchus beaten, set battle); Lost Teeth (Ilka painted young and adult Limusaurus as two creatures); Knots Without Calves, The Run to the Bracken and A Knot for Each (Hadu's apprentice Pell finds that long-necks bury their eggs and walk away, and the calves grow up alone in the bracken); Bitter Water, A Trail With an End and Where It Was Going (Maren learns why the lagoon keeps its dead whole, and Ysa reads a crawler's last walk in stone); The Fish That Looked Up and Halfway Out of the Water (Ossa's reed-cutters see a fish with a neck, and Ysa wonders whether something once had to be the first to try walking); Black at the Heart, The Colour of the Living and Ink Returned (Maren splits a dart-squid whose ink still works, Ilka paints a living one with it, and sends Maren a painting on stone); Shells Above the Tide, The Living Spiral and A String for the Tide-Reader (Asi the Shell-Stringer finds a band of stone spirals in a cliff higher than any wave, sees a living ammonite from Tidewalk Isle, and sends Ondi a necklace of them: the sea has gone up and down before).
 
-- **Verdant Hollow:** a Brachiosaurus herd crossing the region, now that Ysa knows the giants of her painting are real; the drying racks (gather herbs once professions exist).
+Built too, the trade quests: The Drying Racks, A Salve for the Gate and The Jointed Reed (Nema the healer teaches herbalism, and the last one hands over an Emberroot Tonic); Spearheads, Sap Turned to Stone and Glass From the Rift (Oskel the flint-knapper teaches mining).
+
+- **Verdant Hollow:** a Brachiosaurus herd crossing the region, now that Ysa knows the giants of her painting are real.
 - **Mirefen:** the trader's stock grows as you bring him dried fish and amber.
 - **Saltreef Coast:** a fisher needs an Ichthyosaurus seen up close; Asi's stone spirals lead to the first fossil dig once digging exists.
-- **Redcrag Badlands:** spear-makers need flint from the rift's edge.
 
 ## Mechanics to add as the quests need them
 
-- Objective kinds: deliver items, see a species, win a battle with a given species in the team, gather and craft (with professions), dig a fossil (with fossils).
+- Objective kinds: deliver items, see a species, win a battle with a given species in the team, dig a fossil (with fossils).
 - Set battles, built: a fixed creature and level waiting on the map while its quest is under way, that cannot be fled and leaves once beaten or tamed.
 - Choices: answers that change the next quest or the ending of a chain. Built so far: a set battle's outcome (beaten or tamed) picks how its quest ends.
 - The world reacting: characters moving after a chain (Ysa back in camp), tracks drawn on the ground at the ford, the rockslide cleared later in the story.

@@ -8,7 +8,7 @@ Built in this order:
 4. **Quests.** The main progression, which gives the world its direction. Started: the system, place objectives, set battles, the whole Red Cliffs story, the Stillwater Lagoon, Tidewalk Isle, Lastwater Basin, Ashmere Woods and Emberstrand chains, and the first side quests.
 5. **Species by period.** Each continent hosts the species of its period. Fossil dig sites, dex filters per period. Started: Longneck Plains, Greypine Heights, Stillwater Lagoon, Tidewalk Isle, Lastwater Basin, Ashmere Woods and Emberstrand host only Jurassic species.
 6. **Scale-egg catching.** An egg made of scales replaces the Amber Lure.
-7. **Professions and crafting.**
+7. **Professions and crafting.** Started: herbalism and mining, gathering spots, the Crafts screen and the teachers' quests.
 8. **More continents.** One per period.
 9. **Multiplayer.**
 
