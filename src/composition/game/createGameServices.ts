@@ -20,6 +20,7 @@ import { createLocalSettingsRepository } from "@/infrastructure/settings/localSe
 import { preferredLanguage } from "@/infrastructure/settings/preferredLanguage";
 import { FORMER_KEYS, withRenamedKeys } from "@/infrastructure/storage/renamedKeys";
 import type { GameServices } from "@/presentation/game/GameServices";
+import packageManifest from "../../../package.json";
 
 export function createGameServices(): GameServices {
   const env = readClientEnv({
@@ -51,6 +52,7 @@ export function createGameServices(): GameServices {
   return {
     worldMaps: tiledMapDecoder,
     assetsBaseUrl,
+    version: packageManifest.version,
     account: online ? createBetterAuthAccountGateway() : null,
     music,
     takeSignInFailure: () => {

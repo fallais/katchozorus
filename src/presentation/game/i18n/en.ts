@@ -288,7 +288,13 @@ export const en = {
       map: "Map",
       save: "Save",
       options: "Options",
+      about: "About",
       close: "Close",
+    },
+    about: {
+      music: "Music",
+      excerpt: "(excerpt)",
+      licence: "CC BY 4.0: creativecommons.org/licenses/by/4.0",
     },
     options: {
       checking: "Checking your account...",

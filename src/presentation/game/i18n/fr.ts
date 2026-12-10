@@ -291,7 +291,13 @@ export const fr: Messages = {
       map: "Carte",
       save: "Sauver",
       options: "Options",
+      about: "À propos",
       close: "Fermer",
+    },
+    about: {
+      music: "Musique",
+      excerpt: "(extrait)",
+      licence: "CC BY 4.0 : creativecommons.org/licenses/by/4.0",
     },
     options: {
       checking: "Vérification du compte...",

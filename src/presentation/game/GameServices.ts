@@ -12,6 +12,8 @@ export interface GameServices {
   readonly worldMaps: WorldMapDecoder;
   /** Where the game's files are served from, ending with a slash. */
   readonly assetsBaseUrl: string;
+  /** The release, as numbered in the package manifest. */
+  readonly version: string;
   /** The optional online account that backs saves up; `null` in builds without accounts. */
   readonly account: AccountGateway | null;
   readonly music: MusicPlayer;
