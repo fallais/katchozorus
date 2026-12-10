@@ -5,6 +5,7 @@ import {
   MAX_PROFESSION_XP,
   NO_PROFESSION_XP,
   professionLevel,
+  professionProgress,
   professionXpForLevel,
   workXp,
 } from "./profession";
@@ -27,6 +28,18 @@ describe("profession levels", () => {
     expect(professionLevel(29)).toBe(2);
     expect(professionLevel(MAX_PROFESSION_XP)).toBe(MAX_PROFESSION_LEVEL);
     expect(professionLevel(MAX_PROFESSION_XP * 2)).toBe(MAX_PROFESSION_LEVEL);
+  });
+});
+
+describe("professionProgress", () => {
+  it("tells how far into its level a profession is", () => {
+    expect(professionProgress(0)).toEqual({ level: 1, into: 0, span: 10 });
+    expect(professionProgress(35)).toEqual({ level: 3, into: 5, span: 30 });
+    expect(professionProgress(MAX_PROFESSION_XP)).toEqual({
+      level: MAX_PROFESSION_LEVEL,
+      into: 0,
+      span: null,
+    });
   });
 });
 

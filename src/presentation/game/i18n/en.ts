@@ -301,6 +301,7 @@ export const en = {
       map: "Map",
       save: "Save",
       options: "Options",
+      crafts: "Crafts",
       about: "About",
       close: "Close",
     },
@@ -361,6 +362,19 @@ export const en = {
       meters: (value: string): string => `${value} m`,
       kilograms: (value: string): string => `${value} kg`,
       tameToLearn: "Tame one to learn more about it.",
+    },
+    crafts: {
+      title: "CRAFTS",
+      skill: (profession: string, level: number, into: number, span: number | null): string =>
+        `${profession} Lv${level}  ${span === null ? "MAX" : `${into}/${span}`}`,
+      make: "Make",
+      needs: "Needs",
+      makes: "Makes",
+      made: (items: string): string => `You made ${items}.`,
+      skillTooLow: (profession: string, level: number): string =>
+        `You need ${profession} level ${level} to make this.`,
+      missingIngredients: "You don't have everything this needs. Gather some more first.",
+      bagFull: "Your bag has no room for it.",
     },
     bag: {
       money: "Money",

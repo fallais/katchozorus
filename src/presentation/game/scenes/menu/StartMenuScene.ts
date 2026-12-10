@@ -14,6 +14,7 @@ import { YES_NO_SIZE, YesNoPanel } from "../../ui/YesNoPanel";
 import { MAX_FRAME_DELTA_MS, SCENE_KEYS } from "../sceneKeys";
 import type { WorldMapData } from "../WorldMapScene";
 import { BagScreen } from "./BagScreen";
+import { CraftsScreen } from "./CraftsScreen";
 import { DexEntryScreen } from "./DexEntryScreen";
 import { DexScreen } from "./DexScreen";
 import type { MenuContext } from "./MenuContext";
@@ -31,6 +32,7 @@ const ENTRIES = [
   "quests",
   "dex",
   "bag",
+  "crafts",
   "map",
   "save",
   "options",
@@ -38,7 +40,7 @@ const ENTRIES = [
   "close",
 ] as const;
 type Entry = (typeof ENTRIES)[number];
-const ROOT = { width: 160, rowHeight: 26, padding: 16 } as const;
+const ROOT = { width: 160, rowHeight: 23, padding: 16 } as const;
 
 interface Screen {
   open(): Promise<void>;
@@ -98,6 +100,7 @@ export class StartMenuScene extends Scene {
       quests: new QuestsScreen(context),
       dex: new DexScreen(context, new DexEntryScreen(context)),
       bag: new BagScreen(context),
+      crafts: new CraftsScreen(context),
       save: new SaveScreen(context),
       options: new OptionsScreen(context, this.preferences, this.services.account, this.textEntry),
       about: new AboutScreen(context, this.services.version),

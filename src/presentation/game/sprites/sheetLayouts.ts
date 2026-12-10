@@ -23,11 +23,13 @@ export const REST_ICON = { width: 18, height: 11 } as const;
 
 /**
  * Gathering spots, two frames per kind of spot in content order: ready to gather, then picked
- * over while it regrows. Spots stand on their tile, drawn over whatever ground is there.
+ * over while it regrows. Spots stand on their tile, drawn over whatever ground is there. The last
+ * frame is the glint that twinkles over spots ready to gather.
  */
 export const GATHER_SPOT_SHEET = {
   frameSize: 32,
   nodes: GATHER_NODES.map((node): string => node.id),
+  glintFrame: GATHER_NODES.length * 2,
 } as const;
 
 export function gatherSpotFrame(nodeId: string, ready: boolean): number {

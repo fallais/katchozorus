@@ -303,6 +303,7 @@ export const fr: Messages = {
       map: "Carte",
       save: "Sauver",
       options: "Options",
+      crafts: "Métiers",
       about: "À propos",
       close: "Fermer",
     },
@@ -358,6 +359,19 @@ export const fr: Messages = {
       meters: (value) => `${value} m`,
       kilograms: (value) => `${value} kg`,
       tameToLearn: "Apprivoises-en un pour en savoir plus.",
+    },
+    crafts: {
+      title: "MÉTIERS",
+      skill: (profession, level, into, span) =>
+        `${profession} N${level}  ${span === null ? "MAX" : `${into}/${span}`}`,
+      make: "Fabriquer",
+      needs: "Il faut",
+      makes: "Donne",
+      made: (items) => `Tu as fabriqué ${items}.`,
+      skillTooLow: (profession, level) =>
+        `Il faut ${profession} niveau ${level} pour fabriquer ceci.`,
+      missingIngredients: "Il te manque des ingrédients. Récolte-en d'abord.",
+      bagFull: "Ton sac n'a plus de place pour ça.",
     },
     bag: {
       money: "Argent",
