@@ -3,6 +3,9 @@
 An Allosaurus has come down from the red cliffs of Redcrag and is pushing creatures out of their homes. Each region tells part of why.
 
 1. **Verdant Hollow (Lv 2–5), built.** Before Dawn (Tavo sends you after Elder Ysa), Small Teeth (beat 4 Compsognathus, which turn out to be fleeing), A Second Partner (tame a creature), Word for the Warden (carry the news to Mirefen).
+   - The walk: from the cave in the south-east corner, a trail runs north past the Old Bones and the Fern Pool to Fernhollow (Tavo at the gate, Nema the healer). Ysa waits at the ford north of the camp, where the trail goes on to Mirefen and the river flows east into Longneck Plains. The Cycad Terraces climb the east side.
+   - West of Fernhollow, along the Broadwater lake: Greatroot, the Hollow's capital, round a great monkey-puzzle tree. Speaker Tamu, Orra the Root-Healer, Duna the trader (lures, salves, nuts), Vesa the weaver, Hanno the carver and young Miro live there, and travellers sleep in the longhouse. Beyond it lies Sapwell, a hamlet of resin-tappers (Kesh, Lio) at the spring the Hollow's stream rises from.
+   - The Root-Healer's Trial: after Nema's lessons, Orra asks for two Cone-Flower Nectars and teaches herbalism past level 10.
 2. **Mirefen (Lv 5–9), built.** Warden Ossa says the herds left the fen three nights ago.
    - Empty Reeds: follow the herds' trail to the Far Lake, where the Lystrosaurus huddle facing away from the cliffs.
    - Stuck in the Mud: a young Diplocaulus is caught in the deep mud the stampede churned up; tame it to bring it out.
