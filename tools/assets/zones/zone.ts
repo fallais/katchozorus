@@ -1,9 +1,11 @@
 import type { CharacterId } from "../../../src/content/characters";
+import { WORLD } from "../../../src/content/world";
+import { crossingsOf, type Crossing } from "../../../src/domain/world/continent";
 import type { GatherNodeId } from "../../../src/content/gatherNodes";
 import type { SetBattleId } from "../../../src/content/setBattles";
 import type { Direction } from "../../../src/domain/world/direction";
 import type { TileName } from "../tileset";
-import type { Exit, Point, SpotRequest, ZoneBuilder } from "./ZoneBuilder";
+import type { Edge, Exit, Point, SpotRequest, ZoneBuilder } from "./ZoneBuilder";
 
 export interface ZoneSpawn {
   readonly name: string;
@@ -120,4 +122,113 @@ export function placeGatherSpots(
     seen.set(request.node, count);
     return { id: `${request.node}-${count}`, node: request.node, x, y };
   });
+}
+
+/**
+ * Moves every placed object of a blueprint drawn with an origin onto the zone's canvas. Named areas
+ * are cut to the canvas, since a zone drawn for a taller map may lose rows at its edges.
+ */
+export function placeBlueprint(blueprint: ZoneBlueprint, zone: ZoneBuilder): ZoneBlueprint {
+  const [dx, dy] = zone.origin;
+  const move = <T extends { readonly x: number; readonly y: number }>(item: T): T => ({
+    ...item,
+    x: item.x + dx,
+    y: item.y + dy,
+  });
+  const clip = (area: ZoneArea): ZoneArea => {
+    const left = Math.max(0, area.x + dx);
+    const top = Math.max(0, area.y + dy);
+    const right = Math.min(zone.width, area.x + dx + area.width);
+    const bottom = Math.min(zone.height, area.y + dy + area.height);
+    if (right <= left || bottom <= top) throw new Error(`Area "${area.name}" is off the canvas`);
+    return { ...area, x: left, y: top, width: right - left, height: bottom - top };
+  };
+  return {
+    ...blueprint,
+    spawns: blueprint.spawns.map(move),
+    warps: blueprint.warps.map(move),
+    signs: blueprint.signs.map(move),
+    rests: blueprint.rests.map(move),
+    characters: blueprint.characters.map(move),
+    ...(blueprint.setBattles ? { setBattles: blueprint.setBattles.map(move) } : {}),
+    ...(blueprint.gatherSpots ? { gatherSpots: blueprint.gatherSpots.map(move) } : {}),
+    areas: blueprint.areas.map(clip),
+  };
+}
+
+/** Where a trail or river crosses a zone's edge, in the zone's drawing coordinates. */
+export interface ZoneCrossing {
+  readonly edge: Edge;
+  /** Tiles along the edge. */
+  readonly at: number;
+  /** Just past the edge, for the last point of a trail or river so it runs off the canvas. */
+  readonly beyond: Point;
+  /** `depth` tiles in from the edge, straight across from the crossing. */
+  readonly inward: (depth: number) => Point;
+}
+
+/** The crossing the continent lists between this zone and `neighbour`; throws if there is none. */
+export function crossing(
+  zone: ZoneBuilder,
+  id: string,
+  neighbour: string,
+  kind: Crossing["kind"],
+): ZoneCrossing {
+  const found = WORLD.continents
+    .flatMap((continent) => crossingsOf(continent, id))
+    .find((candidate) => candidate.neighbour === neighbour && candidate.kind === kind);
+  if (found === undefined) throw new Error(`No ${kind} crossing between ${id} and ${neighbour}`);
+  const { left, top, right, bottom } = zone.bounds;
+  const vertical = found.edge === "west" || found.edge === "east";
+  const at = found.at - (vertical ? zone.origin[1] : zone.origin[0]);
+  const inward = (depth: number): Point => {
+    switch (found.edge) {
+      case "north":
+        return [at, top + depth];
+      case "south":
+        return [at, bottom - depth];
+      case "west":
+        return [left + depth, at];
+      case "east":
+        return [right - depth, at];
+    }
+  };
+  return { edge: found.edge, at, beyond: inward(-2), inward };
+}
+
+/**
+ * The way from this zone to a neighbouring region over their trail crossing: a warp on the trail
+ * where it leaves the canvas and the spot the neighbour's warp brings the player to. Throws when
+ * the painted trail misses the crossing, so a map can never disagree with the continent. Both
+ * sides arrive straight across from the crossing.
+ */
+export function crossTo(
+  zone: ZoneBuilder,
+  id: string,
+  neighbour: string,
+  tile: TileName,
+): { readonly spawn: ZoneSpawn; readonly warp: ZoneWarp } {
+  const { edge, at } = crossing(zone, id, neighbour, "trail");
+  const exit = zone.exit(edge, tile, at);
+  const vertical = edge === "west" || edge === "east";
+  const start = vertical ? exit.warp.y : exit.warp.x;
+  const size = vertical ? exit.warp.height : exit.warp.width;
+  if (at < start || at >= start + size) {
+    throw new Error(`${id}: the trail to ${neighbour} leaves at ${start}, not at ${at}`);
+  }
+  // Arriving straight across from the crossing keeps both sides of the edge in step.
+  const arrival = vertical ? { ...exit.arrival, y: at } : { ...exit.arrival, x: at };
+  return link({ ...exit, arrival }, `from-${neighbour}`, { map: neighbour, spawn: `from-${id}` });
+}
+
+/** The size of a region's map, which the continent's grid sets. */
+export function canvasOf(id: string): Point {
+  const region = WORLD.continents
+    .flatMap((continent) => [
+      ...continent.regions.map((r) => ({ id: r.mapId, width: r.width, height: r.height })),
+      ...continent.wilds,
+    ])
+    .find((candidate) => candidate.id === id);
+  if (region === undefined) throw new Error(`"${id}" is not on any continent`);
+  return [region.width, region.height];
 }

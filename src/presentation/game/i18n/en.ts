@@ -113,6 +113,28 @@ export const en = {
         "Paintings cover the wall: long-necked giants, and a small figure running between their legs.",
       "fernhollow.fire":
         "The campfire crackles. Someone left a half-carved bone flute by the stones.",
+      "fernhollow.waymark":
+        "West, along the lake shore: Greatroot, the great camp of the Hollow.\nSouth: the old caves.",
+      "greatroot.camp":
+        "GREATROOT\nThe great camp of the Hollow, gathered round the oldest tree in the jungle.",
+      "greatroot.lodge":
+        "The Speaker's lodge. Notches on the doorpost count every season the camp has seen.",
+      "greatroot.healer": "Roots hang from every beam, each bundle tied with a different knot.",
+      "greatroot.trader":
+        "A trader's hut. Baskets of nuts, flint and salves are stacked to the roof.",
+      "greatroot.weaver":
+        "Half-woven mats hang from a frame. The pattern is a river, seen from above.",
+      "greatroot.fire":
+        "The great fire never goes out. Someone feeds it before they sleep, every night.",
+      "greatroot.tree":
+        "The great tree. Its bark is ringed with scars of branches that fell long before anyone here was born.",
+      "greatroot.longhouse":
+        "The longhouse, open to every traveller. Your team curls up on the warm mats...",
+      "sapwell.camp": "SAPWELL\nResin-tappers' camp. Mind the pots: the sap is sticky.",
+      "sapwell.fire": "Pots of resin warm by the fire, slowly turning to gold.",
+      "hollow.bones":
+        "Ribs taller than you, and a skull you could sit in. Ferns grow through the eye sockets.",
+      "hollow.pool": "Cold water seeps from the rock into a clear pool. Ferns crowd its edge.",
       "mossbank.camp":
         "MOSSBANK\nA stilt-dry camp in the heart of the fen, where every trail meets.",
       "mossbank.shelter":

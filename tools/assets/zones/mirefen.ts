@@ -1,9 +1,17 @@
 import { HUT, PREFAB_LEGEND } from "./prefabs";
-import { link, type ZoneBlueprint, placeGatherSpots } from "./zone";
+import {
+  canvasOf,
+  crossing,
+  crossTo,
+  placeBlueprint,
+  placeGatherSpots,
+  type ZoneBlueprint,
+} from "./zone";
 import { ZoneBuilder, type Point } from "./ZoneBuilder";
 
-const WIDTH = 60;
-const HEIGHT = 44;
+const ID = "mirefen";
+/** Drawn for a 60-tile map, centred on its two cells. */
+const ORIGIN: Point = [14, 0];
 
 /** Top-left corner of the Mossbank palisade, which has a gate on every side. */
 const CAMP: Point = [21, 16];
@@ -27,7 +35,11 @@ const MOSSBANK = [
 
 /** A fen of reed beds and still lakes, with Mossbank at the crossing of its trails. */
 export function mirefen(): ZoneBlueprint {
-  const zone = new ZoneBuilder(WIDTH, HEIGHT, "grass", 2)
+  const zone = new ZoneBuilder(...canvasOf(ID), "grass", 2, ORIGIN);
+  const toHollow = crossing(zone, ID, "verdant-hollow", "trail");
+  const toSaltreef = crossing(zone, ID, "saltreef-coast", "trail");
+  const toRedcrag = crossing(zone, ID, "redcrag-badlands", "trail");
+  zone
     .border("tree-base", 2, 3)
     .blob([14, 11], [11, 7], "reeds", { only: ["grass"] })
     .blob([14, 11], [8, 5], "water")
@@ -54,33 +66,9 @@ export function mirefen(): ZoneBlueprint {
       ],
       trail,
     )
-    .trail(
-      [
-        [29, 28],
-        [29, 33],
-        [26, 38],
-        [30, 44],
-      ],
-      trail,
-    )
-    .trail(
-      [
-        [21, 22],
-        [14, 22],
-        [8, 19],
-        [-1, 21],
-      ],
-      trail,
-    )
-    .trail(
-      [
-        [37, 22],
-        [44, 22],
-        [52, 18],
-        [60, 21],
-      ],
-      trail,
-    )
+    .trail([[29, 28], [29, 33], [26, 38], toHollow.inward(3), toHollow.beyond], trail)
+    .trail([[21, 22], [14, 22], [8, 19], [-4, 21], toSaltreef.inward(3), toSaltreef.beyond], trail)
+    .trail([[37, 22], [44, 22], [52, 18], [64, 23], toRedcrag.inward(3), toRedcrag.beyond], trail)
     .reserve([26, 0], [8, 3]);
 
   // The north trail is buried under fallen rock where it would have left the fen.
@@ -110,18 +98,9 @@ export function mirefen(): ZoneBlueprint {
     .scatter("horsetails", { on: ["grass"], density: 0.08, clearance: 0 })
     .scatter("ferns", { on: ["grass"], density: 0.04, clearance: 0 });
 
-  const south = link(zone.exit("south", "path", 30), "from-verdant-hollow", {
-    map: "verdant-hollow",
-    spawn: "from-mirefen",
-  });
-  const west = link(zone.exit("west", "path", 21), "from-saltreef-coast", {
-    map: "saltreef-coast",
-    spawn: "from-mirefen",
-  });
-  const east = link(zone.exit("east", "path", 21), "from-redcrag-badlands", {
-    map: "redcrag-badlands",
-    spawn: "from-mirefen",
-  });
+  const south = crossTo(zone, ID, "verdant-hollow", "path");
+  const west = crossTo(zone, ID, "saltreef-coast", "path");
+  const east = crossTo(zone, ID, "redcrag-badlands", "path");
   const gather = placeGatherSpots(
     zone,
     [south.spawn.x, south.spawn.y],
@@ -149,31 +128,34 @@ export function mirefen(): ZoneBlueprint {
       { node: "amber-seam", near: [52, 20], on: ["grass"], beside: ["tree-base"] },
     ],
   );
-  return {
-    id: "mirefen",
-    name: "Mirefen",
-    encounterTable: "mirefen",
-    ground: "grass",
-    tiles: zone.rows(),
-    spawns: [south.spawn, west.spawn, east.spawn],
-    warps: [south.warp, west.warp, east.warp],
-    signs: [
-      { x: 26, y: 30, textKey: "mossbank.camp" },
-      { x: at(12, 3)[0], y: at(12, 3)[1], textKey: "mossbank.house" },
-      { x: at(4, 10)[0], y: at(4, 10)[1], textKey: "mossbank.trader" },
-      { x: at(12, 9)[0], y: at(12, 9)[1], textKey: "mossbank.fire" },
-      ...rockslide.map((x) => ({ x, y: 1, textKey: "mirefen.rockslide" })),
-    ],
-    rests: [{ x: at(4, 3)[0], y: at(4, 3)[1], textKey: "mossbank.shelter" }],
-    characters: [
-      { character: "ossa", x: at(12, 8)[0], y: at(12, 8)[1], facing: "down" },
-      { character: "ren", x: at(14, 4)[0], y: at(14, 4)[1], facing: "left" },
-    ],
-    gatherSpots: gather,
-    areas: [
-      { name: "Mossbank", x: CAMP[0] - 1, y: CAMP[1] - 1, width: 19, height: 15 },
-      { name: "Far Lake", x: 37, y: 27, width: 19, height: 13 },
-      { name: "North Trail", x: 25, y: 0, width: 10, height: 7 },
-    ],
-  };
+  return placeBlueprint(
+    {
+      id: ID,
+      name: "Mirefen",
+      encounterTable: "mirefen",
+      ground: "grass",
+      tiles: zone.rows(),
+      spawns: [south.spawn, west.spawn, east.spawn],
+      warps: [south.warp, west.warp, east.warp],
+      signs: [
+        { x: 26, y: 30, textKey: "mossbank.camp" },
+        { x: at(12, 3)[0], y: at(12, 3)[1], textKey: "mossbank.house" },
+        { x: at(4, 10)[0], y: at(4, 10)[1], textKey: "mossbank.trader" },
+        { x: at(12, 9)[0], y: at(12, 9)[1], textKey: "mossbank.fire" },
+        ...rockslide.map((x) => ({ x, y: 1, textKey: "mirefen.rockslide" })),
+      ],
+      rests: [{ x: at(4, 3)[0], y: at(4, 3)[1], textKey: "mossbank.shelter" }],
+      characters: [
+        { character: "ossa", x: at(12, 8)[0], y: at(12, 8)[1], facing: "down" },
+        { character: "ren", x: at(14, 4)[0], y: at(14, 4)[1], facing: "left" },
+      ],
+      gatherSpots: gather,
+      areas: [
+        { name: "Mossbank", x: CAMP[0] - 1, y: CAMP[1] - 1, width: 19, height: 15 },
+        { name: "Far Lake", x: 37, y: 27, width: 19, height: 13 },
+        { name: "North Trail", x: 25, y: 0, width: 10, height: 7 },
+      ],
+    },
+    zone,
+  );
 }

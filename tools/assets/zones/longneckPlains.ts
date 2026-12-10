@@ -1,9 +1,17 @@
 import { HUT, PREFAB_LEGEND } from "./prefabs";
-import { link, type ZoneBlueprint, placeGatherSpots } from "./zone";
+import {
+  canvasOf,
+  crossing,
+  crossTo,
+  placeBlueprint,
+  placeGatherSpots,
+  type ZoneBlueprint,
+} from "./zone";
 import { ZoneBuilder, type Point } from "./ZoneBuilder";
 
-const WIDTH = 66;
-const HEIGHT = 44;
+const ID = "longneck-plains";
+/** Drawn for a 66-tile map, centred on its two cells. */
+const ORIGIN: Point = [11, 0];
 
 /** Top-left corner of the Drumstone palisade, whose gates face the herd trails west and east. */
 const CAMP: Point = [30, 15];
@@ -42,7 +50,13 @@ const NESTS: readonly Point[] = [[31, 29], [33, 30], OPEN_NEST, [37, 29], [39, 3
 
 /** Open fern plains crossed by long-neck herds, with Drumstone camp between their trails. */
 export function longneckPlains(): ZoneBlueprint {
-  const zone = new ZoneBuilder(WIDTH, HEIGHT, "grass", 5)
+  const zone = new ZoneBuilder(...canvasOf(ID), "grass", 5, ORIGIN);
+  const toLastwater = crossing(zone, ID, "lastwater-basin", "trail");
+  const toRedcrag = crossing(zone, ID, "redcrag-badlands", "trail");
+  const toGreypine = crossing(zone, ID, "greypine-heights", "trail");
+  const riverIn = crossing(zone, ID, "verdant-hollow", "river");
+  const riverOut = crossing(zone, ID, "lastwater-basin", "river");
+  zone
     .border("conifer-base", 2, 3)
     .blob([12, 10], [9, 6], "bracken", { only: ["grass"] })
     .blob([50, 9], [9, 5], "bracken", { only: ["grass"] })
@@ -51,13 +65,20 @@ export function longneckPlains(): ZoneBlueprint {
     .blob([57, 22], [5, 4], "bracken", { only: ["grass"] })
     .trail(
       [
+        riverIn.beyond,
+        riverIn.inward(3),
         [-2, 18],
         [7, 22],
         [14, 28],
         [17, 34],
-        [14, 46],
+        riverOut.inward(3),
+        riverOut.beyond,
       ],
-      { tile: "water", radius: 1.4, fray: { tile: "sand-tufts", on: ["grass", "bracken"] } },
+      {
+        tile: "water",
+        radius: 1.4,
+        fray: { tile: "sand-tufts", on: ["grass", "bracken"] },
+      },
     )
     .blob(FORD, [3, 2], "shallows", { only: ["water"], roughness: 0.2 })
     .blob(SANDS, [7, 2], "sand", { only: ["grass"], roughness: 0.25 })
@@ -65,15 +86,10 @@ export function longneckPlains(): ZoneBlueprint {
 
   const herdTrail = { tile: "tracks", radius: 1.2, keep: ["shallows"] } as const;
   zone
-    .trail(
-      [
-        [26, -1],
-        [27, 6],
-        [32, 12],
-        [36, 15],
-      ],
-      { ...herdTrail, radius: 1 },
-    )
+    .trail([toRedcrag.beyond, toRedcrag.inward(3), [27, 6], [32, 12], [36, 15]], {
+      ...herdTrail,
+      radius: 1,
+    })
     .trail(
       [
         [30, 22],
@@ -85,12 +101,7 @@ export function longneckPlains(): ZoneBlueprint {
       herdTrail,
     )
     .trail(
-      [
-        [42, 22],
-        [50, 23],
-        [58, 24],
-        [67, 24],
-      ],
+      [[42, 22], [50, 23], [58, 24], [68, 25], toGreypine.inward(3), toGreypine.beyond],
       herdTrail,
     )
     .trail(
@@ -125,28 +136,11 @@ export function longneckPlains(): ZoneBlueprint {
     .scatter("ferns", { on: ["grass"], density: 0.05, clearance: 0 })
     .scatter("horsetails", { on: ["grass"], density: 0.03, clearance: 0 })
     .scatter("sand-tufts", { on: ["sand"], density: 0.1, clearance: 0 })
-    .trail(
-      [
-        [18, 30],
-        [21, 35],
-        [21, 40],
-        [20, 45],
-      ],
-      herdTrail,
-    );
+    .trail([[18, 30], [21, 35], [21, 40], toLastwater.inward(3), toLastwater.beyond], herdTrail);
 
-  const north = link(zone.exit("north", "tracks", 26), "from-redcrag-badlands", {
-    map: "redcrag-badlands",
-    spawn: "from-longneck-plains",
-  });
-  const east = link(zone.exit("east", "tracks", 24), "from-greypine-heights", {
-    map: "greypine-heights",
-    spawn: "from-longneck-plains",
-  });
-  const south = link(zone.exit("south", "tracks", 20), "from-lastwater-basin", {
-    map: "lastwater-basin",
-    spawn: "from-longneck-plains",
-  });
+  const north = crossTo(zone, ID, "redcrag-badlands", "tracks");
+  const east = crossTo(zone, ID, "greypine-heights", "tracks");
+  const south = crossTo(zone, ID, "lastwater-basin", "tracks");
   const gather = placeGatherSpots(
     zone,
     [north.spawn.x, north.spawn.y],
@@ -162,32 +156,35 @@ export function longneckPlains(): ZoneBlueprint {
       { node: "flint-nodule", near: [50, 10], on: ["grass"] },
     ],
   );
-  return {
-    id: "longneck-plains",
-    name: "Longneck Plains",
-    encounterTable: "longneck-plains",
-    ground: "grass",
-    tiles: zone.rows(),
-    spawns: [north.spawn, east.spawn, south.spawn],
-    warps: [north.warp, east.warp, south.warp],
-    signs: [
-      { x: 27, y: 21, textKey: "drumstone.camp" },
-      { x: DRUM[0], y: DRUM[1], textKey: "drumstone.drum" },
-      { x: at(10, 9)[0], y: at(10, 9)[1], textKey: "drumstone.fire" },
-      { x: at(9, 3)[0], y: at(9, 3)[1], textKey: "drumstone.hut" },
-      { x: OPEN_NEST[0], y: OPEN_NEST[1], textKey: "longneck.nest" },
-    ],
-    rests: [{ x: at(3, 3)[0], y: at(3, 3)[1], textKey: "drumstone.shelter" }],
-    characters: [
-      { character: "hadu", x: HADU[0], y: HADU[1], facing: "down" },
-      { character: "pell", x: PELL[0], y: PELL[1], facing: "right" },
-    ],
-    gatherSpots: gather,
-    areas: [
-      { name: "Drumstone", x: CAMP[0] - 1, y: CAMP[1] - 1, width: 15, height: 14 },
-      { name: "Bonewater Ford", x: FORD[0] - 5, y: FORD[1] - 4, width: 10, height: 8 },
-      { name: "Cycad Grove", x: GROVE[0] - 8, y: GROVE[1] - 6, width: 16, height: 12 },
-      { name: "Warm Sands", x: SANDS[0] - 8, y: SANDS[1] - 1, width: 17, height: 5 },
-    ],
-  };
+  return placeBlueprint(
+    {
+      id: ID,
+      name: "Longneck Plains",
+      encounterTable: "longneck-plains",
+      ground: "grass",
+      tiles: zone.rows(),
+      spawns: [north.spawn, east.spawn, south.spawn],
+      warps: [north.warp, east.warp, south.warp],
+      signs: [
+        { x: 27, y: 21, textKey: "drumstone.camp" },
+        { x: DRUM[0], y: DRUM[1], textKey: "drumstone.drum" },
+        { x: at(10, 9)[0], y: at(10, 9)[1], textKey: "drumstone.fire" },
+        { x: at(9, 3)[0], y: at(9, 3)[1], textKey: "drumstone.hut" },
+        { x: OPEN_NEST[0], y: OPEN_NEST[1], textKey: "longneck.nest" },
+      ],
+      rests: [{ x: at(3, 3)[0], y: at(3, 3)[1], textKey: "drumstone.shelter" }],
+      characters: [
+        { character: "hadu", x: HADU[0], y: HADU[1], facing: "down" },
+        { character: "pell", x: PELL[0], y: PELL[1], facing: "right" },
+      ],
+      gatherSpots: gather,
+      areas: [
+        { name: "Drumstone", x: CAMP[0] - 1, y: CAMP[1] - 1, width: 15, height: 14 },
+        { name: "Bonewater Ford", x: FORD[0] - 5, y: FORD[1] - 4, width: 10, height: 8 },
+        { name: "Cycad Grove", x: GROVE[0] - 8, y: GROVE[1] - 6, width: 16, height: 12 },
+        { name: "Warm Sands", x: SANDS[0] - 8, y: SANDS[1] - 1, width: 17, height: 5 },
+      ],
+    },
+    zone,
+  );
 }

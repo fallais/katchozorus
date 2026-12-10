@@ -1,9 +1,17 @@
 import { HUT, PREFAB_LEGEND } from "./prefabs";
-import { link, type ZoneBlueprint, placeGatherSpots } from "./zone";
+import {
+  canvasOf,
+  crossing,
+  crossTo,
+  placeBlueprint,
+  placeGatherSpots,
+  type ZoneBlueprint,
+} from "./zone";
 import { ZoneBuilder, type Point } from "./ZoneBuilder";
 
-const WIDTH = 56;
-const HEIGHT = 44;
+const ID = "saltreef-coast";
+/** Drawn for a 56-tile map; the sea stays on the continent's west coast, the land grows east. */
+const ORIGIN: Point = [0, 0];
 
 /** Ketu's hut stands on the sand at the end of the trail. */
 const HUT_AT: Point = [19, 25];
@@ -34,7 +42,11 @@ const TIDEWALK: readonly Point[] = [
 
 /** A palm-lined beach where the jungle meets a warm, shallow sea. */
 export function saltreefCoast(): ZoneBlueprint {
-  const zone = new ZoneBuilder(WIDTH, HEIGHT, "grass", 3)
+  const zone = new ZoneBuilder(...canvasOf(ID), "grass", 3, ORIGIN);
+  const toMirefen = crossing(zone, ID, "mirefen", "trail");
+  const toTidewalk = crossing(zone, ID, "tidewalk-isle", "trail");
+  const tidewalk = [...TIDEWALK, toTidewalk.inward(1), toTidewalk.beyond];
+  zone
     .border("tree-base", 2, 3)
     .blob([-6, 22], [39, 41], "palm-base", { only: ["tree-base"], roughness: 0.15 })
     .blob([-6, 22], [36, 38], "sand-tufts", { roughness: 0.15 })
@@ -47,7 +59,10 @@ export function saltreefCoast(): ZoneBlueprint {
     .blob([43, 34], [5, 4], "fern-thicket", { only: ["grass"] })
     .trail(
       [
-        [57, 22],
+        toMirefen.beyond,
+        toMirefen.inward(3),
+        [70, 24],
+        [58, 21],
         [47, 23],
         [39, 19],
         [31, 22],
@@ -60,8 +75,8 @@ export function saltreefCoast(): ZoneBlueprint {
         keep: ["sand", "sand-tufts"],
       },
     )
-    .trail(TIDEWALK, { tile: "sand", radius: 1.8, fray: { tile: "shallows", on: ["water"] } })
-    .trail(TIDEWALK, { tile: "path", radius: 0.9 })
+    .trail(tidewalk, { tile: "sand", radius: 1.8, fray: { tile: "shallows", on: ["water"] } })
+    .trail(tidewalk, { tile: "path", radius: 0.9 })
     .put("palm-base", [10, 9])
     .put("sand-boulder", [27, 15])
     .reserve([26, 14], [3, 3])
@@ -89,14 +104,8 @@ export function saltreefCoast(): ZoneBlueprint {
     .put("sand", ...SPIRAL_STONES.map(([x, y]): Point => [x, y + 1]))
     .put("spiral-stone", ...SPIRAL_STONES);
 
-  const east = link(zone.exit("east", "path", 22), "from-mirefen", {
-    map: "mirefen",
-    spawn: "from-saltreef-coast",
-  });
-  const south = link(zone.exit("south", "path", 15), "from-tidewalk-isle", {
-    map: "tidewalk-isle",
-    spawn: "from-saltreef-coast",
-  });
+  const east = crossTo(zone, ID, "mirefen", "path");
+  const south = crossTo(zone, ID, "tidewalk-isle", "path");
   const gather = placeGatherSpots(
     zone,
     [east.spawn.x, east.spawn.y],
@@ -106,36 +115,39 @@ export function saltreefCoast(): ZoneBlueprint {
       { node: "fern-patch", near: [38, 18], on: ["grass", "ferns"] },
     ],
   );
-  return {
-    id: "saltreef-coast",
-    name: "Saltreef Coast",
-    encounterTable: "saltreef-coast",
-    ground: "grass",
-    tiles: zone.rows(),
-    spawns: [east.spawn, south.spawn],
-    warps: [east.warp, south.warp],
-    signs: [
-      { x: 34, y: 20, textKey: "saltreef.shore" },
-      { x: 27, y: 15, textKey: "saltreef.rock" },
-      { x: HUT_AT[0] + 1, y: HUT_AT[1] + 2, textKey: "saltreef.hut" },
-      { x: SPIRAL_SIGN[0], y: SPIRAL_SIGN[1], textKey: "saltreef.spirals" },
-    ],
-    rests: [{ x: HUT_AT[0] + 2, y: HUT_AT[1] + 2, textKey: "saltreef.hammock" }],
-    characters: [
-      { character: "ketu", x: KETU[0], y: KETU[1], facing: "left" },
-      { character: "asi", x: ASI[0], y: ASI[1], facing: "right" },
-    ],
-    setBattles: [
-      {
-        setBattle: "stranded-plesiosaurus",
-        x: STRANDED[0],
-        y: STRANDED[1],
-        width: 2,
-        height: 1,
-        facing: "left",
-      },
-    ],
-    gatherSpots: gather,
-    areas: [{ name: "Spiral Rocks", x: HEADLAND[0] - 8, y: 0, width: 17, height: 8 }],
-  };
+  return placeBlueprint(
+    {
+      id: ID,
+      name: "Saltreef Coast",
+      encounterTable: "saltreef-coast",
+      ground: "grass",
+      tiles: zone.rows(),
+      spawns: [east.spawn, south.spawn],
+      warps: [east.warp, south.warp],
+      signs: [
+        { x: 34, y: 20, textKey: "saltreef.shore" },
+        { x: 27, y: 15, textKey: "saltreef.rock" },
+        { x: HUT_AT[0] + 1, y: HUT_AT[1] + 2, textKey: "saltreef.hut" },
+        { x: SPIRAL_SIGN[0], y: SPIRAL_SIGN[1], textKey: "saltreef.spirals" },
+      ],
+      rests: [{ x: HUT_AT[0] + 2, y: HUT_AT[1] + 2, textKey: "saltreef.hammock" }],
+      characters: [
+        { character: "ketu", x: KETU[0], y: KETU[1], facing: "left" },
+        { character: "asi", x: ASI[0], y: ASI[1], facing: "right" },
+      ],
+      setBattles: [
+        {
+          setBattle: "stranded-plesiosaurus",
+          x: STRANDED[0],
+          y: STRANDED[1],
+          width: 2,
+          height: 1,
+          facing: "left",
+        },
+      ],
+      gatherSpots: gather,
+      areas: [{ name: "Spiral Rocks", x: HEADLAND[0] - 8, y: 0, width: 17, height: 8 }],
+    },
+    zone,
+  );
 }

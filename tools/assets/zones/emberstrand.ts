@@ -1,9 +1,17 @@
 import { HUT, PREFAB_LEGEND } from "./prefabs";
-import { link, type ZoneBlueprint, placeGatherSpots } from "./zone";
+import {
+  canvasOf,
+  crossing,
+  crossTo,
+  placeBlueprint,
+  placeGatherSpots,
+  type ZoneBlueprint,
+} from "./zone";
 import { ZoneBuilder, type Point } from "./ZoneBuilder";
 
-const WIDTH = 56;
-const HEIGHT = 44;
+const ID = "emberstrand";
+/** Drawn for a 56-tile map, centred on its two cells; the sea keeps the east. */
+const ORIGIN: Point = [16, 0];
 
 /** Where the trail down from Ashmere comes in, under the Greyhead's foothills. */
 const NORTH_TRAIL_X = 34;
@@ -72,7 +80,9 @@ function wallRows(): string[] {
  * it warm all year, and every creature on the coast comes here to bury its eggs.
  */
 export function emberstrand(): ZoneBlueprint {
-  const zone = new ZoneBuilder(WIDTH, HEIGHT, "black-sand", 19)
+  const zone = new ZoneBuilder(...canvasOf(ID), "black-sand", 19, ORIGIN);
+  const toAshmere = crossing(zone, ID, "ashmere-woods", "trail");
+  zone
     .border("granite", 1, 2)
     .blob([24, 1], [26, 6], "needles", { roughness: 0.35 })
     .blob([56, 40], [22, 19], "shallows", { roughness: 0.3 })
@@ -97,7 +107,8 @@ export function emberstrand(): ZoneBlueprint {
   zone
     .trail(
       [
-        [NORTH_TRAIL_X, -1],
+        toAshmere.beyond,
+        toAshmere.inward(3),
         [NORTH_TRAIL_X, 5],
         [31, 12],
         [26, 17],
@@ -153,10 +164,7 @@ export function emberstrand(): ZoneBlueprint {
     .scatter("black-sand-boulder", { on: ["black-sand"], density: 0.015 })
     .scatter("black-sand-tufts", { on: ["black-sand"], density: 0.1, clearance: 0 });
 
-  const north = link(zone.exit("north", "path", NORTH_TRAIL_X), "from-ashmere-woods", {
-    map: "ashmere-woods",
-    spawn: "from-emberstrand",
-  });
+  const north = crossTo(zone, ID, "ashmere-woods", "path");
   const gather = placeGatherSpots(
     zone,
     [north.spawn.x, north.spawn.y],
@@ -177,45 +185,48 @@ export function emberstrand(): ZoneBlueprint {
       { node: "emberroot-tuft", near: [26, 34], on: ["black-sand", "needles"] },
     ],
   );
-  return {
-    id: "emberstrand",
-    name: "Emberstrand",
-    encounterTable: "emberstrand",
-    ground: "black-sand",
-    tiles: zone.rows(),
-    spawns: [north.spawn],
-    warps: [north.warp],
-    signs: [
-      { x: CAMP_SIGN[0], y: CAMP_SIGN[1], textKey: "driftwall.camp" },
-      { x: FIRE[0], y: FIRE[1], textKey: "driftwall.fire" },
-      { x: STORE_HUT[0] + 1, y: STORE_HUT[1] + 2, textKey: "driftwall.store" },
-      { x: HUT_WEST[0] + 1, y: HUT_WEST[1] + 2, textKey: "driftwall.hut" },
-      { x: WALL_SCRATCHES[0], y: WALL_SCRATCHES[1], textKey: "driftwall.wall" },
-      { x: NEST_CLUTCH[0], y: NEST_CLUTCH[1], textKey: "emberstrand.nest" },
-      { x: VENT_BY_TRAIL[0], y: VENT_BY_TRAIL[1], textKey: "emberstrand.vent" },
-      { x: BEACH_ROCK[0], y: BEACH_ROCK[1], textKey: "emberstrand.tracks" },
-    ],
-    rests: [{ x: HUT_WEST[0] + 2, y: HUT_WEST[1] + 2, textKey: "driftwall.shelter" }],
-    characters: [
-      { character: "lusa", x: LUSA[0], y: LUSA[1], facing: "left" },
-      { character: "tilo", x: TILO[0], y: TILO[1], facing: "down" },
-    ],
-    setBattles: [
-      {
-        setBattle: "great-nest-lourinhanosaurus",
-        x: NEST[0] - 2,
-        y: NEST[1],
-        width: 3,
-        height: 1,
-        facing: "left",
-      },
-    ],
-    gatherSpots: gather,
-    areas: [
-      { name: "Driftwall", x: WALL[0], y: WALL[1], width: WALL_SIZE[0], height: WALL_SIZE[1] },
-      { name: "Great Nest", x: NEST[0] - 9, y: NEST[1] - 6, width: 18, height: 13 },
-      { name: "Moonwash Beach", x: BEACH[0] - 9, y: BEACH[1] - 4, width: 19, height: 8 },
-      { name: "Rivermouth", x: MOUTH[0] - 6, y: MOUTH[1] - 6, width: 12, height: 11 },
-    ],
-  };
+  return placeBlueprint(
+    {
+      id: ID,
+      name: "Emberstrand",
+      encounterTable: "emberstrand",
+      ground: "black-sand",
+      tiles: zone.rows(),
+      spawns: [north.spawn],
+      warps: [north.warp],
+      signs: [
+        { x: CAMP_SIGN[0], y: CAMP_SIGN[1], textKey: "driftwall.camp" },
+        { x: FIRE[0], y: FIRE[1], textKey: "driftwall.fire" },
+        { x: STORE_HUT[0] + 1, y: STORE_HUT[1] + 2, textKey: "driftwall.store" },
+        { x: HUT_WEST[0] + 1, y: HUT_WEST[1] + 2, textKey: "driftwall.hut" },
+        { x: WALL_SCRATCHES[0], y: WALL_SCRATCHES[1], textKey: "driftwall.wall" },
+        { x: NEST_CLUTCH[0], y: NEST_CLUTCH[1], textKey: "emberstrand.nest" },
+        { x: VENT_BY_TRAIL[0], y: VENT_BY_TRAIL[1], textKey: "emberstrand.vent" },
+        { x: BEACH_ROCK[0], y: BEACH_ROCK[1], textKey: "emberstrand.tracks" },
+      ],
+      rests: [{ x: HUT_WEST[0] + 2, y: HUT_WEST[1] + 2, textKey: "driftwall.shelter" }],
+      characters: [
+        { character: "lusa", x: LUSA[0], y: LUSA[1], facing: "left" },
+        { character: "tilo", x: TILO[0], y: TILO[1], facing: "down" },
+      ],
+      setBattles: [
+        {
+          setBattle: "great-nest-lourinhanosaurus",
+          x: NEST[0] - 2,
+          y: NEST[1],
+          width: 3,
+          height: 1,
+          facing: "left",
+        },
+      ],
+      gatherSpots: gather,
+      areas: [
+        { name: "Driftwall", x: WALL[0], y: WALL[1], width: WALL_SIZE[0], height: WALL_SIZE[1] },
+        { name: "Great Nest", x: NEST[0] - 9, y: NEST[1] - 6, width: 18, height: 13 },
+        { name: "Moonwash Beach", x: BEACH[0] - 9, y: BEACH[1] - 4, width: 19, height: 8 },
+        { name: "Rivermouth", x: MOUTH[0] - 6, y: MOUTH[1] - 6, width: 12, height: 11 },
+      ],
+    },
+    zone,
+  );
 }

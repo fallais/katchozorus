@@ -1,9 +1,17 @@
 import { HUT, PREFAB_LEGEND } from "./prefabs";
-import { link, type ZoneBlueprint, placeGatherSpots } from "./zone";
+import {
+  canvasOf,
+  crossing,
+  crossTo,
+  placeBlueprint,
+  placeGatherSpots,
+  type ZoneBlueprint,
+} from "./zone";
 import { ZoneBuilder, type Point } from "./ZoneBuilder";
 
-const WIDTH = 54;
-const HEIGHT = 40;
+const ID = "tidewalk-isle";
+/** Drawn for a 54×40 map; the sea around the isle fills the rest. */
+const ORIGIN: Point = [0, 0];
 
 /** The middle of the island; the sea runs all round it. */
 const ISLE: Point = [29, 25];
@@ -30,12 +38,14 @@ const CROPPED_TREE: Point = [37, 20];
  * shell-folk live on a mound of shells, and its long-necks are no taller than their huts.
  */
 export function tidewalkIsle(): ZoneBlueprint {
-  const zone = new ZoneBuilder(WIDTH, HEIGHT, "water", 11)
+  const zone = new ZoneBuilder(...canvasOf(ID), "water", 11, ORIGIN);
+  const toSaltreef = crossing(zone, ID, "saltreef-coast", "trail");
+  zone
     .blob(ISLE, [24, 14], "shallows", { roughness: 0.2 })
     .blob(ISLE, [21.5, 12], "sand", { roughness: 0.2 })
     .blob(ISLE, [19.5, 10.5], "sand-tufts", { roughness: 0.2 })
     .blob(ISLE, [18, 9.5], "grass", { roughness: 0.25 })
-    .trail([[15, -1], [15, 4], [17, 9], LANDING], {
+    .trail([toSaltreef.beyond, toSaltreef.inward(3), [15, 4], [17, 9], LANDING], {
       tile: "sand",
       radius: 1.8,
       fray: { tile: "shallows", on: ["water"] },
@@ -51,10 +61,22 @@ export function tidewalkIsle(): ZoneBlueprint {
     fray: { tile: "trail-fray", on: ["grass", "fern-thicket"] },
   } as const;
   zone
-    .trail([[15, -1], [15, 4], [17, 9], LANDING, [19, 19], [22, 23], [21, 28]], {
-      ...trail,
-      keep: ["shells"],
-    })
+    .trail(
+      [
+        toSaltreef.beyond,
+        toSaltreef.inward(3),
+        [15, 4],
+        [17, 9],
+        LANDING,
+        [19, 19],
+        [22, 23],
+        [21, 28],
+      ],
+      {
+        ...trail,
+        keep: ["shells"],
+      },
+    )
     .trail(
       [
         [19, 19],
@@ -89,10 +111,7 @@ export function tidewalkIsle(): ZoneBlueprint {
     .scatter("ferns", { on: ["grass"], density: 0.05, clearance: 0 })
     .scatter("sand-tufts", { on: ["sand"], density: 0.06, clearance: 0 });
 
-  const north = link(zone.exit("north", "path", 15), "from-saltreef-coast", {
-    map: "saltreef-coast",
-    spawn: "from-tidewalk-isle",
-  });
+  const north = crossTo(zone, ID, "saltreef-coast", "path");
   const gather = placeGatherSpots(
     zone,
     [north.spawn.x, north.spawn.y],
@@ -101,39 +120,42 @@ export function tidewalkIsle(): ZoneBlueprint {
       { node: "fern-patch", near: [26, 30], on: ["grass", "ferns"] },
     ],
   );
-  return {
-    id: "tidewalk-isle",
-    name: "Tidewalk Isle",
-    encounterTable: "tidewalk-isle",
-    ground: "shells",
-    tiles: zone.rows(),
-    spawns: [north.spawn],
-    warps: [north.warp],
-    signs: [
-      { x: 24, y: 27, textKey: "shellmound.camp" },
-      { x: TIDE_POST[0], y: TIDE_POST[1], textKey: "tidewalk.post" },
-      { x: CROPPED_TREE[0], y: CROPPED_TREE[1], textKey: "tidewalk.cropwood" },
-      { x: FIRE[0], y: FIRE[1], textKey: "shellmound.fire" },
-      { x: HUT_WEST[0] + 1, y: HUT_WEST[1] + 2, textKey: "shellmound.hut" },
-    ],
-    rests: [{ x: HUT_EAST[0] + 2, y: HUT_EAST[1] + 2, textKey: "shellmound.shelter" }],
-    characters: [{ character: "ondi", x: ONDI[0], y: ONDI[1], facing: "right" }],
-    setBattles: [
-      {
-        setBattle: "tidewalk-megalosaurus",
-        x: BEACH[0],
-        y: BEACH[1],
-        width: 3,
-        height: 1,
-        facing: "left",
-      },
-    ],
-    gatherSpots: gather,
-    areas: [
-      { name: "Tidewalk", x: 11, y: 0, width: 10, height: 12 },
-      { name: "Shellmound", x: MOUND[0] - 8, y: MOUND[1] - 6, width: 17, height: 12 },
-      { name: "North Beach", x: 18, y: 11, width: 20, height: 5 },
-      { name: "Cropwood", x: CROPWOOD[0] - 8, y: CROPWOOD[1] - 5, width: 17, height: 11 },
-    ],
-  };
+  return placeBlueprint(
+    {
+      id: ID,
+      name: "Tidewalk Isle",
+      encounterTable: "tidewalk-isle",
+      ground: "shells",
+      tiles: zone.rows(),
+      spawns: [north.spawn],
+      warps: [north.warp],
+      signs: [
+        { x: 24, y: 27, textKey: "shellmound.camp" },
+        { x: TIDE_POST[0], y: TIDE_POST[1], textKey: "tidewalk.post" },
+        { x: CROPPED_TREE[0], y: CROPPED_TREE[1], textKey: "tidewalk.cropwood" },
+        { x: FIRE[0], y: FIRE[1], textKey: "shellmound.fire" },
+        { x: HUT_WEST[0] + 1, y: HUT_WEST[1] + 2, textKey: "shellmound.hut" },
+      ],
+      rests: [{ x: HUT_EAST[0] + 2, y: HUT_EAST[1] + 2, textKey: "shellmound.shelter" }],
+      characters: [{ character: "ondi", x: ONDI[0], y: ONDI[1], facing: "right" }],
+      setBattles: [
+        {
+          setBattle: "tidewalk-megalosaurus",
+          x: BEACH[0],
+          y: BEACH[1],
+          width: 3,
+          height: 1,
+          facing: "left",
+        },
+      ],
+      gatherSpots: gather,
+      areas: [
+        { name: "Tidewalk", x: 11, y: 0, width: 10, height: 12 },
+        { name: "Shellmound", x: MOUND[0] - 8, y: MOUND[1] - 6, width: 17, height: 12 },
+        { name: "North Beach", x: 18, y: 11, width: 20, height: 5 },
+        { name: "Cropwood", x: CROPWOOD[0] - 8, y: CROPWOOD[1] - 5, width: 17, height: 11 },
+      ],
+    },
+    zone,
+  );
 }

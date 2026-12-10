@@ -1,9 +1,17 @@
 import { HUT, PREFAB_LEGEND } from "./prefabs";
-import { link, type ZoneBlueprint, placeGatherSpots } from "./zone";
+import {
+  canvasOf,
+  crossing,
+  crossTo,
+  placeBlueprint,
+  placeGatherSpots,
+  type ZoneBlueprint,
+} from "./zone";
 import { ZoneBuilder, type Point } from "./ZoneBuilder";
 
-const WIDTH = 56;
-const HEIGHT = 44;
+const ID = "ashmere-woods";
+/** Drawn for a 56-tile map, centred on its two cells. */
+const ORIGIN: Point = [16, 0];
 
 /** Where the trail from Greypine Heights comes in, through the camp and on to the shore. */
 const WEST_TRAIL_Y = 25;
@@ -60,7 +68,11 @@ const BANDS_LEGEND = { B: "ash-bands" } as const;
  * the boughs are grey with it; only the night-fishers' camp is swept green.
  */
 export function ashmereWoods(): ZoneBlueprint {
-  const zone = new ZoneBuilder(WIDTH, HEIGHT, "ashen-needles", 17)
+  const zone = new ZoneBuilder(...canvasOf(ID), "ashen-needles", 17, ORIGIN);
+  const toGreypine = crossing(zone, ID, "greypine-heights", "trail");
+  const toEmberstrand = crossing(zone, ID, "emberstrand", "trail");
+  const outflow = crossing(zone, ID, "emberstrand", "river");
+  zone
     .border("granite", 2, 3)
     .blob(GREYHEAD, [13, 7], "granite", { roughness: 0.3 })
     .blob([42, 13], [14, 6], "greyfall", { only: ["ashen-needles"], roughness: 0.4 })
@@ -69,6 +81,11 @@ export function ashmereWoods(): ZoneBlueprint {
     .blob(LAKE, [13, 8.5], "shallows", { roughness: 0.25 })
     .blob(LAKE, [10.5, 6.5], "water", { roughness: 0.25 })
     .blob([24, 21], [4, 2], "reeds", { only: ["shallows"] })
+    .trail([[40, 33], [44, 38], outflow.inward(2), outflow.beyond], {
+      tile: "water",
+      radius: 1.1,
+      fray: { tile: "shallows", on: ["ashen-needles"] },
+    })
     .blob([41, 35], [4, 2], "reeds", { only: ["shallows"] })
     .blob([27, 9], [6, 3], "bracken", { only: ["ashen-needles"] })
     .blob([35, 40], [7, 2.5], "bracken", { only: ["ashen-needles"] })
@@ -79,7 +96,9 @@ export function ashmereWoods(): ZoneBlueprint {
   zone
     .trail(
       [
-        [-1, WEST_TRAIL_Y],
+        toGreypine.beyond,
+        toGreypine.inward(3),
+        [-6, WEST_TRAIL_Y],
         [5, WEST_TRAIL_Y],
         [10, WEST_TRAIL_Y],
         [FIRE[0] + 2, FIRE[1] + 2],
@@ -149,22 +168,12 @@ export function ashmereWoods(): ZoneBlueprint {
 
   // Cut after the scatter, so the woods' older trees and boulders keep their places.
   zone.trail(
-    [
-      [SOUTH_TRAIL_X, 39],
-      [SOUTH_TRAIL_X, 42],
-      [SOUTH_TRAIL_X, HEIGHT],
-    ],
+    [[SOUTH_TRAIL_X, 39], [SOUTH_TRAIL_X, 42], toEmberstrand.inward(3), toEmberstrand.beyond],
     trail,
   );
 
-  const west = link(zone.exit("west", "path", WEST_TRAIL_Y), "from-greypine-heights", {
-    map: "greypine-heights",
-    spawn: "from-ashmere-woods",
-  });
-  const south = link(zone.exit("south", "path", SOUTH_TRAIL_X), "from-emberstrand", {
-    map: "emberstrand",
-    spawn: "from-ashmere-woods",
-  });
+  const west = crossTo(zone, ID, "greypine-heights", "path");
+  const south = crossTo(zone, ID, "emberstrand", "path");
   const gather = placeGatherSpots(
     zone,
     [west.spawn.x, west.spawn.y],
@@ -181,42 +190,45 @@ export function ashmereWoods(): ZoneBlueprint {
       { node: "amber-seam", near: [24, 36], on: ["ashen-needles"], beside: ["ashen-pine-base"] },
     ],
   );
-  return {
-    id: "ashmere-woods",
-    name: "Ashmere Woods",
-    encounterTable: "ashmere-woods",
-    ground: "grass",
-    tiles: zone.rows(),
-    spawns: [west.spawn, south.spawn],
-    warps: [west.warp, south.warp],
-    signs: [
-      { x: CAMP_SIGN[0], y: CAMP_SIGN[1], textKey: "torchreed.camp" },
-      { x: FIRE[0], y: FIRE[1], textKey: "torchreed.fire" },
-      { x: NET_RACK[0], y: NET_RACK[1], textKey: "torchreed.nets" },
-      { x: GARDEN[0] + 2, y: GARDEN[1], textKey: "torchreed.garden" },
-      { x: HUT_WEST[0] + 1, y: HUT_WEST[1] + 2, textKey: "torchreed.hut" },
-      { x: GLADE_CYCAD[0], y: GLADE_CYCAD[1], textKey: "ashmere.glade" },
-      { x: BANDS[0] + 1, y: BANDS[1] + 1, textKey: "ashmere.bands" },
-    ],
-    rests: [{ x: HUT_EAST[0] + 2, y: HUT_EAST[1] + 2, textKey: "torchreed.shelter" }],
-    characters: [{ character: "joro", x: JORO[0], y: JORO[1], facing: "left" }],
-    setBattles: [
-      {
-        setBattle: "garden-mamenchisaurus",
-        x: GARDEN[0] + 1,
-        y: GARDEN[1] + 5,
-        width: 3,
-        height: 1,
-        facing: "right",
-      },
-    ],
-    gatherSpots: gather,
-    areas: [
-      { name: "Torchreed", x: 1, y: 16, width: 18, height: 17 },
-      { name: "Ashmere", x: LAKE[0] - 13, y: LAKE[1] - 9, width: 26, height: 18 },
-      { name: "Starcone Glade", x: GLADE[0] - 7, y: GLADE[1] - 5, width: 15, height: 10 },
-      { name: "Fiddlehead Slope", x: SLOPE[0] - 6, y: SLOPE[1] - 4, width: 13, height: 9 },
-      { name: "Banded Cliff", x: BANDS[0] - 2, y: BANDS[1] - 3, width: 10, height: 8 },
-    ],
-  };
+  return placeBlueprint(
+    {
+      id: ID,
+      name: "Ashmere Woods",
+      encounterTable: "ashmere-woods",
+      ground: "grass",
+      tiles: zone.rows(),
+      spawns: [west.spawn, south.spawn],
+      warps: [west.warp, south.warp],
+      signs: [
+        { x: CAMP_SIGN[0], y: CAMP_SIGN[1], textKey: "torchreed.camp" },
+        { x: FIRE[0], y: FIRE[1], textKey: "torchreed.fire" },
+        { x: NET_RACK[0], y: NET_RACK[1], textKey: "torchreed.nets" },
+        { x: GARDEN[0] + 2, y: GARDEN[1], textKey: "torchreed.garden" },
+        { x: HUT_WEST[0] + 1, y: HUT_WEST[1] + 2, textKey: "torchreed.hut" },
+        { x: GLADE_CYCAD[0], y: GLADE_CYCAD[1], textKey: "ashmere.glade" },
+        { x: BANDS[0] + 1, y: BANDS[1] + 1, textKey: "ashmere.bands" },
+      ],
+      rests: [{ x: HUT_EAST[0] + 2, y: HUT_EAST[1] + 2, textKey: "torchreed.shelter" }],
+      characters: [{ character: "joro", x: JORO[0], y: JORO[1], facing: "left" }],
+      setBattles: [
+        {
+          setBattle: "garden-mamenchisaurus",
+          x: GARDEN[0] + 1,
+          y: GARDEN[1] + 5,
+          width: 3,
+          height: 1,
+          facing: "right",
+        },
+      ],
+      gatherSpots: gather,
+      areas: [
+        { name: "Torchreed", x: 1, y: 16, width: 18, height: 17 },
+        { name: "Ashmere", x: LAKE[0] - 13, y: LAKE[1] - 9, width: 26, height: 18 },
+        { name: "Starcone Glade", x: GLADE[0] - 7, y: GLADE[1] - 5, width: 15, height: 10 },
+        { name: "Fiddlehead Slope", x: SLOPE[0] - 6, y: SLOPE[1] - 4, width: 13, height: 9 },
+        { name: "Banded Cliff", x: BANDS[0] - 2, y: BANDS[1] - 3, width: 10, height: 8 },
+      ],
+    },
+    zone,
+  );
 }

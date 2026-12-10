@@ -2,10 +2,12 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { OVERHEAD_LAYER_PROPERTY } from "../../src/application/ports/WorldMapDecoder";
 import type { Continent, Region } from "../../src/domain/world/continent";
+import { buildLayers } from "./maps";
 import { INK } from "./palette";
 import { hex, mix, PixelImage, type Rgba } from "./pixelImage";
 import { S } from "./tiles/common";
 import { TILES } from "./tileset";
+import { WILDS } from "./zones/wilds";
 
 const UNCHARTED = hex("#c9bf9f");
 const UNCHARTED_HATCH = hex("#b5aa88");
@@ -65,27 +67,55 @@ function readLayers(path: string, region: Region): readonly TiledLayer[] {
   });
 }
 
+/** The colour of each tile of a layered grid: the tile drawn on top wins, as in game. */
+function paint(
+  layers: readonly TiledLayer[],
+  width: number,
+  height: number,
+  colors: readonly (Rgba | null)[],
+  place: (x: number, y: number, color: Rgba) => void,
+  label: string,
+): void {
+  const ordered = [...layers.filter((l) => !l.overhead), ...layers.filter((l) => l.overhead)];
+  for (let y = 0; y < height; y += 1) {
+    for (let x = 0; x < width; x += 1) {
+      let color: Rgba | null = null;
+      for (const layer of ordered) {
+        const gid = layer.data[y * width + x] ?? 0;
+        if (gid > 0) color = colors[gid - 1] ?? color;
+      }
+      if (color === null) throw new Error(`${label} has no tile at ${x},${y}`);
+      place(x, y, color);
+    }
+  }
+}
+
 /**
  * The colour of every tile of the continent, row by row: the average of the tile drawn on top
- * (tree crowns and roofs win, as in game), or `null` where no region is charted.
+ * (tree crowns and roofs win, as in game), or `null` where nothing is charted. Regions come from
+ * the shipped maps, wilds from their blueprints.
  */
 export function continentColors(mapsDirectory: string, continent: Continent): (Rgba | null)[] {
   const colors = tileColors();
   const grid = new Array<Rgba | null>(continent.width * continent.height).fill(null);
+  const placeAt =
+    (left: number, top: number) =>
+    (x: number, y: number, color: Rgba): void => {
+      grid[(top + y) * continent.width + left + x] = color;
+    };
   for (const region of continent.regions) {
     const layers = readLayers(join(mapsDirectory, `${region.mapId}.tmj`), region);
-    const ordered = [...layers.filter((l) => !l.overhead), ...layers.filter((l) => l.overhead)];
-    for (let y = 0; y < region.height; y += 1) {
-      for (let x = 0; x < region.width; x += 1) {
-        let color: Rgba | null = null;
-        for (const layer of ordered) {
-          const gid = layer.data[y * region.width + x] ?? 0;
-          if (gid > 0) color = colors[gid - 1] ?? color;
-        }
-        if (color === null) throw new Error(`${region.mapId} has no tile at ${x},${y}`);
-        grid[(region.y + y) * continent.width + region.x + x] = color;
-      }
-    }
+    paint(layers, region.width, region.height, colors, placeAt(region.x, region.y), region.mapId);
+  }
+  for (const wild of continent.wilds) {
+    const blueprint = WILDS.find((candidate) => candidate.id === wild.id);
+    if (blueprint === undefined) throw new Error(`Wild "${wild.id}" has no blueprint`);
+    const { ground, overhead } = buildLayers(blueprint, wild.width);
+    const layers = [
+      { data: ground, overhead: false },
+      { data: overhead, overhead: true },
+    ];
+    paint(layers, wild.width, wild.height, colors, placeAt(wild.x, wild.y), wild.id);
   }
   return grid;
 }

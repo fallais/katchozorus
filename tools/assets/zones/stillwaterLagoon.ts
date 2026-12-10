@@ -1,10 +1,18 @@
 import type { TileName } from "../tileset";
 import { HUT, PREFAB_LEGEND } from "./prefabs";
-import { link, type ZoneBlueprint, placeGatherSpots } from "./zone";
+import {
+  canvasOf,
+  crossing,
+  crossTo,
+  placeBlueprint,
+  placeGatherSpots,
+  type ZoneBlueprint,
+} from "./zone";
 import { ZoneBuilder, type Point } from "./ZoneBuilder";
 
-const WIDTH = 60;
-const HEIGHT = 40;
+const ID = "stillwater-lagoon";
+/** Drawn for a 60×40 map, centred across; the sea keeps the north edge. */
+const ORIGIN: Point = [14, 0];
 
 /** Top-left corner of Flatstone's limestone shelf, open to the east. */
 const CAMP: Point = [3, 26];
@@ -51,7 +59,10 @@ const span = (from: number, to: number, y: number): Point[] =>
  * southern shore. Its one channel to the sea, the Reef Gate, has been buried by a rockfall.
  */
 export function stillwaterLagoon(): ZoneBlueprint {
-  const zone = new ZoneBuilder(WIDTH, HEIGHT, "grass", 8)
+  const zone = new ZoneBuilder(...canvasOf(ID), "grass", 8, ORIGIN);
+  const toGreypine = crossing(zone, ID, "greypine-heights", "trail");
+  const outflow = crossing(zone, ID, "greypine-heights", "river");
+  zone
     .border("conifer-base", 2, 3)
     .blob([30, -4], [44, 9], "limestone", { roughness: 0.2 })
     .blob([30, -7], [46, 9], "water", { roughness: 0.15 })
@@ -60,6 +71,11 @@ export function stillwaterLagoon(): ZoneBlueprint {
     .blob([28, 16], [14, 5.5], "water", { roughness: 0.3 })
     .blob([21, 15], [2.5, 1.5], "sand", { only: ["water"], roughness: 0.1 })
     .blob([37, 17], [2, 1.2], "sand", { only: ["water"], roughness: 0.1 })
+    .trail([[40, 17], [42, 25], [39, 34], outflow.inward(4), outflow.beyond], {
+      tile: "water",
+      radius: 1.1,
+      fray: { tile: "sand-tufts", on: ["grass"] },
+    })
     .blob([47, 29], [7, 4], "fern-thicket", { only: ["grass"] })
     .blob([6, 15], [4, 5], "fern-thicket", { only: ["grass"] })
     .blob([53, 14], [4, 4], "fern-thicket", { only: ["grass"] })
@@ -85,24 +101,14 @@ export function stillwaterLagoon(): ZoneBlueprint {
     fray: { tile: "trail-fray", on: ["grass", "fern-thicket", "reeds"] },
     keep: ["sand", "sand-tufts"],
   } as const;
-  zone
-    .trail(
-      [
-        [31, 41],
-        [31, 35],
-        [27, 31],
-        [21, 30],
-      ],
-      trail,
-    )
-    .trail(
-      [
-        [31, 34],
-        [35, 29],
-        [38, 25],
-      ],
-      { ...trail, radius: 0.7 },
-    );
+  zone.trail([toGreypine.beyond, toGreypine.inward(3), [31, 35], [27, 31], [21, 30]], trail).trail(
+    [
+      [31, 34],
+      [35, 29],
+      [38, 25],
+    ],
+    { ...trail, radius: 0.7 },
+  );
 
   zone
     .stamp(CAMP, FLATSTONE, LEGEND)
@@ -123,10 +129,7 @@ export function stillwaterLagoon(): ZoneBlueprint {
     .scatter("ferns", { on: ["grass"], density: 0.06, clearance: 0 })
     .scatter("sand-tufts", { on: ["sand"], density: 0.08, clearance: 0 });
 
-  const south = link(zone.exit("south", "path", 31), "from-greypine-heights", {
-    map: "greypine-heights",
-    spawn: "from-stillwater-lagoon",
-  });
+  const south = crossTo(zone, ID, "greypine-heights", "path");
   const fire = at(13, 5);
   const gather = placeGatherSpots(
     zone,
@@ -147,39 +150,42 @@ export function stillwaterLagoon(): ZoneBlueprint {
       { node: "cone-flower", near: [48, 10], on: ["grass"], beside: ["cycad"] },
     ],
   );
-  return {
-    id: "stillwater-lagoon",
-    name: "Stillwater Lagoon",
-    encounterTable: "stillwater-lagoon",
-    ground: "slabs",
-    tiles: zone.rows(),
-    spawns: [south.spawn],
-    warps: [south.warp],
-    signs: [
-      { x: 22, y: 28, textKey: "flatstone.camp" },
-      { x: at(10, 3)[0], y: at(10, 3)[1], textKey: "flatstone.maren" },
-      { x: fire[0], y: fire[1], textKey: "flatstone.fire" },
-      ...SLABS.map(([[x, y], textKey]) => ({ x, y, textKey })),
-      { x: GATE_X + 1, y: 5, textKey: "stillwater.gate" },
-      { x: BITTER_ROCK[0], y: BITTER_ROCK[1], textKey: "stillwater.bitter" },
-    ],
-    rests: [{ x: at(4, 3)[0], y: at(4, 3)[1], textKey: "flatstone.hut" }],
-    characters: [{ character: "maren", x: at(10, 6)[0], y: at(10, 6)[1], facing: "down" }],
-    setBattles: [
-      {
-        setBattle: "trapped-liopleurodon",
-        x: GATE_X - 1,
-        y: 7,
-        width: 2,
-        height: 1,
-        facing: "right",
-      },
-    ],
-    gatherSpots: gather,
-    areas: [
-      { name: "Flatstone", x: CAMP[0] - 1, y: CAMP[1] - 1, width: 21, height: 12 },
-      { name: "Reef Gate", x: GATE_X - 9, y: 2, width: 19, height: 9 },
-      { name: "Bitter Shallows", x: 40, y: 12, width: 11, height: 10 },
-    ],
-  };
+  return placeBlueprint(
+    {
+      id: ID,
+      name: "Stillwater Lagoon",
+      encounterTable: "stillwater-lagoon",
+      ground: "slabs",
+      tiles: zone.rows(),
+      spawns: [south.spawn],
+      warps: [south.warp],
+      signs: [
+        { x: 22, y: 28, textKey: "flatstone.camp" },
+        { x: at(10, 3)[0], y: at(10, 3)[1], textKey: "flatstone.maren" },
+        { x: fire[0], y: fire[1], textKey: "flatstone.fire" },
+        ...SLABS.map(([[x, y], textKey]) => ({ x, y, textKey })),
+        { x: GATE_X + 1, y: 5, textKey: "stillwater.gate" },
+        { x: BITTER_ROCK[0], y: BITTER_ROCK[1], textKey: "stillwater.bitter" },
+      ],
+      rests: [{ x: at(4, 3)[0], y: at(4, 3)[1], textKey: "flatstone.hut" }],
+      characters: [{ character: "maren", x: at(10, 6)[0], y: at(10, 6)[1], facing: "down" }],
+      setBattles: [
+        {
+          setBattle: "trapped-liopleurodon",
+          x: GATE_X - 1,
+          y: 7,
+          width: 2,
+          height: 1,
+          facing: "right",
+        },
+      ],
+      gatherSpots: gather,
+      areas: [
+        { name: "Flatstone", x: CAMP[0] - 1, y: CAMP[1] - 1, width: 21, height: 12 },
+        { name: "Reef Gate", x: GATE_X - 9, y: 2, width: 19, height: 9 },
+        { name: "Bitter Shallows", x: 40, y: 12, width: 11, height: 10 },
+      ],
+    },
+    zone,
+  );
 }

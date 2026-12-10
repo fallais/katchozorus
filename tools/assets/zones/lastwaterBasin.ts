@@ -1,9 +1,17 @@
 import { HUT, PREFAB_LEGEND } from "./prefabs";
-import { link, type ZoneBlueprint, placeGatherSpots } from "./zone";
+import {
+  canvasOf,
+  crossing,
+  crossTo,
+  placeBlueprint,
+  placeGatherSpots,
+  type ZoneBlueprint,
+} from "./zone";
 import { ZoneBuilder, type Point } from "./ZoneBuilder";
 
-const WIDTH = 64;
-const HEIGHT = 44;
+const ID = "lastwater-basin";
+/** Drawn for a 64-tile map, centred on its two cells. */
+const ORIGIN: Point = [12, 0];
 
 /** The plains' river comes in from the north and dies in the sand a few steps later. */
 const RIVER_END: Point = [16, 7];
@@ -57,7 +65,9 @@ const GREEN_CYCAD: Point = [49, 34];
  * crowds the one pool left in its old channel.
  */
 export function lastwaterBasin(): ZoneBlueprint {
-  const zone = new ZoneBuilder(WIDTH, HEIGHT, "clay", 13)
+  const zone = new ZoneBuilder(...canvasOf(ID), "clay", 13, ORIGIN);
+  const toLongneck = crossing(zone, ID, "longneck-plains", "trail");
+  zone
     .border("dead-tree-base", 2, 3)
     .blob([9, 33], [5, 4], "dry-grass", { only: ["clay"], roughness: 0.5 })
     .blob([24, 37], [6, 3], "dry-grass", { only: ["clay"], roughness: 0.5 })
@@ -86,15 +96,11 @@ export function lastwaterBasin(): ZoneBlueprint {
 
   const trail = { tile: "path", radius: 0.8, keep: ["sand", "slabs", "shallows"] } as const;
   zone
-    .trail(
-      [
-        [20, -1],
-        [21, 5],
-        [19, 10],
-        [15, 19],
-      ],
-      { tile: "tracks", radius: 1, keep: ["sand"] },
-    )
+    .trail([toLongneck.beyond, toLongneck.inward(3), [21, 5], [19, 10], [15, 19]], {
+      tile: "tracks",
+      radius: 1,
+      keep: ["sand"],
+    })
     .trail(
       [
         [15, 19],
@@ -150,10 +156,7 @@ export function lastwaterBasin(): ZoneBlueprint {
     .scatter("horsetails", { on: ["grass"], density: 0.12, clearance: 0 })
     .scatter("ferns", { on: ["grass"], density: 0.08, clearance: 0 });
 
-  const north = link(zone.exit("north", "tracks", 20), "from-longneck-plains", {
-    map: "longneck-plains",
-    spawn: "from-lastwater-basin",
-  });
+  const north = crossTo(zone, ID, "longneck-plains", "tracks");
   const gather = placeGatherSpots(
     zone,
     [north.spawn.x, north.spawn.y],
@@ -168,42 +171,45 @@ export function lastwaterBasin(): ZoneBlueprint {
       { node: "flint-nodule", near: [52, 34], on: ["clay"] },
     ],
   );
-  return {
-    id: "lastwater-basin",
-    name: "Lastwater Basin",
-    encounterTable: "lastwater-basin",
-    ground: "clay",
-    tiles: zone.rows(),
-    spawns: [north.spawn],
-    warps: [north.warp],
-    signs: [
-      { x: CAMP_SIGN[0], y: CAMP_SIGN[1], textKey: "sandwell.camp" },
-      { x: FIRE[0], y: FIRE[1], textKey: "sandwell.fire" },
-      { x: CAMP_WELL[0], y: CAMP_WELL[1], textKey: "sandwell.well" },
-      { x: HUT_WEST[0] + 1, y: HUT_WEST[1] + 2, textKey: "sandwell.hut" },
-      { x: RIVER_END[0], y: RIVER_END[1] - 2, textKey: "lastwater.river-end" },
-      { x: SPIKE_BONE[0], y: SPIKE_BONE[1], textKey: "lastwater.spike-bone" },
-      { x: PIT_SKULL[0], y: PIT_SKULL[1], textKey: "lastwater.pit" },
-      { x: GREEN_CYCAD[0], y: GREEN_CYCAD[1], textKey: "lastwater.greenline" },
-    ],
-    rests: [{ x: HUT_EAST[0] + 2, y: HUT_EAST[1] + 2, textKey: "sandwell.shelter" }],
-    characters: [{ character: "oru", x: ORU[0], y: ORU[1], facing: "left" }],
-    setBattles: [
-      {
-        setBattle: "lastwater-torvosaurus",
-        x: STONES[0] - 1,
-        y: STONES[1],
-        width: 3,
-        height: 1,
-        facing: "right",
-      },
-    ],
-    gatherSpots: gather,
-    areas: [
-      { name: "Sandwell", x: 3, y: 12, width: 18, height: 14 },
-      { name: "Lastwater", x: POOL[0] - 9, y: POOL[1] - 7, width: 16, height: 12 },
-      { name: "Bone Pit", x: PIT[0] - 5, y: PIT[1] - 5, width: 12, height: 10 },
-      { name: "Greenline", x: GREENLINE[0] - 9, y: GREENLINE[1] - 5, width: 20, height: 13 },
-    ],
-  };
+  return placeBlueprint(
+    {
+      id: ID,
+      name: "Lastwater Basin",
+      encounterTable: "lastwater-basin",
+      ground: "clay",
+      tiles: zone.rows(),
+      spawns: [north.spawn],
+      warps: [north.warp],
+      signs: [
+        { x: CAMP_SIGN[0], y: CAMP_SIGN[1], textKey: "sandwell.camp" },
+        { x: FIRE[0], y: FIRE[1], textKey: "sandwell.fire" },
+        { x: CAMP_WELL[0], y: CAMP_WELL[1], textKey: "sandwell.well" },
+        { x: HUT_WEST[0] + 1, y: HUT_WEST[1] + 2, textKey: "sandwell.hut" },
+        { x: RIVER_END[0], y: RIVER_END[1] - 2, textKey: "lastwater.river-end" },
+        { x: SPIKE_BONE[0], y: SPIKE_BONE[1], textKey: "lastwater.spike-bone" },
+        { x: PIT_SKULL[0], y: PIT_SKULL[1], textKey: "lastwater.pit" },
+        { x: GREEN_CYCAD[0], y: GREEN_CYCAD[1], textKey: "lastwater.greenline" },
+      ],
+      rests: [{ x: HUT_EAST[0] + 2, y: HUT_EAST[1] + 2, textKey: "sandwell.shelter" }],
+      characters: [{ character: "oru", x: ORU[0], y: ORU[1], facing: "left" }],
+      setBattles: [
+        {
+          setBattle: "lastwater-torvosaurus",
+          x: STONES[0] - 1,
+          y: STONES[1],
+          width: 3,
+          height: 1,
+          facing: "right",
+        },
+      ],
+      gatherSpots: gather,
+      areas: [
+        { name: "Sandwell", x: 3, y: 12, width: 18, height: 14 },
+        { name: "Lastwater", x: POOL[0] - 9, y: POOL[1] - 7, width: 16, height: 12 },
+        { name: "Bone Pit", x: PIT[0] - 5, y: PIT[1] - 5, width: 12, height: 10 },
+        { name: "Greenline", x: GREENLINE[0] - 9, y: GREENLINE[1] - 5, width: 20, height: 13 },
+      ],
+    },
+    zone,
+  );
 }

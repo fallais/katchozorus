@@ -109,6 +109,31 @@ export const fr: Messages = {
         "Des peintures couvrent la paroi : des géants au long cou, et une petite silhouette qui court entre leurs pattes.",
       "fernhollow.fire":
         "Le feu crépite. Quelqu'un a laissé une flûte en os à moitié taillée près des pierres.",
+      "fernhollow.waymark":
+        "À l'ouest, le long du lac : Greatroot, le grand camp du Hollow.\nAu sud : les vieilles grottes.",
+      "greatroot.camp":
+        "GREATROOT\nLe grand camp du Hollow, rassemblé autour du plus vieil arbre de la jungle.",
+      "greatroot.lodge":
+        "La hutte de la Parole. Des encoches sur le montant comptent chaque saison du camp.",
+      "greatroot.healer":
+        "Des racines pendent à chaque poutre, chaque botte nouée d'un nœud différent.",
+      "greatroot.trader":
+        "Une hutte de marchand. Paniers de noix, de silex et de baumes s'empilent jusqu'au toit.",
+      "greatroot.weaver":
+        "Des nattes à moitié tissées pendent à un cadre. Le motif est une rivière vue d'en haut.",
+      "greatroot.fire":
+        "Le grand feu ne s'éteint jamais. Quelqu'un l'alimente avant de dormir, chaque nuit.",
+      "greatroot.tree":
+        "Le grand arbre. Son écorce porte les cicatrices de branches tombées bien avant la naissance de quiconque ici.",
+      "greatroot.longhouse":
+        "La longue maison, ouverte à tous les voyageurs. Ton équipe se pelotonne sur les nattes chaudes...",
+      "sapwell.camp":
+        "SAPWELL\nCamp des récolteurs de résine. Attention aux pots : la sève colle.",
+      "sapwell.fire": "Des pots de résine chauffent près du feu et virent lentement à l'or.",
+      "hollow.bones":
+        "Des côtes plus hautes que toi, et un crâne où tu pourrais t'asseoir. Des fougères poussent dans les orbites.",
+      "hollow.pool":
+        "Une eau froide suinte de la roche dans une mare claire. Les fougères se pressent sur le bord.",
       "mossbank.camp":
         "MOSSBANK\nUn camp au sec au cœur du marais, là où tous les sentiers se croisent.",
       "mossbank.shelter":

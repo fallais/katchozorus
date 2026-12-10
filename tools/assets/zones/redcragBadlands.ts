@@ -1,9 +1,17 @@
 import { HUT, PREFAB_LEGEND } from "./prefabs";
-import { link, type ZoneBlueprint, placeGatherSpots } from "./zone";
+import {
+  canvasOf,
+  crossing,
+  crossTo,
+  placeBlueprint,
+  placeGatherSpots,
+  type ZoneBlueprint,
+} from "./zone";
 import { ZoneBuilder, type Point } from "./ZoneBuilder";
 
-const WIDTH = 68;
-const HEIGHT = 48;
+const ID = "redcrag-badlands";
+/** Drawn for a 68×48 map: centred across, its top and bottom two rows left off. */
+const ORIGIN: Point = [10, -2];
 
 /** Top-left corner of the Redcrag stockade; its gate faces west. */
 const CAMP: Point = [50, 17];
@@ -31,7 +39,10 @@ const REDCRAG = [
 
 /** Red canyons and mesas under a hard sun, with a smoking rift in the north-east. */
 export function redcragBadlands(): ZoneBlueprint {
-  const zone = new ZoneBuilder(WIDTH, HEIGHT, "red-earth", 4)
+  const zone = new ZoneBuilder(...canvasOf(ID), "red-earth", 4, ORIGIN);
+  const toLongneck = crossing(zone, ID, "longneck-plains", "trail");
+  const toMirefen = crossing(zone, ID, "mirefen", "trail");
+  zone
     .border("mesa", 2, 4)
     .blob([20, 11], [7, 5], "mesa")
     .blob([38, 33], [6, 6], "mesa")
@@ -49,7 +60,8 @@ export function redcragBadlands(): ZoneBlueprint {
   zone
     .trail(
       [
-        [-1, 24],
+        toMirefen.beyond,
+        toMirefen.inward(3),
         [8, 24],
         [16, 22],
         [26, 21],
@@ -77,16 +89,10 @@ export function redcragBadlands(): ZoneBlueprint {
       ],
       { ...trail, radius: 0.8 },
     )
-    .trail(
-      [
-        [26, 22],
-        [27, 30],
-        [24, 38],
-        [28, 42],
-        [28, 49],
-      ],
-      { ...trail, radius: 0.8 },
-    );
+    .trail([[26, 22], [27, 30], [24, 38], [28, 42], toLongneck.inward(3), toLongneck.beyond], {
+      ...trail,
+      radius: 0.8,
+    });
 
   zone
     .stamp(CAMP, REDCRAG, PREFAB_LEGEND)
@@ -111,14 +117,8 @@ export function redcragBadlands(): ZoneBlueprint {
     .scatter("ribs", { on: ["red-earth"], density: 0.006, clearance: 2 })
     .scatter("ash-boulder", { on: ["ash"], density: 0.04 });
 
-  const west = link(zone.exit("west", "red-trail", 24), "from-mirefen", {
-    map: "mirefen",
-    spawn: "from-redcrag-badlands",
-  });
-  const south = link(zone.exit("south", "red-trail", 28), "from-longneck-plains", {
-    map: "longneck-plains",
-    spawn: "from-redcrag-badlands",
-  });
+  const west = crossTo(zone, ID, "mirefen", "red-trail");
+  const south = crossTo(zone, ID, "longneck-plains", "red-trail");
   const gather = placeGatherSpots(
     zone,
     [west.spawn.x, west.spawn.y],
@@ -129,38 +129,41 @@ export function redcragBadlands(): ZoneBlueprint {
       { node: "obsidian-flow", near: [30, 24], on: ["red-earth", "ash"], beside: ["lava"] },
     ],
   );
-  return {
-    id: "redcrag-badlands",
-    name: "Redcrag Badlands",
-    encounterTable: "redcrag-badlands",
-    ground: "red-earth",
-    tiles: zone.rows(),
-    spawns: [west.spawn, south.spawn],
-    warps: [west.warp, south.warp],
-    signs: [
-      { x: 47, y: 21, textKey: "redcrag.gate" },
-      { x: 56, y: 6, textKey: "redcrag.rift" },
-      { x: at(10, 3)[0], y: at(10, 3)[1], textKey: "redcrag.elder" },
-      { x: at(10, 10)[0], y: at(10, 10)[1], textKey: "redcrag.hut" },
-      { x: at(4, 10)[0], y: at(4, 10)[1], textKey: "redcrag.fire" },
-    ],
-    rests: [{ x: at(4, 3)[0], y: at(4, 3)[1], textKey: "redcrag.lodge" }],
-    characters: [
-      { character: "varga", x: at(6, 6)[0], y: at(6, 6)[1], facing: "left" },
-      { character: "sefa", x: at(3, 10)[0], y: at(3, 10)[1], facing: "right" },
-      { character: "oskel", x: at(12, 7)[0], y: at(12, 7)[1], facing: "down" },
-      { character: "kell", x: KELL[0], y: KELL[1], facing: "left" },
-    ],
-    setBattles: [
-      { setBattle: "rift-allosaurus", x: 59, y: 8, width: 3, height: 1, facing: "left" },
-      { setBattle: "old-scar", x: SCAR[0], y: SCAR[1], width: 2, height: 1, facing: "right" },
-    ],
-    gatherSpots: gather,
-    areas: [
-      { name: "Redcrag", x: CAMP[0] - 3, y: CAMP[1] - 1, width: 19, height: 15 },
-      { name: "Smoking Rift", x: 48, y: 0, width: 20, height: 13 },
-      { name: "Kell's Ledge", x: KELL[0] - 3, y: KELL[1] - 3, width: 7, height: 6 },
-      { name: "Scar Gully", x: SCAR[0] - 5, y: SCAR[1] - 5, width: 11, height: 9 },
-    ],
-  };
+  return placeBlueprint(
+    {
+      id: ID,
+      name: "Redcrag Badlands",
+      encounterTable: "redcrag-badlands",
+      ground: "red-earth",
+      tiles: zone.rows(),
+      spawns: [west.spawn, south.spawn],
+      warps: [west.warp, south.warp],
+      signs: [
+        { x: 47, y: 21, textKey: "redcrag.gate" },
+        { x: 56, y: 6, textKey: "redcrag.rift" },
+        { x: at(10, 3)[0], y: at(10, 3)[1], textKey: "redcrag.elder" },
+        { x: at(10, 10)[0], y: at(10, 10)[1], textKey: "redcrag.hut" },
+        { x: at(4, 10)[0], y: at(4, 10)[1], textKey: "redcrag.fire" },
+      ],
+      rests: [{ x: at(4, 3)[0], y: at(4, 3)[1], textKey: "redcrag.lodge" }],
+      characters: [
+        { character: "varga", x: at(6, 6)[0], y: at(6, 6)[1], facing: "left" },
+        { character: "sefa", x: at(3, 10)[0], y: at(3, 10)[1], facing: "right" },
+        { character: "oskel", x: at(12, 7)[0], y: at(12, 7)[1], facing: "down" },
+        { character: "kell", x: KELL[0], y: KELL[1], facing: "left" },
+      ],
+      setBattles: [
+        { setBattle: "rift-allosaurus", x: 59, y: 8, width: 3, height: 1, facing: "left" },
+        { setBattle: "old-scar", x: SCAR[0], y: SCAR[1], width: 2, height: 1, facing: "right" },
+      ],
+      gatherSpots: gather,
+      areas: [
+        { name: "Redcrag", x: CAMP[0] - 3, y: CAMP[1] - 1, width: 19, height: 15 },
+        { name: "Smoking Rift", x: 48, y: 0, width: 20, height: 13 },
+        { name: "Kell's Ledge", x: KELL[0] - 3, y: KELL[1] - 3, width: 7, height: 6 },
+        { name: "Scar Gully", x: SCAR[0] - 5, y: SCAR[1] - 5, width: 11, height: 9 },
+      ],
+    },
+    zone,
+  );
 }
