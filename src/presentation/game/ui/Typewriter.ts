@@ -39,7 +39,7 @@ export class Typewriter {
 
   update(delta: number, input: InputController): "typing" | "waiting" | "done" {
     if (this.finished) return "done";
-    const advance = input.justPressed("a") || input.justPressed("b");
+    const advance = input.confirmPressed() || input.justPressed("b");
     const total = this.pageLength();
 
     if (this.revealed < total) {

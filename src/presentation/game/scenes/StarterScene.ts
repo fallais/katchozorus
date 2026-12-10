@@ -113,7 +113,7 @@ export class StarterScene extends Scene {
     const count = STARTER_SPECIES_IDS.length;
     if (this.controls.justPressed("left")) this.highlight((this.selected + count - 1) % count);
     else if (this.controls.justPressed("right")) this.highlight((this.selected + 1) % count);
-    else if (this.controls.justPressed("a")) {
+    else if (this.controls.confirmPressed()) {
       this.mode = "confirm";
       this.confirmMenu.select(0);
       this.confirmPanel.setVisible(true);

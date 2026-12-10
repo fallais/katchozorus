@@ -78,7 +78,7 @@ export class SummaryScreen {
     this.render(shown);
     this.container.setVisible(true);
     await flow.until(() => {
-      if (controls.justPressed("a") || controls.justPressed("b")) return true;
+      if (controls.confirmPressed() || controls.justPressed("b")) return true;
       const count = session.data.party.length;
       const step = controls.justPressed("down") ? 1 : controls.justPressed("up") ? -1 : 0;
       if (step !== 0 && count > 1) {

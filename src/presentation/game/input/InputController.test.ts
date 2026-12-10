@@ -19,6 +19,19 @@ describe("InputController", () => {
     expect(input.isDown("b")).toBe(false);
   });
 
+  it("confirms with A or Start, once per press", () => {
+    const input = new InputController();
+    input.press("start", "keyboard");
+    input.update();
+    expect(input.confirmPressed()).toBe(true);
+    input.update();
+    expect(input.confirmPressed()).toBe(false);
+    input.release("start", "keyboard");
+    input.press("a", "touch");
+    input.update();
+    expect(input.confirmPressed()).toBe(true);
+  });
+
   it("registers taps that start and end within one frame", () => {
     const input = new InputController();
     input.press("start", "touch");

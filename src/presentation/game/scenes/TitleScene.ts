@@ -142,9 +142,7 @@ export class TitleScene extends Scene {
     this.input.once("pointerdown", () => {
       tapped = true;
     });
-    return this.flow.until(
-      () => tapped || this.controls.justPressed("start") || this.controls.justPressed("a"),
-    );
+    return this.flow.until(() => tapped || this.controls.confirmPressed());
   }
 
   private async chooseOption(session: GameSession | null): Promise<TitleOption> {

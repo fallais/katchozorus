@@ -92,7 +92,7 @@ export class Menu {
   update(input: InputController, cancelable: boolean): MenuEvent {
     const count = this.items.length;
     if (count === 0) return cancelable && input.justPressed("b") ? "cancelled" : "idle";
-    if (input.justPressed("a")) return "chosen";
+    if (input.confirmPressed()) return "chosen";
     if (cancelable && input.justPressed("b")) return "cancelled";
 
     const { columns } = this.layout;

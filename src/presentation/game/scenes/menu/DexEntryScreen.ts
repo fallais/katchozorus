@@ -66,7 +66,7 @@ export class DexEntryScreen {
     const { flow, controls } = this.context;
     this.render(species, status === "caught");
     this.container.setVisible(true);
-    await flow.until(() => controls.justPressed("a") || controls.justPressed("b"));
+    await flow.until(() => controls.confirmPressed() || controls.justPressed("b"));
     this.container.setVisible(false);
   }
 

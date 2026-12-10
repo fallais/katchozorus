@@ -136,12 +136,7 @@ export class WorldMapScene extends Scene {
     this.elapsed += rawDelta;
     this.marker?.setVisible(Math.floor(this.elapsed / MARKER_BLINK_MS) % 2 === 0);
     const { controls } = this;
-    if (
-      controls.justPressed("b") ||
-      controls.justPressed("a") ||
-      controls.justPressed("start") ||
-      controls.justPressed("map")
-    ) {
+    if (controls.justPressed("b") || controls.confirmPressed() || controls.justPressed("map")) {
       this.close();
     }
   }

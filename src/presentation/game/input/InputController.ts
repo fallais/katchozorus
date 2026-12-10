@@ -54,6 +54,11 @@ export class InputController {
     return this.current[index] === 1 && this.previous[index] === 0;
   }
 
+  /** A or Start: keyboard players reach for Enter to confirm, so both pick and advance. */
+  confirmPressed(): boolean {
+    return this.justPressed("a") || this.justPressed("start");
+  }
+
   /** The most recently pressed direction that is still held, so rolling between keys feels natural. */
   heldDirection(): Direction | null {
     if (this.lastDirection !== null && this.isDown(this.lastDirection)) return this.lastDirection;

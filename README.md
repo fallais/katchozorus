@@ -33,7 +33,7 @@ pnpm dev                      # http://localhost:3000
 
 ## Controls
 
-Arrows/WASD move · Z or Space = A · X or Esc = B (hold to run) · Enter = Start. On touch screens an on-screen pad appears.
+Arrows/WASD move · Z or Space = A · X or Esc = B (hold to run) · Enter = Start, which also confirms in menus and dialogue. On touch screens an on-screen pad appears.
 
 ## Scripts
 

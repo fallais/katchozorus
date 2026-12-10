@@ -116,11 +116,9 @@ export class StartMenuScene extends Scene {
     this.scene.stop();
   }
 
-  /** Start closes the menu as well as B, so it toggles like it opened. */
   private async chooseEntry(): Promise<Entry> {
     let chosen: Entry = "close";
     await this.flow.until(() => {
-      if (this.controls.justPressed("start")) return true;
       const event = this.root.update(this.controls, true);
       if (event === "cancelled") return true;
       if (event !== "chosen") return false;
