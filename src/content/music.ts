@@ -46,11 +46,21 @@ export const MUSIC_TRACKS = [
     source: "https://www.scottbuckley.com.au/library/invocation/",
     excerpt: false,
   }),
+  track({
+    id: "battle-loop",
+    title: "Battle Loop",
+    artist: "Alexander Nakarada",
+    license: "CC BY 4.0",
+    source: "https://creatorchords.com/music/battle-loop/",
+    excerpt: false,
+  }),
 ] as const;
 
 export type MusicTrackId = (typeof MUSIC_TRACKS)[number]["id"];
 
 export const TITLE_MUSIC: MusicTrackId = "bumba-crossing";
+/** Every battle shares one track, wild or set. */
+export const BATTLE_MUSIC: MusicTrackId = "battle-loop";
 
 /** Lands without a track yet stay silent rather than borrowing another land's music. */
 const THEME_MUSIC: Readonly<Partial<Record<Theme, MusicTrackId>>> = {

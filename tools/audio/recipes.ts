@@ -36,4 +36,9 @@ export const MUSIC_RECIPES: Readonly<Record<MusicTrackId, MusicRecipe>> = {
     start: 0.44,
     end: 211.3,
   },
+  // Published as a seamless loop: no cut.
+  "battle-loop": {
+    download: "https://d19p7hqu4j8vx0.cloudfront.net/media/media/Battle_Loop.mp3",
+    sha256: "1cd64552e48074ec675b716050db751ab14aa4151251bec9e009696065c0dd5d",
+  },
 };

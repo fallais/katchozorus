@@ -1,7 +1,7 @@
 import { Cameras, Scene, Scenes, type GameObjects, type Tilemaps } from "phaser";
 import { OVERHEAD_LAYER_PROPERTY } from "@/application/ports/WorldMapDecoder";
 import { catalog } from "@/content/catalog";
-import { musicOfTheme } from "@/content/music";
+import { BATTLE_MUSIC, musicOfTheme } from "@/content/music";
 import { WORLD } from "@/content/world";
 import type { BattleState } from "@/domain/battle/battle";
 import { continentOf, regionOf } from "@/domain/world/continent";
@@ -107,7 +107,7 @@ export class OverworldScene extends Scene implements StepListener {
       throw new Error(`Cannot load map "${data.mapId}":\n${decoded.error.join("\n")}`);
     }
     this.world = decoded.value;
-    this.services.music.play(musicOfTheme(themeOf(data.mapId)));
+    this.playRegionMusic();
     const start = this.resolveEntry(data);
     this.area = areaAt(this.world, start.x, start.y);
 
@@ -245,6 +245,7 @@ export class OverworldScene extends Scene implements StepListener {
 
   private startBattle(battle: BattleState): void {
     this.transitioning = true;
+    this.services.music.play(BATTLE_MUSIC);
     this.events.once(Scenes.Events.WAKE, (_systems: unknown, result: BattleReturn) =>
       this.returnFromBattle(result),
     );
@@ -258,11 +259,16 @@ export class OverworldScene extends Scene implements StepListener {
     );
   }
 
+  private playRegionMusic(): void {
+    this.services.music.play(musicOfTheme(themeOf(this.world.id)));
+  }
+
   private returnFromBattle(result: BattleReturn): void {
     if (result.returnHome) {
       this.scene.restart(enterAt(this.sessions.current.data.player));
       return;
     }
+    this.playRegionMusic();
     this.showQuestMarkers();
     this.showWaitingCreatures();
     this.transitioning = false;

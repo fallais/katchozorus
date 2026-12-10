@@ -1,7 +1,7 @@
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { MUSIC_TRACKS, musicOfTheme, TITLE_MUSIC } from "./music";
+import { BATTLE_MUSIC, MUSIC_TRACKS, musicOfTheme, TITLE_MUSIC } from "./music";
 import { THEMES } from "./themes";
 
 const shipped = readdirSync(join(process.cwd(), "public/assets/audio/music"))
@@ -15,7 +15,9 @@ describe("music", () => {
 
   it("only plays tracks that are listed for the credits", () => {
     const ids: readonly string[] = MUSIC_TRACKS.map((track) => track.id);
-    const used = [TITLE_MUSIC, ...THEMES.map(musicOfTheme)].filter((id) => id !== null);
+    const used = [TITLE_MUSIC, BATTLE_MUSIC, ...THEMES.map(musicOfTheme)].filter(
+      (id) => id !== null,
+    );
     for (const id of used) expect(ids).toContain(id);
   });
 });

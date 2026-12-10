@@ -17,6 +17,7 @@
 | Jungle (Verdant Hollow, the start region) | [Tranquil Fields (Peaceful, Loop Ready)](https://creatorchords.com/music/tranquil-fields-peaceful-loop-ready/), Alexander Nakarada | CC-BY 4.0 | Ready to loop. A paid license ($20) only removes the credit |
 | Highland                                  | [Borealis](https://www.scottbuckley.com.au/library/borealis/), Scott Buckley                                                       | CC-BY 4.0 |                                                             |
 | Plains (Longneck Plains, Lastwater Basin) | [Invocation](https://www.scottbuckley.com.au/library/invocation/), Scott Buckley                                                   | CC-BY 4.0 | Solemn. A gentle swell from 1:20 to 2:16, no cut needed     |
+| Every battle                              | [Battle Loop](https://creatorchords.com/music/battle-loop/), Alexander Nakarada                                                    | CC-BY 4.0 | A 57 s loop, 134 BPM, heavy percussion                      |
 
 Credit lines asked by the artists:
 
@@ -38,17 +39,13 @@ Credit lines asked by the artists:
 - [African Desert](https://ende.app/en/song/12885-african-desert), Sascha Ende: ethnic flute, atmospheric. Check the page for AI use and license first.
 - [Free Wild Music Pack](https://tomfeldmann.itch.io/free-wild-music-pack), Tom Feldmann: CC-BY 4.0. Calm nature music, mostly piano, made to fade rather than loop.
 
-## Battle candidates
+## Battle ideas for later
 
-One track for every battle. All Kevin MacLeod tracks below are CC-BY 4.0 on incompetech.
+Kevin MacLeod's three dinosaur-inspired percussion pieces, all CC-BY 4.0 on incompetech. Drums only, no melody.
 
-- [Dentaneosuchus Hunt](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2500003): drums, shakers, log drums, 114 BPM, 4:07. One of three pieces inspired by dinosaurs. Even level throughout; loop before the final hit at about 4:00.
-- [Sauropod Spotting](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2500002): drums, shakers, marimba, log drums, 105 BPM, 3:45. Same dinosaur trio; the marimba echoes Bumba Crossing.
-- [Cretaceous Dawn](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2500001): drums, shakers, log drums, 96 BPM, 4:05. Third of the trio, the most even.
-- [Trouble with Tribals](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2000002): percussion, drone, voices, 135 BPM, 2:50. Loud and constant, may tire.
-- [Battle Loop](https://creatorchords.com/music/battle-loop/), Alexander Nakarada: CC-BY 4.0, 134 BPM, a ready-made 57 s loop. Tagged epic and cinematic.
-- [Mountain Emperor](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700012): taiko and gamelan, 120 BPM. More East Asian; softer from 1:30 to 2:10.
-- Also heard: the energetic second half of Bumba Crossing (from 2:27) and the epic middle of Sanctum (1:04 to 3:32). Not chosen.
+- [Dentaneosuchus Hunt](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2500003): drums, shakers, log drums, 114 BPM, 4:07. Even level throughout; loop before the final hit at about 4:00.
+- [Sauropod Spotting](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2500002): drums, shakers, marimba, log drums, 105 BPM, 3:45. The marimba echoes Bumba Crossing.
+- [Cretaceous Dawn](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2500001): drums, shakers, log drums, 96 BPM, 4:05. The most even.
 
 ## Still to find
 
