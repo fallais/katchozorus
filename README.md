@@ -20,6 +20,7 @@ A browser-based, handheld-style creature-collecting RPG starring dinosaurs and o
 - Node.js 22+
 - pnpm
 - Docker (for the local Postgres)
+- ffmpeg (only to re-encode the music)
 
 ## Setup
 
@@ -45,5 +46,6 @@ Arrows/WASD move · Z or Space = A · X or Esc = B (hold to run) · Enter = Star
 | `pnpm test`        | Run unit tests                          |
 | `pnpm check`       | Typecheck, lint, format check and tests |
 | `pnpm format`      | Format the codebase                     |
+| `pnpm audio`       | Download and re-encode the music        |
 | `pnpm db:generate` | Create a migration from schema changes  |
 | `pnpm db:migrate`  | Apply pending migrations                |

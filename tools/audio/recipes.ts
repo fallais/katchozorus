@@ -1,0 +1,33 @@
+import type { MusicTrackId } from "../../src/content/music";
+
+/** How a shipped track is cut from its published original. Times are in seconds. */
+export interface MusicRecipe {
+  readonly download: string;
+  /** Pins the original so a changed upload is noticed instead of silently re-encoded. */
+  readonly sha256: string;
+  readonly start?: number;
+  readonly end?: number;
+  readonly fadeOut?: number;
+}
+
+export const MUSIC_RECIPES: Readonly<Record<MusicTrackId, MusicRecipe>> = {
+  // Turns energetic at 2:27, too lively for the menus.
+  "bumba-crossing": {
+    download: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Bumba%20Crossing.mp3",
+    sha256: "0f8cf4b24440c3d162b03f727eb5c895e29a8815e4321545d7b9f10c4ac3d3e8",
+    end: 147,
+    fadeOut: 4.5,
+  },
+  "tranquil-fields": {
+    download:
+      "https://d19p7hqu4j8vx0.cloudfront.net/media/media/data/mp3s/Tranquil_Fields_Peaceful_-_Loop_Ready.mp3",
+    sha256: "389cc7cb588f43603e5c466fd72d0157af6347a29fe6e98557593d321c4ac2ad",
+  },
+  // The original opens and closes on silence, which would leave a gap each time it loops.
+  borealis: {
+    download: "https://www.scottbuckley.com.au/library/wp-content/uploads/2019/09/sb_borealis.mp3",
+    sha256: "1057bd271315aaf4267b9c09ef18ac7609a6f701b6d2bff07f40d029adaa85ea",
+    start: 2.8,
+    end: 390.4,
+  },
+};

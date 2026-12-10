@@ -16,6 +16,7 @@
     "format:check": "prettier --check .",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test",
     "assets": "tsx tools/assets/generate.ts",
+    "audio": "tsx tools/audio/encode.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate"
   },
