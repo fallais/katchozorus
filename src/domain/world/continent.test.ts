@@ -62,9 +62,9 @@ describe("createContinent", () => {
 
   it("rejects regions off the grid", () => {
     expect(() => continent("land", [region("a", 0, 0, 6, 8)])).toThrow(/cells/);
-    expect(() => continent("land", [region("a", 4, 0)], { wilds: [wild("w", 0, 0, 2, 8)] })).toThrow(
-      /cells/,
-    );
+    expect(() =>
+      continent("land", [region("a", 4, 0)], { wilds: [wild("w", 0, 0, 2, 8)] }),
+    ).toThrow(/cells/);
     expect(() => continent("land", [region("a", -4, 0)])).toThrow(/cells/);
     expect(() => continent("land", [region("a", 0, 0, 0, 8)])).toThrow(/cells/);
   });
@@ -106,13 +106,15 @@ describe("createContinent", () => {
 
   it("accepts crossings along a shared edge, away from its ends", () => {
     const pair = [region("a", 0, 0, 12, 8), region("b", 12, 0, 12, 8)];
-    expect(() => continent("land", pair, { crossings: [{ kind: "trail", maps: ["a", "b"], at: 4 }] })).not.toThrow();
-    expect(() => continent("land", pair, { crossings: [{ kind: "trail", maps: ["a", "b"], at: 2 }] })).toThrow(
-      /along the edge/,
-    );
-    expect(() => continent("land", pair, { crossings: [{ kind: "trail", maps: ["a", "b"], at: 5 }] })).toThrow(
-      /along the edge/,
-    );
+    expect(() =>
+      continent("land", pair, { crossings: [{ kind: "trail", maps: ["a", "b"], at: 4 }] }),
+    ).not.toThrow();
+    expect(() =>
+      continent("land", pair, { crossings: [{ kind: "trail", maps: ["a", "b"], at: 2 }] }),
+    ).toThrow(/along the edge/);
+    expect(() =>
+      continent("land", pair, { crossings: [{ kind: "trail", maps: ["a", "b"], at: 5 }] }),
+    ).toThrow(/along the edge/);
   });
 
   it("lets rivers, but not trails, run into wilds", () => {
@@ -135,12 +137,12 @@ describe("createContinent", () => {
 
   it("rejects crossings between maps that do not touch, or that are unknown or repeated", () => {
     const row = [region("a", 0, 0), region("b", 8, 0), region("c", 16, 0)];
-    expect(() => continent("land", row, { crossings: [{ kind: "trail", maps: ["a", "c"], at: 4 }] })).toThrow(
-      /no edge/,
-    );
-    expect(() => continent("land", row, { crossings: [{ kind: "trail", maps: ["a", "z"], at: 4 }] })).toThrow(
-      /not on/,
-    );
+    expect(() =>
+      continent("land", row, { crossings: [{ kind: "trail", maps: ["a", "c"], at: 4 }] }),
+    ).toThrow(/no edge/);
+    expect(() =>
+      continent("land", row, { crossings: [{ kind: "trail", maps: ["a", "z"], at: 4 }] }),
+    ).toThrow(/not on/);
     expect(() =>
       continent("land", row, {
         crossings: [
