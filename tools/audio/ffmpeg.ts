@@ -86,6 +86,9 @@ export function encodeArgs(
     "audio",
     "-map_metadata",
     "-1",
+    // Without this the muxer writes random IDs, so every run would rewrite unchanged files.
+    "-fflags",
+    "+bitexact",
     "-f",
     "webm",
     "-y",
