@@ -6,7 +6,7 @@
 - Music follows the region theme (jungle, marsh, shore, badlands, plains, highland), not each region.
 - Licenses must allow selling the game: CC0, CC-BY or OGA-BY only. No NC, no ND, no AI-generated tracks. Every track is credited in-game, with "excerpt" when trimmed.
 - Format: Opus in WebM only, no AAC fallback. Music stereo at 48 kbps; sound effects mono in one sprite file. Raise the music bitrate if flutes or strings sound harsh in game.
-- Loading: music downloads only when it is about to play, and not at all while the music volume is off. Web Audio keeps only the playing track and the one fading out, for gapless loops without the memory cost. The sound-effect sprite, once there is one, loads in the Boot scene.
+- Loading: music downloads only when it is about to play, and not at all while the music volume is off. Web Audio keeps only the playing track and the one fading out, for gapless loops without the memory cost. The menu theme is decoded before the first input and starts on it without a fade; later tracks fade in. The sound-effect sprite, once there is one, loads in the Boot scene.
 - YouTube claims: Scott Buckley and Alexander Nakarada tracks can trigger copyright claims on videos of the game unless the credit is in the video description.
 
 ## Chosen

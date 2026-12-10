@@ -25,9 +25,8 @@ function setup(options: { output?: Promise<MusicOutput<string>> } = {}) {
   const volumes: number[] = [];
   const reports: string[] = [];
   const output: MusicOutput<string> = {
-    decode: (data) => Promise.resolve(new TextDecoder().decode(data)),
-    start(decoded) {
-      events.push(`start ${decoded}`);
+    start(decoded, fadeIn) {
+      events.push(`start ${decoded}${fadeIn ? " fading in" : ""}`);
       return { fadeOut: () => void events.push(`fade ${decoded}`) };
     },
     setVolume: (volume) => void volumes.push(volume),
@@ -39,6 +38,11 @@ function setup(options: { output?: Promise<MusicOutput<string>> } = {}) {
       fetches.set(trackId, pending);
       return pending.promise;
     },
+    decode: async (data) => {
+      const decoded = new TextDecoder().decode(data);
+      events.push(`decode ${decoded}`);
+      return decoded;
+    },
     output: options.output ?? Promise.resolve(output),
     report: (trackId) => void reports.push(trackId),
   });
@@ -46,7 +50,7 @@ function setup(options: { output?: Promise<MusicOutput<string>> } = {}) {
     fetches.get(trackId)?.resolve(new TextEncoder().encode(trackId).buffer);
     await settle();
   };
-  return { player, events, volumes, reports, fetches, arrive };
+  return { player, events, volumes, reports, fetches, output, arrive };
 }
 
 describe("music player", () => {
@@ -54,7 +58,18 @@ describe("music player", () => {
     const { player, events, arrive } = setup();
     player.play("title");
     await arrive("title");
-    expect(events).toEqual(["fetch title", "start title"]);
+    expect(events).toEqual(["fetch title", "decode title", "start title"]);
+  });
+
+  it("decodes the first track before the platform lets audio play, then starts it at once", async () => {
+    const unlocked = deferred<MusicOutput<string>>();
+    const { player, events, output, arrive } = setup({ output: unlocked.promise });
+    player.play("title");
+    await arrive("title");
+    expect(events).toEqual(["fetch title", "decode title"]);
+    unlocked.resolve(output);
+    await settle();
+    expect(events.at(-1)).toBe("start title");
   });
 
   it("keeps the playing track when it is asked for again", async () => {
@@ -63,7 +78,7 @@ describe("music player", () => {
     await arrive("jungle");
     player.play("jungle");
     await settle();
-    expect(events).toEqual(["fetch jungle", "start jungle"]);
+    expect(events).toEqual(["fetch jungle", "decode jungle", "start jungle"]);
   });
 
   it("fades the old track out as soon as another is wanted", async () => {
@@ -71,9 +86,15 @@ describe("music player", () => {
     player.play("title");
     await arrive("title");
     player.play("jungle");
-    expect(events).toEqual(["fetch title", "start title", "fade title", "fetch jungle"]);
+    expect(events).toEqual([
+      "fetch title",
+      "decode title",
+      "start title",
+      "fade title",
+      "fetch jungle",
+    ]);
     await arrive("jungle");
-    expect(events.at(-1)).toBe("start jungle");
+    expect(events.at(-1)).toBe("start jungle fading in");
   });
 
   it("drops a download that is no longer wanted when it arrives", async () => {
@@ -82,7 +103,7 @@ describe("music player", () => {
     player.play("highland");
     await arrive("jungle");
     await arrive("highland");
-    expect(events).toEqual(["fetch jungle", "fetch highland", "start highland"]);
+    expect(events).toEqual(["fetch jungle", "fetch highland", "decode highland", "start highland"]);
   });
 
   it("does not download twice when a track is wanted again while still loading", async () => {
@@ -91,7 +112,7 @@ describe("music player", () => {
     player.play(null);
     player.play("jungle");
     await arrive("jungle");
-    expect(events).toEqual(["fetch jungle", "start jungle"]);
+    expect(events).toEqual(["fetch jungle", "decode jungle", "start jungle"]);
   });
 
   it("stays silent and downloads nothing while the volume is off", async () => {
@@ -102,7 +123,7 @@ describe("music player", () => {
     expect(events).toEqual([]);
     player.setVolume(0.6);
     await arrive("title");
-    expect(events).toEqual(["fetch title", "start title"]);
+    expect(events).toEqual(["fetch title", "decode title", "start title"]);
     expect(volumes).toEqual([0, 0.6]);
   });
 
@@ -131,7 +152,7 @@ describe("music player", () => {
     player.play(null);
     player.play("title");
     await arrive("title");
-    expect(events).toEqual(["fetch title", "fetch title", "start title"]);
+    expect(events).toEqual(["fetch title", "fetch title", "decode title", "start title"]);
   });
 
   it("reports when the platform cannot play audio at all", async () => {

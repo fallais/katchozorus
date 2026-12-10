@@ -10,7 +10,7 @@ import {
 } from "@/infrastructure/auth/betterAuthAccountGateway";
 import { createHttpMusicSource } from "@/infrastructure/audio/httpMusicSource";
 import { createMusicPlayer } from "@/infrastructure/audio/musicPlayer";
-import { webAudioOutput } from "@/infrastructure/audio/webAudioOutput";
+import { webAudioDecoder, webAudioOutput } from "@/infrastructure/audio/webAudioOutput";
 import { readClientEnv } from "@/infrastructure/config/clientEnv";
 import { tiledMapDecoder } from "@/infrastructure/maps/tiledMapDecoder";
 import { createRuntimeRng, cryptoIdGenerator, systemClock } from "@/infrastructure/runtime/runtime";
@@ -44,6 +44,7 @@ export function createGameServices(): GameServices {
   const assetsBaseUrl = `${env.NEXT_PUBLIC_BASE_PATH}/`;
   const music = createMusicPlayer({
     fetchTrack: createHttpMusicSource(assetsBaseUrl, (url) => fetch(url)),
+    decode: webAudioDecoder((options) => new OfflineAudioContext(options)),
     output: webAudioOutput(window, () => new AudioContext(), reportError),
     report: (trackId, error) =>
       reportError(new Error(`Music "${trackId}" could not play`, { cause: error })),

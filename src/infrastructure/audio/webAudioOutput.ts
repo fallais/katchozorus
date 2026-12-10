@@ -7,14 +7,38 @@ const VOLUME_SMOOTHING_SECONDS = 0.05;
 /** Inputs browsers count as the user's permission to start audio. */
 const UNLOCKING_EVENTS = ["pointerdown", "pointerup", "keydown", "touchend"] as const;
 
-function startVoice(context: AudioContext, master: GainNode, buffer: AudioBuffer): MusicVoice {
+/** Opus always decodes at 48 kHz, so decoding at that rate never resamples. */
+const DECODING_SAMPLE_RATE = 48_000;
+
+/**
+ * Decodes without an audio context, which browsers only let start after the player's first input:
+ * a decoded buffer plays in any context, so the first track is ready the moment audio is allowed.
+ */
+export function webAudioDecoder(
+  createContext: (options: OfflineAudioContextOptions) => OfflineAudioContext,
+): (data: ArrayBuffer) => Promise<AudioBuffer> {
+  let context: OfflineAudioContext | null = null;
+  return async (data) => {
+    context ??= createContext({ numberOfChannels: 2, length: 1, sampleRate: DECODING_SAMPLE_RATE });
+    return context.decodeAudioData(data);
+  };
+}
+
+function startVoice(
+  context: AudioContext,
+  master: GainNode,
+  buffer: AudioBuffer,
+  fadeIn: boolean,
+): MusicVoice {
   const source = context.createBufferSource();
   source.buffer = buffer;
   source.loop = true;
   const fade = context.createGain();
   const now = context.currentTime;
-  fade.gain.setValueAtTime(0, now);
-  fade.gain.linearRampToValueAtTime(1, now + FADE_IN_SECONDS);
+  if (fadeIn) {
+    fade.gain.setValueAtTime(0, now);
+    fade.gain.linearRampToValueAtTime(1, now + FADE_IN_SECONDS);
+  }
   source.connect(fade).connect(master);
   source.start(now);
   return {
@@ -36,8 +60,7 @@ function createOutput(context: AudioContext): MusicOutput<AudioBuffer> {
   const master = context.createGain();
   master.connect(context.destination);
   return {
-    decode: (data) => context.decodeAudioData(data),
-    start: (buffer) => startVoice(context, master, buffer),
+    start: (buffer, fadeIn) => startVoice(context, master, buffer, fadeIn),
     setVolume(volume) {
       // Loudness is heard on a log scale; squaring makes each volume step sound about even.
       master.gain.setTargetAtTime(volume * volume, context.currentTime, VOLUME_SMOOTHING_SECONDS);
