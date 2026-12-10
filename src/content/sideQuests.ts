@@ -5,7 +5,8 @@ import type { QuestContent } from "./questContent";
  * flute he never finished and the flies that keep him awake, a sea creature the storm left on
  * Ketu's beach, the old hunter Sefa feeds in secret and the beast he never caught, the creature
  * Ilka painted twice, the herd-keepers' apprentice who finds out where long-neck calves come
- * from, and a stone holding a creature's last walk, which Maren sends to Ysa to be read.
+ * from, a stone holding a creature's last walk, which Maren sends to Ysa to be read, and a fish in
+ * Ossa's fen that lifts its head to look about.
  */
 export const SIDE_QUESTS: readonly QuestContent[] = [
   {
@@ -690,6 +691,101 @@ export const SIDE_QUESTS: readonly QuestContent[] = [
           "Son dernier virage allait vers le récif ? Tout à la fin ?",
           "J'ai tenu cette pierre des jours entiers sans le voir. Ton ancienne l'a lue en un après-midi. Je devrais peut-être fendre moins de pierres et regarder plus longtemps celles que j'ai.",
           "Sur le bord de chaque pierre, j'entaille l'endroit où je l'ai trouvée. Sur celle-ci, j'entaillerai l'endroit où il allait.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-fish-that-looked-up",
+    giverId: "ossa",
+    turnInId: "ossa",
+    requires: ["empty-reeds"],
+    level: 7,
+    objectives: [{ kind: "catch", speciesId: "tiktaalik", mapId: "mirefen", count: 1 }],
+    reward: { xp: 260, money: 100, items: {} },
+    text: {
+      en: {
+        title: "The Fish That Looked Up",
+        offer: [
+          "The reed-cutters came back early today, white as bone. They swear a fish crawled up the bank, propped itself on its fins and looked at them over the reeds. Then it slid back in.",
+          "Fish don't look at people. A fish can't even lift its head without lifting its whole body: its head is stuck fast to its shoulders.",
+          "I want to see this one for myself. Tame it, if you can find it, and bring it to me. Gently. If it's real, it's the strangest thing in my fen.",
+        ],
+        accepted:
+          "Try the shallows round the reed beds. Look for a flat head above the water, watching you.",
+        summary:
+          "Mossbank's reed-cutters say a fish crawled up the bank and looked at them. Tame a Tiktaalik in Mirefen and show it to Warden Ossa at Mossbank.",
+        reminder: "A fish that looks at you over the reeds. Tame it, gently, and bring it here.",
+        complete: [
+          "So it's real. Look at it, propped up on its front fins like an old man on his elbows.",
+          "And look: it lifts its head, and its shoulders stay where they are. There's a neck in there. I've gutted a thousand fish, and not one of them had a neck.",
+          "A fish with a neck, and fins it leans on like legs. It isn't quite a fish any more, and it isn't anything else yet.",
+        ],
+      },
+      fr: {
+        title: "Le poisson qui levait la tête",
+        offer: [
+          "Les coupeurs de roseaux sont rentrés tôt aujourd'hui, blancs comme des os. Ils jurent qu'un poisson a rampé sur la berge, s'est dressé sur ses nageoires et les a regardés par-dessus les roseaux. Puis il est retourné dans l'eau.",
+          "Les poissons ne regardent pas les gens. Un poisson ne peut même pas lever la tête sans lever tout son corps : sa tête est soudée à ses épaules.",
+          "Je veux voir celui-là de mes yeux. Apprivoise-le, si tu le trouves, et amène-le-moi. Doucement. S'il existe, c'est la chose la plus étrange de mon marais.",
+        ],
+        accepted:
+          "Essaie les hauts-fonds autour des roselières. Cherche une tête plate au ras de l'eau, qui te regarde.",
+        summary:
+          "Les coupeurs de roseaux de Mossbank disent qu'un poisson a rampé sur la berge pour les regarder. Apprivoise un Tiktaalik dans Mirefen et montre-le à la gardienne Ossa, à Mossbank.",
+        reminder:
+          "Un poisson qui te regarde par-dessus les roseaux. Apprivoise-le, doucement, et amène-le ici.",
+        complete: [
+          "Il existe donc. Regarde-le, appuyé sur ses nageoires de devant comme un vieillard sur ses coudes.",
+          "Et regarde : il lève la tête, et ses épaules ne bougent pas. Il y a un cou, là-dedans. J'ai vidé mille poissons, et pas un n'avait de cou.",
+          "Un poisson avec un cou, et des nageoires sur lesquelles il s'appuie comme sur des pattes. Ce n'est plus tout à fait un poisson, et ce n'est pas encore autre chose.",
+        ],
+      },
+    },
+  },
+  {
+    id: "halfway-out-of-the-water",
+    giverId: "ossa",
+    turnInId: "ysa",
+    requires: ["the-fish-that-looked-up"],
+    level: 8,
+    objectives: [],
+    reward: { xp: 220, money: 150, items: { "fern-salve": 2 } },
+    text: {
+      en: {
+        title: "Halfway Out of the Water",
+        offer: [
+          "Take it to your elder. Ysa has been reading the ground longer than I've been reading the fen.",
+          "I know what a fish is, and I know what a lizard is. I want to know what she thinks this is.",
+        ],
+        accepted:
+          "Back south to Fernhollow. Keep it wet, and don't let it wander off. It will try.",
+        summary:
+          "Warden Ossa wants Elder Ysa to see the fish with a neck. Bring your Tiktaalik south to Ysa in Verdant Hollow.",
+        reminder: "Ysa is in Verdant Hollow, south of the fen. Keep the fish wet.",
+        complete: [
+          "A fish that holds its head up to look at you. Let me see... yes. And it leans on its fins the way a baby leans on its hands, before it knows how to stand.",
+          "Every child has to learn to walk, little one. Nobody is born knowing how. I've often wondered whether it was the same for the creatures. Whether something, once, long ago, had to be the first to try.",
+          "Maybe this is what trying looks like. Halfway out of the water, and looking up.",
+          "Tell Ossa her fen is older than she thinks.",
+        ],
+      },
+      fr: {
+        title: "À moitié sorti de l'eau",
+        offer: [
+          "Emmène-le à ton ancienne. Ysa lit le sol depuis plus longtemps que je ne lis le marais.",
+          "Je sais ce qu'est un poisson, et je sais ce qu'est un lézard. Je veux savoir ce qu'elle pense que c'est, ça.",
+        ],
+        accepted:
+          "Redescends au sud jusqu'à Fernhollow. Garde-le mouillé, et ne le laisse pas filer. Il va essayer.",
+        summary:
+          "La gardienne Ossa veut que l'ancienne Ysa voie le poisson qui a un cou. Emmène ton Tiktaalik au sud, jusqu'à Ysa, à Verdant Hollow.",
+        reminder: "Ysa est à Verdant Hollow, au sud du marais. Garde le poisson mouillé.",
+        complete: [
+          "Un poisson qui lève la tête pour te regarder. Fais voir... oui. Et il s'appuie sur ses nageoires comme un bébé s'appuie sur ses mains, avant de savoir se tenir debout.",
+          "Tout enfant doit apprendre à marcher, petit. Personne ne naît en sachant. Je me suis souvent demandé s'il en allait de même pour les créatures. Si quelque chose, une fois, il y a très longtemps, a dû être le premier à essayer.",
+          "C'est peut-être à ça que ressemble un essai. À moitié sorti de l'eau, et la tête levée.",
+          "Dis à Ossa que son marais est plus vieux qu'elle ne le croit.",
         ],
       },
     },
