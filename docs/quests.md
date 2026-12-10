@@ -1,0 +1,42 @@
+# Quests
+
+Decided:
+
+- Quests lead the player through every region, like the zone quests of a large online RPG, and speed up experience. They stay optional: they never close off a place, and a player who would rather battle alone can ignore them all.
+- Every quest is a small written scene, tied to the Jurassic, its dinosaurs and the tribe's life. No "kill 10 rats" without a reason in the story.
+- Built: quests unlock in chains, objectives to beat or tame creatures (by species and map) or to reach a named place, rewards (experience for every standing team member, money, items), characters with markers (! new, ? hand in, grey ? waiting), conversations, a quest log in the start menu, and the first chain in Verdant Hollow.
+
+## Stories
+
+- [Main story: the Red Cliffs (Laurasia)](stories/red-cliffs.md)
+- [Tidewalk Isle (Lv 12–16), built](stories/tidewalk-isle.md)
+- [Stillwater Lagoon (Lv 24–28), built](stories/stillwater-lagoon.md)
+- [Lastwater Basin (Lv 28–32), built](stories/lastwater-basin.md)
+- [Ashmere Woods (Lv 32–36), built](stories/ashmere-woods.md)
+- [Emberstrand (Lv 36–40), built](stories/emberstrand.md)
+
+## Side quests by region
+
+Built: The Unfinished Flute, Stings in the Reeds, A Finished Song and Wings Against the Flies (Tavo's brother Ren, the Mossbank snorer, who carved the bone flute and can't sleep for the biting flies); Washed Ashore (a storm strands a Plesiosaurus on Ketu's beach, set battle); Her Own Share and The Last Trophy (Sefa feeds her proud grandfather Old Kell, who wants to see Old Scar the Postosuchus beaten, set battle); Lost Teeth (Ilka painted young and adult Limusaurus as two creatures); Knots Without Calves, The Run to the Bracken and A Knot for Each (Hadu's apprentice Pell finds that long-necks bury their eggs and walk away, and the calves grow up alone in the bracken); Bitter Water, A Trail With an End and Where It Was Going (Maren learns why the lagoon keeps its dead whole, and Ysa reads a crawler's last walk in stone); The Fish That Looked Up and Halfway Out of the Water (Ossa's reed-cutters see a fish with a neck, and Ysa wonders whether something once had to be the first to try walking); Black at the Heart, The Colour of the Living and Ink Returned (Maren splits a dart-squid whose ink still works, Ilka paints a living one with it, and sends Maren a painting on stone).
+
+- **Verdant Hollow:** a Brachiosaurus herd crossing the region, now that Ysa knows the giants of her painting are real; the drying racks (gather herbs once professions exist).
+- **Mirefen:** the trader's stock grows as you bring him dried fish and amber.
+- **Saltreef Coast:** a fisher needs an Ichthyosaurus seen up close; collect spiral shells for a necklace.
+- **Redcrag Badlands:** spear-makers need flint from the rift's edge.
+
+## Mechanics to add as the quests need them
+
+- Objective kinds: deliver items, see a species, win a battle with a given species in the team, gather and craft (with professions), dig a fossil (with fossils).
+- Set battles, built: a fixed creature and level waiting on the map while its quest is under way, that cannot be fled and leaves once beaten or tamed.
+- Choices: answers that change the next quest or the ending of a chain. Built so far: a set battle's outcome (beaten or tamed) picks how its quest ends.
+- The world reacting: characters moving after a chain (Ysa back in camp), tracks drawn on the ground at the ford, the rockslide cleared later in the story.
+- Guidance: quest givers and targets on the minimap and the world map, one tracked quest shown on the overworld, abandoning a quest.
+- Repeatable hunts for players who like farming: a daily task board in each camp, small rewards, never needed for the story.
+- Rewards later on: recipes, silver and gold scale eggs, outfits for the player, standing with each camp that improves its trader's stock.
+- Quest levels shown against the team's level; quests far below the team could give less experience.
+
+## Open
+
+- Should the main story ever open a place (the rockslide north of Mirefen), or should every place stay open and only the story point the way?
+- The currency's name for rewards ("Your purse grows by 50" for now): shells, amber, something else?
+- Fainted team members get no quest experience. Keep that, or reward the whole team?

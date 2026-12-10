@@ -1,0 +1,30 @@
+# Main story: the Red Cliffs (Laurasia)
+
+An Allosaurus has come down from the red cliffs of Redcrag and is pushing creatures out of their homes. Each region tells part of why.
+
+1. **Verdant Hollow (Lv 2–5), built.** Before Dawn (Tavo sends you after Elder Ysa), Small Teeth (beat 4 Compsognathus, which turn out to be fleeing), A Second Partner (tame a creature), Word for the Warden (carry the news to Mirefen).
+2. **Mirefen (Lv 5–9), built.** Warden Ossa says the herds left the fen three nights ago.
+   - Empty Reeds: follow the herds' trail to the Far Lake, where the Lystrosaurus huddle facing away from the cliffs.
+   - Stuck in the Mud: a young Diplocaulus is caught in the deep mud the stampede churned up; tame it to bring it out.
+   - The Rockslide: Ossa thinks the beast's passing brought down the rocks over the north trail. Its tracks in the rubble turn east.
+   - Smoke from the East: Ossa sends you to Chieftain Varga of the Redcrag hunters, who know the cliffs.
+3. **Saltreef Coast (Lv 8–12).** A side road: something big has been eating stranded fish on the shore at night.
+   - Night Thieves, built: Ketu the fisher asks you to find out what. Not the Allosaurus: a starving pack of Rhamphorhynchus that lost their cliff nests to it.
+   - Eye of the Deep, built: the Ichthyosaurus come close to shore because they follow fish driven in by warming deep water. The sea is waking too.
+   - The spiral shells in the rocks (ammonites) lead to the first fossil dig, as a lead-in to fossils (roadmap step 5).
+4. **Redcrag Badlands (Lv 11–15).** The hunters want to kill the beast; the player's tribe wants to understand it.
+   - A Share of the Fire, built: prove yourself to the hunters by beating a Gorgonops.
+   - The Smoking Rift, built: the earth is waking up in the canyon, and the heat drove the Allosaurus out. The beast is not the real threat.
+   - Where the Giants Went, built: the long-necks fled south and the beast followed; Varga sends you to the herd-keepers.
+5. **Longneck Plains (Lv 15–19), built.** Herd-keeper Hadu at Drumstone follows the long-neck herds.
+   - Night Raiders: Ornitholestes packs panic the herd at night; beat five.
+   - Counting Heads: count the stragglers at Bonewater Ford and the Cycad Grove. The herd's old bull is missing, and the beast's tracks follow him east.
+   - The Long Tracks: Hadu sends you to Ilka the Watcher in the heights.
+6. **Greypine Heights (Lv 19–23), built.** Ilka paints every creature that passes, in its true colours.
+   - Signal Fire: from Signal Ridge, the beast and the old bull are seen walking west side by side, heading home to the burning cliffs.
+   - Crested Raiders: Guanlong came down from the peaks while the beast was there; beat four.
+   - Painted Wings: tame an Anchiornis so Ilka can paint it.
+7. **Back to Redcrag (Lv 23–26), built.** Ilka's last words point back to Varga.
+   - Home Is Burning: Ilka sends you to warn Varga, whose hunters go up to the rift at dawn.
+   - Before the Spears: face the Allosaurus at the Smoking Rift first, in a set battle (Lv 26). Beating it or taming it are both endings, and Varga tells a different one: beaten, it limps into the smoke with the old bull behind it; tamed, it follows you and the bull goes on alone. Either way the bull knows a road through the smoke.
+   - The Long-Necks' Road: back home, Ysa's cave painting and her grandmother's song tell of giants who came through the smoke from a land where the world is older: the way to the next continent and period.
