@@ -282,14 +282,48 @@ describe("quests", () => {
       const before = capsBefore(questId);
       return mastery === undefined ? before : teachProfession(before, mastery);
     };
+    const sold = new Set(SHOPS.flatMap((shop) => shop.stock.map((shelf) => shelf.itemId)));
+    const before = (questId: string): ReadonlySet<string> => {
+      const found = new Set<string>();
+      const visit = (id: string): void => {
+        for (const required of byId.get(id)?.requires ?? []) {
+          if (!found.has(required)) {
+            found.add(required);
+            visit(required);
+          }
+        }
+      };
+      visit(questId);
+      return found;
+    };
+    const givenBefore = (questId: string, itemId: string): number =>
+      [...before(questId)]
+        .flatMap((id) => Object.entries(byId.get(id)?.reward.items ?? {}))
+        .reduce((sum, [given, count]) => sum + (given === itemId ? (count ?? 0) : 0), 0);
     for (const quest of QUESTS) {
       const caps = capsBefore(quest.id);
       for (const objective of quest.objectives) {
-        if (objective.kind !== "gather" && objective.kind !== "craft") continue;
-        const needs =
-          objective.kind === "gather"
-            ? GATHER_NODES.filter((node) => node.yield.itemId === objective.itemId)
-            : RECIPES.filter((recipe) => recipe.output.itemId === objective.itemId);
+        if (
+          objective.kind !== "gather" &&
+          objective.kind !== "craft" &&
+          objective.kind !== "deliver"
+        ) {
+          continue;
+        }
+        if (
+          objective.kind === "deliver" &&
+          (sold.has(objective.itemId) || givenBefore(quest.id, objective.itemId) >= objective.count)
+        ) {
+          continue;
+        }
+        const needs = [
+          ...(objective.kind === "craft"
+            ? []
+            : GATHER_NODES.filter((node) => node.yield.itemId === objective.itemId)),
+          ...(objective.kind === "gather"
+            ? []
+            : RECIPES.filter((recipe) => recipe.output.itemId === objective.itemId)),
+        ];
         const reachable = needs.some((need) => need.level <= caps[need.profession]);
         expect(reachable, `${quest.id} → ${objective.itemId}`).toBe(true);
       }

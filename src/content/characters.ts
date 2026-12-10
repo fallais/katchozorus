@@ -387,11 +387,11 @@ export const CHARACTERS = [
     text: {
       en: {
         name: "Miro",
-        idle: "I've climbed to the fourth ring of branches! Nobody believes me.",
+        idle: "Ysa says I'll read the ground before I'm grown. Hanno says I'll fall out of the great tree first.",
       },
       fr: {
         name: "Miro",
-        idle: "Je suis monté jusqu'à la quatrième couronne de branches ! Personne ne me croit.",
+        idle: "Ysa dit que je saurai lire le sol avant d'être grand. Hanno dit que je tomberai du grand arbre avant.",
       },
     },
   },

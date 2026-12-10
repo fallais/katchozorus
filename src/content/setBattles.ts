@@ -189,6 +189,28 @@ export const SET_BATTLES = [
       },
     },
   },
+  {
+    id: "reed-lurker",
+    speciesId: "cryolophosaurus",
+    level: 30,
+    questId: "the-giants-walk-through",
+    text: {
+      en: {
+        challenge: [
+          "The reeds of the north shore part. A crest like a curled leaf rises out of them, then a long, lean body.",
+          "Far off, the ground shakes in slow, heavy beats. The Cryolophosaurus turns its head towards them, then towards you.",
+          "It will not give up the shore the calves are coming to.",
+        ],
+      },
+      fr: {
+        challenge: [
+          "Les roseaux de la rive nord s'écartent. Une crête comme une feuille enroulée en sort, puis un long corps maigre.",
+          "Au loin, le sol tremble à coups lents et lourds. Le Cryolophosaurus tourne la tête vers eux, puis vers toi.",
+          "Il ne cédera pas la rive où les petits vont venir boire.",
+        ],
+      },
+    },
+  },
 ] as const satisfies readonly SetBattleContent[];
 
 export type SetBattleId = (typeof SET_BATTLES)[number]["id"];

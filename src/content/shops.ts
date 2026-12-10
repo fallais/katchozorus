@@ -11,7 +11,16 @@ const always = (itemId: ItemId) => ({ itemId, afterQuest: null });
 
 /** Capitals have a trader. They sell what a traveller needs, never what a profession teaches. */
 export const SHOPS: readonly ShopContent[] = [
-  { keeperId: "duna", stock: [always("amber-lure"), always("fern-salve"), always("cycad-nut")] },
+  {
+    keeperId: "duna",
+    stock: [
+      always("amber-lure"),
+      always("fern-salve"),
+      always("cycad-nut"),
+      { itemId: "horsetail-poultice", afterQuest: "a-mark-on-the-post" },
+      { itemId: "emberroot-tonic", afterQuest: "word-comes-back" },
+    ],
+  },
 ];
 
 const byKeeper: ReadonlyMap<string, ShopContent> = new Map(

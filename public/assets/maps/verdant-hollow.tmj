@@ -11,7 +11,7 @@
   "tileheight": 32,
   "compressionlevel": -1,
   "nextlayerid": 4,
-  "nextobjectid": 57,
+  "nextobjectid": 59,
   "properties": [
     {
       "name": "name",
@@ -8461,11 +8461,45 @@
               "name": "facing",
               "type": "string",
               "value": "up"
+            },
+            {
+              "name": "leavesAfter",
+              "type": "string",
+              "value": "the-elders-apprentice"
             }
           ]
         },
         {
           "id": 34,
+          "name": "",
+          "type": "character",
+          "point": true,
+          "x": 1424,
+          "y": 624,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "character",
+              "type": "string",
+              "value": "miro"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            },
+            {
+              "name": "appearsAfter",
+              "type": "string",
+              "value": "the-elders-apprentice"
+            }
+          ]
+        },
+        {
+          "id": 35,
           "name": "",
           "type": "character",
           "point": true,
@@ -8489,7 +8523,7 @@
           ]
         },
         {
-          "id": 35,
+          "id": 36,
           "name": "",
           "type": "character",
           "point": true,
@@ -8513,7 +8547,30 @@
           ]
         },
         {
-          "id": 36,
+          "id": 37,
+          "x": 640,
+          "y": 704,
+          "width": 64,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "name": "",
+          "type": "setBattle",
+          "properties": [
+            {
+              "name": "setBattle",
+              "type": "string",
+              "value": "reed-lurker"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ]
+        },
+        {
+          "id": 38,
           "name": "fern-patch-1",
           "type": "gather",
           "point": true,
@@ -8532,7 +8589,7 @@
           ]
         },
         {
-          "id": 37,
+          "id": 39,
           "name": "fern-patch-2",
           "type": "gather",
           "point": true,
@@ -8551,7 +8608,7 @@
           ]
         },
         {
-          "id": 38,
+          "id": 40,
           "name": "fern-patch-3",
           "type": "gather",
           "point": true,
@@ -8570,7 +8627,7 @@
           ]
         },
         {
-          "id": 39,
+          "id": 41,
           "name": "fern-patch-4",
           "type": "gather",
           "point": true,
@@ -8589,7 +8646,7 @@
           ]
         },
         {
-          "id": 40,
+          "id": 42,
           "name": "flint-nodule-1",
           "type": "gather",
           "point": true,
@@ -8608,7 +8665,7 @@
           ]
         },
         {
-          "id": 41,
+          "id": 43,
           "name": "flint-nodule-2",
           "type": "gather",
           "point": true,
@@ -8627,7 +8684,7 @@
           ]
         },
         {
-          "id": 42,
+          "id": 44,
           "name": "flint-nodule-3",
           "type": "gather",
           "point": true,
@@ -8646,7 +8703,7 @@
           ]
         },
         {
-          "id": 43,
+          "id": 45,
           "name": "cycad-cone-1",
           "type": "gather",
           "point": true,
@@ -8665,7 +8722,7 @@
           ]
         },
         {
-          "id": 44,
+          "id": 46,
           "name": "cycad-cone-2",
           "type": "gather",
           "point": true,
@@ -8684,7 +8741,7 @@
           ]
         },
         {
-          "id": 45,
+          "id": 47,
           "name": "cycad-cone-3",
           "type": "gather",
           "point": true,
@@ -8703,7 +8760,7 @@
           ]
         },
         {
-          "id": 46,
+          "id": 48,
           "name": "horsetail-bed-1",
           "type": "gather",
           "point": true,
@@ -8722,7 +8779,7 @@
           ]
         },
         {
-          "id": 47,
+          "id": 49,
           "x": 1632,
           "y": 608,
           "width": 672,
@@ -8734,7 +8791,7 @@
           "properties": []
         },
         {
-          "id": 48,
+          "id": 50,
           "x": 1216,
           "y": 320,
           "width": 384,
@@ -8746,7 +8803,7 @@
           "properties": []
         },
         {
-          "id": 49,
+          "id": 51,
           "x": 288,
           "y": 1344,
           "width": 928,
@@ -8758,7 +8815,7 @@
           "properties": []
         },
         {
-          "id": 50,
+          "id": 52,
           "x": 96,
           "y": 672,
           "width": 864,
@@ -8770,7 +8827,7 @@
           "properties": []
         },
         {
-          "id": 51,
+          "id": 53,
           "x": 192,
           "y": 2176,
           "width": 576,
@@ -8782,7 +8839,7 @@
           "properties": []
         },
         {
-          "id": 52,
+          "id": 54,
           "x": 1760,
           "y": 1408,
           "width": 320,
@@ -8794,7 +8851,7 @@
           "properties": []
         },
         {
-          "id": 53,
+          "id": 55,
           "x": 1856,
           "y": 1856,
           "width": 384,
@@ -8806,7 +8863,7 @@
           "properties": []
         },
         {
-          "id": 54,
+          "id": 56,
           "x": 2240,
           "y": 1152,
           "width": 448,
@@ -8818,7 +8875,7 @@
           "properties": []
         },
         {
-          "id": 55,
+          "id": 57,
           "x": 1376,
           "y": 0,
           "width": 96,
@@ -8841,7 +8898,7 @@
           ]
         },
         {
-          "id": 56,
+          "id": 58,
           "x": 2432,
           "y": 2496,
           "width": 32,

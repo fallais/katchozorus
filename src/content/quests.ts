@@ -1,5 +1,6 @@
 import type { QuestContent } from "./questContent";
 import { ASHMERE_QUESTS } from "./ashmereQuests";
+import { HOLLOW_QUESTS } from "./hollowQuests";
 import { EMBERSTRAND_QUESTS } from "./emberstrandQuests";
 import { SIDE_QUESTS } from "./sideQuests";
 import { TRADE_QUESTS } from "./tradeQuests";
@@ -1050,6 +1051,7 @@ export const QUESTS: readonly QuestContent[] = [
   ...ASHMERE_QUESTS,
   ...EMBERSTRAND_QUESTS,
   ...TRADE_QUESTS,
+  ...HOLLOW_QUESTS,
 ];
 
 const byId: ReadonlyMap<string, QuestContent> = new Map(QUESTS.map((quest) => [quest.id, quest]));

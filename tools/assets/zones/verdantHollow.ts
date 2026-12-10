@@ -91,6 +91,10 @@ const OLD_BONES: readonly Point[] = [
 const OLD_SKULL: Point = [66, 61];
 
 const YSA: Point = [42, 19];
+/** Where Miro learns beside Ysa, once taken on as her apprentice. */
+const MIRO_AT_FORD: Point = [44, 19];
+/** The north shore reeds of the Broadwater, where something waits for the long-necks' calves. */
+const REED_LURKER: Point = [20, 22];
 
 const BROADWATER: Point = [16, 31];
 
@@ -223,7 +227,9 @@ export function verdantHollow(): ZoneBlueprint {
     .reserve(fern(4, -3), [3, 3])
     .put("sign", fern(-2, 4))
     .reserve(fern(-3, 3), [3, 3])
-    .reserve(YSA, [1, 1]);
+    .reserve(YSA, [1, 1])
+    .reserve(MIRO_AT_FORD, [1, 1])
+    .reserve(REED_LURKER, [2, 1]);
 
   zone
     .stamp(GREATROOT_AT, greatrootRows(), PREFAB_LEGEND)
@@ -295,7 +301,20 @@ export function verdantHollow(): ZoneBlueprint {
     { character: "duna", x: great(19, 11)[0], y: great(19, 11)[1], facing: "down" },
     { character: "vesa", x: great(19, 18)[0], y: great(19, 18)[1], facing: "right" },
     { character: "hanno", x: great(15, 16)[0], y: great(15, 16)[1], facing: "left" },
-    { character: "miro", x: great(10, 12)[0], y: great(10, 12)[1], facing: "up" },
+    {
+      character: "miro",
+      x: great(10, 12)[0],
+      y: great(10, 12)[1],
+      facing: "up",
+      leavesAfter: "the-elders-apprentice",
+    },
+    {
+      character: "miro",
+      x: MIRO_AT_FORD[0],
+      y: MIRO_AT_FORD[1],
+      facing: "left",
+      appearsAfter: "the-elders-apprentice",
+    },
     { character: "kesh", x: 15, y: 73, facing: "left" },
     { character: "lio", x: SPRING[0] + 2, y: SPRING[1], facing: "left" },
   ];
@@ -342,6 +361,16 @@ export function verdantHollow(): ZoneBlueprint {
     ],
     rests: [sign(great(6, 17), "greatroot.longhouse")],
     characters: people,
+    setBattles: [
+      {
+        setBattle: "reed-lurker",
+        x: REED_LURKER[0],
+        y: REED_LURKER[1],
+        width: 2,
+        height: 1,
+        facing: "left",
+      },
+    ],
     gatherSpots: gather,
     areas: [
       {
