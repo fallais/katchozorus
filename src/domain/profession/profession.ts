@@ -30,6 +30,21 @@ export function professionLevel(xp: number): number {
   return level;
 }
 
+export interface ProfessionProgress {
+  readonly level: number;
+  /** Experience earned since the current level began. */
+  readonly into: number;
+  /** Experience the current level asks for in all; `null` at the top level. */
+  readonly span: number | null;
+}
+
+export function professionProgress(xp: number): ProfessionProgress {
+  const level = professionLevel(xp);
+  const start = professionXpForLevel(level);
+  if (level === MAX_PROFESSION_LEVEL) return { level, into: xp - start, span: null };
+  return { level, into: xp - start, span: professionXpForLevel(level + 1) - start };
+}
+
 /** Below these gaps between skill and task, work teaches fully, then by half, then not at all. */
 const FULL_LESSON_GAP = 5;
 const HALF_LESSON_GAP = 10;

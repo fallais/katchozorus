@@ -289,10 +289,20 @@ const SPOTS: Readonly<Record<GatherNodeId, readonly [ready: Draw, spent: Draw]>>
 
 const isNodeId = (id: string): id is GatherNodeId => Object.hasOwn(SPOTS, id);
 
-/** One column pair per kind of spot, in the order the game looks frames up. */
+const GLINT = ["...X...", "...X...", "..XWX..", "XXWWWXX", "..XWX..", "...X...", "...X..."];
+
+/** A small four-pointed star, so ready spots catch the eye among the plants around them. */
+function glint(): PixelImage {
+  const image = new PixelImage(S, S);
+  image.pattern(S - 9, 2, GLINT, { ".": null, X: AMBER_LIGHT, W: WHITE });
+  return image;
+}
+
+/** One column pair per kind of spot, in the order the game looks frames up, then the glint. */
 export function drawGatherSpots(): PixelImage {
-  const { nodes } = GATHER_SPOT_SHEET;
-  const sheet = new PixelImage(S * 2 * nodes.length, S);
+  const { nodes, glintFrame } = GATHER_SPOT_SHEET;
+  const sheet = new PixelImage(S * (glintFrame + 1), S);
+  sheet.blit(glint(), glintFrame * S, 0);
   nodes.forEach((id, index) => {
     if (!isNodeId(id)) throw new Error(`No drawing for gathering spot "${id}"`);
     const [ready, spent] = SPOTS[id];
