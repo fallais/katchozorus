@@ -2,8 +2,9 @@ import type { QuestContent } from "./questContent";
 
 /**
  * The trades of the camps: Nema, Fernhollow's healer, teaches herbalism from her empty drying
- * racks to the jointed reeds of the fen, and Oskel, Redcrag's flint-knapper, teaches mining from
- * spearheads to sap turned to stone and glass the rift spits out.
+ * racks to the jointed reeds of the fen, before Orra, the Hollow's master healer, takes it further.
+ * Oskel, Redcrag's flint-knapper, teaches mining from spearheads to sap turned to stone and glass
+ * the rift spits out, and is master enough to take a miner past the first rank.
  */
 export const TRADE_QUESTS: readonly QuestContent[] = [
   {
@@ -149,6 +150,58 @@ export const TRADE_QUESTS: readonly QuestContent[] = [
     },
   },
   {
+    id: "the-root-healers-trial",
+    giverId: "orra",
+    turnInId: "orra",
+    requires: ["the-jointed-reed"],
+    level: 24,
+    objectives: [{ kind: "craft", itemId: "cone-flower-nectar", count: 2 }],
+    reward: {
+      xp: 1800,
+      money: 300,
+      items: { emberroot: 2 },
+      mastery: { profession: "herbalism", upTo: 20 },
+    },
+    text: {
+      en: {
+        title: "The Root-Healer's Trial",
+        offer: [
+          "Nema's pupil, are you? She sent word that you have gentle hands. Hands are not enough.",
+          "Every healer in the Hollow reaches a day when the leaves have nothing left to teach. After that, they learn from me, or not at all.",
+          "Far north-east, by the lagoon, cone-flowers open at night. Bring me two shells of their nectar, made by your own hands. Then we'll talk about roots.",
+        ],
+        accepted:
+          "Cone-flowers only give their buds to a practised hand. If yours isn't ready, pick and grind until it is.",
+        summary:
+          "Orra, the Root-Healer of Greatroot, will only teach a healer who proves their hand. Make two Cone-Flower Nectars: cone-flowers grow by Stillwater Lagoon and need Herbalism 10.",
+        reminder: "Two shells of cone-flower nectar. Made by you, not bought.",
+        complete: [
+          "Hm. Clear, and sweet, and not a drop wasted. Nema taught you well.",
+          "Now listen. A leaf works on the skin; a root works on the blood. Dig slowly, never take the heart of the plant, and boil the bark off first.",
+          "Here: two red roots from the burnt lands. Your herbalism can go further now. Come back when you have outgrown me too.",
+        ],
+      },
+      fr: {
+        title: "L'épreuve de la guérisseuse",
+        offer: [
+          "Tu es l'élève de Nema ? Elle m'a fait dire que tu as les mains douces. Les mains ne suffisent pas.",
+          "Chaque guérisseur du Creux arrive au jour où les feuilles n'ont plus rien à lui apprendre. Après ça, il apprend avec moi, ou plus du tout.",
+          "Loin au nord-est, près de la lagune, les fleurs-cônes s'ouvrent la nuit. Rapporte-moi deux coquilles de leur nectar, fait de tes mains. Ensuite, on parlera des racines.",
+        ],
+        accepted:
+          "Les fleurs-cônes ne donnent leurs boutons qu'à une main exercée. Si la tienne n'est pas prête, cueille et broie jusqu'à ce qu'elle le soit.",
+        summary:
+          "Orra, guérisseuse des racines de Greatroot, n'enseigne qu'à un guérisseur qui a fait ses preuves. Fabrique deux Nectars de fleur-cône : les fleurs-cônes poussent près de Stillwater Lagoon et demandent Herboristerie 10.",
+        reminder: "Deux coquilles de nectar de fleur-cône. Faites par toi, pas achetées.",
+        complete: [
+          "Hm. Clair, sucré, et pas une goutte perdue. Nema t'a bien appris.",
+          "Écoute maintenant. Une feuille agit sur la peau ; une racine agit sur le sang. Creuse lentement, ne prends jamais le cœur de la plante, et ôte l'écorce avant de faire bouillir.",
+          "Tiens : deux racines rouges des terres brûlées. Ton herboristerie peut aller plus loin, maintenant. Reviens quand tu m'auras dépassée, moi aussi.",
+        ],
+      },
+    },
+  },
+  {
     id: "spearheads",
     giverId: "oskel",
     turnInId: "oskel",
@@ -203,7 +256,12 @@ export const TRADE_QUESTS: readonly QuestContent[] = [
       { kind: "gather", itemId: "raw-amber", count: 4 },
       { kind: "craft", itemId: "amber-lure", count: 2 },
     ],
-    reward: { xp: 700, money: 150, items: { "amber-lure": 2 } },
+    reward: {
+      xp: 700,
+      money: 150,
+      items: { "amber-lure": 2 },
+      mastery: { profession: "mining", upTo: 20 },
+    },
     text: {
       en: {
         title: "Sap Turned to Stone",
@@ -220,6 +278,7 @@ export const TRADE_QUESTS: readonly QuestContent[] = [
           "Not bad. A little lopsided, this one, but it'll fly true.",
           "You know what I like about amber? It keeps things. A fly, a leaf, a hair. Nothing else in the world holds on like that.",
           "Keep these too. Better to have a spare when the creature you want shows itself.",
+          "And one more thing. You've learned all the rock will teach a lone pair of hands. From now on, watch how I strike, and your mining can go further.",
         ],
       },
       fr: {
@@ -238,6 +297,7 @@ export const TRADE_QUESTS: readonly QuestContent[] = [
           "Pas mal. Un peu de travers, celui-là, mais il volera droit.",
           "Tu sais ce que j'aime dans l'ambre ? Il garde les choses. Une mouche, une feuille, un poil. Rien d'autre au monde ne retient comme ça.",
           "Garde ceux-là aussi. Mieux vaut en avoir un de rechange quand la créature que tu veux se montre.",
+          "Encore une chose. Tu as appris tout ce que la roche enseigne à des mains seules. À partir de maintenant, regarde comment je frappe, et ton minage pourra aller plus loin.",
         ],
       },
     },

@@ -1,6 +1,7 @@
 import type { Catalog } from "../catalog";
 import { gainExperience, isFainted, type Creature, type GrowthEvent } from "../creature/creature";
 import { addItems } from "../item/inventory";
+import { teachProfession, type ProfessionMastery } from "../profession/profession";
 import type { QuestReward } from "../quest/quest";
 import { MAX_MONEY, type SaveData } from "./saveData";
 
@@ -18,11 +19,14 @@ export interface GrantedReward {
   /** What actually fitted in the purse and the bag. */
   readonly money: number;
   readonly items: Readonly<Record<string, number>>;
+  /** The master's lesson, when it let a profession grow further than before. */
+  readonly mastery: ProfessionMastery | null;
 }
 
 /**
  * Every standing party member earns the reward's experience, so the whole team grows from
- * quests. Money and items are capped like any other gain.
+ * quests. Money and items are capped like any other gain, and a master's lesson lifts a
+ * profession's cap.
  */
 export function grantReward(data: SaveData, reward: QuestReward, catalog: Catalog): GrantedReward {
   const growth: RewardGrowth[] = [];
@@ -41,5 +45,18 @@ export function grantReward(data: SaveData, reward: QuestReward, catalog: Catalo
     inventory = added.inventory;
     if (added.added > 0) items[itemId] = added.added;
   }
-  return { data: { ...data, party, inventory, money: data.money + money }, growth, money, items };
+  const professionCaps =
+    reward.mastery === undefined
+      ? data.professionCaps
+      : teachProfession(data.professionCaps, reward.mastery);
+  return {
+    data: { ...data, party, inventory, money: data.money + money, professionCaps },
+    growth,
+    money,
+    items,
+    mastery:
+      reward.mastery !== undefined && professionCaps !== data.professionCaps
+        ? reward.mastery
+        : null,
+  };
 }

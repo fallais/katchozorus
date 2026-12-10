@@ -14,6 +14,37 @@ const XP_STEP = 10;
 
 export const NO_PROFESSION_XP: ProfessionXp = { herbalism: 0, mining: 0 };
 
+/**
+ * The highest level each profession can reach for now. Practice alone takes a profession to
+ * `SELF_TAUGHT_LEVEL`; beyond that, only a master can teach the next ranks.
+ */
+export type ProfessionCaps = Readonly<Record<ProfessionId, number>>;
+
+export const SELF_TAUGHT_LEVEL = 10;
+export const SELF_TAUGHT_CAPS: ProfessionCaps = {
+  herbalism: SELF_TAUGHT_LEVEL,
+  mining: SELF_TAUGHT_LEVEL,
+};
+
+export const isProfessionCap = (level: number): boolean =>
+  Number.isInteger(level) && level >= SELF_TAUGHT_LEVEL && level <= MAX_PROFESSION_LEVEL;
+
+/** A master's lesson: the profession may now grow up to `upTo`. */
+export interface ProfessionMastery {
+  readonly profession: ProfessionId;
+  readonly upTo: number;
+}
+
+/** Applies a master's lesson; a lesson below what the player already knows changes nothing. */
+export function teachProfession(caps: ProfessionCaps, mastery: ProfessionMastery): ProfessionCaps {
+  if (!isProfessionCap(mastery.upTo)) {
+    throw new RangeError(`Invalid profession cap: ${mastery.upTo}`);
+  }
+  return mastery.upTo > caps[mastery.profession]
+    ? { ...caps, [mastery.profession]: mastery.upTo }
+    : caps;
+}
+
 /** Total experience needed to reach `level`: each level asks for one more step than the last. */
 export function professionXpForLevel(level: number): number {
   if (!Number.isInteger(level) || level < MIN_PROFESSION_LEVEL || level > MAX_PROFESSION_LEVEL) {
@@ -34,15 +65,24 @@ export interface ProfessionProgress {
   readonly level: number;
   /** Experience earned since the current level began. */
   readonly into: number;
-  /** Experience the current level asks for in all; `null` at the top level. */
+  /** Experience the current level asks for in all; `null` when the profession can grow no more. */
   readonly span: number | null;
+  /** The profession has reached its cap, and a master could take it further. */
+  readonly needsMaster: boolean;
 }
 
-export function professionProgress(xp: number): ProfessionProgress {
+export function professionProgress(xp: number, cap: number): ProfessionProgress {
   const level = professionLevel(xp);
   const start = professionXpForLevel(level);
-  if (level === MAX_PROFESSION_LEVEL) return { level, into: xp - start, span: null };
-  return { level, into: xp - start, span: professionXpForLevel(level + 1) - start };
+  if (level >= cap) {
+    return { level, into: xp - start, span: null, needsMaster: cap < MAX_PROFESSION_LEVEL };
+  }
+  return {
+    level,
+    into: xp - start,
+    span: professionXpForLevel(level + 1) - start,
+    needsMaster: false,
+  };
 }
 
 /** Below these gaps between skill and task, work teaches fully, then by half, then not at all. */
@@ -63,20 +103,27 @@ export interface ProfessionGrowth {
   readonly xp: number;
   readonly levelBefore: number;
   readonly levelAfter: number;
+  /** The profession has reached a cap that only a master can lift. */
+  readonly needsMaster: boolean;
 }
 
+/** Experience stops at the first experience of the capped level, until a master lifts the cap. */
 export function gainProfessionXp(
   professions: ProfessionXp,
+  caps: ProfessionCaps,
   profession: ProfessionId,
   amount: number,
 ): ProfessionGrowth {
   if (!Number.isInteger(amount) || amount < 0) throw new RangeError(`Invalid XP: ${amount}`);
+  const cap = caps[profession];
   const before = professions[profession];
-  const after = Math.min(MAX_PROFESSION_XP, before + amount);
+  const after = Math.max(before, Math.min(professionXpForLevel(cap), before + amount));
+  const levelAfter = professionLevel(after);
   return {
     professions: after === before ? professions : { ...professions, [profession]: after },
     xp: after - before,
     levelBefore: professionLevel(before),
-    levelAfter: professionLevel(after),
+    levelAfter,
+    needsMaster: levelAfter >= cap && cap < MAX_PROFESSION_LEVEL,
   };
 }

@@ -87,6 +87,8 @@ export const fr: Messages = {
     gather: {
       took: (spot, items) => `${spot}. Tu prends ${items}.`,
       levelUp: (profession, level) => `${profession} passe au niveau ${level} !`,
+      needsMaster: (profession) =>
+        `${profession} ne progressera pas plus loin par la seule pratique. Un maître pourrait t'en apprendre davantage.`,
       regrowing: {
         herbalism: "Tout a déjà été cueilli. Ça repoussera dans un moment.",
         mining: "Tout a déjà été extrait. Il en affleurera d'autre dans un moment.",
@@ -127,8 +129,7 @@ export const fr: Messages = {
         "Le grand arbre. Son écorce porte les cicatrices de branches tombées bien avant la naissance de quiconque ici.",
       "greatroot.longhouse":
         "La longue maison, ouverte à tous les voyageurs. Ton équipe se pelotonne sur les nattes chaudes...",
-      "sapwell.camp":
-        "SAPWELL\nCamp des récolteurs de résine. Attention aux pots : la sève colle.",
+      "sapwell.camp": "SAPWELL\nCamp des récolteurs de résine. Attention aux pots : la sève colle.",
       "sapwell.fire": "Des pots de résine chauffent près du feu et virent lentement à l'or.",
       "hollow.bones":
         "Des côtes plus hautes que toi, et un crâne où tu pourrais t'asseoir. Des fougères poussent dans les orbites.",
@@ -394,8 +395,8 @@ export const fr: Messages = {
     },
     crafts: {
       title: "MÉTIERS",
-      skill: (profession, level, into, span) =>
-        `${profession} N${level}  ${span === null ? "MAX" : `${into}/${span}`}`,
+      skill: (profession, level, into, span, needsMaster) =>
+        `${profession} N${level}  ${needsMaster ? "MAÎTRE" : span === null ? "MAX" : `${into}/${span}`}`,
       make: "Fabriquer",
       needs: "Il faut",
       makes: "Donne",
@@ -452,6 +453,8 @@ export const fr: Messages = {
     placeReached: "Objectif de quête atteint",
     money: (amount) => `Ta bourse s'alourdit de ${amount}.`,
     item: (item, count) => `Tu reçois ${item} x${count}.`,
+    mastery: (profession, level) =>
+      `${profession} peut désormais monter jusqu'au niveau ${level} !`,
     log: {
       title: "QUÊTES",
       empty:

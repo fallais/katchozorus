@@ -1,3 +1,5 @@
+import type { ProfessionMastery } from "../profession/profession";
+
 /**
  * Quests guide the player from region to region and reward them for it. They never gate
  * anything: a player who ignores them can still go everywhere and grow by battling alone.
@@ -43,6 +45,8 @@ export interface QuestReward {
   readonly xp: number;
   readonly money: number;
   readonly items: Readonly<Record<string, number>>;
+  /** A master's lesson, letting a profession grow further. */
+  readonly mastery?: ProfessionMastery;
 }
 
 export interface Quest {

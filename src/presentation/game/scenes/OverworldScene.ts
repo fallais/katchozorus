@@ -349,10 +349,12 @@ export class OverworldScene extends Scene implements StepListener {
           return;
       }
     }
-    const { items, levelBefore, levelAfter, questAdvanced } = gathered.value;
+    const { items, levelBefore, levelAfter, needsMaster, questAdvanced } = gathered.value;
     const lines = [t().overworld.gather.took(name, itemList(items))];
     if (levelAfter > levelBefore) {
-      lines.push(t().overworld.gather.levelUp(professionName(node.profession), levelAfter));
+      const profession = professionName(node.profession);
+      lines.push(t().overworld.gather.levelUp(profession, levelAfter));
+      if (needsMaster) lines.push(t().overworld.gather.needsMaster(profession));
     }
     this.say(lines, () => {
       if (questAdvanced) this.showBanner(t().quests.placeReached);

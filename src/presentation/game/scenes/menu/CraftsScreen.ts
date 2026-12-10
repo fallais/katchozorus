@@ -1,7 +1,7 @@
 import type { GameObjects } from "phaser";
 import { RECIPES, type RecipeContent } from "@/content/recipes";
 import { timesCraftable, type CraftError } from "@/domain/profession/crafting";
-import { PROFESSIONS, professionProgress } from "@/domain/profession/profession";
+import { PROFESSIONS, professionLevel, professionProgress } from "@/domain/profession/profession";
 import { countOf } from "@/domain/item/inventory";
 import { controlHints } from "../../i18n/controlHints";
 import { itemList, itemName, itemText, professionName, t } from "../../i18n/language";
@@ -83,14 +83,13 @@ export class CraftsScreen {
       await say(this.context, this.problem(recipe, crafted.error));
       return;
     }
-    const { items, levelBefore, levelAfter, questAdvanced } = crafted.value;
+    const { items, levelBefore, levelAfter, needsMaster, questAdvanced } = crafted.value;
     this.refresh();
     await say(this.context, t().menu.crafts.made(itemList(items)));
     if (levelAfter > levelBefore) {
-      await say(
-        this.context,
-        t().overworld.gather.levelUp(professionName(recipe.profession), levelAfter),
-      );
+      const profession = professionName(recipe.profession);
+      await say(this.context, t().overworld.gather.levelUp(profession, levelAfter));
+      if (needsMaster) await say(this.context, t().overworld.gather.needsMaster(profession));
     }
     if (questAdvanced) await say(this.context, t().quests.placeReached);
   }
@@ -109,17 +108,18 @@ export class CraftsScreen {
 
   private refresh(): void {
     const { session } = this.context;
-    const { inventory, professions } = session.data;
+    const { inventory, professions, professionCaps } = session.data;
     this.skills.setText(
       PROFESSIONS.map((profession) => {
-        const { level, into, span } = professionProgress(professions[profession]);
-        return t().menu.crafts.skill(professionName(profession), level, into, span);
+        const progress = professionProgress(professions[profession], professionCaps[profession]);
+        const { level, into, span, needsMaster } = progress;
+        return t().menu.crafts.skill(professionName(profession), level, into, span, needsMaster);
       }).join("\n"),
     );
     this.list.setItems(
       RECIPES.map((recipe) => {
         const name = itemName(recipe.output.itemId).padEnd(NAME_COLUMN);
-        const level = professionProgress(professions[recipe.profession]).level;
+        const level = professionLevel(professions[recipe.profession]);
         return level < recipe.level
           ? `${name}${t().common.level(recipe.level)}`
           : `${name}x${timesCraftable(inventory, recipe)}`;

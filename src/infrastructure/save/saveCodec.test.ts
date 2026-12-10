@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { getSpecies } from "@/content/catalog";
 import { createCreature, type Creature } from "@/domain/creature/creature";
 import type { SaveData } from "@/domain/save/saveData";
+import { professionXpForLevel } from "@/domain/profession/profession";
 import { decodeSave, encodeSave } from "./saveCodec";
 import { CURRENT_SAVE_VERSION } from "./saveSchema";
 
@@ -28,6 +29,7 @@ const save: SaveData = {
     "small-teeth": { state: "active", progress: [2] },
   },
   professions: { herbalism: 140, mining: 25 },
+  professionCaps: { herbalism: 10, mining: 10 },
   gathered: { "verdant-hollow/fern-1": 3_000_000 },
 };
 
@@ -46,25 +48,21 @@ const expectInvalid = (raw: unknown, path: string) => {
   expect(result.error.issues.some((issue) => issue.startsWith(path))).toBe(true);
 };
 
+const CAVE = { mapId: "fernhollow-cave", x: 3, y: 5, facing: "up" } as const;
+
 describe("save codec", () => {
   it("stamps the current version when encoding", () => {
     expect(encodeSave(save).version).toBe(CURRENT_SAVE_VERSION);
   });
 
-  it("moves version-1 saves to the new home camp, since the old maps are gone", () => {
+  it("moves version-1 saves home, since the old maps are gone", () => {
     const legacy = {
       ...encodeSave(save),
       version: 1,
       player: { ...save.player, mapId: "route-1", x: 12, y: 3, facing: "up" },
     };
     const result = roundTrip(legacy);
-    expect(result.ok && result.value.player).toEqual({
-      ...save.player,
-      mapId: "verdant-hollow",
-      x: 28,
-      y: 31,
-      facing: "down",
-    });
+    expect(result.ok && result.value.player).toEqual({ ...save.player, ...CAVE });
   });
 
   it("starts version-2 saves with no quests", () => {
@@ -80,7 +78,33 @@ describe("save codec", () => {
     expect(result.ok && result.value.gathered).toEqual({});
   });
 
+  it("moves version-4 saves home and caps their professions at the rank they reached", () => {
+    const { professionCaps: _caps, ...older } = encodeSave(save);
+    const result = roundTrip({
+      ...older,
+      version: 4,
+      player: { ...save.player, x: 60, y: 40 },
+      professions: { herbalism: professionXpForLevel(14), mining: 25 },
+      gathered: { "verdant-hollow/fern-1": 1000 },
+    });
+    expect(result.ok && result.value.player).toEqual({ ...save.player, ...CAVE });
+    expect(result.ok && result.value.professionCaps).toEqual({ herbalism: 20, mining: 10 });
+    expect(result.ok && result.value.gathered).toEqual({});
+  });
+
   it("rejects impossible profession and gathering state", () => {
+    expectInvalid(
+      { ...encodeSave(save), professions: { herbalism: professionXpForLevel(10) + 1, mining: 0 } },
+      "professions.herbalism",
+    );
+    expectInvalid(
+      { ...encodeSave(save), professionCaps: { herbalism: 9, mining: 10 } },
+      "professionCaps.herbalism",
+    );
+    expectInvalid(
+      { ...encodeSave(save), professionCaps: { herbalism: 10 } },
+      "professionCaps.mining",
+    );
     expectInvalid(
       { ...encodeSave(save), professions: { herbalism: -1, mining: 0 } },
       "professions.herbalism",

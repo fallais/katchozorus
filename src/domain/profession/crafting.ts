@@ -22,6 +22,8 @@ export interface Crafted {
   readonly xp: number;
   readonly levelBefore: number;
   readonly levelAfter: number;
+  /** The profession has reached a cap that only a master can lift. */
+  readonly needsMaster: boolean;
 }
 
 /** How many times the bag's contents allow the recipe to be made. */
@@ -55,6 +57,7 @@ export function craft(data: SaveData, recipe: Recipe): Result<Crafted, CraftErro
   const skill = professionLevel(data.professions[recipe.profession]);
   const growth = gainProfessionXp(
     data.professions,
+    data.professionCaps,
     recipe.profession,
     workXp(recipe.xp, recipe.level, skill),
   );
@@ -63,6 +66,7 @@ export function craft(data: SaveData, recipe: Recipe): Result<Crafted, CraftErro
     xp: growth.xp,
     levelBefore: growth.levelBefore,
     levelAfter: growth.levelAfter,
+    needsMaster: growth.needsMaster,
   });
 }
 

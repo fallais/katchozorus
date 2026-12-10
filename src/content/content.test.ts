@@ -4,7 +4,13 @@ import { CREATURE_TYPES, typeMultiplier } from "@/domain/creature/creatureType";
 import { latestMovesAt } from "@/domain/creature/creature";
 import { isValidSpan } from "@/domain/creature/geologicTime";
 import { MAX_LEVEL } from "@/domain/creature/stats";
-import { MAX_PROFESSION_LEVEL, MIN_PROFESSION_LEVEL } from "@/domain/profession/profession";
+import {
+  MAX_PROFESSION_LEVEL,
+  MIN_PROFESSION_LEVEL,
+  SELF_TAUGHT_CAPS,
+  teachProfession,
+  type ProfessionCaps,
+} from "@/domain/profession/profession";
 import { LANGUAGES } from "@/domain/shared/language";
 import { continentOf } from "@/domain/world/continent";
 import { findSpecies } from "./catalog";
@@ -244,6 +250,33 @@ describe("quests", () => {
       for (const objective of quest.objectives) {
         if (objective.kind === "gather") expect(gatherable, quest.id).toContain(objective.itemId);
         if (objective.kind === "craft") expect(craftable, quest.id).toContain(objective.itemId);
+      }
+    }
+  });
+
+  it("never ask for more skill than the masters before them can teach", () => {
+    const byId = new Map(QUESTS.map((quest) => [quest.id, quest]));
+    const widest = (a: ProfessionCaps, b: ProfessionCaps): ProfessionCaps => ({
+      herbalism: Math.max(a.herbalism, b.herbalism),
+      mining: Math.max(a.mining, b.mining),
+    });
+    const capsBefore = (questId: string): ProfessionCaps =>
+      (byId.get(questId)?.requires ?? []).map(capsAfter).reduce(widest, SELF_TAUGHT_CAPS);
+    const capsAfter = (questId: string): ProfessionCaps => {
+      const mastery = byId.get(questId)?.reward.mastery;
+      const before = capsBefore(questId);
+      return mastery === undefined ? before : teachProfession(before, mastery);
+    };
+    for (const quest of QUESTS) {
+      const caps = capsBefore(quest.id);
+      for (const objective of quest.objectives) {
+        if (objective.kind !== "gather" && objective.kind !== "craft") continue;
+        const needs =
+          objective.kind === "gather"
+            ? GATHER_NODES.filter((node) => node.yield.itemId === objective.itemId)
+            : RECIPES.filter((recipe) => recipe.output.itemId === objective.itemId);
+        const reachable = needs.some((need) => need.level <= caps[need.profession]);
+        expect(reachable, `${quest.id} → ${objective.itemId}`).toBe(true);
       }
     }
   });

@@ -94,6 +94,8 @@ export const en = {
       took: (spot: string, items: string): string => `${spot}. You take ${items}.`,
       levelUp: (profession: string, level: number): string =>
         `${profession} rises to level ${level}!`,
+      needsMaster: (profession: string): string =>
+        `That's as far as ${profession} goes on practice alone. A master could teach you more.`,
       regrowing: {
         herbalism: "It has been picked clean. It will grow back in a while.",
         mining: "It has been dug out. More will show in a while.",
@@ -395,8 +397,14 @@ export const en = {
     },
     crafts: {
       title: "CRAFTS",
-      skill: (profession: string, level: number, into: number, span: number | null): string =>
-        `${profession} Lv${level}  ${span === null ? "MAX" : `${into}/${span}`}`,
+      skill: (
+        profession: string,
+        level: number,
+        into: number,
+        span: number | null,
+        needsMaster: boolean,
+      ): string =>
+        `${profession} Lv${level}  ${needsMaster ? "MASTER" : span === null ? "MAX" : `${into}/${span}`}`,
       make: "Make",
       needs: "Needs",
       makes: "Makes",
@@ -452,6 +460,8 @@ export const en = {
     placeReached: "Quest objective reached",
     money: (amount: string): string => `Your purse grows by ${amount}.`,
     item: (item: string, count: number): string => `You received ${item} x${count}.`,
+    mastery: (profession: string, level: number): string =>
+      `${profession} can now grow up to level ${level}!`,
     log: {
       title: "QUESTS",
       empty: "No quests under way. Those with a ! over their head may need your help.",

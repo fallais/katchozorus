@@ -403,7 +403,14 @@ describe("GameSession", () => {
     const gathered = game.gather(spot);
     expect(gathered).toEqual({
       ok: true,
-      value: { items: { frond: 2 }, xp: 10, levelBefore: 1, levelAfter: 2, questAdvanced: false },
+      value: {
+        items: { frond: 2 },
+        xp: 10,
+        levelBefore: 1,
+        levelAfter: 2,
+        needsMaster: false,
+        questAdvanced: false,
+      },
     });
     expect(game.data.inventory).toMatchObject({ frond: 2 });
     expect(game.data.gathered).toEqual({ "town/patch-1": 0 });

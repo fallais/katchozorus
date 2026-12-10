@@ -3,7 +3,7 @@ import { getQuest } from "@/content/catalog";
 import type { RewardGrowth } from "@/domain/save/rewards";
 import type { InputController } from "../input/InputController";
 import type { SessionStore } from "../SessionStore";
-import { characterText, itemName, moveName, questText, t } from "../i18n/language";
+import { characterText, itemName, moveName, professionName, questText, t } from "../i18n/language";
 import { creatureName } from "../text/names";
 import { addText } from "../text/pixelFont";
 import { FONT_LAYOUT } from "../text/fontLayout";
@@ -103,6 +103,10 @@ export class ConversationScene extends Scene {
     if (granted.money > 0) await this.say(t().quests.money(t().number(granted.money)));
     for (const [itemId, count] of Object.entries(granted.items)) {
       await this.say(t().quests.item(itemName(itemId), count));
+    }
+    if (granted.mastery !== null) {
+      const { profession, upTo } = granted.mastery;
+      await this.say(t().quests.mastery(professionName(profession), upTo));
     }
     const xp = getQuest(questId).reward.xp;
     for (const growth of granted.growth) await this.grow(growth, xp);

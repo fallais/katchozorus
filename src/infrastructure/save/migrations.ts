@@ -1,3 +1,9 @@
+import {
+  MAX_PROFESSION_LEVEL,
+  PROFESSIONS,
+  professionLevel,
+  SELF_TAUGHT_LEVEL,
+} from "@/domain/profession/profession";
 import { err, ok, type Result } from "@/domain/shared/result";
 
 export type SavePayload = Readonly<Record<string, unknown>>;
@@ -13,6 +19,25 @@ const isRecord = (value: unknown): value is SavePayload =>
 /** Version 2 redrew the world as large zones, so version-1 maps and positions no longer exist. */
 const WORLD_2_HOME = { mapId: "verdant-hollow", x: 28, y: 31, facing: "down" } as const;
 
+/** Version 5 laid every region out on the continent's grid, so their old positions moved. */
+const WORLD_5_HOME = { mapId: "fernhollow-cave", x: 3, y: 5, facing: "up" } as const;
+
+/**
+ * Version 5 caps professions until a master teaches more; a profession already past the first cap
+ * keeps every level it earned, up to the cap of its rank.
+ */
+function capsFor(professions: unknown): Record<string, number> {
+  const record = isRecord(professions) ? professions : {};
+  return Object.fromEntries(
+    PROFESSIONS.map((profession) => {
+      const xp = record[profession];
+      const level = typeof xp === "number" && Number.isFinite(xp) ? professionLevel(xp) : 1;
+      const rank = Math.ceil(level / SELF_TAUGHT_LEVEL) * SELF_TAUGHT_LEVEL;
+      return [profession, Math.min(MAX_PROFESSION_LEVEL, Math.max(SELF_TAUGHT_LEVEL, rank))];
+    }),
+  );
+}
+
 /** Entry N upgrades a version-N payload to version N+1. Never edit a released entry; append a new one. */
 export const SAVE_MIGRATIONS: Readonly<Record<number, SaveMigration>> = {
   1: (payload) => ({
@@ -21,6 +46,12 @@ export const SAVE_MIGRATIONS: Readonly<Record<number, SaveMigration>> = {
   }),
   2: (payload) => ({ ...payload, quests: {} }),
   3: (payload) => ({ ...payload, professions: { herbalism: 0, mining: 0 }, gathered: {} }),
+  4: (payload) => ({
+    ...payload,
+    player: { ...(isRecord(payload.player) ? payload.player : {}), ...WORLD_5_HOME },
+    professionCaps: capsFor(payload.professions),
+    gathered: {},
+  }),
 };
 
 export function migrateSave(

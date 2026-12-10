@@ -5,7 +5,14 @@ import { MAX_MOVES, MAX_NICKNAME_LENGTH, statsOf, type Creature } from "@/domain
 import { MAX_XP, xpForLevel } from "@/domain/creature/experience";
 import { MAX_LEVEL, MIN_LEVEL } from "@/domain/creature/stats";
 import { MAX_ITEM_STACK } from "@/domain/item/item";
-import { MAX_PROFESSION_XP, type ProfessionXp } from "@/domain/profession/profession";
+import {
+  isProfessionCap,
+  MAX_PROFESSION_XP,
+  PROFESSIONS,
+  professionXpForLevel,
+  type ProfessionCaps,
+  type ProfessionXp,
+} from "@/domain/profession/profession";
 import type { QuestEntry } from "@/domain/quest/quest";
 import {
   MAX_MONEY,
@@ -16,7 +23,7 @@ import {
 } from "@/domain/save/saveData";
 import { DIRECTIONS } from "@/domain/world/direction";
 
-export const CURRENT_SAVE_VERSION = 4;
+export const CURRENT_SAVE_VERSION = 5;
 
 const id = z.string().min(1).max(64);
 const count = z.int().min(0);
@@ -64,6 +71,12 @@ const professionsSchema = z.object({
   mining: professionXp,
 }) satisfies z.ZodType<ProfessionXp>;
 
+const professionCap = z.int().refine(isProfessionCap, "Invalid profession cap");
+const professionCapsSchema = z.object({
+  herbalism: professionCap,
+  mining: professionCap,
+}) satisfies z.ZodType<ProfessionCaps>;
+
 const uniqueIds = <T extends z.ZodType<string>>(item: T) =>
   z.array(item).refine((values) => new Set(values).size === values.length, "Duplicate entries");
 
@@ -94,6 +107,7 @@ const saveDataSchema = z
       questEntrySchema,
     ),
     professions: professionsSchema,
+    professionCaps: professionCapsSchema,
     gathered: z.record(z.string().min(1).max(129), count),
   })
   .superRefine((save, ctx) => {
@@ -112,6 +126,15 @@ const saveDataSchema = z
           code: "custom",
           path: ["quests", questId],
           message: "Progress does not match the quest",
+        });
+      }
+    }
+    for (const profession of PROFESSIONS) {
+      if (save.professions[profession] > professionXpForLevel(save.professionCaps[profession])) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["professions", profession],
+          message: "Experience beyond the profession's cap",
         });
       }
     }

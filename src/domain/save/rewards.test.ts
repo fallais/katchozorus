@@ -26,6 +26,7 @@ const save = (party: readonly Creature[], overrides: Partial<SaveData> = {}): Sa
   flags: {},
   quests: {},
   professions: { herbalism: 0, mining: 0 },
+  professionCaps: { herbalism: 10, mining: 10 },
   gathered: {},
   ...overrides,
 });
@@ -52,5 +53,23 @@ describe("grantReward", () => {
     expect(granted.items).toEqual({ salve: 1, lure: 2 });
     expect(granted.data.inventory).toEqual({ salve: MAX_ITEM_STACK, lure: 2 });
     expect(granted.growth).toEqual([]);
+  });
+
+  it("lifts a profession's cap when a master teaches it, and says so only when it changed", () => {
+    const lesson = {
+      xp: 0,
+      money: 0,
+      items: {},
+      mastery: { profession: "herbalism", upTo: 20 },
+    } as const;
+    const taught = grantReward(save([make("lead")]), lesson, catalog);
+    expect(taught.data.professionCaps).toEqual({ herbalism: 20, mining: 10 });
+    expect(taught.mastery).toEqual(lesson.mastery);
+    const again = grantReward(taught.data, lesson, catalog);
+    expect(again.data.professionCaps).toBe(taught.data.professionCaps);
+    expect(again.mastery).toBeNull();
+    expect(
+      grantReward(save([make("lead")]), { ...lesson, mastery: undefined }, catalog).mastery,
+    ).toBeNull();
   });
 });

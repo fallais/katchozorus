@@ -43,6 +43,7 @@ import type { MapGatherSpot } from "@/domain/world/worldMap";
 import { applyFieldItem, type FieldItemError } from "@/domain/item/fieldItems";
 import { craft, craftError, type CraftError } from "@/domain/profession/crafting";
 import { gather, isSpotReady, spotKey, type GatherError } from "@/domain/profession/gathering";
+import { NO_PROFESSION_XP, SELF_TAUGHT_CAPS } from "@/domain/profession/profession";
 import { err, ok } from "@/domain/shared/result";
 import type { Clock } from "../ports/Clock";
 import type { IdGenerator } from "../ports/IdGenerator";
@@ -79,6 +80,8 @@ export interface WorkReport {
   readonly xp: number;
   readonly levelBefore: number;
   readonly levelAfter: number;
+  /** The profession has reached a cap that only a master can lift. */
+  readonly needsMaster: boolean;
   /** Whether it counted towards a quest. */
   readonly questAdvanced: boolean;
 }
@@ -133,7 +136,8 @@ export class GameSession {
       badges: [],
       flags: {},
       quests: {},
-      professions: { herbalism: 0, mining: 0 },
+      professions: NO_PROFESSION_XP,
+      professionCaps: SELF_TAUGHT_CAPS,
       gathered: {},
     });
   }
@@ -337,7 +341,7 @@ export class GameSession {
     const node = this.deps.catalog.gatherNode(spot.nodeId);
     const gathered = gather(this.current, key, node, this.playtimeMs, this.deps.rng);
     if (!gathered.ok) return gathered;
-    const { data, items, xp, levelBefore, levelAfter } = gathered.value;
+    const { data, items, xp, levelBefore, levelAfter, needsMaster } = gathered.value;
     this.current = data;
     const before = this.current.quests;
     for (const [itemId, amount] of Object.entries(items)) {
@@ -348,6 +352,7 @@ export class GameSession {
       xp,
       levelBefore,
       levelAfter,
+      needsMaster,
       questAdvanced: this.current.quests !== before,
     });
   }
@@ -362,7 +367,7 @@ export class GameSession {
     const recipe = this.deps.catalog.recipe(recipeId);
     const crafted = craft(this.current, recipe);
     if (!crafted.ok) return crafted;
-    const { data, xp, levelBefore, levelAfter } = crafted.value;
+    const { data, xp, levelBefore, levelAfter, needsMaster } = crafted.value;
     this.current = data;
     const before = this.current.quests;
     const { itemId, count } = recipe.output;
@@ -372,6 +377,7 @@ export class GameSession {
       xp,
       levelBefore,
       levelAfter,
+      needsMaster,
       questAdvanced: this.current.quests !== before,
     });
   }

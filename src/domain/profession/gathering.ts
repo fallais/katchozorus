@@ -43,6 +43,8 @@ export interface Gathered {
   readonly xp: number;
   readonly levelBefore: number;
   readonly levelAfter: number;
+  /** The profession has reached a cap that only a master can lift. */
+  readonly needsMaster: boolean;
 }
 
 /**
@@ -73,6 +75,7 @@ export function gather(
 
   const growth = gainProfessionXp(
     data.professions,
+    data.professionCaps,
     node.profession,
     workXp(node.xp, node.level, skill),
   );
@@ -87,5 +90,6 @@ export function gather(
     xp: growth.xp,
     levelBefore: growth.levelBefore,
     levelAfter: growth.levelAfter,
+    needsMaster: growth.needsMaster,
   });
 }

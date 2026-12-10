@@ -34,6 +34,7 @@ const save = (savedAt: number): SaveData => ({
   flags: {},
   quests: {},
   professions: { herbalism: 0, mining: 0 },
+  professionCaps: { herbalism: 10, mining: 10 },
   gathered: {},
 });
 
