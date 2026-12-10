@@ -11,7 +11,7 @@
   "tileheight": 32,
   "compressionlevel": -1,
   "nextlayerid": 4,
-  "nextobjectid": 49,
+  "nextobjectid": 57,
   "properties": [
     {
       "name": "name",
@@ -8322,6 +8322,198 @@
         },
         {
           "id": 28,
+          "name": "",
+          "type": "character",
+          "point": true,
+          "x": 560,
+          "y": 1616,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "character",
+              "type": "string",
+              "value": "tamu"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ]
+        },
+        {
+          "id": 29,
+          "name": "",
+          "type": "character",
+          "point": true,
+          "x": 560,
+          "y": 1808,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "character",
+              "type": "string",
+              "value": "orra"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ]
+        },
+        {
+          "id": 30,
+          "name": "",
+          "type": "character",
+          "point": true,
+          "x": 944,
+          "y": 1808,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "character",
+              "type": "string",
+              "value": "duna"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ]
+        },
+        {
+          "id": 31,
+          "name": "",
+          "type": "character",
+          "point": true,
+          "x": 944,
+          "y": 2032,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "character",
+              "type": "string",
+              "value": "vesa"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            }
+          ]
+        },
+        {
+          "id": 32,
+          "name": "",
+          "type": "character",
+          "point": true,
+          "x": 816,
+          "y": 1968,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "character",
+              "type": "string",
+              "value": "hanno"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ]
+        },
+        {
+          "id": 33,
+          "name": "",
+          "type": "character",
+          "point": true,
+          "x": 656,
+          "y": 1840,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "character",
+              "type": "string",
+              "value": "miro"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "up"
+            }
+          ]
+        },
+        {
+          "id": 34,
+          "name": "",
+          "type": "character",
+          "point": true,
+          "x": 496,
+          "y": 2352,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "character",
+              "type": "string",
+              "value": "kesh"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ]
+        },
+        {
+          "id": 35,
+          "name": "",
+          "type": "character",
+          "point": true,
+          "x": 304,
+          "y": 2576,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "character",
+              "type": "string",
+              "value": "lio"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ]
+        },
+        {
+          "id": 36,
           "name": "fern-patch-1",
           "type": "gather",
           "point": true,
@@ -8340,7 +8532,7 @@
           ]
         },
         {
-          "id": 29,
+          "id": 37,
           "name": "fern-patch-2",
           "type": "gather",
           "point": true,
@@ -8359,7 +8551,7 @@
           ]
         },
         {
-          "id": 30,
+          "id": 38,
           "name": "fern-patch-3",
           "type": "gather",
           "point": true,
@@ -8378,7 +8570,7 @@
           ]
         },
         {
-          "id": 31,
+          "id": 39,
           "name": "fern-patch-4",
           "type": "gather",
           "point": true,
@@ -8397,7 +8589,7 @@
           ]
         },
         {
-          "id": 32,
+          "id": 40,
           "name": "flint-nodule-1",
           "type": "gather",
           "point": true,
@@ -8416,7 +8608,7 @@
           ]
         },
         {
-          "id": 33,
+          "id": 41,
           "name": "flint-nodule-2",
           "type": "gather",
           "point": true,
@@ -8435,7 +8627,7 @@
           ]
         },
         {
-          "id": 34,
+          "id": 42,
           "name": "flint-nodule-3",
           "type": "gather",
           "point": true,
@@ -8454,7 +8646,7 @@
           ]
         },
         {
-          "id": 35,
+          "id": 43,
           "name": "cycad-cone-1",
           "type": "gather",
           "point": true,
@@ -8473,7 +8665,7 @@
           ]
         },
         {
-          "id": 36,
+          "id": 44,
           "name": "cycad-cone-2",
           "type": "gather",
           "point": true,
@@ -8492,7 +8684,7 @@
           ]
         },
         {
-          "id": 37,
+          "id": 45,
           "name": "cycad-cone-3",
           "type": "gather",
           "point": true,
@@ -8511,7 +8703,7 @@
           ]
         },
         {
-          "id": 38,
+          "id": 46,
           "name": "horsetail-bed-1",
           "type": "gather",
           "point": true,
@@ -8530,7 +8722,7 @@
           ]
         },
         {
-          "id": 39,
+          "id": 47,
           "x": 1632,
           "y": 608,
           "width": 672,
@@ -8542,7 +8734,7 @@
           "properties": []
         },
         {
-          "id": 40,
+          "id": 48,
           "x": 1216,
           "y": 320,
           "width": 384,
@@ -8554,7 +8746,7 @@
           "properties": []
         },
         {
-          "id": 41,
+          "id": 49,
           "x": 288,
           "y": 1344,
           "width": 928,
@@ -8566,7 +8758,7 @@
           "properties": []
         },
         {
-          "id": 42,
+          "id": 50,
           "x": 96,
           "y": 672,
           "width": 864,
@@ -8578,7 +8770,7 @@
           "properties": []
         },
         {
-          "id": 43,
+          "id": 51,
           "x": 192,
           "y": 2176,
           "width": 576,
@@ -8590,7 +8782,7 @@
           "properties": []
         },
         {
-          "id": 44,
+          "id": 52,
           "x": 1760,
           "y": 1408,
           "width": 320,
@@ -8602,7 +8794,7 @@
           "properties": []
         },
         {
-          "id": 45,
+          "id": 53,
           "x": 1856,
           "y": 1856,
           "width": 384,
@@ -8614,7 +8806,7 @@
           "properties": []
         },
         {
-          "id": 46,
+          "id": 54,
           "x": 2240,
           "y": 1152,
           "width": 448,
@@ -8626,7 +8818,7 @@
           "properties": []
         },
         {
-          "id": 47,
+          "id": 55,
           "x": 1376,
           "y": 0,
           "width": 96,
@@ -8649,7 +8841,7 @@
           ]
         },
         {
-          "id": 48,
+          "id": 56,
           "x": 2432,
           "y": 2496,
           "width": 32,

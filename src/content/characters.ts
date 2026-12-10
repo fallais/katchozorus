@@ -22,6 +22,11 @@ export const CHARACTER_LOOKS = [
   "shellstringer",
   "herbalist",
   "knapper",
+  "speaker",
+  "rootkeeper",
+  "trader",
+  "weaver",
+  "resintapper",
 ] as const;
 export type CharacterLook = (typeof CHARACTER_LOOKS)[number];
 
@@ -303,6 +308,118 @@ export const CHARACTERS = [
       fr: {
         name: "Oskel",
         idle: "Frappe trop fort et la pierre casse de travers. Trop doucement, et elle se moque de toi.",
+      },
+    },
+  },
+  {
+    id: "tamu",
+    look: "speaker",
+    text: {
+      en: {
+        name: "Speaker Tamu",
+        idle: "Every family in the Hollow has a seat by our fire. Even yours, cave-dweller.",
+      },
+      fr: {
+        name: "Tamu, la Porte-parole",
+        idle: "Chaque famille du Creux a sa place près de notre feu. Même la tienne, habitant des grottes.",
+      },
+    },
+  },
+  {
+    id: "orra",
+    look: "rootkeeper",
+    text: {
+      en: {
+        name: "Orra the Root-Healer",
+        idle: "A leaf heals a scratch. A root heals a fever. Knowing which root takes a lifetime.",
+      },
+      fr: {
+        name: "Orra, guérisseuse des racines",
+        idle: "Une feuille soigne une égratignure. Une racine soigne une fièvre. Savoir laquelle prend une vie entière.",
+      },
+    },
+  },
+  {
+    id: "duna",
+    look: "trader",
+    text: {
+      en: {
+        name: "Duna",
+        idle: "Nuts from the terraces, flint from the badlands, salves from Orra. Everything has a price.",
+      },
+      fr: {
+        name: "Duna",
+        idle: "Des noix des terrasses, du silex des terres rouges, des onguents d'Orra. Tout a un prix.",
+      },
+    },
+  },
+  {
+    id: "vesa",
+    look: "weaver",
+    text: {
+      en: {
+        name: "Vesa the Weaver",
+        idle: "Each mat I weave is a map. This one is the river; that one, the trail to Mirefen.",
+      },
+      fr: {
+        name: "Vesa la tisserande",
+        idle: "Chaque natte que je tisse est une carte. Celle-ci, c'est la rivière ; celle-là, le sentier de Mirefen.",
+      },
+    },
+  },
+  {
+    id: "hanno",
+    look: "veteran",
+    text: {
+      en: {
+        name: "Hanno",
+        idle: "I carve a mark for every creature that sleeps by this fire. The post is nearly full.",
+      },
+      fr: {
+        name: "Hanno",
+        idle: "Je grave une marque pour chaque créature qui dort près de ce feu. Le poteau est presque plein.",
+      },
+    },
+  },
+  {
+    id: "miro",
+    look: "apprentice",
+    text: {
+      en: {
+        name: "Miro",
+        idle: "I've climbed to the fourth ring of branches! Nobody believes me.",
+      },
+      fr: {
+        name: "Miro",
+        idle: "Je suis monté jusqu'à la quatrième couronne de branches ! Personne ne me croit.",
+      },
+    },
+  },
+  {
+    id: "kesh",
+    look: "resintapper",
+    text: {
+      en: {
+        name: "Kesh the Resin-Tapper",
+        idle: "Cut the bark at dawn, collect at dusk. The conifers give what they can spare.",
+      },
+      fr: {
+        name: "Kesh, saigneur de résine",
+        idle: "On entaille l'écorce à l'aube, on récolte au crépuscule. Les conifères donnent ce qu'ils peuvent.",
+      },
+    },
+  },
+  {
+    id: "lio",
+    look: "scout",
+    text: {
+      en: {
+        name: "Lio",
+        idle: "The spring never freezes and never dries. Sapwell drinks from it, and so does the whole Hollow.",
+      },
+      fr: {
+        name: "Lio",
+        idle: "La source ne gèle jamais et ne tarit jamais. Sapwell y boit, et tout le Creux avec.",
       },
     },
   },

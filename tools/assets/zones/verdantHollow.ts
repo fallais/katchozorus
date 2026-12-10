@@ -290,6 +290,14 @@ export function verdantHollow(): ZoneBlueprint {
     { character: "tavo", x: fern(10, -1)[0], y: fern(10, -1)[1], facing: "left" },
     { character: "ysa", x: YSA[0], y: YSA[1], facing: "up" },
     { character: "nema", x: fern(9, 10)[0], y: fern(9, 10)[1], facing: "left" },
+    { character: "tamu", x: great(7, 5)[0], y: great(7, 5)[1], facing: "down" },
+    { character: "orra", x: great(7, 11)[0], y: great(7, 11)[1], facing: "left" },
+    { character: "duna", x: great(19, 11)[0], y: great(19, 11)[1], facing: "down" },
+    { character: "vesa", x: great(19, 18)[0], y: great(19, 18)[1], facing: "right" },
+    { character: "hanno", x: great(15, 16)[0], y: great(15, 16)[1], facing: "left" },
+    { character: "miro", x: great(10, 12)[0], y: great(10, 12)[1], facing: "up" },
+    { character: "kesh", x: 15, y: 73, facing: "left" },
+    { character: "lio", x: SPRING[0] + 2, y: SPRING[1], facing: "left" },
   ];
   const sign = (at: Point, textKey: string) => ({ x: at[0], y: at[1], textKey });
   return {
