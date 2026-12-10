@@ -1,25 +1,17 @@
 import type { GameObjects } from "phaser";
-import { getSetBattle, getSpecies } from "@/content/catalog";
-import {
-  objectiveProgress,
-  questStatus,
-  type Quest,
-  type QuestObjective,
-} from "@/domain/quest/quest";
+import { objectiveProgress, questStatus, type Quest } from "@/domain/quest/quest";
 import { controlHints } from "../../i18n/controlHints";
-import { characterText, itemName, questText, t } from "../../i18n/language";
-import { FONT_LAYOUT } from "../../text/fontLayout";
+import { questText, t } from "../../i18n/language";
 import { addText } from "../../text/pixelFont";
-import { wrapText } from "../../text/wrap";
 import { Menu } from "../../ui/Menu";
 import { addWindow } from "../../ui/window";
 import { prompt, say, type MenuContext } from "./MenuContext";
 import { MENU_DEPTH, MENU_LAYOUT } from "./menuLayout";
+import { QUEST_DETAIL, questDetailLines } from "./questDetail";
 
 const MAIN = MENU_LAYOUT.main;
 const LIST = { x: MAIN.x + 18, y: MAIN.y + 44, rowHeight: 22, rows: 9 } as const;
-const DETAIL = { x: MAIN.x + 250, y: MAIN.y + 38, width: 360, height: 206, padding: 16 } as const;
-const DETAIL_CHARS = Math.floor((DETAIL.width - 2 * DETAIL.padding) / FONT_LAYOUT.cellWidth);
+const DETAIL = { x: MAIN.x + 250, y: MAIN.y + 38, ...QUEST_DETAIL } as const;
 
 /** The quest log: what the player has taken on, where to go and how far along they are. */
 export class QuestsScreen {
@@ -87,42 +79,8 @@ export class QuestsScreen {
     const session = this.context.session;
     const log = session.data.quests;
     const holdings = session.questHoldings();
-    const lines = [
-      t().common.level(quest.level),
-      "",
-      ...wrapText(questText(quest.id).summary, DETAIL_CHARS),
-      "",
-    ];
-    if (questStatus(log, quest, holdings) === "ready") {
-      lines.push(t().quests.log.reportTo(characterText(quest.turnInId).name));
-    } else {
-      for (const { objective, done } of objectiveProgress(log, quest, holdings)) {
-        lines.push(...wrapText(objectiveLine(objective, done), DETAIL_CHARS));
-      }
-    }
-    this.detail.setText(lines.join("\n"));
-  }
-}
-
-function objectiveLine(objective: QuestObjective, done: number): string {
-  const log = t().quests.log;
-  switch (objective.kind) {
-    case "visit":
-      return log.visit(objective.area, done, objective.count);
-    case "setBattle": {
-      const { speciesId } = getSetBattle(objective.setBattleId);
-      return log.setBattle(getSpecies(speciesId).name, done, objective.count);
-    }
-    case "gather":
-    case "craft":
-    case "deliver":
-      return log[objective.kind](itemName(objective.itemId), done, objective.count);
-    case "show":
-      return log.show(getSpecies(objective.speciesId).name, done, objective.count);
-    case "defeat":
-    case "catch": {
-      const species = objective.speciesId === null ? null : getSpecies(objective.speciesId).name;
-      return log[objective.kind](species, done, objective.count);
-    }
+    const ready = questStatus(log, quest, holdings) === "ready";
+    const progress = objectiveProgress(log, quest, holdings);
+    this.detail.setText(questDetailLines(quest, ready, progress).join("\n"));
   }
 }

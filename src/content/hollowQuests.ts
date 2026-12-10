@@ -175,7 +175,7 @@ export const HOLLOW_QUESTS: readonly QuestContent[] = [
         accepted:
           "The racks, the terraces, the lake shore. Every place has its own creatures, Ysa says. That's half of reading tracks.",
         summary:
-          "Miro, at Greatroot, has clay casts of three prints and wants to see the creatures that made them: small three-toed feet by the drying racks, a blunt four-toed print on the Cycad Terraces, and two little feet with a long scrape on the Broadwater shore. Bring a creature of each kind in your team.",
+          "Miro, at Greatroot, wants to see the creatures that left three prints: by the drying racks, on the Cycad Terraces and on the Broadwater shore. Bring one of each in your team.",
         reminder:
           "Three thin toes in the ferns. Four blunt toes on the terraces. Two feet and a scrape by the lake. Bring them along!",
         complete: [
@@ -195,7 +195,7 @@ export const HOLLOW_QUESTS: readonly QuestContent[] = [
         accepted:
           "Les séchoirs, les terrasses, la rive du lac. Chaque endroit a ses créatures, dit Ysa. C'est déjà la moitié de la lecture des traces.",
         summary:
-          "Miro, à Greatroot, a moulé trois empreintes dans l'argile et veut voir les créatures qui les ont faites : de petits pieds à trois doigts près des séchoirs, une empreinte épaisse à quatre doigts sur les Cycad Terraces, et deux petits pieds avec une longue rayure sur la rive de Broadwater. Amène une créature de chaque sorte dans ton équipe.",
+          "Miro, à Greatroot, veut voir les créatures qui ont laissé trois empreintes : près des séchoirs, sur les Cycad Terraces et sur la rive de Broadwater. Amènes-en une de chaque dans ton équipe.",
         reminder:
           "Trois doigts fins dans les fougères. Quatre doigts épais sur les terrasses. Deux pieds et une rayure au bord du lac. Amène-les !",
         complete: [
