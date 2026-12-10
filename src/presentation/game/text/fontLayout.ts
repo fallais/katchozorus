@@ -5,7 +5,7 @@ export const FONT_LAYOUT = {
   charsPerRow: 16,
   lineHeight: 16,
   chars:
-    " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~▶▼▲–◀«»°’…àâäéèêëîïôöùûüçœÀÂÉÈÊËÎÏÔÙÛÜÇŒ",
+    " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~▶▼▲–◀«»°’…àâäéèêëîïôöùûüçœÀÂÉÈÊËÎÏÔÙÛÜÇŒã",
 } as const;
 
 export const CURSOR_GLYPH = "▶";

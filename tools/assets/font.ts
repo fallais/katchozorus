@@ -175,6 +175,7 @@ const ACCENTED: readonly (readonly [string, string, Accent])[] = [
 ];
 
 const CEDILLA = ["..#...", ".##..."] as const;
+const TILDE = [".##..#", "#..##."] as const;
 /** Row dropped from a capital to make room for its accent; a plain vertical run in every letter. */
 const SQUEEZED_ROW = 2;
 
@@ -200,12 +201,19 @@ const withCedilla = (letter: string): readonly string[] => {
   return [...rows.slice(0, 9), ...CEDILLA, ...rows.slice(11)];
 };
 
+const withTilde = (letter: string): readonly string[] => [
+  ...TILDE,
+  "......",
+  ...base(letter).slice(X_HEIGHT),
+];
+
 // prettier-ignore
 const GLYPHS: Readonly<Record<string, readonly string[]>> = {
   ...BASE_GLYPHS,
   ...Object.fromEntries(ACCENTED.map(([char, letter, accent]) => [char, accented(letter, accent)])),
   "ç": withCedilla("c"),
   "Ç": withCedilla("C"),
+  "ã": withTilde("a"),
   "œ": g(X_HEIGHT, ".##.#.", "#..#.#", "#..###", "#..#..", "#..#.#", ".##.#."),
   "Œ": g(CAP, ".#####", "#..#..", "#..#..", "#..#..", "#..###", "#..#..", "#..#..", "#..#..", ".#####"),
   "«": g(X_HEIGHT, "..#..#", ".#..#.", "#..#..", ".#..#.", "..#..#"),
