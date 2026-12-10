@@ -16,6 +16,7 @@ export const CHARACTER_LOOKS = [
   "apprentice",
   "tidereader",
   "welldigger",
+  "nightfisher",
 ] as const;
 export type CharacterLook = (typeof CHARACTER_LOOKS)[number];
 
@@ -213,6 +214,20 @@ export const CHARACTERS = [
       fr: {
         name: "Oru, le puisatier",
         idle: "Creuse là où les roseaux restent verts le plus longtemps. La rivière n'est pas partie, elle est seulement descendue.",
+      },
+    },
+  },
+  {
+    id: "joro",
+    look: "nightfisher",
+    text: {
+      en: {
+        name: "Joro the Night-Fisher",
+        idle: "We fish by torchlight and sleep through the day. Lately the days are as grey as the nights.",
+      },
+      fr: {
+        name: "Joro, pêcheur de nuit",
+        idle: "Nous pêchons à la lueur des torches et dormons le jour. Ces temps-ci, les jours sont aussi gris que les nuits.",
       },
     },
   },
