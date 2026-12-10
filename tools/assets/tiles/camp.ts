@@ -218,3 +218,27 @@ export function well(drawGround: Draw, groundColor: Rgba): Draw {
     stick.line([28, 5], [31, 2], 1, PALETTE.woodLight);
   };
 }
+
+/** Two forked poles with a fishing net hung between them to dry. */
+export function netRack(drawGround: Draw, groundColor: Rgba): Draw {
+  return (tile) => {
+    drawGround(tile);
+    new Painter(tile).ellipse([16, 29], 14, 2.5, mix(groundColor, INK, 0.35));
+    const rack = new PixelImage(S, S);
+    const p = new Painter(rack);
+    const cord = hex("#d8cba8");
+    for (let x = 6; x <= 26; x += 4) {
+      p.line([x, 9], [x + (x < 16 ? 1 : -1), 24 - Math.abs(x - 16) * 0.3], 1, cord);
+    }
+    for (let y = 12; y <= 22; y += 4) p.line([5, y - 1], [27, y - 1], 1, cord);
+    p.line([4, 8], [28, 8], 2, PALETTE.woodDark);
+    for (const x of [4, 28] as const) {
+      p.line([x, 29], [x, 6], 2.5, PALETTE.wood);
+      p.line([x, 7], [x - 2, 4], 1, PALETTE.wood);
+      p.line([x, 7], [x + 2, 4], 1, PALETTE.wood);
+    }
+    p.ellipse([16, 25], 2, 1.5, PALETTE.waterLight);
+    outline(rack);
+    tile.blit(rack, 0, 0);
+  };
+}

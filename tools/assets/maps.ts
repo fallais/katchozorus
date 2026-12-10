@@ -25,6 +25,7 @@ const TALL_PLANT_TOPS: Readonly<Partial<Record<TileName, TileName>>> = {
   "conifer-base": "conifer-top",
   "pine-base": "pine-top",
   "dead-tree-base": "dead-tree-top",
+  "ashen-pine-base": "ashen-pine-top",
 };
 
 const property = (name: string, value: string | boolean) => ({

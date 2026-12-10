@@ -114,6 +114,18 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "brachiosaurus", minLevel: 31, maxLevel: 32, weight: 6 },
     ],
   },
+  "ashmere-woods": {
+    rate: 0.12,
+    slots: [
+      { speciesId: "kalligramma", minLevel: 32, maxLevel: 34, weight: 24 },
+      { speciesId: "volaticotherium", minLevel: 32, maxLevel: 35, weight: 22 },
+      { speciesId: "castorocauda", minLevel: 33, maxLevel: 35, weight: 16 },
+      { speciesId: "anchiornis", minLevel: 32, maxLevel: 34, weight: 12 },
+      { speciesId: "yi", minLevel: 33, maxLevel: 35, weight: 10 },
+      { speciesId: "monolophosaurus", minLevel: 34, maxLevel: 36, weight: 11 },
+      { speciesId: "mamenchisaurus", minLevel: 35, maxLevel: 36, weight: 5 },
+    ],
+  },
 } as const satisfies Readonly<Record<string, ContentEncounterTable>>;
 
 export type EncounterTableId = keyof typeof ENCOUNTER_TABLES;

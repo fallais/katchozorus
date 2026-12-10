@@ -329,3 +329,55 @@ export function clay(tile: PixelImage): void {
     }
   }
 }
+
+/** Pine needles under a fresh dusting of ash, drifted into soft grey patches. */
+export function ashenNeedles(tile: PixelImage): void {
+  needles(tile);
+  const drifts = [
+    [9, 8, 7, 4],
+    [24, 14, 6, 3.5],
+    [12, 24, 8, 4],
+    [27, 27, 3, 2],
+  ] as const;
+  for (let y = 0; y < S; y += 1) {
+    for (let x = 0; x < S; x += 1) {
+      const wobble = (noise(x, y, 263) - 0.5) * 0.5;
+      const depth = Math.min(
+        ...drifts.map(
+          ([cx, cy, rx, ry]) => ((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2,
+        ),
+      );
+      if (depth <= 0.6 + wobble) {
+        tile.set(x, y, noise(x, y, 269) < 0.08 ? PALETTE.greyfallLight : PALETTE.greyfall);
+      } else if (depth <= 1 + wobble) {
+        tile.set(x, y, mix(tile.get(x, y) ?? PALETTE.needles, PALETTE.greyfall, 0.55));
+      } else if (noise(x, y, 271) < 0.04) {
+        tile.set(x, y, PALETTE.greyfallLight);
+      }
+    }
+  }
+}
+
+/** Ash fallen deep enough to bury the forest floor, rippled where the wind has crossed it. */
+export function greyfall(tile: PixelImage): void {
+  speckledGround(tile, 271, PALETTE.greyfall, PALETTE.greyfallDark, PALETTE.greyfallLight);
+  arcs(
+    tile,
+    [
+      [3, 6],
+      [18, 12],
+      [6, 21],
+      [21, 26],
+    ],
+    7,
+    PALETTE.greyfallLight,
+  );
+  for (const [x, y] of [
+    [26, 4],
+    [11, 14],
+    [28, 18],
+  ] as const) {
+    tile.set(x, y, PALETTE.needlesDark);
+    tile.set(x + 1, y + 1, PALETTE.needlesDark);
+  }
+}

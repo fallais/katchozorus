@@ -183,6 +183,21 @@ export const en = {
         "The skull of a big hunter, sunk to the eyes in pale mud. Around it, the mud is full of bones. Hardly any of them are long-necks'.",
       "lastwater.spike-bone":
         "A hunter's tail bone, sticking out of the mud. Right through the middle of it is a hole, round and smooth-edged, as wide as your thumb. It healed over: whatever made it, the hunter lived.",
+      "torchreed.camp": "TORCHREED\nThe night-fishers' camp. Sweep before you sleep.",
+      "torchreed.fire":
+        "The fire is banked low through the day. At dusk, the night-fishers light their torches from it, one by one.",
+      "torchreed.nets":
+        "Nets hang to dry between two forked poles. Their knots are grey with ash, and a few are bitten clean through.",
+      "torchreed.garden":
+        "Ferns and horsetails grow behind the fence, swept clean of ash: the only green square in a grey wood.",
+      "torchreed.hut":
+        "Torches lie stacked by the door, their heads wrapped in resin-soaked bark, ready for the night.",
+      "torchreed.shelter":
+        "A hut of pine poles and bark, swept every morning. Your team sleeps through the grey afternoon...",
+      "ashmere.glade":
+        "A cone-flower, bowed under the ash. Brush it off: the cone at its heart is shut tight, and nothing sweet comes out.",
+      "ashmere.bands":
+        "The lake has cut its bank back into a low cliff. Thick dark lake mud, layer on layer, and between the layers, thin pale bands of old grey snow. You count eleven before the water.",
       "lastwater.greenline":
         "The reeds here are still green. Press your hand to the sand between them: it is cool, and comes up damp.",
       "stillwater.bitter":

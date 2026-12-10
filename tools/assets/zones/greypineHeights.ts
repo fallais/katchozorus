@@ -27,6 +27,9 @@ const SIGNAL: Point = [46, 7];
 /** Where the trail beside the river climbs out of the heights, towards the lagoon. */
 const GORGE_X = 31;
 
+/** Where the trail east leaves the heights, down towards Ashmere. */
+const EAST_TRAIL_Y = 25;
+
 /** Pine forest on granite slopes, with Coldspring in a clearing and a signal ridge above. */
 export function greypineHeights(): ZoneBlueprint {
   const zone = new ZoneBuilder(WIDTH, HEIGHT, "needles", 6)
@@ -105,6 +108,17 @@ export function greypineHeights(): ZoneBlueprint {
     .scatter("conifer-base", { on: ["grass"], density: 0.03, clearance: 2 })
     .scatter("ferns", { on: ["grass"], density: 0.06, clearance: 0 });
 
+  // Cut after the scatter, so the heights' older trees and boulders keep their places.
+  zone.trail(
+    [
+      [40, 22],
+      [47, 24],
+      [54, EAST_TRAIL_Y],
+      [WIDTH, EAST_TRAIL_Y],
+    ],
+    { ...trail, radius: 0.8 },
+  );
+
   const west = link(zone.exit("west", "path", 32), "from-longneck-plains", {
     map: "longneck-plains",
     spawn: "from-greypine-heights",
@@ -113,14 +127,18 @@ export function greypineHeights(): ZoneBlueprint {
     map: "stillwater-lagoon",
     spawn: "from-greypine-heights",
   });
+  const east = link(zone.exit("east", "path", EAST_TRAIL_Y), "from-ashmere-woods", {
+    map: "ashmere-woods",
+    spawn: "from-greypine-heights",
+  });
   return {
     id: "greypine-heights",
     name: "Greypine Heights",
     encounterTable: "greypine-heights",
     ground: "grass",
     tiles: zone.rows(),
-    spawns: [west.spawn, north.spawn],
-    warps: [west.warp, north.warp],
+    spawns: [west.spawn, north.spawn, east.spawn],
+    warps: [west.warp, north.warp, east.warp],
     signs: [
       { x: 11, y: 29, textKey: "coldspring.camp" },
       { x: at(10, 7)[0], y: at(10, 7)[1], textKey: "coldspring.fire" },

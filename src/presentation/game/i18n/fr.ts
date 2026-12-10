@@ -189,6 +189,21 @@ export const fr: Messages = {
         "Le crâne d'un grand chasseur, enfoncé jusqu'aux yeux dans la boue pâle. Tout autour, la boue est pleine d'os. Presque aucun n'est celui d'un long-cou.",
       "lastwater.spike-bone":
         "Un os de queue de chasseur dépasse de la boue. En plein milieu, il est percé d'un trou rond aux bords lisses, large comme ton pouce. L'os s'est ressoudé : quoi qui ait fait ça, le chasseur a survécu.",
+      "torchreed.camp": "TORCHREED\nLe camp des pêcheurs de nuit. Balaie avant de dormir.",
+      "torchreed.fire":
+        "Le feu couve doucement toute la journée. Au crépuscule, les pêcheurs de nuit y allument leurs torches, une à une.",
+      "torchreed.nets":
+        "Des filets sèchent entre deux perches fourchues. Leurs nœuds sont gris de cendre, et quelques-uns sont rongés de part en part.",
+      "torchreed.garden":
+        "Des fougères et des prêles poussent derrière la clôture, balayées de toute cendre : le seul carré vert d'une forêt grise.",
+      "torchreed.hut":
+        "Des torches sont empilées près de la porte, la tête enveloppée d'écorce trempée de résine, prêtes pour la nuit.",
+      "torchreed.shelter":
+        "Une hutte de perches de pin et d'écorce, balayée chaque matin. Ton équipe dort tout l'après-midi gris...",
+      "ashmere.glade":
+        "Une fleur-cône, courbée sous la cendre. Époussette-la : le cône en son cœur est fermé serré, et rien de sucré n'en sort.",
+      "ashmere.bands":
+        "Le lac a creusé sa berge en une petite falaise. D'épaisses couches de boue sombre, l'une sur l'autre, et entre elles, de fines bandes pâles de vieille neige grise. Tu en comptes onze avant l'eau.",
       "lastwater.greenline":
         "Ici, les roseaux sont encore verts. Pose la main sur le sable entre eux : il est frais, et elle en revient humide.",
       "stillwater.bitter":

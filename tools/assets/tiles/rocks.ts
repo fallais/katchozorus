@@ -244,3 +244,44 @@ export const ribs = bones((p) => {
     p.line([x - 3, top + 4], [x + 1, top], 2, PALETTE.bone);
   }
 });
+
+/**
+ * A lake bank cut back into a low cliff: pale bands of old ashfalls between thick dark lake mud.
+ * Band depths are uneven but add up to the tile height, so the pattern repeats every tile.
+ */
+const ASH_BANDS: readonly (readonly [depth: number, ash: boolean])[] = [
+  [7, false],
+  [2, true],
+  [5, false],
+  [4, true],
+  [9, false],
+  [1, true],
+  [4, false],
+];
+
+export function ashBands(tile: PixelImage): void {
+  const turn = (value: number) => (2 * Math.PI * value) / S;
+  const bandAt: boolean[] = ASH_BANDS.flatMap(([depth, ash]) => Array<boolean>(depth).fill(ash));
+  for (let y = 0; y < S; y += 1) {
+    for (let x = 0; x < S; x += 1) {
+      const sag = Math.round(Math.sin(turn(x + 5)) * 0.8);
+      const row = (((y + sag) % S) + S) % S;
+      const ash = bandAt[row] ?? false;
+      const above = bandAt[(row + S - 1) % S] ?? false;
+      const grain = noise(x, y, 277);
+      const color = ash
+        ? above
+          ? PALETTE.greyfall
+          : PALETTE.greyfallLight
+        : grain < 0.08
+          ? PALETTE.lakeMudDark
+          : above
+            ? mix(PALETTE.lakeMud, INK, 0.25)
+            : PALETTE.lakeMud;
+      tile.set(x, y, color);
+    }
+  }
+  const crack = new Painter(tile);
+  crack.line([9, 1], [10, 6], 1, PALETTE.lakeMudDark);
+  crack.line([24, 18], [23, 26], 1, PALETTE.lakeMudDark);
+}

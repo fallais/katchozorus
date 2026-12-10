@@ -16,6 +16,7 @@ import {
   hutDoor,
   hutWindow,
   logWall,
+  netRack,
   palisade,
   sign,
   thatch,
@@ -24,10 +25,12 @@ import {
 } from "./tiles/camp";
 import {
   ash,
+  ashenNeedles,
   cinder,
   clay,
   fray,
   grass,
+  greyfall,
   mud,
   nest,
   needles,
@@ -44,11 +47,13 @@ import {
   ASH_SCRUB,
   bracken,
   brackenGround,
+  buriedCycad,
   cycad,
   DRY_BRUSH,
   ferns,
   fernThicket,
   fernThicketGround,
+  fiddleheads,
   horsetails,
   reedsGround,
   reedStalks,
@@ -57,6 +62,7 @@ import {
   strawTufts,
 } from "./tiles/plants";
 import {
+  ashBands,
   boulder,
   fossilSlab,
   granite,
@@ -69,7 +75,7 @@ import {
   rockWall,
   skull,
 } from "./tiles/rocks";
-import { CONIFER, DEAD_TREE, JUNGLE_TREE, PALM, PINE, TREE_FERN } from "./tiles/trees";
+import { ASHEN_PINE, CONIFER, DEAD_TREE, JUNGLE_TREE, PALM, PINE, TREE_FERN } from "./tiles/trees";
 import { lava, shallows, shallowsFront, water } from "./tiles/water";
 
 export const TILE_SIZE = TILESET.tileSize;
@@ -197,6 +203,19 @@ export const TILES = [
   { name: "clay-palisade", collides: true, draw: palisade(clay, PALETTE.clay) },
   { name: "mud-skull", collides: true, draw: skull(mud, PALETTE.mud) },
   { name: "mud-ribs", collides: true, draw: ribs(mud, PALETTE.mud) },
+  { name: "ashen-needles", draw: ashenNeedles },
+  { name: "greyfall", draw: greyfall },
+  { name: "buried-cycad", collides: true, draw: buriedCycad },
+  { name: "fiddleheads", draw: fiddleheads },
+  { name: "ash-bands", collides: true, draw: ashBands },
+  { name: "net-rack", collides: true, draw: netRack(ashenNeedles, PALETTE.needles) },
+  {
+    name: "greyfall-boulder",
+    collides: true,
+    draw: boulder(greyfall, PALETTE.greyfall, GRANITE_STONE),
+  },
+  { name: "ashen-pine-top", draw: ASHEN_PINE.top },
+  { name: "ashen-pine-base", collides: true, draw: ASHEN_PINE.base },
 ] as const satisfies readonly TileDefinition[];
 
 export type TileName = (typeof TILES)[number]["name"];

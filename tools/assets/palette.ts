@@ -124,4 +124,9 @@ export const PALETTE = {
   deadwood: hex("#a09484"),
   deadwoodDark: hex("#6e6456"),
   deadwoodLight: hex("#c4baa8"),
+  greyfall: hex("#b0aca6"),
+  greyfallDark: hex("#8a8680"),
+  greyfallLight: hex("#d0ccc6"),
+  lakeMud: hex("#5a5048"),
+  lakeMudDark: hex("#433b35"),
 } as const;

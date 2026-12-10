@@ -2,7 +2,7 @@ import { outline, Painter, speckle, type Point } from "../painter";
 import { INK, PALETTE, WHITE } from "../palette";
 import { mix, PixelImage, type Rgba } from "../pixelImage";
 import { S, twoTiles } from "./common";
-import { clay, grass, needles, sand } from "./ground";
+import { ashenNeedles, clay, grass, needles, sand } from "./ground";
 
 const H = S * 2;
 
@@ -179,8 +179,11 @@ export const CONIFER = twoTiles(grass, (canvas) => {
   canvas.blit(tree, 0, 0);
 });
 
-/** A highland pine: drooping, flat-tiered boughs that thin out towards a pointed tip. */
-export const PINE = twoTiles(needles, (canvas) => {
+/**
+ * A highland pine: drooping, flat-tiered boughs that thin out towards a pointed tip. With `dust`,
+ * each tier carries a ridge of fallen ash along its top.
+ */
+function pine(canvas: PixelImage, dust?: Rgba): void {
   groundShadow(canvas, PALETTE.needles, 12);
   const tree = new PixelImage(S, H);
   const p = new Painter(tree);
@@ -215,11 +218,17 @@ export const PINE = twoTiles(needles, (canvas) => {
       ],
       PALETTE.pine,
     );
-    p.line([16 - rx * 0.8, y + 1], [16, y - 2], 1, PALETTE.pineLight);
+    p.line([16 - rx * 0.8, y + 1], [16, y - 2], 1, dust ?? PALETTE.pineLight);
+    if (dust) p.line([16, y - 2], [16 + rx * 0.7, y + 1], 1, mix(dust, PALETTE.pine, 0.35));
   }
   outline(tree);
   canvas.blit(tree, 0, 0);
-});
+}
+
+export const PINE = twoTiles(needles, (canvas) => pine(canvas));
+
+/** A pine in an ashfall, standing on dusted needles. */
+export const ASHEN_PINE = twoTiles(ashenNeedles, (canvas) => pine(canvas, PALETTE.greyfallLight));
 
 /** A tree the drought killed: a bleached trunk and bare, crooked branches. */
 export const DEAD_TREE = twoTiles(clay, (canvas) => {

@@ -2,7 +2,7 @@ import { outline, Painter, shadeVolume, speckle } from "../painter";
 import { INK, PALETTE, WHITE } from "../palette";
 import { mix, PixelImage, type Rgba } from "../pixelImage";
 import { ROW_BASELINES, S, wrapped, type PlantRow } from "./common";
-import { clay, grass } from "./ground";
+import { clay, grass, greyfall } from "./ground";
 
 interface FrondColors {
   readonly stem: Rgba;
@@ -258,4 +258,63 @@ export function cycad(tile: PixelImage): void {
   }
   outline(plant, PALETTE.fernDark);
   tile.blit(plant, 0, 0);
+}
+
+/** A cone-flower buried to its crown in ash, its fronds bowed grey under the weight. */
+export function buriedCycad(tile: PixelImage): void {
+  greyfall(tile);
+  new Painter(tile).ellipse([16, 25], 11, 3, PALETTE.greyfallDark);
+  const plant = new PixelImage(S, S);
+  const p = new Painter(plant);
+  const frond = mix(PALETTE.fernDark, PALETTE.greyfallDark, 0.45);
+  const dusted = PALETTE.greyfallLight;
+  for (const [dx, dy] of [
+    [-14, 6],
+    [-10, -2],
+    [-3, -7],
+    [5, -6],
+    [11, -1],
+    [14, 7],
+  ] as const) {
+    p.line([16, 20], [16 + dx, 20 + dy], 2.2, frond);
+    p.line([16, 19], [16 + dx * 0.8, 19 + dy * 0.8], 1, dusted);
+  }
+  p.ellipse([16, 21], 4, 2.5, mix(PALETTE.cycadTrunk, PALETTE.greyfall, 0.5));
+  p.ellipse([16, 25], 9, 2.5, PALETTE.greyfall);
+  outline(plant, mix(PALETTE.fernDark, INK, 0.4));
+  tile.blit(plant, 0, 0);
+}
+
+/** The first ferns back after an ashfall: tight green coils pushing up through the grey. */
+export function fiddleheads(tile: PixelImage): void {
+  greyfall(tile);
+  const ground = new Painter(tile);
+  const shoots = new PixelImage(S, S);
+  const p = new Painter(shoots);
+  for (const [x, y, height, side] of [
+    [6, 27, 7, 1],
+    [10, 28, 5, -1],
+    [14, 26, 8, 1],
+    [21, 15, 6, -1],
+    [25, 16, 8, 1],
+    [27, 29, 4, -1],
+  ] as const) {
+    ground.ellipse([x, y + 1], 2.5, 1, PALETTE.greyfallDark);
+    p.line([x, y], [x, y - height + 2], 1, PALETTE.fern);
+    const cx = x + side * 2;
+    const cy = y - height;
+    for (let step = 0; step <= 10; step += 1) {
+      const angle = Math.PI + (side * step * Math.PI * 1.6) / 10;
+      const radius = 2.4 - step * 0.12;
+      shoots.set(
+        Math.round(cx + side * Math.cos(angle) * radius),
+        Math.round(cy + Math.sin(angle) * radius),
+        step < 6 ? PALETTE.fern : PALETTE.fernLight,
+      );
+    }
+  }
+  p.line([14, 22], [11, 20], 1, PALETTE.fernLight);
+  p.line([14, 22], [17, 20], 1, PALETTE.fernLight);
+  outline(shoots, PALETTE.fernDark);
+  tile.blit(shoots, 0, 0);
 }

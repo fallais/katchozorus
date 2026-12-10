@@ -97,6 +97,16 @@ const LAURASIA = createContinent({
       height: 48,
     }),
     region({
+      mapId: "ashmere-woods",
+      name: "Ashmere Woods",
+      theme: "highland",
+      interiors: [],
+      x: 244,
+      y: 40,
+      width: 56,
+      height: 44,
+    }),
+    region({
       mapId: "stillwater-lagoon",
       name: "Stillwater Lagoon",
       theme: "shore",

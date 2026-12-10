@@ -145,6 +145,28 @@ export const SET_BATTLES = [
       },
     },
   },
+  {
+    id: "garden-mamenchisaurus",
+    speciesId: "mamenchisaurus",
+    level: 36,
+    questId: "the-neck-over-the-fence",
+    text: {
+      en: {
+        challenge: [
+          "Behind the garden fence, a grey hill is breathing. Then it lifts its head, and keeps lifting it, higher than the hut roofs, with a mouthful of horsetails.",
+          "Ash slides off its back in sheets. Under it, the Mamenchisaurus is so thin you can count the bones of its hips.",
+          "It swings its neck down to look you in the eye, still chewing. It will not leave the last green it has found.",
+        ],
+      },
+      fr: {
+        challenge: [
+          "Derrière la clôture du jardin, une colline grise respire. Puis elle lève la tête, et la lève encore, plus haut que les toits des huttes, la gueule pleine de prêles.",
+          "La cendre glisse de son dos par plaques. Dessous, le Mamenchisaurus est si maigre qu'on compte les os de ses hanches.",
+          "Il abaisse son cou pour te regarder dans les yeux, sans cesser de mâcher. Il ne quittera pas le dernier coin vert qu'il a trouvé.",
+        ],
+      },
+    },
+  },
 ] as const satisfies readonly SetBattleContent[];
 
 export type SetBattleId = (typeof SET_BATTLES)[number]["id"];
