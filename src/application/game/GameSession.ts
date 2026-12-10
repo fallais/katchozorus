@@ -40,6 +40,8 @@ import type { Rng } from "@/domain/shared/random";
 import { rollEncounter } from "@/domain/world/encounter";
 import type { PlayerLocation } from "@/domain/world/location";
 import { applyFieldItem, type FieldItemError } from "@/domain/item/fieldItems";
+import { craft, craftError, type CraftError } from "@/domain/profession/crafting";
+import { gather, isSpotReady, spotKey, type GatherError } from "@/domain/profession/gathering";
 import { err, ok } from "@/domain/shared/result";
 import type { Clock } from "../ports/Clock";
 import type { IdGenerator } from "../ports/IdGenerator";
@@ -66,6 +68,22 @@ export interface GameSessionDependencies {
 
 /** Why a set battle could not start. */
 export type SetBattleError = "notWaiting" | "teamWornOut";
+
+/** A gathering spot on the current map, as placed on it. */
+export interface MapSpot {
+  readonly spotId: string;
+  readonly nodeId: string;
+}
+
+/** What a gather or a craft brought in, and what it taught. */
+export interface WorkReport {
+  readonly items: Readonly<Record<string, number>>;
+  readonly xp: number;
+  readonly levelBefore: number;
+  readonly levelAfter: number;
+  /** Whether it counted towards a quest. */
+  readonly questAdvanced: boolean;
+}
 
 export interface NewGame {
   readonly playerName: string;
@@ -117,6 +135,8 @@ export class GameSession {
       badges: [],
       flags: {},
       quests: {},
+      professions: { herbalism: 0, mining: 0 },
+      gathered: {},
     });
   }
 
@@ -300,6 +320,62 @@ export class GameSession {
       ...this.current,
       party: this.current.party.map((member, i) => (i === partyIndex ? taught : member)),
     };
+  }
+
+  /** Whether a spot on the current map has something to gather right now. */
+  isSpotReady(spot: MapSpot): boolean {
+    const key = spotKey(this.current.player.mapId, spot.spotId);
+    return isSpotReady(
+      this.current.gathered,
+      key,
+      this.deps.catalog.gatherNode(spot.nodeId),
+      this.playtimeMs,
+    );
+  }
+
+  /** Gathers from a spot on the current map; what it brings in counts towards quests. */
+  gather(spot: MapSpot): Result<WorkReport, GatherError> {
+    const key = spotKey(this.current.player.mapId, spot.spotId);
+    const node = this.deps.catalog.gatherNode(spot.nodeId);
+    const gathered = gather(this.current, key, node, this.playtimeMs, this.deps.rng);
+    if (!gathered.ok) return gathered;
+    const { data, items, xp, levelBefore, levelAfter } = gathered.value;
+    this.current = data;
+    const before = this.current.quests;
+    for (const [itemId, amount] of Object.entries(items)) {
+      this.recordQuestEvent({ kind: "gather", itemId, amount });
+    }
+    return ok({
+      items,
+      xp,
+      levelBefore,
+      levelAfter,
+      questAdvanced: this.current.quests !== before,
+    });
+  }
+
+  /** Why a recipe cannot be made right now, or `null` when it can. */
+  craftError(recipeId: string): CraftError | null {
+    return craftError(this.current, this.deps.catalog.recipe(recipeId));
+  }
+
+  /** Makes a recipe once; what it makes counts towards quests. */
+  craft(recipeId: string): Result<WorkReport, CraftError> {
+    const recipe = this.deps.catalog.recipe(recipeId);
+    const crafted = craft(this.current, recipe);
+    if (!crafted.ok) return crafted;
+    const { data, xp, levelBefore, levelAfter } = crafted.value;
+    this.current = data;
+    const before = this.current.quests;
+    const { itemId, count } = recipe.output;
+    this.recordQuestEvent({ kind: "craft", itemId, amount: count });
+    return ok({
+      items: { [itemId]: count },
+      xp,
+      levelBefore,
+      levelAfter,
+      questAdvanced: this.current.quests !== before,
+    });
   }
 
   private recordQuestEvent(event: QuestEvent): void {

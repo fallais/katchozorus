@@ -28,6 +28,8 @@ const save: SaveData = {
   badges: [],
   flags: {},
   quests: {},
+  professions: { herbalism: 0, mining: 0 },
+  gathered: {},
 };
 
 class MemoryStorage implements KeyValueStorage {

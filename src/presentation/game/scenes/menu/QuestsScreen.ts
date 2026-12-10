@@ -7,7 +7,7 @@ import {
   type QuestObjective,
 } from "@/domain/quest/quest";
 import { controlHints } from "../../i18n/controlHints";
-import { characterText, questText, t } from "../../i18n/language";
+import { characterText, itemName, questText, t } from "../../i18n/language";
 import { FONT_LAYOUT } from "../../text/fontLayout";
 import { addText } from "../../text/pixelFont";
 import { wrapText } from "../../text/wrap";
@@ -104,11 +104,20 @@ export class QuestsScreen {
 
 function objectiveLine(objective: QuestObjective, done: number): string {
   const log = t().quests.log;
-  if (objective.kind === "visit") return log.visit(objective.area, done, objective.count);
-  if (objective.kind === "setBattle") {
-    const { speciesId } = getSetBattle(objective.setBattleId);
-    return log.setBattle(getSpecies(speciesId).name, done, objective.count);
+  switch (objective.kind) {
+    case "visit":
+      return log.visit(objective.area, done, objective.count);
+    case "setBattle": {
+      const { speciesId } = getSetBattle(objective.setBattleId);
+      return log.setBattle(getSpecies(speciesId).name, done, objective.count);
+    }
+    case "gather":
+    case "craft":
+      return log[objective.kind](itemName(objective.itemId), done, objective.count);
+    case "defeat":
+    case "catch": {
+      const species = objective.speciesId === null ? null : getSpecies(objective.speciesId).name;
+      return log[objective.kind](species, done, objective.count);
+    }
   }
-  const species = objective.speciesId === null ? null : getSpecies(objective.speciesId).name;
-  return log[objective.kind](species, done, objective.count);
 }

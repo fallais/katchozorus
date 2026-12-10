@@ -35,6 +35,8 @@ const save = (party: readonly Creature[]): SaveData => ({
   badges: [],
   flags: {},
   quests: {},
+  professions: { herbalism: 0, mining: 0 },
+  gathered: {},
 });
 
 const ended = (battle: BattleState, outcome: BattleState["outcome"]): BattleState => ({

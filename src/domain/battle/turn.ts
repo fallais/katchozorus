@@ -281,6 +281,7 @@ class Turn {
       return;
     }
 
+    if (effect.kind === "material") throw new Error(`Item ${itemId} cannot be used in battle`);
     if (targetIndex === null) throw new Error(`Item ${itemId} needs a target`);
     const target = this.state.party[targetIndex];
     if (target === undefined) throw new Error(`No party member at index ${targetIndex}`);
@@ -288,11 +289,22 @@ class Turn {
     if (!restored.ok) throw new Error(`Validated item use failed: ${restored.error}`);
     const { creature, amount } = restored.value;
     this.setPartyMember(targetIndex, creature);
-    this.events.push(
-      effect.kind === "restoreHp"
-        ? { kind: "healed", partyIndex: targetIndex, amount, hp: creature.hp }
-        : { kind: "staminaRestored", partyIndex: targetIndex, amount, stamina: creature.stamina },
-    );
+    switch (effect.kind) {
+      case "restoreHp":
+        this.events.push({ kind: "healed", partyIndex: targetIndex, amount, hp: creature.hp });
+        return;
+      case "restoreStamina":
+        this.events.push({
+          kind: "staminaRestored",
+          partyIndex: targetIndex,
+          amount,
+          stamina: creature.stamina,
+        });
+        return;
+      case "revive":
+        this.events.push({ kind: "revived", partyIndex: targetIndex, hp: creature.hp });
+        return;
+    }
   }
 
   private consume(itemId: string): void {

@@ -1,0 +1,67 @@
+import type { Recipe } from "@/domain/profession/crafting";
+import type { ItemId } from "./items";
+
+export interface RecipeContent extends Recipe {
+  readonly ingredients: Partial<Readonly<Record<ItemId, number>>>;
+  readonly output: Recipe["output"] & { readonly itemId: ItemId };
+}
+
+/** What the professions can make, by profession and then by level. */
+export const RECIPES = [
+  {
+    id: "fern-salve",
+    profession: "herbalism",
+    level: 1,
+    xp: 12,
+    ingredients: { "fern-frond": 3 },
+    output: { itemId: "fern-salve", count: 1 },
+  },
+  {
+    id: "horsetail-poultice",
+    profession: "herbalism",
+    level: 6,
+    xp: 20,
+    ingredients: { "horsetail-stem": 3, "fern-frond": 1 },
+    output: { itemId: "horsetail-poultice", count: 1 },
+  },
+  {
+    id: "cone-flower-nectar",
+    profession: "herbalism",
+    level: 10,
+    xp: 24,
+    ingredients: { "cone-flower-bud": 3 },
+    output: { itemId: "cone-flower-nectar", count: 1 },
+  },
+  {
+    id: "emberroot-tonic",
+    profession: "herbalism",
+    level: 14,
+    xp: 30,
+    ingredients: { emberroot: 2, "horsetail-stem": 2 },
+    output: { itemId: "emberroot-tonic", count: 1 },
+  },
+  {
+    id: "amber-lure",
+    profession: "mining",
+    level: 3,
+    xp: 14,
+    ingredients: { "raw-amber": 2, flint: 1 },
+    output: { itemId: "amber-lure", count: 1 },
+  },
+  {
+    id: "clear-amber",
+    profession: "mining",
+    level: 12,
+    xp: 28,
+    ingredients: { "raw-amber": 3, obsidian: 1 },
+    output: { itemId: "clear-amber", count: 1 },
+  },
+] as const satisfies readonly RecipeContent[];
+
+export type RecipeId = (typeof RECIPES)[number]["id"];
+
+const byId: ReadonlyMap<string, RecipeContent> = new Map(
+  RECIPES.map((recipe): [string, RecipeContent] => [recipe.id, recipe]),
+);
+
+export const findRecipe = (id: string): RecipeContent | undefined => byId.get(id);

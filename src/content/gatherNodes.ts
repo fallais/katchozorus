@@ -1,0 +1,104 @@
+import type { GatherNode } from "@/domain/profession/gathering";
+import type { Localized } from "@/domain/shared/language";
+import type { ItemId } from "./items";
+
+const MINUTE_MS = 60_000;
+
+export interface GatherNodeContent extends GatherNode {
+  readonly yield: GatherNode["yield"] & { readonly itemId: ItemId };
+  readonly bonus: (NonNullable<GatherNode["bonus"]> & { readonly itemId: ItemId }) | null;
+  /** What the player sees when they face it. */
+  readonly name: Localized<string>;
+}
+
+/** Kinds of spots to gather from, in the order their professions open them up. */
+export const GATHER_NODES = [
+  {
+    id: "fern-patch",
+    profession: "herbalism",
+    level: 1,
+    xp: 10,
+    regrowMs: 4 * MINUTE_MS,
+    yield: { itemId: "fern-frond", min: 1, max: 3 },
+    bonus: null,
+    name: { en: "a patch of young ferns", fr: "un carré de jeunes fougères" },
+  },
+  {
+    id: "cycad-cone",
+    profession: "herbalism",
+    level: 3,
+    xp: 12,
+    regrowMs: 6 * MINUTE_MS,
+    yield: { itemId: "cycad-nut", min: 1, max: 2 },
+    bonus: null,
+    name: { en: "a cycad heavy with seed", fr: "un cycas chargé de graines" },
+  },
+  {
+    id: "horsetail-bed",
+    profession: "herbalism",
+    level: 6,
+    xp: 16,
+    regrowMs: 5 * MINUTE_MS,
+    yield: { itemId: "horsetail-stem", min: 1, max: 3 },
+    bonus: { itemId: "fern-frond", chance: 0.2 },
+    name: { en: "a bed of horsetails", fr: "un lit de prêles" },
+  },
+  {
+    id: "cone-flower",
+    profession: "herbalism",
+    level: 10,
+    xp: 20,
+    regrowMs: 6 * MINUTE_MS,
+    yield: { itemId: "cone-flower-bud", min: 1, max: 2 },
+    bonus: null,
+    name: { en: "a cone-flower in bud", fr: "une fleur-cône en bouton" },
+  },
+  {
+    id: "emberroot-tuft",
+    profession: "herbalism",
+    level: 14,
+    xp: 26,
+    regrowMs: 8 * MINUTE_MS,
+    yield: { itemId: "emberroot", min: 1, max: 2 },
+    bonus: null,
+    name: { en: "a red tuft of emberroot", fr: "une touffe rouge de braiseracine" },
+  },
+  {
+    id: "flint-nodule",
+    profession: "mining",
+    level: 1,
+    xp: 10,
+    regrowMs: 4 * MINUTE_MS,
+    yield: { itemId: "flint", min: 1, max: 3 },
+    bonus: null,
+    name: { en: "flint nodules in the chalk", fr: "des rognons de silex dans la craie" },
+  },
+  {
+    id: "amber-seam",
+    profession: "mining",
+    level: 3,
+    xp: 14,
+    regrowMs: 6 * MINUTE_MS,
+    yield: { itemId: "raw-amber", min: 1, max: 2 },
+    bonus: { itemId: "clear-amber", chance: 0.05 },
+    name: { en: "a seam of amber in the rock", fr: "un filon d'ambre dans la roche" },
+  },
+  {
+    id: "obsidian-flow",
+    profession: "mining",
+    level: 12,
+    xp: 24,
+    regrowMs: 8 * MINUTE_MS,
+    yield: { itemId: "obsidian", min: 1, max: 2 },
+    bonus: null,
+    name: { en: "a black flow of obsidian", fr: "une coulée noire d'obsidienne" },
+  },
+] as const satisfies readonly GatherNodeContent[];
+
+export type GatherNodeId = (typeof GATHER_NODES)[number]["id"];
+
+const byId: ReadonlyMap<string, GatherNodeContent> = new Map(
+  GATHER_NODES.map((node): [string, GatherNodeContent] => [node.id, node]),
+);
+
+export const findGatherNode = (id: string): GatherNodeContent | undefined => byId.get(id);

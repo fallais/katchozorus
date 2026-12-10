@@ -27,6 +27,8 @@ const save: SaveData = {
     "before-dawn": { state: "completed" },
     "small-teeth": { state: "active", progress: [2] },
   },
+  professions: { herbalism: 140, mining: 25 },
+  gathered: { "verdant-hollow/fern-1": 3_000_000 },
 };
 
 const roundTrip = (data: unknown) => decodeSave(JSON.parse(JSON.stringify(data)));
@@ -69,6 +71,29 @@ describe("save codec", () => {
     const { quests: _quests, ...withoutQuests } = encodeSave(save);
     const result = roundTrip({ ...withoutQuests, version: 2 });
     expect(result.ok && result.value.quests).toEqual({});
+  });
+
+  it("starts version-3 saves with no profession skill and nothing gathered", () => {
+    const { professions: _professions, gathered: _gathered, ...older } = encodeSave(save);
+    const result = roundTrip({ ...older, version: 3 });
+    expect(result.ok && result.value.professions).toEqual({ herbalism: 0, mining: 0 });
+    expect(result.ok && result.value.gathered).toEqual({});
+  });
+
+  it("rejects impossible profession and gathering state", () => {
+    expectInvalid(
+      { ...encodeSave(save), professions: { herbalism: -1, mining: 0 } },
+      "professions.herbalism",
+    );
+    expectInvalid({ ...encodeSave(save), professions: { herbalism: 0 } }, "professions.mining");
+    expectInvalid(
+      { ...encodeSave(save), professions: { herbalism: 99_999_999, mining: 0 } },
+      "professions.herbalism",
+    );
+    expectInvalid(
+      { ...encodeSave(save), gathered: { "verdant-hollow/fern-1": 9_000_000 } },
+      "gathered",
+    );
   });
 
   it("rejects unknown quests and progress the quest does not have room for", () => {

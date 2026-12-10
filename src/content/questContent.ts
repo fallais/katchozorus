@@ -3,6 +3,7 @@ import type {
   Quest,
   SetBattleObjective,
   VisitObjective,
+  WorkObjective,
 } from "@/domain/quest/quest";
 import type { Localized } from "@/domain/shared/language";
 import type { CharacterId } from "./characters";
@@ -28,7 +29,8 @@ export interface QuestText {
 type ContentObjective =
   | (CreatureObjective & { readonly speciesId: SpeciesId | null })
   | VisitObjective
-  | (SetBattleObjective & { readonly setBattleId: SetBattleId });
+  | (SetBattleObjective & { readonly setBattleId: SetBattleId })
+  | (WorkObjective & { readonly itemId: ItemId });
 
 export interface QuestContent extends Quest {
   readonly giverId: CharacterId;

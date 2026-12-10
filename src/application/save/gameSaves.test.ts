@@ -21,6 +21,8 @@ const saveAt = (savedAt: number): SaveData => ({
   badges: [],
   flags: {},
   quests: {},
+  professions: { herbalism: 0, mining: 0 },
+  gathered: {},
 });
 
 class FakeDevice implements SaveRepository {

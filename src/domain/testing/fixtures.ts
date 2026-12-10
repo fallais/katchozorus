@@ -4,7 +4,10 @@ import type { Move } from "../creature/move";
 import type { Species } from "../creature/species";
 import type { Stats } from "../creature/stats";
 import type { Item } from "../item/item";
+import type { Recipe } from "../profession/crafting";
+import type { GatherNode } from "../profession/gathering";
 import type { Quest } from "../quest/quest";
+import type { SaveData } from "../save/saveData";
 import type { Rng } from "../shared/random";
 import type { EncounterTable } from "../world/encounter";
 
@@ -87,6 +90,8 @@ export interface CatalogContents {
   readonly encounterTables?: Readonly<Record<string, EncounterTable>>;
   readonly quests?: readonly Quest[];
   readonly setBattles?: readonly SetBattle[];
+  readonly gatherNodes?: readonly GatherNode[];
+  readonly recipes?: readonly Recipe[];
 }
 
 /** In-memory catalog; the exhausted move is always included. */
@@ -109,6 +114,54 @@ export function makeCatalog(contents: CatalogContents = {}): Catalog {
     quest: byId("quest", contents.quests ?? []),
     allQuests: contents.quests ?? [],
     allSetBattles: contents.setBattles ?? [],
+    gatherNode: byId("gather node", contents.gatherNodes ?? []),
+    recipe: byId("recipe", contents.recipes ?? []),
+    allRecipes: contents.recipes ?? [],
     exhaustedMoveId: EXHAUSTED_MOVE.id,
+  };
+}
+
+/** A fresh save with an empty team; tests override what they care about. */
+export function makeSave(overrides: Partial<SaveData> = {}): SaveData {
+  return {
+    savedAt: 0,
+    playtimeMs: 0,
+    player: { name: "Ari", trainerId: "me", mapId: "town", x: 0, y: 0, facing: "down" },
+    party: [],
+    storage: [],
+    dex: { seen: [], caught: [] },
+    inventory: {},
+    money: 0,
+    badges: [],
+    flags: {},
+    quests: {},
+    professions: { herbalism: 0, mining: 0 },
+    gathered: {},
+    ...overrides,
+  };
+}
+
+export function makeGatherNode(overrides: Partial<GatherNode> = {}): GatherNode {
+  return {
+    id: "fern-patch",
+    profession: "herbalism",
+    level: 1,
+    xp: 10,
+    regrowMs: 60_000,
+    yield: { itemId: "frond", min: 1, max: 3 },
+    bonus: null,
+    ...overrides,
+  };
+}
+
+export function makeRecipe(overrides: Partial<Recipe> = {}): Recipe {
+  return {
+    id: "salve",
+    profession: "herbalism",
+    level: 1,
+    xp: 12,
+    ingredients: { frond: 3 },
+    output: { itemId: "salve", count: 1 },
+    ...overrides,
   };
 }

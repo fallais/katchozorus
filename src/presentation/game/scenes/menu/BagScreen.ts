@@ -1,7 +1,7 @@
 import type { GameObjects } from "phaser";
 import { ITEMS } from "@/content/items";
 import { countOf } from "@/domain/item/inventory";
-import type { Item } from "@/domain/item/item";
+import type { Item, TendingEffect } from "@/domain/item/item";
 import { itemName, itemText, t } from "../../i18n/language";
 import { creatureName } from "../../text/names";
 import { addText } from "../../text/pixelFont";
@@ -92,8 +92,13 @@ export class BagScreen {
   }
 
   private async use(item: Item): Promise<void> {
-    if (item.effect.kind === "lure") {
+    const { effect } = item;
+    if (effect.kind === "lure") {
       await say(this.context, t().menu.bag.lureHint);
+      return;
+    }
+    if (effect.kind === "material") {
+      await say(this.context, t().menu.bag.materialHint);
       return;
     }
     const { team, flow, session } = this.context;
@@ -110,8 +115,7 @@ export class BagScreen {
       const used = session.useItem(item.id, target);
       if (used.ok) {
         team.show(session.data.party, maxHpOf);
-        const stat = item.effect.kind === "restoreHp" ? t().common.hp : t().common.sp;
-        await say(this.context, t().menu.bag.recovered(name, used.value, stat));
+        await say(this.context, recoveryText(effect.kind, name, used.value));
         return;
       }
       switch (used.error) {
@@ -129,5 +133,17 @@ export class BagScreen {
     } finally {
       team.container.setDepth(MENU_DEPTH.screens).setVisible(false);
     }
+  }
+}
+
+function recoveryText(kind: TendingEffect["kind"], name: string, amount: number): string {
+  const bag = t().menu.bag;
+  switch (kind) {
+    case "restoreHp":
+      return bag.recovered(name, amount, t().common.hp);
+    case "restoreStamina":
+      return bag.recovered(name, amount, t().common.sp);
+    case "revive":
+      return bag.revived(name, amount);
   }
 }

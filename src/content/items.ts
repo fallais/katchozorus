@@ -99,6 +99,135 @@ export const ITEMS = [
       },
     },
   },
+  {
+    id: "emberroot-tonic",
+    price: 1200,
+    effect: { kind: "revive", hpShare: 0.5 },
+    text: {
+      en: {
+        name: "Emberroot Tonic",
+        description:
+          "A bitter red brew that wakes even a worn-out creature. Brings it back with half its HP.",
+      },
+      fr: {
+        name: "Tonique de braiseracine",
+        description:
+          "Une infusion rouge et amère qui réveille même une créature épuisée. La relève avec la moitié de ses PV.",
+      },
+    },
+  },
+  {
+    id: "fern-frond",
+    price: 20,
+    effect: { kind: "material" },
+    text: {
+      en: {
+        name: "Fern Frond",
+        description: "A young frond, still curled at the tip. Crushed, it makes a salve.",
+      },
+      fr: {
+        name: "Fronde de fougère",
+        description: "Une jeune fronde, encore enroulée au bout. Écrasée, elle fait un baume.",
+      },
+    },
+  },
+  {
+    id: "horsetail-stem",
+    price: 40,
+    effect: { kind: "material" },
+    text: {
+      en: {
+        name: "Horsetail Stem",
+        description: "A jointed green stem that grates like sand. Boiled soft, it binds wounds.",
+      },
+      fr: {
+        name: "Tige de prêle",
+        description:
+          "Une tige verte articulée, rêche comme du sable. Bouillie, elle referme les plaies.",
+      },
+    },
+  },
+  {
+    id: "cone-flower-bud",
+    price: 60,
+    effect: { kind: "material" },
+    text: {
+      en: {
+        name: "Cone-Flower Bud",
+        description: "A tight bud that opens only at night. Pressed, it gives a sweet nectar.",
+      },
+      fr: {
+        name: "Bouton de fleur-cône",
+        description:
+          "Un bouton serré qui ne s'ouvre que la nuit. Pressé, il donne un nectar sucré.",
+      },
+    },
+  },
+  {
+    id: "emberroot",
+    price: 90,
+    effect: { kind: "material" },
+    text: {
+      en: {
+        name: "Emberroot",
+        description: "A red root that grows in warm ash. Even raw, it tingles on the tongue.",
+      },
+      fr: {
+        name: "Braiseracine",
+        description:
+          "Une racine rouge qui pousse dans la cendre chaude. Même crue, elle pique la langue.",
+      },
+    },
+  },
+  {
+    id: "flint",
+    price: 20,
+    effect: { kind: "material" },
+    text: {
+      en: {
+        name: "Flint",
+        description: "A dark nodule in a white crust. Struck right, it splits into sharp flakes.",
+      },
+      fr: {
+        name: "Silex",
+        description:
+          "Un rognon sombre dans une croûte blanche. Bien frappé, il éclate en éclats tranchants.",
+      },
+    },
+  },
+  {
+    id: "raw-amber",
+    price: 50,
+    effect: { kind: "material" },
+    text: {
+      en: {
+        name: "Raw Amber",
+        description:
+          "Old tree resin turned to stone, dull under its crust. Shaped, it makes lures.",
+      },
+      fr: {
+        name: "Ambre brut",
+        description:
+          "De la vieille résine changée en pierre, terne sous sa croûte. Taillée, elle donne des leurres.",
+      },
+    },
+  },
+  {
+    id: "obsidian",
+    price: 80,
+    effect: { kind: "material" },
+    text: {
+      en: {
+        name: "Obsidian",
+        description: "Black volcanic glass. Its edge is fine enough to polish amber clear.",
+      },
+      fr: {
+        name: "Obsidienne",
+        description:
+          "Du verre volcanique noir. Son fil est assez fin pour polir l'ambre jusqu'à le rendre limpide.",
+      },
+    },
+  },
 ] as const satisfies readonly ItemContent[];
 
 export type ItemId = (typeof ITEMS)[number]["id"];

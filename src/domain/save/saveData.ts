@@ -1,4 +1,6 @@
 import type { Creature } from "../creature/creature";
+import type { GatheredSpots } from "../profession/gathering";
+import type { ProfessionXp } from "../profession/profession";
 import type { QuestLog } from "../quest/quest";
 import type { PlayerLocation } from "../world/location";
 
@@ -30,4 +32,6 @@ export interface SaveData {
   readonly badges: readonly string[];
   readonly flags: Readonly<Record<string, boolean>>;
   readonly quests: QuestLog;
+  readonly professions: ProfessionXp;
+  readonly gathered: GatheredSpots;
 }

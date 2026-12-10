@@ -240,7 +240,9 @@ export class BattleScene extends Scene {
   }
 
   private async chooseItem(): Promise<BattleAction | null> {
-    const owned = ITEMS.filter((item) => (this.state.inventory[item.id] ?? 0) > 0);
+    const owned = ITEMS.filter(
+      (item) => item.effect.kind !== "material" && (this.state.inventory[item.id] ?? 0) > 0,
+    );
     if (owned.length === 0) {
       await this.say(t().battle.bagEmpty);
       return null;
@@ -359,6 +361,11 @@ export class BattleScene extends Scene {
           if (event.partyIndex === this.shownIndex) await this.drainHp("player", event.hp);
           await this.say(
             t().battle.recoveredHp(creatureName(this.partyMember(event.partyIndex)), event.amount),
+          );
+          break;
+        case "revived":
+          await this.say(
+            t().battle.revived(creatureName(this.partyMember(event.partyIndex)), event.hp),
           );
           break;
         case "staminaRestored":

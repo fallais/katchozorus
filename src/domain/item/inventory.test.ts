@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addItems, consumeItem } from "./inventory";
+import { addItems, consumeItem, removeItems, roomFor } from "./inventory";
 import { MAX_ITEM_STACK } from "./item";
 
 describe("consumeItem", () => {
@@ -27,5 +27,29 @@ describe("addItems", () => {
   it("rejects negative or fractional amounts", () => {
     expect(() => addItems({}, "lure", -1)).toThrow(RangeError);
     expect(() => addItems({}, "lure", 1.5)).toThrow(RangeError);
+  });
+});
+
+describe("removeItems", () => {
+  it("removes several at once and drops emptied stacks", () => {
+    expect(removeItems({ frond: 5, nut: 1 }, "frond", 2)).toEqual({ frond: 3, nut: 1 });
+    expect(removeItems({ frond: 2, nut: 1 }, "frond", 2)).toEqual({ nut: 1 });
+  });
+
+  it("refuses to remove more than the bag holds, or odd amounts", () => {
+    expect(() => removeItems({ frond: 1 }, "frond", 2)).toThrow();
+    expect(() => removeItems({ frond: 1 }, "frond", -1)).toThrow(RangeError);
+  });
+
+  it("leaves the bag as it is when removing nothing", () => {
+    const bag = { frond: 1 };
+    expect(removeItems(bag, "frond", 0)).toBe(bag);
+  });
+});
+
+describe("roomFor", () => {
+  it("is what is left of the stack", () => {
+    expect(roomFor({}, "frond")).toBe(MAX_ITEM_STACK);
+    expect(roomFor({ frond: MAX_ITEM_STACK - 3 }, "frond")).toBe(3);
   });
 });

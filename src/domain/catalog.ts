@@ -2,6 +2,8 @@ import type { SetBattle } from "./battle/setBattle";
 import type { Move } from "./creature/move";
 import type { Species } from "./creature/species";
 import type { Item } from "./item/item";
+import type { Recipe } from "./profession/crafting";
+import type { GatherNode } from "./profession/gathering";
 import type { Quest } from "./quest/quest";
 import type { EncounterTable } from "./world/encounter";
 
@@ -16,6 +18,10 @@ export interface Catalog {
   /** In story order. */
   readonly allQuests: readonly Quest[];
   readonly allSetBattles: readonly SetBattle[];
+  gatherNode(id: string): GatherNode;
+  recipe(id: string): Recipe;
+  /** By profession, then by level. */
+  readonly allRecipes: readonly Recipe[];
   /** Free move used when a creature cannot afford any of its own. */
   readonly exhaustedMoveId: string;
 }

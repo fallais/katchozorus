@@ -136,6 +136,33 @@ describe("recordQuestEvent for set battles", () => {
   });
 });
 
+describe("recordQuestEvent for gathering and crafting", () => {
+  const errand = quest({
+    objectives: [
+      { kind: "gather", itemId: "frond", count: 5 },
+      { kind: "craft", itemId: "salve", count: 2 },
+    ],
+  });
+
+  it("counts every item gathered or made, up to what the quest asks for", () => {
+    let log = acceptQuest({}, errand);
+    log = recordQuestEvent(log, [errand], { kind: "gather", itemId: "frond", amount: 3 });
+    log = recordQuestEvent(log, [errand], { kind: "gather", itemId: "frond", amount: 3 });
+    log = recordQuestEvent(log, [errand], { kind: "craft", itemId: "salve", amount: 1 });
+    expect(log.q).toEqual({ state: "active", progress: [5, 1] });
+  });
+
+  it("tells gathering from crafting and ignores other items", () => {
+    const log = acceptQuest({}, errand);
+    expect(recordQuestEvent(log, [errand], { kind: "craft", itemId: "frond", amount: 1 })).toBe(
+      log,
+    );
+    expect(recordQuestEvent(log, [errand], { kind: "gather", itemId: "resin", amount: 1 })).toBe(
+      log,
+    );
+  });
+});
+
 describe("objectiveProgress", () => {
   it("pairs each objective with what is done, nothing before accepting and all once completed", () => {
     const hunt = quest();

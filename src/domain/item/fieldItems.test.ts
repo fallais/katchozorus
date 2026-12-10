@@ -18,6 +18,8 @@ const catalog = makeCatalog({
     item("salve", { kind: "restoreHp", amount: 10 }),
     item("nut", { kind: "restoreStamina", amount: 4 }),
     item("lure", { kind: "lure", bonus: 1 }),
+    item("tonic", { kind: "revive", hpShare: 0.5 }),
+    item("frond", { kind: "material" }),
   ],
 });
 const member = createCreature({ uid: "a", species, level: 5, originalTrainerId: "me" });
@@ -35,6 +37,8 @@ const save = (overrides: Partial<SaveData> = {}): SaveData => ({
   badges: [],
   flags: {},
   quests: {},
+  professions: { herbalism: 0, mining: 0 },
+  gathered: {},
   ...overrides,
 });
 
@@ -54,6 +58,29 @@ describe("applyFieldItem", () => {
   it("restores stamina", () => {
     const result = applyFieldItem(save({ party: [{ ...member, stamina: 0 }] }), "nut", 0, catalog);
     expect(result.ok && result.value.data.party[0]?.stamina).toBe(4);
+  });
+
+  it("revives a worn-out party member with a share of its HP", () => {
+    const collapsed = save({ party: [{ ...member, hp: 0 }], inventory: { tonic: 1 } });
+    const result = applyFieldItem(collapsed, "tonic", 0, catalog);
+    const half = Math.floor(max.hp / 2);
+    expect(result.ok && result.value.amount).toBe(half);
+    expect(result.ok && result.value.data.party[0]?.hp).toBe(half);
+    expect(result.ok && result.value.data.inventory).toEqual({});
+  });
+
+  it("wastes no revival on a creature still standing", () => {
+    expect(applyFieldItem(save({ inventory: { tonic: 1 } }), "tonic", 0, catalog)).toEqual({
+      ok: false,
+      error: "noEffect",
+    });
+  });
+
+  it("keeps materials for recipes", () => {
+    expect(applyFieldItem(save({ inventory: { frond: 1 } }), "frond", 0, catalog)).toEqual({
+      ok: false,
+      error: "notUsableHere",
+    });
   });
 
   it("explains why an item cannot be used", () => {
