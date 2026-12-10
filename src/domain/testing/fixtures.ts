@@ -4,6 +4,7 @@ import type { Move } from "../creature/move";
 import type { Species } from "../creature/species";
 import type { Stats } from "../creature/stats";
 import type { Item } from "../item/item";
+import type { Shop } from "../item/shop";
 import type { Recipe } from "../profession/crafting";
 import type { GatherNode } from "../profession/gathering";
 import type { Quest } from "../quest/quest";
@@ -92,6 +93,7 @@ export interface CatalogContents {
   readonly setBattles?: readonly SetBattle[];
   readonly gatherNodes?: readonly GatherNode[];
   readonly recipes?: readonly Recipe[];
+  readonly shops?: readonly Shop[];
 }
 
 /** In-memory catalog; the exhausted move is always included. */
@@ -117,6 +119,7 @@ export function makeCatalog(contents: CatalogContents = {}): Catalog {
     gatherNode: byId("gather node", contents.gatherNodes ?? []),
     recipe: byId("recipe", contents.recipes ?? []),
     allRecipes: contents.recipes ?? [],
+    shop: (keeperId) => contents.shops?.find((shop) => shop.keeperId === keeperId),
     exhaustedMoveId: EXHAUSTED_MOVE.id,
   };
 }

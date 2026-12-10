@@ -1,0 +1,19 @@
+import type { Shop } from "@/domain/item/shop";
+import type { CharacterId } from "./characters";
+import type { ItemId } from "./items";
+
+interface ShopContent extends Shop {
+  readonly keeperId: CharacterId;
+  readonly stock: readonly ItemId[];
+}
+
+/** Capitals have a trader. They sell what a traveller needs, never what a profession teaches. */
+export const SHOPS: readonly ShopContent[] = [
+  { keeperId: "duna", stock: ["amber-lure", "fern-salve", "cycad-nut"] },
+];
+
+const byKeeper: ReadonlyMap<string, ShopContent> = new Map(
+  SHOPS.map((shop) => [shop.keeperId, shop]),
+);
+
+export const findShop = (keeperId: string): ShopContent | undefined => byKeeper.get(keeperId);

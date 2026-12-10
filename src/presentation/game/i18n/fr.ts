@@ -120,7 +120,7 @@ export const fr: Messages = {
       "greatroot.healer":
         "Des racines pendent à chaque poutre, chaque botte nouée d'un nœud différent.",
       "greatroot.trader":
-        "Une hutte de marchand. Paniers de noix, de silex et de baumes s'empilent jusqu'au toit.",
+        "La hutte de Duna, la marchande. Paniers de noix, de leurres et de baumes s'empilent jusqu'au toit.",
       "greatroot.weaver":
         "Des nattes à moitié tissées pendent à un cadre. Le motif est une rivière vue d'en haut.",
       "greatroot.fire":
@@ -469,6 +469,19 @@ export const fr: Messages = {
       craft: (item, done, count) => `Fabriquer : ${item} ${done}/${count}`,
       reportTo: (name) => `Retourne voir ${name}.`,
     },
+  },
+  shop: {
+    browse: "Tu veux voir ce que j'ai ?",
+    title: "MARCHANDISES",
+    purse: (amount) => `Bourse ${amount}`,
+    howMany: "Combien ?",
+    count: (count, cost) => `x${count}\n= ${cost}`,
+    buy: "Acheter",
+    more: "Plus",
+    bought: (item, count, cost) => `Tu achètes ${item} x${count} pour ${cost}.`,
+    cannotAfford: "Tu n'as pas de quoi payer.",
+    bagFull: "Ton sac n'a plus de place pour ça.",
+    farewell: "Bonne route. Reviens quand ton sac sera léger.",
   },
   worldMap: {
     title: (continent, period) => `${continent} – ${UNITS[period]}`,

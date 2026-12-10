@@ -23,6 +23,7 @@ import { NEW_GAME } from "./newGame";
 import { CHARACTERS } from "./characters";
 import { QUESTS } from "./quests";
 import { SET_BATTLES } from "./setBattles";
+import { SHOPS } from "./shops";
 import { SPECIES, STARTER_SPECIES_IDS } from "./species";
 import { WORLD } from "./world";
 
@@ -310,6 +311,20 @@ describe("quests", () => {
     for (const quest of QUESTS) {
       expect(ids).toContain(quest.giverId);
       expect(ids).toContain(quest.turnInId);
+    }
+  });
+});
+
+describe("shops", () => {
+  it("sell only priced goods a traveller uses, never a profession's materials", () => {
+    expect(new Set(SHOPS.map((shop) => shop.keeperId)).size).toBe(SHOPS.length);
+    for (const shop of SHOPS) {
+      expect(new Set(shop.stock).size, shop.keeperId).toBe(shop.stock.length);
+      for (const itemId of shop.stock) {
+        const item = ITEMS.find((candidate) => candidate.id === itemId);
+        expect(item?.price, itemId).toBeGreaterThan(0);
+        expect(item?.effect.kind, itemId).not.toBe("material");
+      }
     }
   });
 });

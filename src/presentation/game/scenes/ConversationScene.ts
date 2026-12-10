@@ -11,6 +11,7 @@ import { Menu } from "../ui/Menu";
 import { addMessageBox, type MessageBox } from "../ui/MessageBox";
 import { offerMove } from "../ui/offerMove";
 import { SceneFlow } from "../ui/SceneFlow";
+import { ShopPanel } from "../ui/ShopPanel";
 import { centreStage } from "../ui/stage";
 import { addWindow } from "../ui/window";
 import { YES_NO_SIZE, YesNoPanel } from "../ui/YesNoPanel";
@@ -27,7 +28,8 @@ const MOVES = { width: 320, height: 76, padding: 18, columnWidth: 140, rowHeight
 
 /**
  * Talking to a character, over the paused overworld: they hand out rewards for finished quests,
- * then offer the next one, or else remind the player what they are waiting for.
+ * then offer the next one, or else remind the player what they are waiting for. Traders then offer
+ * their wares.
  */
 export class ConversationScene extends Scene {
   private flow!: SceneFlow;
@@ -74,6 +76,11 @@ export class ConversationScene extends Scene {
       await this.say(
         waiting === undefined ? characterText(characterId).idle : questText(waiting.id).reminder,
       );
+    }
+    const shop = session.shopOf(characterId);
+    if (shop !== undefined && (await this.askYesNo(t().shop.browse))) {
+      await new ShopPanel(this, this.flow, this.controls, this.message, shop).open(session);
+      await this.say(t().shop.farewell);
     }
 
     this.scene.resume(SCENE_KEYS.overworld);

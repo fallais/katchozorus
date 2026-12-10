@@ -27,6 +27,7 @@ const catalog = makeCatalog({
       effect: { kind: "restoreHp", amount: 10 },
     },
     { id: "frond", price: 0, effect: { kind: "material" } },
+    { id: "lure", price: 100, effect: { kind: "lure", bonus: 1 } },
   ],
   gatherNodes: [
     makeGatherNode({
@@ -36,6 +37,7 @@ const catalog = makeCatalog({
       bonus: null,
     }),
   ],
+  shops: [{ keeperId: "trader", stock: ["lure"] }],
   recipes: [
     makeRecipe({ id: "salve", ingredients: { frond: 3 }, output: { itemId: "salve", count: 1 } }),
   ],
@@ -449,6 +451,19 @@ describe("GameSession", () => {
     const crafted = game.craft("salve");
     expect(crafted.ok && crafted.value.questAdvanced).toBe(true);
     expect(game.data.quests.herbs).toEqual({ state: "active", progress: [3, 1] });
+  });
+
+  it("buys from a character's shop, as much as the purse allows", () => {
+    const game = newGame();
+    expect(game.shopOf("trader")?.stock).toEqual(["lure"]);
+    expect(game.shopOf("nobody")).toBeUndefined();
+    expect(game.mostAffordable("lure")).toBe(3);
+    expect(game.buy("trader", "lure", 2)).toEqual({ ok: true, value: 200 });
+    expect(game.data.money).toBe(100);
+    expect(game.data.inventory).toMatchObject({ lure: 2 });
+    expect(game.buy("trader", "lure", 2)).toEqual({ ok: false, error: "cannotAfford" });
+    expect(game.buy("trader", "salve", 1)).toEqual({ ok: false, error: "notInStock" });
+    expect(game.buy("nobody", "lure", 1)).toEqual({ ok: false, error: "notInStock" });
   });
 
   it("resumes a saved game with its playtime", () => {

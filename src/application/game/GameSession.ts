@@ -44,6 +44,7 @@ import { applyFieldItem, type FieldItemError } from "@/domain/item/fieldItems";
 import { craft, craftError, type CraftError } from "@/domain/profession/crafting";
 import { gather, isSpotReady, spotKey, type GatherError } from "@/domain/profession/gathering";
 import { NO_PROFESSION_XP, SELF_TAUGHT_CAPS } from "@/domain/profession/profession";
+import { buy, mostAffordable, type BuyError, type Shop } from "@/domain/item/shop";
 import { err, ok } from "@/domain/shared/result";
 import type { Clock } from "../ports/Clock";
 import type { IdGenerator } from "../ports/IdGenerator";
@@ -322,6 +323,26 @@ export class GameSession {
       ...this.current,
       party: this.current.party.map((member, i) => (i === partyIndex ? taught : member)),
     };
+  }
+
+  /** The shop a character keeps, if any. */
+  shopOf(characterId: string): Shop | undefined {
+    return this.deps.catalog.shop(characterId);
+  }
+
+  /** How many of an item the player could buy right now. */
+  mostAffordable(itemId: string): number {
+    return mostAffordable(this.current, this.deps.catalog.item(itemId));
+  }
+
+  /** Buys from a character's shop; what it cost leaves the purse. */
+  buy(characterId: string, itemId: string, count: number): Result<number, BuyError> {
+    const shop = this.deps.catalog.shop(characterId);
+    if (shop === undefined) return err("notInStock");
+    const bought = buy(this.current, shop, this.deps.catalog.item(itemId), count);
+    if (!bought.ok) return bought;
+    this.current = bought.value.data;
+    return ok(bought.value.cost);
   }
 
   /** Whether a spot on the current map has something to gather right now. */

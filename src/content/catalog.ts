@@ -5,6 +5,7 @@ import { ITEMS, type ItemContent } from "./items";
 import { EXHAUSTED_MOVE_ID, MOVES, type MoveContent } from "./moves";
 import { findQuest, QUESTS, type QuestContent } from "./quests";
 import { findRecipe, RECIPES, type RecipeContent } from "./recipes";
+import { findShop } from "./shops";
 import { findSetBattle, SET_BATTLES, type SetBattleContent } from "./setBattles";
 import { SPECIES } from "./species";
 import type { SpeciesContent } from "./species/define";
@@ -49,5 +50,6 @@ export const catalog: Catalog = {
   gatherNode: getGatherNode,
   recipe: getRecipe,
   allRecipes: RECIPES,
+  shop: findShop,
   exhaustedMoveId: EXHAUSTED_MOVE_ID,
 };

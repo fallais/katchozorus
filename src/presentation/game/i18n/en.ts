@@ -123,7 +123,7 @@ export const en = {
         "The Speaker's lodge. Notches on the doorpost count every season the camp has seen.",
       "greatroot.healer": "Roots hang from every beam, each bundle tied with a different knot.",
       "greatroot.trader":
-        "A trader's hut. Baskets of nuts, flint and salves are stacked to the roof.",
+        "Duna's trading hut. Baskets of nuts, lures and salves are stacked to the roof.",
       "greatroot.weaver":
         "Half-woven mats hang from a frame. The pattern is a river, seen from above.",
       "greatroot.fire":
@@ -479,6 +479,20 @@ export const en = {
         `Make ${item}: ${done}/${count}`,
       reportTo: (name: string): string => `Report to ${name}.`,
     },
+  },
+  shop: {
+    browse: "Have a look at my wares?",
+    title: "WARES",
+    purse: (amount: string): string => `Purse ${amount}`,
+    howMany: "How many?",
+    count: (count: number, cost: string): string => `x${count}\n= ${cost}`,
+    buy: "Buy",
+    more: "More",
+    bought: (item: string, count: number, cost: string): string =>
+      `You bought ${item} x${count} for ${cost}.`,
+    cannotAfford: "You can't afford that.",
+    bagFull: "Your bag has no room for more of those.",
+    farewell: "Safe travels. Come back when your bag is light.",
   },
   worldMap: {
     title: (continent: string, period: GeologicUnit): string => `${continent} – ${UNITS[period]}`,

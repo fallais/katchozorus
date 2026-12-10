@@ -2,6 +2,7 @@ import type { SetBattle } from "./battle/setBattle";
 import type { Move } from "./creature/move";
 import type { Species } from "./creature/species";
 import type { Item } from "./item/item";
+import type { Shop } from "./item/shop";
 import type { Recipe } from "./profession/crafting";
 import type { GatherNode } from "./profession/gathering";
 import type { Quest } from "./quest/quest";
@@ -22,6 +23,8 @@ export interface Catalog {
   recipe(id: string): Recipe;
   /** By profession, then by level. */
   readonly allRecipes: readonly Recipe[];
+  /** The shop a character keeps, if any. */
+  shop(keeperId: string): Shop | undefined;
   /** Free move used when a creature cannot afford any of its own. */
   readonly exhaustedMoveId: string;
 }
