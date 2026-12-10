@@ -42,3 +42,14 @@ export function fitViewport(
     zoom: factor / ratio,
   };
 }
+
+/**
+ * Where the stage's top-left corner sits in a view of the given size, on whole pixels. A half-pixel
+ * offset makes every sprite sample between texels, cropping glyphs and bleeding in their neighbours.
+ */
+export function stageOrigin(viewWidth: number, viewHeight: number): { x: number; y: number } {
+  return {
+    x: Math.floor((viewWidth - SCREEN_WIDTH) / 2),
+    y: Math.floor((viewHeight - SCREEN_HEIGHT) / 2),
+  };
+}

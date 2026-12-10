@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fitViewport, MAX_VIEW_SCALE, SCREEN_HEIGHT, SCREEN_WIDTH } from "./display";
+import { fitViewport, MAX_VIEW_SCALE, SCREEN_HEIGHT, SCREEN_WIDTH, stageOrigin } from "./display";
 
 describe("fitViewport", () => {
   it("zooms by the largest whole multiple of the stage that fits", () => {
@@ -51,5 +51,21 @@ describe("fitViewport", () => {
       zoom: 0.5,
     });
     expect(fitViewport(0, 0, 0)).toEqual({ width: SCREEN_WIDTH, height: SCREEN_HEIGHT, zoom: 1 });
+  });
+});
+
+describe("stageOrigin", () => {
+  it("centres the stage in the view", () => {
+    expect(stageOrigin(960, 480)).toEqual({ x: 160, y: 60 });
+    expect(stageOrigin(SCREEN_WIDTH, SCREEN_HEIGHT)).toEqual({ x: 0, y: 0 });
+  });
+
+  it("stays on whole pixels when the view's spare space is odd", () => {
+    // A 1920×950 window gives a 960×475 view: centring exactly would put the stage at y = 57.5.
+    const view = fitViewport(1920, 950, 1);
+    const origin = stageOrigin(view.width, view.height);
+    expect(Number.isInteger(origin.x)).toBe(true);
+    expect(Number.isInteger(origin.y)).toBe(true);
+    expect(stageOrigin(961, 465)).toEqual({ x: 160, y: 52 });
   });
 });
