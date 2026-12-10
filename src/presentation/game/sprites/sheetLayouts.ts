@@ -1,3 +1,4 @@
+import { GATHER_NODES } from "@/content/gatherNodes";
 import { GROWTH_STAGES } from "@/domain/creature/species";
 import { DIRECTIONS } from "@/domain/world/direction";
 
@@ -16,6 +17,24 @@ export const QUEST_MARKER_SHEET = {
 } as const;
 
 export type QuestMarker = keyof typeof QUEST_MARKER_SHEET.frames;
+
+/** Floats over the places the team can rest. */
+export const REST_ICON = { width: 18, height: 11 } as const;
+
+/**
+ * Gathering spots, two frames per kind of spot in content order: ready to gather, then picked
+ * over while it regrows. Spots stand on their tile, drawn over whatever ground is there.
+ */
+export const GATHER_SPOT_SHEET = {
+  frameSize: 32,
+  nodes: GATHER_NODES.map((node): string => node.id),
+} as const;
+
+export function gatherSpotFrame(nodeId: string, ready: boolean): number {
+  const index = GATHER_SPOT_SHEET.nodes.indexOf(nodeId);
+  if (index < 0) throw new Error(`No sprite for gathering spot "${nodeId}"`);
+  return index * 2 + (ready ? 0 : 1);
+}
 
 /** A round light, drawn once and scaled to each light's reach. */
 export const LIGHT_SPRITE = { radius: 64 } as const;

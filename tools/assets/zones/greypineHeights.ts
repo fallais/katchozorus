@@ -1,5 +1,5 @@
 import { HUT, PREFAB_LEGEND } from "./prefabs";
-import { link, type ZoneBlueprint } from "./zone";
+import { link, type ZoneBlueprint, placeGatherSpots } from "./zone";
 import { ZoneBuilder, type Point } from "./ZoneBuilder";
 
 const WIDTH = 60;
@@ -131,6 +131,16 @@ export function greypineHeights(): ZoneBlueprint {
     map: "ashmere-woods",
     spawn: "from-greypine-heights",
   });
+  const gather = placeGatherSpots(
+    zone,
+    [west.spawn.x, west.spawn.y],
+    [
+      { node: "amber-seam", near: [30, 14], on: ["needles"], beside: ["pine-base"] },
+      { node: "amber-seam", near: [44, 30], on: ["needles"], beside: ["pine-base"] },
+      { node: "amber-seam", near: [24, 40], on: ["needles"], beside: ["pine-base"] },
+      { node: "fern-patch", near: [12, 14], on: ["needles", "grass", "ferns"] },
+    ],
+  );
   return {
     id: "greypine-heights",
     name: "Greypine Heights",
@@ -147,6 +157,7 @@ export function greypineHeights(): ZoneBlueprint {
     ],
     rests: [{ x: at(3, 3)[0], y: at(3, 3)[1], textKey: "coldspring.lodge" }],
     characters: [{ character: "ilka", x: at(6, 6)[0], y: at(6, 6)[1], facing: "down" }],
+    gatherSpots: gather,
     areas: [
       { name: "Coldspring", x: CAMP[0] - 1, y: CAMP[1] - 1, width: 15, height: 11 },
       { name: "Signal Ridge", x: SIGNAL[0] - 6, y: SIGNAL[1] - 4, width: 12, height: 9 },

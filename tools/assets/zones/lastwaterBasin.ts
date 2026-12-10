@@ -1,5 +1,5 @@
 import { HUT, PREFAB_LEGEND } from "./prefabs";
-import { link, type ZoneBlueprint } from "./zone";
+import { link, type ZoneBlueprint, placeGatherSpots } from "./zone";
 import { ZoneBuilder, type Point } from "./ZoneBuilder";
 
 const WIDTH = 64;
@@ -154,6 +154,20 @@ export function lastwaterBasin(): ZoneBlueprint {
     map: "longneck-plains",
     spawn: "from-lastwater-basin",
   });
+  const gather = placeGatherSpots(
+    zone,
+    [north.spawn.x, north.spawn.y],
+    [
+      {
+        node: "horsetail-bed",
+        near: [34, 26],
+        on: ["clay", "mud", "grass"],
+        beside: ["water", "shallows"],
+      },
+      { node: "flint-nodule", near: [50, 10], on: ["clay"] },
+      { node: "flint-nodule", near: [52, 34], on: ["clay"] },
+    ],
+  );
   return {
     id: "lastwater-basin",
     name: "Lastwater Basin",
@@ -184,6 +198,7 @@ export function lastwaterBasin(): ZoneBlueprint {
         facing: "right",
       },
     ],
+    gatherSpots: gather,
     areas: [
       { name: "Sandwell", x: 3, y: 12, width: 18, height: 14 },
       { name: "Lastwater", x: POOL[0] - 9, y: POOL[1] - 7, width: 16, height: 12 },

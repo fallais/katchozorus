@@ -11,7 +11,7 @@
   "tileheight": 32,
   "compressionlevel": -1,
   "nextlayerid": 4,
-  "nextobjectid": 19,
+  "nextobjectid": 25,
   "properties": [
     {
       "name": "name",
@@ -2928,6 +2928,120 @@
         },
         {
           "id": 13,
+          "name": "fern-patch-1",
+          "type": "gather",
+          "point": true,
+          "x": 496,
+          "y": 1040,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "fern-patch"
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "name": "fern-patch-2",
+          "type": "gather",
+          "point": true,
+          "x": 1488,
+          "y": 816,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "fern-patch"
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "name": "horsetail-bed-1",
+          "type": "gather",
+          "point": true,
+          "x": 208,
+          "y": 496,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "horsetail-bed"
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "name": "horsetail-bed-2",
+          "type": "gather",
+          "point": true,
+          "x": 784,
+          "y": 336,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "horsetail-bed"
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "name": "horsetail-bed-3",
+          "type": "gather",
+          "point": true,
+          "x": 1712,
+          "y": 1168,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "horsetail-bed"
+            }
+          ]
+        },
+        {
+          "id": 18,
+          "name": "amber-seam-1",
+          "type": "gather",
+          "point": true,
+          "x": 1744,
+          "y": 688,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "amber-seam"
+            }
+          ]
+        },
+        {
+          "id": 19,
           "x": 640,
           "y": 480,
           "width": 608,
@@ -2939,7 +3053,7 @@
           "properties": []
         },
         {
-          "id": 14,
+          "id": 20,
           "x": 1184,
           "y": 864,
           "width": 608,
@@ -2951,7 +3065,7 @@
           "properties": []
         },
         {
-          "id": 15,
+          "id": 21,
           "x": 800,
           "y": 0,
           "width": 320,
@@ -2963,7 +3077,7 @@
           "properties": []
         },
         {
-          "id": 16,
+          "id": 22,
           "x": 896,
           "y": 1376,
           "width": 96,
@@ -2986,7 +3100,7 @@
           ]
         },
         {
-          "id": 17,
+          "id": 23,
           "x": 0,
           "y": 640,
           "width": 32,
@@ -3009,7 +3123,7 @@
           ]
         },
         {
-          "id": 18,
+          "id": 24,
           "x": 1888,
           "y": 640,
           "width": 32,

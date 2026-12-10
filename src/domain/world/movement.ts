@@ -1,9 +1,11 @@
 import type { Direction } from "./direction";
 import {
   characterAt,
+  gatherSpotAt,
   interactionAt,
   setBattleAt,
   type MapCharacter,
+  type MapGatherSpot,
   type MapSetBattle,
   terrainAt,
   type Interaction,
@@ -42,6 +44,7 @@ export function planStep(
   if (
     terrain === "blocked" ||
     characterAt(map, to.x, to.y) !== undefined ||
+    gatherSpotAt(map, to.x, to.y) !== undefined ||
     setBattleAt(map, to.x, to.y, waiting) !== undefined
   ) {
     return { kind: "blocked" };
@@ -66,6 +69,15 @@ export function facedSetBattle(
 ): MapSetBattle | undefined {
   const target = neighbor(from, direction);
   return setBattleAt(map, target.x, target.y, waiting);
+}
+
+export function facedGatherSpot(
+  map: WorldMap,
+  from: TilePosition,
+  direction: Direction,
+): MapGatherSpot | undefined {
+  const target = neighbor(from, direction);
+  return gatherSpotAt(map, target.x, target.y);
 }
 
 export function facedInteraction(

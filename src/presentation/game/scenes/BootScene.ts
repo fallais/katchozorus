@@ -1,7 +1,13 @@
 import { Scene } from "phaser";
 import { ASSETS } from "../assets";
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from "../display";
-import { CREATURE_SHEET, PLAYER_SHEET, QUEST_MARKER_SHEET, TILESET } from "../sprites/sheetLayouts";
+import {
+  CREATURE_SHEET,
+  PLAYER_SHEET,
+  GATHER_SPOT_SHEET,
+  QUEST_MARKER_SHEET,
+  TILESET,
+} from "../sprites/sheetLayouts";
 import { registerPixelFont } from "../text/pixelFont";
 import { UI_COLORS } from "../ui/colors";
 import { SCENE_KEYS } from "./sceneKeys";
@@ -56,6 +62,11 @@ export class BootScene extends Scene {
     this.load.spritesheet(ASSETS.questMarkers.key, ASSETS.questMarkers.url, {
       frameWidth: QUEST_MARKER_SHEET.frameWidth,
       frameHeight: QUEST_MARKER_SHEET.frameHeight,
+    });
+    this.load.image(ASSETS.restIcon.key, ASSETS.restIcon.url);
+    this.load.spritesheet(ASSETS.gatherSpots.key, ASSETS.gatherSpots.url, {
+      frameWidth: GATHER_SPOT_SHEET.frameSize,
+      frameHeight: GATHER_SPOT_SHEET.frameSize,
     });
     for (const creature of ASSETS.creatures) {
       this.load.spritesheet(creature.key, creature.url, {

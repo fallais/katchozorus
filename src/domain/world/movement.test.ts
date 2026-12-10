@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { facedCharacter, facedInteraction, facedSetBattle, neighbor, planStep } from "./movement";
+import {
+  facedCharacter,
+  facedGatherSpot,
+  facedInteraction,
+  facedSetBattle,
+  neighbor,
+  planStep,
+} from "./movement";
 import type { WorldMap } from "./worldMap";
 
 const map: WorldMap = {
@@ -13,6 +20,7 @@ const map: WorldMap = {
   interactions: [{ x: 1, y: 0, textKey: "hi", effect: "read" }],
   characters: [{ x: 0, y: 0, id: "elder", facing: "down" }],
   setBattles: [{ id: "beast", x: 1, y: 1, width: 2, height: 1, facing: "left" }],
+  gatherSpots: [],
   areas: [],
   encounterTableId: null,
   dark: false,
@@ -55,6 +63,13 @@ describe("planStep", () => {
       to: { x: 1, y: 1 },
       terrain: "walkable",
     });
+  });
+
+  it("is blocked by gathering spots, regrown or not", () => {
+    const withSpot: WorldMap = { ...map, gatherSpots: [{ id: "f", nodeId: "ferns", x: 2, y: 0 }] };
+    expect(planStep(withSpot, { x: 2, y: 1 }, "up")).toEqual({ kind: "blocked" });
+    expect(facedGatherSpot(withSpot, { x: 2, y: 1 }, "up")).toEqual(withSpot.gatherSpots[0]);
+    expect(facedGatherSpot(withSpot, { x: 2, y: 1 }, "left")).toBeUndefined();
   });
 
   it("is blocked by solid tiles and map edges", () => {

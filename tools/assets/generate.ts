@@ -7,8 +7,10 @@ import { drawBattleBackdrop, drawLure } from "./battle";
 import { CHARACTER_OUTFITS } from "./characters";
 import { drawCreatureSheets } from "./creatures/sheets";
 import { drawFont } from "./font";
+import { drawGatherSpots } from "./gatherSpots";
 import { writeMaps } from "./maps";
 import { drawQuestMarkers } from "./questMarkers";
+import { drawRestIcon } from "./restIcon";
 import { drawLight, drawPersonSheet, drawPlayerSheet, drawShadow } from "./player";
 import { drawTileset } from "./tileset";
 import { drawWorldMap } from "./worldMap";
@@ -25,6 +27,8 @@ for (const look of CHARACTER_LOOKS) {
   drawPersonSheet(CHARACTER_OUTFITS[look]).save(join(root, `sprites/characters/${look}.png`));
 }
 drawQuestMarkers().save(join(root, "sprites/quest-markers.png"));
+drawRestIcon().save(join(root, "sprites/rest-icon.png"));
+drawGatherSpots().save(join(root, "sprites/gather-spots.png"));
 drawShadow().save(join(root, "sprites/shadow.png"));
 drawLight().save(join(root, "sprites/light.png"));
 drawLure().save(join(root, "sprites/lure.png"));

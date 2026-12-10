@@ -11,7 +11,7 @@
   "tileheight": 32,
   "compressionlevel": -1,
   "nextlayerid": 4,
-  "nextobjectid": 19,
+  "nextobjectid": 23,
   "properties": [
     {
       "name": "name",
@@ -2775,6 +2775,82 @@
         },
         {
           "id": 14,
+          "name": "obsidian-flow-1",
+          "type": "gather",
+          "point": true,
+          "x": 1040,
+          "y": 592,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "obsidian-flow"
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "name": "obsidian-flow-2",
+          "type": "gather",
+          "point": true,
+          "x": 1456,
+          "y": 560,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "obsidian-flow"
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "name": "emberroot-tuft-1",
+          "type": "gather",
+          "point": true,
+          "x": 1104,
+          "y": 592,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "emberroot-tuft"
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "name": "emberroot-tuft-2",
+          "type": "gather",
+          "point": true,
+          "x": 848,
+          "y": 976,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "emberroot-tuft"
+            }
+          ]
+        },
+        {
+          "id": 18,
           "x": 96,
           "y": 352,
           "width": 608,
@@ -2786,7 +2862,7 @@
           "properties": []
         },
         {
-          "id": 15,
+          "id": 19,
           "x": 928,
           "y": 608,
           "width": 576,
@@ -2798,7 +2874,7 @@
           "properties": []
         },
         {
-          "id": 16,
+          "id": 20,
           "x": 448,
           "y": 992,
           "width": 608,
@@ -2810,7 +2886,7 @@
           "properties": []
         },
         {
-          "id": 17,
+          "id": 21,
           "x": 1376,
           "y": 480,
           "width": 384,
@@ -2822,7 +2898,7 @@
           "properties": []
         },
         {
-          "id": 18,
+          "id": 22,
           "x": 1088,
           "y": 0,
           "width": 32,

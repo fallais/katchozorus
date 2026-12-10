@@ -42,6 +42,8 @@ export const ASSETS = {
     url: `${BASE}/sprites/characters/${look}.png`,
   })),
   questMarkers: { key: "quest-markers", url: `${BASE}/sprites/quest-markers.png` },
+  restIcon: { key: "rest-icon", url: `${BASE}/sprites/rest-icon.png` },
+  gatherSpots: { key: "gather-spots", url: `${BASE}/sprites/gather-spots.png` },
   maps: MAP_IDS.map((id) => ({ id, key: mapKey(id), url: `${BASE}/maps/${id}.tmj` })),
   creatures: SPECIES.map((species) => ({
     id: species.id,

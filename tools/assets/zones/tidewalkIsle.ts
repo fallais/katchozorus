@@ -1,5 +1,5 @@
 import { HUT, PREFAB_LEGEND } from "./prefabs";
-import { link, type ZoneBlueprint } from "./zone";
+import { link, type ZoneBlueprint, placeGatherSpots } from "./zone";
 import { ZoneBuilder, type Point } from "./ZoneBuilder";
 
 const WIDTH = 54;
@@ -93,6 +93,14 @@ export function tidewalkIsle(): ZoneBlueprint {
     map: "saltreef-coast",
     spawn: "from-tidewalk-isle",
   });
+  const gather = placeGatherSpots(
+    zone,
+    [north.spawn.x, north.spawn.y],
+    [
+      { node: "cycad-cone", near: [36, 26], on: ["grass", "sand"], beside: ["cycad"] },
+      { node: "fern-patch", near: [26, 30], on: ["grass", "ferns"] },
+    ],
+  );
   return {
     id: "tidewalk-isle",
     name: "Tidewalk Isle",
@@ -120,6 +128,7 @@ export function tidewalkIsle(): ZoneBlueprint {
         facing: "left",
       },
     ],
+    gatherSpots: gather,
     areas: [
       { name: "Tidewalk", x: 11, y: 0, width: 10, height: 12 },
       { name: "Shellmound", x: MOUND[0] - 8, y: MOUND[1] - 6, width: 17, height: 12 },

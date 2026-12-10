@@ -11,7 +11,7 @@
   "tileheight": 32,
   "compressionlevel": -1,
   "nextlayerid": 4,
-  "nextobjectid": 15,
+  "nextobjectid": 19,
   "properties": [
     {
       "name": "name",
@@ -3106,6 +3106,82 @@
         },
         {
           "id": 10,
+          "name": "amber-seam-1",
+          "type": "gather",
+          "point": true,
+          "x": 976,
+          "y": 464,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "amber-seam"
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "name": "amber-seam-2",
+          "type": "gather",
+          "point": true,
+          "x": 1424,
+          "y": 976,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "amber-seam"
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "name": "amber-seam-3",
+          "type": "gather",
+          "point": true,
+          "x": 752,
+          "y": 1200,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "amber-seam"
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "name": "fern-patch-1",
+          "type": "gather",
+          "point": true,
+          "x": 368,
+          "y": 496,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "fern-patch"
+            }
+          ]
+        },
+        {
+          "id": 14,
           "x": 416,
           "y": 800,
           "width": 480,
@@ -3117,7 +3193,7 @@
           "properties": []
         },
         {
-          "id": 11,
+          "id": 15,
           "x": 1280,
           "y": 96,
           "width": 384,
@@ -3129,7 +3205,7 @@
           "properties": []
         },
         {
-          "id": 12,
+          "id": 16,
           "x": 0,
           "y": 992,
           "width": 32,
@@ -3152,7 +3228,7 @@
           ]
         },
         {
-          "id": 13,
+          "id": 17,
           "x": 992,
           "y": 0,
           "width": 32,
@@ -3175,7 +3251,7 @@
           ]
         },
         {
-          "id": 14,
+          "id": 18,
           "x": 1888,
           "y": 800,
           "width": 32,

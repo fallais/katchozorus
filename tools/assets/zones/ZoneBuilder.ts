@@ -1,6 +1,6 @@
 import type { Direction } from "../../../src/domain/world/direction";
 import { noise } from "../painter";
-import type { TileName } from "../tileset";
+import { TILES, type TileName } from "../tileset";
 
 /** A tile position, `[x, y]`. */
 export type Point = readonly [number, number];
@@ -92,6 +92,26 @@ export interface ScatterOptions {
   /** Restricts scattering to a rectangle `[x, y, width, height]`. */
   readonly within?: readonly [number, number, number, number];
 }
+
+/** Where to look for a gathering spot. */
+export interface SpotRequest {
+  /** The spot is put on the closest suitable tile to this one. */
+  readonly near: Point;
+  /** Ground the spot may stand on. */
+  readonly on: readonly TileName[];
+  /** When set, the spot must be within two tiles of one of these. */
+  readonly beside?: readonly TileName[];
+}
+
+const SOLID: ReadonlySet<TileName> = new Set(
+  TILES.filter((tile) => "collides" in tile).map((tile) => tile.name),
+);
+const STEPS: readonly Point[] = [
+  [0, 1],
+  [0, -1],
+  [1, 0],
+  [-1, 0],
+];
 
 /**
  * Paints a zone tile by tile with organic shapes, so big maps get winding trails, ragged edges and
@@ -273,6 +293,40 @@ export class ZoneBuilder {
     };
   }
 
+  /**
+   * Picks a tile for each gathering spot, after everything else is painted: open ground the player
+   * can walk up to from `from`, off trails and camps, and never where it would wall off any tile
+   * that could be reached before. Chosen tiles are reserved so later spots keep apart.
+   */
+  spots(from: Point, requests: readonly SpotRequest[]): Point[] {
+    const blocked = new Set<number>();
+    const reachable = this.reachableFrom(from, blocked);
+    return requests.map((request) => {
+      const [nx, ny] = request.near;
+      const candidates = [...reachable]
+        .filter((index) => {
+          const x = index % this.width;
+          const y = Math.floor(index / this.width);
+          return (
+            !this.reserved[index] &&
+            request.on.includes(this.tileAt(x, y)) &&
+            (request.beside === undefined || this.nearTile(x, y, request.beside, 2))
+          );
+        })
+        .sort((a, b) => this.distance(a, nx, ny) - this.distance(b, nx, ny));
+      for (const index of candidates) {
+        const trial = new Set([...blocked, index]);
+        const still = this.reachableFrom(from, trial);
+        if (still.size !== reachable.size - trial.size) continue;
+        blocked.add(index);
+        const point: Point = [index % this.width, Math.floor(index / this.width)];
+        this.reserve([point[0] - 1, point[1] - 1], [3, 3]);
+        return point;
+      }
+      throw new Error(`No room for a gathering spot near ${nx},${ny}`);
+    });
+  }
+
   rows(): TileName[][] {
     return Array.from({ length: this.height }, (_, y) =>
       this.tiles.slice(y * this.width, (y + 1) * this.width),
@@ -285,6 +339,41 @@ export class ZoneBuilder {
 
   private set(x: number, y: number, tile: TileName): void {
     if (this.inside(x, y)) this.tiles[y * this.width + x] = tile;
+  }
+
+  private reachableFrom([x, y]: Point, blocked: ReadonlySet<number>): Set<number> {
+    const start = y * this.width + x;
+    if (SOLID.has(this.tileAt(x, y))) throw new Error(`Spot search starts on a solid tile`);
+    const seen = new Set([start]);
+    const queue = [start];
+    for (let index = queue.pop(); index !== undefined; index = queue.pop()) {
+      const cx = index % this.width;
+      const cy = Math.floor(index / this.width);
+      for (const [dx, dy] of STEPS) {
+        const tx = cx + dx;
+        const ty = cy + dy;
+        const next = ty * this.width + tx;
+        if (!this.inside(tx, ty) || seen.has(next) || blocked.has(next)) continue;
+        if (SOLID.has(this.tileAt(tx, ty))) continue;
+        seen.add(next);
+        queue.push(next);
+      }
+    }
+    return seen;
+  }
+
+  private nearTile(x: number, y: number, tiles: readonly TileName[], radius: number): boolean {
+    for (let dy = -radius; dy <= radius; dy += 1) {
+      for (let dx = -radius; dx <= radius; dx += 1) {
+        const tile = this.get(x + dx, y + dy);
+        if (tile !== undefined && tiles.includes(tile)) return true;
+      }
+    }
+    return false;
+  }
+
+  private distance(index: number, x: number, y: number): number {
+    return Math.hypot((index % this.width) - x, Math.floor(index / this.width) - y);
   }
 
   private nearReserved(x: number, y: number, clearance: number): boolean {

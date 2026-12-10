@@ -1,5 +1,5 @@
 import { HUT, PREFAB_LEGEND } from "./prefabs";
-import { link, type ZoneBlueprint } from "./zone";
+import { link, type ZoneBlueprint, placeGatherSpots } from "./zone";
 import { ZoneBuilder, type Point } from "./ZoneBuilder";
 
 const WIDTH = 68;
@@ -119,6 +119,16 @@ export function redcragBadlands(): ZoneBlueprint {
     map: "longneck-plains",
     spawn: "from-redcrag-badlands",
   });
+  const gather = placeGatherSpots(
+    zone,
+    [west.spawn.x, west.spawn.y],
+    [
+      { node: "flint-nodule", near: [20, 12], on: ["red-earth"], beside: ["mesa"] },
+      { node: "flint-nodule", near: [40, 38], on: ["red-earth"], beside: ["mesa"] },
+      { node: "flint-nodule", near: [58, 32], on: ["red-earth"], beside: ["mesa"] },
+      { node: "obsidian-flow", near: [30, 24], on: ["red-earth", "ash"], beside: ["lava"] },
+    ],
+  );
   return {
     id: "redcrag-badlands",
     name: "Redcrag Badlands",
@@ -144,6 +154,7 @@ export function redcragBadlands(): ZoneBlueprint {
       { setBattle: "rift-allosaurus", x: 59, y: 8, width: 3, height: 1, facing: "left" },
       { setBattle: "old-scar", x: SCAR[0], y: SCAR[1], width: 2, height: 1, facing: "right" },
     ],
+    gatherSpots: gather,
     areas: [
       { name: "Redcrag", x: CAMP[0] - 3, y: CAMP[1] - 1, width: 19, height: 15 },
       { name: "Smoking Rift", x: 48, y: 0, width: 20, height: 13 },

@@ -1,5 +1,5 @@
 import { HUT, PREFAB_LEGEND } from "./prefabs";
-import { link, type ZoneBlueprint } from "./zone";
+import { link, type ZoneBlueprint, placeGatherSpots } from "./zone";
 import { ZoneBuilder, type Point } from "./ZoneBuilder";
 
 const WIDTH = 56;
@@ -165,6 +165,22 @@ export function ashmereWoods(): ZoneBlueprint {
     map: "emberstrand",
     spawn: "from-ashmere-woods",
   });
+  const gather = placeGatherSpots(
+    zone,
+    [west.spawn.x, west.spawn.y],
+    [
+      {
+        node: "cone-flower",
+        near: [12, 10],
+        on: ["greyfall", "ashen-needles"],
+        beside: ["buried-cycad"],
+      },
+      { node: "cone-flower", near: [30, 14], on: ["greyfall", "ashen-needles"] },
+      { node: "cone-flower", near: [42, 36], on: ["greyfall", "ashen-needles"] },
+      { node: "emberroot-tuft", near: [44, 10], on: ["greyfall"] },
+      { node: "amber-seam", near: [24, 36], on: ["ashen-needles"], beside: ["ashen-pine-base"] },
+    ],
+  );
   return {
     id: "ashmere-woods",
     name: "Ashmere Woods",
@@ -194,6 +210,7 @@ export function ashmereWoods(): ZoneBlueprint {
         facing: "right",
       },
     ],
+    gatherSpots: gather,
     areas: [
       { name: "Torchreed", x: 1, y: 16, width: 18, height: 17 },
       { name: "Ashmere", x: LAKE[0] - 13, y: LAKE[1] - 9, width: 26, height: 18 },

@@ -16,8 +16,8 @@ const OUTER = { width: INNER.width + 2 * PADDING, height: INNER.height + 2 * PAD
 const MINIMAP_DEPTH = 850;
 const MARKER_SIZE = 4;
 
-interface ExitMarker {
-  /** The middle of the warp, in region tiles. */
+interface PlaceMarker {
+  /** In region tiles. */
   readonly x: number;
   readonly y: number;
   readonly dot: GameObjects.Rectangle;
@@ -25,13 +25,13 @@ interface ExitMarker {
 
 /**
  * The region around the player in a corner of the screen, cut from the continent's world map,
- * with the player and the ways out of the map marked.
+ * with the player, the ways out of the map and the places to rest marked.
  */
 export class Minimap {
   private readonly panel: GameObjects.Container;
   private readonly image: GameObjects.Image;
   private readonly player: GameObjects.Rectangle;
-  private readonly exits: readonly ExitMarker[];
+  private readonly places: readonly PlaceMarker[];
   private shownX = Number.NaN;
   private shownY = Number.NaN;
 
@@ -40,6 +40,7 @@ export class Minimap {
     continentId: string,
     private readonly region: Region,
     warps: readonly Warp[],
+    rests: readonly TilePosition[],
   ) {
     const marker = (color: number): GameObjects.Rectangle =>
       scene.add
@@ -47,17 +48,20 @@ export class Minimap {
         .setOrigin(0, 0)
         .setStrokeStyle(1, UI_COLORS.ink);
     this.image = scene.add.image(0, 0, worldMapKey(continentId)).setOrigin(0, 0).setScale(SCALE);
-    this.exits = warps.map((warp) => ({
-      x: warp.x + Math.floor(warp.width / 2),
-      y: warp.y + Math.floor(warp.height / 2),
-      dot: marker(UI_COLORS.hpMid),
-    }));
+    this.places = [
+      ...warps.map((warp) => ({
+        x: warp.x + Math.floor(warp.width / 2),
+        y: warp.y + Math.floor(warp.height / 2),
+        dot: marker(UI_COLORS.hpMid),
+      })),
+      ...rests.map((rest) => ({ x: rest.x, y: rest.y, dot: marker(UI_COLORS.xp) })),
+    ];
     this.player = marker(UI_COLORS.hpLow);
     this.panel = scene.add
       .container(0, 0, [
         addWindow(scene, 0, 0, OUTER.width, OUTER.height),
         this.image,
-        ...this.exits.map((exit) => exit.dot),
+        ...this.places.map((place) => place.dot),
         this.player,
       ])
       .setScrollFactor(0)
@@ -82,7 +86,7 @@ export class Minimap {
     const left = origin.x - this.region.x;
     const top = origin.y - this.region.y;
     this.mark(this.player, at.x - left, at.y - top);
-    for (const exit of this.exits) this.mark(exit.dot, exit.x - left, exit.y - top);
+    for (const place of this.places) this.mark(place.dot, place.x - left, place.y - top);
   }
 
   /** Puts a marker centred on a view tile, hiding it when the tile is out of view. */

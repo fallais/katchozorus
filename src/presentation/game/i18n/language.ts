@@ -1,5 +1,12 @@
 import { CREATURE_TYPE_NAMES } from "@/content/creatureTypes";
-import { getItem, getMove, getQuest, getSetBattle, getSpecies } from "@/content/catalog";
+import {
+  getGatherNode,
+  getItem,
+  getMove,
+  getQuest,
+  getSetBattle,
+  getSpecies,
+} from "@/content/catalog";
 import { getCharacter, type CharacterText } from "@/content/characters";
 import type { ItemText } from "@/content/items";
 import type { QuestText } from "@/content/quests";
@@ -7,6 +14,7 @@ import type { SetBattleText } from "@/content/setBattles";
 import type { SpeciesText } from "@/content/species/define";
 import type { CreatureType } from "@/domain/creature/creatureType";
 import type { GeologicSpan } from "@/domain/creature/geologicTime";
+import type { ProfessionId } from "@/domain/profession/profession";
 import { DEFAULT_LANGUAGE, type Language, type Localized } from "@/domain/shared/language";
 import { en, type Messages } from "./en";
 import { fr } from "./fr";
@@ -52,6 +60,21 @@ export const moveName = (moveId: string): string => getMove(moveId).name[current
 export const itemText = (itemId: string): ItemText => getItem(itemId).text[current];
 
 export const itemName = (itemId: string): string => itemText(itemId).name;
+
+export const professionName = (profession: ProfessionId): string => t().professions[profession];
+
+/** How a gathering spot is described, starting with a capital so it can open a sentence. */
+export function gatherSpotName(nodeId: string): string {
+  const name = getGatherNode(nodeId).name[current];
+  return name.charAt(0).toLocaleUpperCase(current) + name.slice(1);
+}
+
+/** Items and counts as one line, such as "Flint x2, Raw Amber x1". */
+export function itemList(items: Readonly<Record<string, number>>): string {
+  return Object.entries(items)
+    .map(([itemId, count]) => `${itemName(itemId)} x${count}`)
+    .join(", ");
+}
 
 export const speciesText = (speciesId: string): SpeciesText => getSpecies(speciesId).text[current];
 

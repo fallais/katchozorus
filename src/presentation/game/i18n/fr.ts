@@ -84,6 +84,17 @@ export const fr: Messages = {
   overworld: {
     rested: "Ton équipe est en pleine forme !",
     tooWornOutToFace: "Ton équipe est trop épuisée pour l'affronter. Repose-toi d'abord.",
+    gather: {
+      took: (spot, items) => `${spot}. Tu prends ${items}.`,
+      levelUp: (profession, level) => `${profession} passe au niveau ${level} !`,
+      regrowing: {
+        herbalism: "Tout a déjà été cueilli. Ça repoussera dans un moment.",
+        mining: "Tout a déjà été extrait. Il en affleurera d'autre dans un moment.",
+      },
+      skillTooLow: (spot, profession, level) =>
+        `${spot}. Il faut ${profession} niveau ${level} pour récolter ici.`,
+      bagFull: (item) => `Plus de place dans ton sac pour : ${item}.`,
+    },
     signs: {
       "fernhollow.camp":
         "FERNHOLLOW\nUn camp à l'orée de la jungle. Des fossiles dorment sous chaque fougère.",
@@ -382,6 +393,10 @@ export const fr: Messages = {
         rejected: "Le serveur a refusé la sauvegarde en ligne de cette partie.",
       },
     },
+  },
+  professions: {
+    herbalism: "Herboristerie",
+    mining: "Minage",
   },
   quests: {
     acceptPrompt: (title) => `Accepter « ${title} » ?`,

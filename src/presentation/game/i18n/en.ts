@@ -89,6 +89,18 @@ export const en = {
   overworld: {
     rested: "Your team is fully rested!",
     tooWornOutToFace: "Your team is too worn out to face it. Rest first.",
+    gather: {
+      took: (spot: string, items: string): string => `${spot}. You take ${items}.`,
+      levelUp: (profession: string, level: number): string =>
+        `${profession} rises to level ${level}!`,
+      regrowing: {
+        herbalism: "It has been picked clean. It will grow back in a while.",
+        mining: "It has been dug out. More will show in a while.",
+      },
+      skillTooLow: (spot: string, profession: string, level: number): string =>
+        `${spot}. You need ${profession} level ${level} to gather here.`,
+      bagFull: (item: string): string => `Your bag can't hold any more ${item}.`,
+    },
     signs: {
       "fernhollow.camp": "FERNHOLLOW\nA camp at the jungle's edge. Fossils sleep under every fern.",
       "fernhollow.elder":
@@ -383,6 +395,10 @@ export const en = {
         rejected: "The server refused the online backup of this save.",
       },
     },
+  },
+  professions: {
+    herbalism: "Herbalism",
+    mining: "Mining",
   },
   quests: {
     acceptPrompt: (title: string): string => `Take on "${title}"?`,

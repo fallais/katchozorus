@@ -11,7 +11,7 @@
   "tileheight": 32,
   "compressionlevel": -1,
   "nextlayerid": 4,
-  "nextobjectid": 18,
+  "nextobjectid": 21,
   "properties": [
     {
       "name": "name",
@@ -3103,6 +3103,63 @@
         },
         {
           "id": 13,
+          "name": "horsetail-bed-1",
+          "type": "gather",
+          "point": true,
+          "x": 1072,
+          "y": 848,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "horsetail-bed"
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "name": "flint-nodule-1",
+          "type": "gather",
+          "point": true,
+          "x": 1616,
+          "y": 336,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "flint-nodule"
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "name": "flint-nodule-2",
+          "type": "gather",
+          "point": true,
+          "x": 1648,
+          "y": 976,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "flint-nodule"
+            }
+          ]
+        },
+        {
+          "id": 16,
           "x": 96,
           "y": 384,
           "width": 576,
@@ -3114,7 +3171,7 @@
           "properties": []
         },
         {
-          "id": 14,
+          "id": 17,
           "x": 736,
           "y": 480,
           "width": 512,
@@ -3126,7 +3183,7 @@
           "properties": []
         },
         {
-          "id": 15,
+          "id": 18,
           "x": 1248,
           "y": 448,
           "width": 384,
@@ -3138,7 +3195,7 @@
           "properties": []
         },
         {
-          "id": 16,
+          "id": 19,
           "x": 1376,
           "y": 992,
           "width": 640,
@@ -3150,7 +3207,7 @@
           "properties": []
         },
         {
-          "id": 17,
+          "id": 20,
           "x": 640,
           "y": 0,
           "width": 64,

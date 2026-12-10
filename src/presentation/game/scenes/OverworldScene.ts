@@ -1,6 +1,6 @@
 import { Cameras, Scene, Scenes, type GameObjects, type Tilemaps } from "phaser";
 import { OVERHEAD_LAYER_PROPERTY } from "@/application/ports/WorldMapDecoder";
-import { catalog } from "@/content/catalog";
+import { catalog, getGatherNode } from "@/content/catalog";
 import { BATTLE_MUSIC, musicOfTheme } from "@/content/music";
 import { WORLD } from "@/content/world";
 import type { BattleState } from "@/domain/battle/battle";
@@ -8,12 +8,18 @@ import { continentOf, regionOf } from "@/domain/world/continent";
 import { opposite, type Direction } from "@/domain/world/direction";
 import { levelRange } from "@/domain/world/encounter";
 import type { PlayerLocation } from "@/domain/world/location";
-import { facedCharacter, facedInteraction, facedSetBattle } from "@/domain/world/movement";
+import {
+  facedCharacter,
+  facedGatherSpot,
+  facedInteraction,
+  facedSetBattle,
+} from "@/domain/world/movement";
 import {
   areaAt,
   warpAt,
   type Area,
   type MapCharacter,
+  type MapGatherSpot,
   type Terrain,
   type TilePosition,
   type WorldMap,
@@ -31,13 +37,23 @@ import {
 } from "../overworld/GridWalker";
 import { Cast } from "../overworld/Cast";
 import { Darkness } from "../overworld/Darkness";
+import { GatherSpots } from "../overworld/GatherSpots";
 import { legCoversFor, type LegCovers } from "../overworld/legCovers";
 import { lightSourcesIn, type LightSource } from "../overworld/lights";
 import { Minimap } from "../overworld/Minimap";
 import { questMarker } from "../overworld/questMarkers";
+import { addRestIcons } from "../overworld/restIcons";
 import { WaitingCreatures } from "../overworld/WaitingCreatures";
 import { TILESET } from "../sprites/sheetLayouts";
-import { setBattleText, signText, t } from "../i18n/language";
+import {
+  gatherSpotName,
+  itemList,
+  itemName,
+  professionName,
+  setBattleText,
+  signText,
+  t,
+} from "../i18n/language";
 import { FONT_LAYOUT } from "../text/fontLayout";
 import { addText } from "../text/pixelFont";
 import { DialogBox } from "../ui/DialogBox";
@@ -72,6 +88,8 @@ const BANNER_DURATION_MS = 2000;
 const BANNER_FADE_MS = 300;
 const ENCOUNTER_FLASH_MS = 250;
 const REST_FADE_MS = 400;
+/** How often picked-over spots are checked for regrowth. */
+const REGROWTH_CHECK_MS = 1000;
 /** The player's light is centred on their middle rather than their feet. */
 const PLAYER_LIGHT_ABOVE_FEET = TILESET.tileSize / 2;
 
@@ -87,6 +105,7 @@ export class OverworldScene extends Scene implements StepListener {
   private playerBody!: GameObjects.Sprite;
   private cast!: Cast;
   private creatures!: WaitingCreatures;
+  private spots!: GatherSpots;
   /** The set battles whose creatures stand on the map right now. */
   private waiting: ReadonlySet<string> = new Set();
 
@@ -124,6 +143,16 @@ export class OverworldScene extends Scene implements StepListener {
     this.showQuestMarkers();
     this.creatures = new WaitingCreatures(this, this.world.setBattles);
     this.showWaitingCreatures();
+    this.spots = new GatherSpots(this, this.world.gatherSpots);
+    this.showGatherSpots();
+    if (this.world.gatherSpots.length > 0) {
+      this.time.addEvent({
+        delay: REGROWTH_CHECK_MS,
+        loop: true,
+        callback: () => this.showGatherSpots(),
+      });
+    }
+    addRestIcons(this, this.world.interactions);
     this.walker = new GridWalker(
       rig,
       this.world,
@@ -188,6 +217,11 @@ export class OverworldScene extends Scene implements StepListener {
       this.challenge(setBattle.id);
       return;
     }
+    const spot = facedGatherSpot(this.world, this.walker.position, this.walker.facing);
+    if (spot) {
+      this.gatherFrom(spot);
+      return;
+    }
     const interaction = facedInteraction(this.world, this.walker.position, this.walker.facing);
     if (!interaction) return;
     this.dialog.open(
@@ -224,7 +258,8 @@ export class OverworldScene extends Scene implements StepListener {
     if (continent === undefined || region === undefined || region.mapId !== this.world.id) {
       return null;
     }
-    return new Minimap(this, continent.id, region, this.world.warps);
+    const rests = this.world.interactions.filter((interaction) => interaction.effect === "rest");
+    return new Minimap(this, continent.id, region, this.world.warps, rests);
   }
 
   private resolveEntry({ mapId, entry }: OverworldData): TilePosition & { facing: Direction } {
@@ -278,13 +313,7 @@ export class OverworldScene extends Scene implements StepListener {
   /** The creature has its say, one message at a time, and then the battle starts. */
   private challenge(setBattleId: string): void {
     this.hideBanner();
-    const lines = setBattleText(setBattleId).challenge;
-    const sayFrom = (index: number): void => {
-      const line = lines[index];
-      if (line === undefined) this.fightSetBattle(setBattleId);
-      else this.dialog.open(line, () => sayFrom(index + 1));
-    };
-    sayFrom(0);
+    this.say(setBattleText(setBattleId).challenge, () => this.fightSetBattle(setBattleId));
   }
 
   private fightSetBattle(setBattleId: string): void {
@@ -292,6 +321,52 @@ export class OverworldScene extends Scene implements StepListener {
     if (battle.ok) this.startBattle(battle.value);
     else if (battle.error === "teamWornOut") this.dialog.open(t().overworld.tooWornOutToFace);
     else this.showWaitingCreatures();
+  }
+
+  private showGatherSpots(): void {
+    const session = this.sessions.current;
+    this.spots.refresh((spot) => session.isSpotReady(spot));
+  }
+
+  /** Takes what the spot offers, then says what was found and what the player learned. */
+  private gatherFrom(spot: MapGatherSpot): void {
+    this.hideBanner();
+    const node = getGatherNode(spot.nodeId);
+    const name = gatherSpotName(spot.nodeId);
+    const gathered = this.sessions.current.gather(spot);
+    this.showGatherSpots();
+    if (!gathered.ok) {
+      const messages = t().overworld.gather;
+      switch (gathered.error) {
+        case "regrowing":
+          this.dialog.open(messages.regrowing[node.profession]);
+          return;
+        case "skillTooLow":
+          this.dialog.open(messages.skillTooLow(name, professionName(node.profession), node.level));
+          return;
+        case "bagFull":
+          this.dialog.open(messages.bagFull(itemName(node.yield.itemId)));
+          return;
+      }
+    }
+    const { items, levelBefore, levelAfter, questAdvanced } = gathered.value;
+    const lines = [t().overworld.gather.took(name, itemList(items))];
+    if (levelAfter > levelBefore) {
+      lines.push(t().overworld.gather.levelUp(professionName(node.profession), levelAfter));
+    }
+    this.say(lines, () => {
+      if (questAdvanced) this.showBanner(t().quests.placeReached);
+    });
+  }
+
+  /** Shows messages one after the other, then calls `done`. */
+  private say(lines: readonly string[], done: () => void): void {
+    const sayFrom = (index: number): void => {
+      const line = lines[index];
+      if (line === undefined) done();
+      else this.dialog.open(line, () => sayFrom(index + 1));
+    };
+    sayFrom(0);
   }
 
   private showWaitingCreatures(): void {

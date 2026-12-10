@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { GATHER_NODES } from "@/content/gatherNodes";
 import { NEW_GAME } from "@/content/newGame";
 import { QUESTS } from "@/content/quests";
 import { SET_BATTLES } from "@/content/setBattles";
@@ -230,6 +231,59 @@ describe("tiledMapDecoder", () => {
     ).toContainEqual(expect.stringContaining('"facing" left or right'));
   });
 
+  it("reads gathering spots, and rejects unknown or misplaced ones", () => {
+    const withSpot = (x: number, y: number, extra: Record<string, unknown> = {}) =>
+      fixture({
+        layers: [
+          ...fixture().layers,
+          {
+            type: "objectgroup",
+            name: "spots",
+            objects: [
+              {
+                id: 1,
+                name: "ferns-1",
+                type: "gather",
+                x,
+                y,
+                properties: [prop("node", "fern-patch")],
+                ...extra,
+              },
+            ],
+          },
+        ],
+      });
+    expect(decodeOk(withSpot(40, 8)).gatherSpots).toEqual([
+      { id: "ferns-1", nodeId: "fern-patch", x: 2, y: 0 },
+    ]);
+    expect(decodeErrors(withSpot(24, 8))).toContainEqual(expect.stringContaining("blocked tile"));
+    expect(decodeErrors(withSpot(8, 8))).toContainEqual(expect.stringContaining("on a warp"));
+    expect(decodeErrors(withSpot(40, 8, { name: "" }))).toContainEqual(
+      expect.stringContaining("needs a name"),
+    );
+    expect(
+      decodeErrors(withSpot(40, 8, { properties: [prop("node", "gold-mine")] })),
+    ).toContainEqual(expect.stringContaining('known "node"'));
+    const twice = fixture({
+      layers: [
+        ...fixture().layers,
+        {
+          type: "objectgroup",
+          name: "spots",
+          objects: [1, 2].map((id) => ({
+            id,
+            name: "same",
+            type: "gather",
+            x: 40,
+            y: 8,
+            properties: [prop("node", "fern-patch")],
+          })),
+        },
+      ],
+    });
+    expect(decodeErrors(twice)).toContainEqual(expect.stringContaining("placed twice"));
+  });
+
   it("reads whether a map is dark", () => {
     const dark = (value: string | boolean) =>
       fixture({ properties: [prop("name", "X"), prop("dark", value)] });
@@ -390,7 +444,19 @@ describe("shipped maps", () => {
         });
         expect(faceable, `${name} → ${interaction.textKey}`).toBe(true);
       }
+      for (const spot of map.gatherSpots) {
+        const faceable = DIRECTIONS.some((direction) => {
+          const from = neighbor(spot, direction);
+          return reachable.has(`${from.x},${from.y}`);
+        });
+        expect(faceable, `${name} → ${spot.id}`).toBe(true);
+      }
     }
+  });
+
+  it.each(GATHER_NODES.map((node) => node.id))("places %s somewhere in the world", (id) => {
+    const placed = [...maps.values()].some((map) => map.gatherSpots.some((s) => s.nodeId === id));
+    expect(placed, id).toBe(true);
   });
 
   it.each(SET_BATTLES.map((setBattle) => setBattle.id))(

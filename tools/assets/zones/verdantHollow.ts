@@ -1,6 +1,6 @@
 import { FERNHOLLOW_CAVE_ID } from "./fernhollowCave";
 import { HUT, OUTCROP, PREFAB_LEGEND } from "./prefabs";
-import { link, type ZoneBlueprint } from "./zone";
+import { link, type ZoneBlueprint, placeGatherSpots } from "./zone";
 import { ZoneBuilder, type Point } from "./ZoneBuilder";
 
 const WIDTH = 64;
@@ -122,6 +122,18 @@ export function verdantHollow(): ZoneBlueprint {
     map: "mirefen",
     spawn: "from-verdant-hollow",
   });
+  const gather = placeGatherSpots(
+    zone,
+    [north.spawn.x, north.spawn.y],
+    [
+      { node: "fern-patch", near: [14, 13], on: ["grass", "ferns"], beside: ["fern-thicket"] },
+      { node: "fern-patch", near: [46, 18], on: ["grass", "ferns"], beside: ["fern-thicket"] },
+      { node: "fern-patch", near: [12, 32], on: ["grass", "ferns"], beside: ["fern-thicket"] },
+      { node: "flint-nodule", near: [57, 13], on: ["grass"], beside: ["boulder"] },
+      { node: "flint-nodule", near: [50, 33], on: ["grass"] },
+      { node: "cycad-cone", near: [6, 29], on: ["grass"], beside: ["cycad"] },
+    ],
+  );
   return {
     id: "verdant-hollow",
     name: "Verdant Hollow",
@@ -154,6 +166,7 @@ export function verdantHollow(): ZoneBlueprint {
       { character: "tavo", x: TAVO[0], y: TAVO[1], facing: "left" },
       { character: "ysa", x: YSA[0], y: YSA[1], facing: "left" },
     ],
+    gatherSpots: gather,
     areas: [{ name: "Fernhollow", x: CAMP[0] - 1, y: CAMP[1] - 3, width: 21, height: 17 }],
   };
 }

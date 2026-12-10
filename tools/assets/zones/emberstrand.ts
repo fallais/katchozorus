@@ -1,5 +1,5 @@
 import { HUT, PREFAB_LEGEND } from "./prefabs";
-import { link, type ZoneBlueprint } from "./zone";
+import { link, type ZoneBlueprint, placeGatherSpots } from "./zone";
 import { ZoneBuilder, type Point } from "./ZoneBuilder";
 
 const WIDTH = 56;
@@ -157,6 +157,26 @@ export function emberstrand(): ZoneBlueprint {
     map: "ashmere-woods",
     spawn: "from-emberstrand",
   });
+  const gather = placeGatherSpots(
+    zone,
+    [north.spawn.x, north.spawn.y],
+    [
+      {
+        node: "obsidian-flow",
+        near: [32, 18],
+        on: ["black-sand"],
+        beside: ["steam-vent", "granite"],
+      },
+      { node: "obsidian-flow", near: [44, 34], on: ["black-sand"], beside: ["black-sand-boulder"] },
+      {
+        node: "emberroot-tuft",
+        near: [36, 22],
+        on: ["black-sand", "needles"],
+        beside: ["steam-vent"],
+      },
+      { node: "emberroot-tuft", near: [26, 34], on: ["black-sand", "needles"] },
+    ],
+  );
   return {
     id: "emberstrand",
     name: "Emberstrand",
@@ -190,6 +210,7 @@ export function emberstrand(): ZoneBlueprint {
         facing: "left",
       },
     ],
+    gatherSpots: gather,
     areas: [
       { name: "Driftwall", x: WALL[0], y: WALL[1], width: WALL_SIZE[0], height: WALL_SIZE[1] },
       { name: "Great Nest", x: NEST[0] - 9, y: NEST[1] - 6, width: 18, height: 13 },
