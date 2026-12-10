@@ -63,6 +63,8 @@ import { lystrosaurus } from "./lystrosaurus";
 import { machimosaurus } from "./machimosaurus";
 import { europasaurus } from "./europasaurus";
 import { perisphinctes } from "./perisphinctes";
+import { ceratodus } from "./ceratodus";
+import { fruitafossor } from "./fruitafossor";
 import { mamenchisaurus } from "./mamenchisaurus";
 import { mammuthus } from "./mammuthus";
 import { mastodonsaurus } from "./mastodonsaurus";
@@ -255,4 +257,6 @@ export const CREATURE_ART: Readonly<Record<SpeciesId, CreatureArt>> = {
   machimosaurus,
   europasaurus,
   perisphinctes,
+  ceratodus,
+  fruitafossor,
 };
