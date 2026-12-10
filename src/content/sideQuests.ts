@@ -5,8 +5,8 @@ import type { QuestContent } from "./questContent";
  * flute he never finished and the flies that keep him awake, a sea creature the storm left on
  * Ketu's beach, the old hunter Sefa feeds in secret and the beast he never caught, the creature
  * Ilka painted twice, the herd-keepers' apprentice who finds out where long-neck calves come
- * from, a stone holding a creature's last walk, which Maren sends to Ysa to be read, and a fish in
- * Ossa's fen that lifts its head to look about.
+ * from, a stone holding a creature's last walk, which Maren sends to Ysa to be read, a fish in
+ * Ossa's fen that lifts its head to look about, and ink kept in a stone, which Ilka paints with.
  */
 export const SIDE_QUESTS: readonly QuestContent[] = [
   {
@@ -786,6 +786,147 @@ export const SIDE_QUESTS: readonly QuestContent[] = [
           "Tout enfant doit apprendre à marcher, petit. Personne ne naît en sachant. Je me suis souvent demandé s'il en allait de même pour les créatures. Si quelque chose, une fois, il y a très longtemps, a dû être le premier à essayer.",
           "C'est peut-être à ça que ressemble un essai. À moitié sorti de l'eau, et la tête levée.",
           "Dis à Ossa que son marais est plus vieux qu'elle ne le croit.",
+        ],
+      },
+    },
+  },
+  {
+    id: "black-at-the-heart",
+    giverId: "maren",
+    turnInId: "ilka",
+    requires: ["stone-and-colour"],
+    level: 26,
+    objectives: [],
+    reward: { xp: 1400, money: 200, items: {} },
+    text: {
+      en: {
+        title: "Black at the Heart",
+        offer: [
+          "Ilka sent word with a trader: she's out of black. Soot goes grey in the rain, charcoal smudges, and her night skies look like dishwater. Her words, not mine.",
+          "So look what I split this morning. A dart-squid, the kind that still swims out past the rafts. And here, behind its eyes: a lump, hard and black as a beetle's back. Its ink, kept in the stone.",
+          "Ink that has waited this long ought to be used. Take it to her.",
+        ],
+        accepted:
+          "South through the gorge to Coldspring. Wrap it up well: it may still stain whatever it touches.",
+        summary:
+          "Ilka has run out of black. Maren split a stone holding a dart-squid whose ink is still a hard black lump. Carry it south through the gorge to Ilka at Coldspring, in Greypine Heights.",
+        reminder: "Ilka's at Coldspring. Tell her it's black. She'll know what I mean.",
+        complete: [
+          "A lump of black, out of a stone? Maren's teasing me. ...Pass me the grinding stone.",
+          "A few drops of water... Look. Look at that. It runs. It's ink. It's still ink.",
+          "Black as a night without a moon, and it doesn't go grey and it doesn't smudge. Older than the sea, Maren says, and it paints as if it was squeezed out this morning.",
+          "But I won't paint the creature it came from. Not yet. I paint what I've seen with my own eyes, in its true colours, and I've never seen one of these alive.",
+        ],
+      },
+      fr: {
+        title: "Noir jusqu'au cœur",
+        offer: [
+          "Ilka m'a fait dire par un marchand qu'elle n'a plus de noir. La suie grisaille sous la pluie, le charbon bave, et ses ciels de nuit ressemblent à de l'eau de vaisselle. Ce sont ses mots, pas les miens.",
+          "Alors regarde ce que j'ai fendu ce matin. Un calmar-dard, de ceux qui nagent encore au-delà des radeaux. Et là, derrière ses yeux : une boule, dure et noire comme le dos d'un scarabée. Son encre, gardée dans la pierre.",
+          "Une encre qui a attendu si longtemps mérite qu'on s'en serve. Porte-la-lui.",
+        ],
+        accepted:
+          "Au sud par les gorges, jusqu'à Coldspring. Emballe-la bien : elle tache peut-être encore tout ce qu'elle touche.",
+        summary:
+          "Ilka n'a plus de noir. Maren a fendu une pierre qui renferme un calmar-dard dont l'encre forme encore une boule noire et dure. Porte-la au sud par les gorges, jusqu'à Ilka, à Coldspring dans les Greypine Heights.",
+        reminder: "Ilka est à Coldspring. Dis-lui que c'est du noir. Elle comprendra.",
+        complete: [
+          "Une boule de noir, sortie d'une pierre ? Maren se moque de moi. ... Passe-moi la pierre à broyer.",
+          "Quelques gouttes d'eau... Regarde. Regarde-moi ça. Ça coule. C'est de l'encre. C'est encore de l'encre.",
+          "Noire comme une nuit sans lune, et elle ne grisaille pas, elle ne bave pas. Plus vieille que la mer, dit Maren, et elle peint comme si on venait de la presser ce matin.",
+          "Mais je ne peindrai pas la créature dont elle vient. Pas encore. Je peins ce que j'ai vu de mes yeux, dans ses vraies couleurs, et je n'en ai jamais vu une vivante.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-colour-of-the-living",
+    giverId: "ilka",
+    turnInId: "ilka",
+    requires: ["black-at-the-heart"],
+    level: 27,
+    objectives: [
+      { kind: "catch", speciesId: "belemnotheutis", mapId: "stillwater-lagoon", count: 1 },
+    ],
+    reward: { xp: 1700, money: 0, items: { "amber-lure": 3 } },
+    text: {
+      en: {
+        title: "The Colour of the Living",
+        offer: [
+          "Maren says the dart-squids still swim in the lagoon, out where the water is deep and clear. Whole shoals of them.",
+          "Tame one and bring it here. I want to see its true colours, and how it moves, before I put a single line of that old ink on the wall.",
+        ],
+        accepted: "They're shy. And if you startle one, you'll see why I wanted its ink.",
+        summary:
+          "Ilka won't paint the dart-squid until she has seen a living one. Tame a Belemnotheutis in Stillwater Lagoon and bring it to Ilka at Coldspring.",
+        reminder: "A living dart-squid, from the lagoon. Mind the ink.",
+        complete: [
+          "Oh, it's pink! Spotted and pink, and it blushes darker when it's cross. Nobody could have guessed that from a stone.",
+          "There. You startled it, and now my hands are black. ...Hold still. Let me put a drop of each side by side.",
+          "The same black. The ink it squirted just now and the ink from the stone: I can't tell which is which. All that time in the dark, and it never changed colour. Nothing I paint with keeps its colour for a single summer.",
+          "Now I'll paint it: its body in its own pink, and its outline in its grandmother's ink.",
+        ],
+      },
+      fr: {
+        title: "La couleur des vivants",
+        offer: [
+          "Maren dit que les calmars-dards nagent encore dans la lagune, là où l'eau est profonde et claire. Des bancs entiers.",
+          "Apprivoises-en un et amène-le ici. Je veux voir ses vraies couleurs, et comment il bouge, avant de poser le moindre trait de cette vieille encre sur le mur.",
+        ],
+        accepted:
+          "Ils sont farouches. Et si tu en effraies un, tu verras pourquoi je voulais son encre.",
+        summary:
+          "Ilka ne peindra pas le calmar-dard avant d'en avoir vu un vivant. Apprivoise un Belemnotheutis dans la Stillwater Lagoon et amène-le à Ilka, à Coldspring.",
+        reminder: "Un calmar-dard vivant, de la lagune. Attention à l'encre.",
+        complete: [
+          "Oh, il est rose ! Rose et tacheté, et il fonce quand il se fâche. Personne n'aurait pu le deviner d'après une pierre.",
+          "Voilà. Tu l'as effrayé, et maintenant j'ai les mains noires. ... Ne bouge pas. Laisse-moi poser une goutte de chaque côte à côte.",
+          "Le même noir. L'encre qu'il vient de cracher et l'encre de la pierre : je ne sais pas les distinguer. Tout ce temps dans le noir, et elle n'a jamais changé de couleur. Rien de ce que j'utilise pour peindre ne garde sa couleur un seul été.",
+          "Maintenant, je vais le peindre : son corps dans son rose à lui, et son contour avec l'encre de sa grand-mère.",
+        ],
+      },
+    },
+  },
+  {
+    id: "ink-returned",
+    giverId: "ilka",
+    turnInId: "maren",
+    requires: ["the-colour-of-the-living"],
+    level: 27,
+    objectives: [],
+    reward: { xp: 1500, money: 400, items: { "cycad-nut": 2 } },
+    text: {
+      en: {
+        title: "Ink Returned",
+        offer: [
+          "It's finished. A dart-squid in its true colours, drawn in its own old ink. I painted a second one, a small one, on this flat stone, for Maren.",
+          "Stone-readers take things out of stones. I thought, just this once, one of them should get something put back in.",
+        ],
+        accepted: "Carry it flat, like you carried the stone-bird. Tell her the black is hers.",
+        summary:
+          "Ilka painted the dart-squid with its own ancient ink, and a second one on a flat stone for Maren. Carry it north through the gorge to Maren at Flatstone, in Stillwater Lagoon.",
+        reminder: "Maren's at Flatstone, north through the gorge. Carry it flat.",
+        complete: [
+          "A painting, on a stone? ...That's my dart-squid. That's the very one I split. And look at the colours on it.",
+          "Every stone I've ever split, I've taken something from. A bird, a fish, a crawler's last walk. I never once thought of giving something back.",
+          "It goes on the shelf with the others. The scratch on its edge will say: found here, read here, and painted by Ilka in its own ink.",
+        ],
+      },
+      fr: {
+        title: "L'encre rendue",
+        offer: [
+          "C'est fini. Un calmar-dard dans ses vraies couleurs, dessiné avec sa propre vieille encre. J'en ai peint un second, un petit, sur cette pierre plate, pour Maren.",
+          "Les liseurs de pierres sortent des choses des pierres. Je me suis dit que, pour une fois, l'une d'elles devait recevoir quelque chose en retour.",
+        ],
+        accepted:
+          "Porte-la à plat, comme tu as porté l'oiseau de pierre. Dis-lui que le noir est à elle.",
+        summary:
+          "Ilka a peint le calmar-dard avec sa propre encre ancienne, et un second sur une pierre plate pour Maren. Porte-la au nord par les gorges, jusqu'à Maren, à Flatstone dans la Stillwater Lagoon.",
+        reminder: "Maren est à Flatstone, au nord par les gorges. Porte la pierre à plat.",
+        complete: [
+          "Une peinture, sur une pierre ? ... C'est mon calmar-dard. C'est celui-là même que j'ai fendu. Et regarde ses couleurs.",
+          "Chaque pierre que j'ai fendue, je lui ai pris quelque chose. Un oiseau, un poisson, la dernière piste d'un rampeur. Je n'ai jamais pensé à lui rendre quoi que ce soit.",
+          "Elle ira sur l'étagère avec les autres. L'entaille sur sa tranche dira : trouvée ici, lue ici, et peinte par Ilka avec sa propre encre.",
         ],
       },
     },
