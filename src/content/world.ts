@@ -77,6 +77,16 @@ const LAURASIA = createContinent({
       height: 44,
     }),
     region({
+      mapId: "lastwater-basin",
+      name: "Lastwater Basin",
+      theme: "plains",
+      interiors: [],
+      x: 118,
+      y: 92,
+      width: 64,
+      height: 44,
+    }),
+    region({
       mapId: "greypine-heights",
       name: "Greypine Heights",
       theme: "highland",

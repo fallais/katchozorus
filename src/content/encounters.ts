@@ -101,6 +101,18 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "ceratosaurus", minLevel: 26, maxLevel: 28, weight: 10 },
     ],
   },
+  "lastwater-basin": {
+    rate: 0.12,
+    slots: [
+      { speciesId: "fruitafossor", minLevel: 28, maxLevel: 30, weight: 22 },
+      { speciesId: "ceratodus", minLevel: 28, maxLevel: 31, weight: 18 },
+      { speciesId: "diplodocus", minLevel: 29, maxLevel: 31, weight: 16 },
+      { speciesId: "camptosaurus", minLevel: 28, maxLevel: 30, weight: 13 },
+      { speciesId: "stegosaurus", minLevel: 29, maxLevel: 32, weight: 12 },
+      { speciesId: "ceratosaurus", minLevel: 30, maxLevel: 32, weight: 10 },
+      { speciesId: "brachiosaurus", minLevel: 31, maxLevel: 32, weight: 6 },
+    ],
+  },
 } as const satisfies Readonly<Record<string, ContentEncounterTable>>;
 
 export type EncounterTableId = keyof typeof ENCOUNTER_TABLES;

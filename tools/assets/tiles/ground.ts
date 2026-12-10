@@ -302,3 +302,30 @@ export function shells(tile: PixelImage): void {
   outline(layer);
   tile.blit(layer, 0, 0);
 }
+
+const CLAY_SEEDS: readonly (readonly [number, number])[] = [
+  [6, 7],
+  [22, 4],
+  [14, 19],
+  [28, 21],
+  [4, 28],
+];
+
+/** A dried-out riverbed: pale clay baked into plates, split by cracks, their edges curling up. */
+export function clay(tile: PixelImage): void {
+  for (let y = 0; y < S; y += 1) {
+    for (let x = 0; x < S; x += 1) {
+      const { nearest, offsetX, offsetY, edge } = cellsAt(x, y, CLAY_SEEDS);
+      const plate = nearest % 3 === 0 ? mix(PALETTE.clay, PALETTE.clayLight, 0.3) : PALETTE.clay;
+      const color =
+        edge < 0.9
+          ? PALETTE.clayDark
+          : edge < 1.8 && offsetX + offsetY < -2
+            ? PALETTE.clayLight
+            : noise(x, y, 251) < 0.05
+              ? mix(PALETTE.clay, PALETTE.clayDark, 0.5)
+              : plate;
+      tile.set(x, y, color);
+    }
+  }
+}

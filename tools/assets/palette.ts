@@ -115,4 +115,13 @@ export const PALETTE = {
   limestone: hex("#d8d0b4"),
   limestoneDark: hex("#a89e80"),
   limestoneLight: hex("#eee8d2"),
+  clay: hex("#c8b088"),
+  clayDark: hex("#957d5a"),
+  clayLight: hex("#e0cfa8"),
+  straw: hex("#d4ac4c"),
+  strawDark: hex("#86662a"),
+  strawLight: hex("#ecd88e"),
+  deadwood: hex("#a09484"),
+  deadwoodDark: hex("#6e6456"),
+  deadwoodLight: hex("#c4baa8"),
 } as const;

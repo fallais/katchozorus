@@ -2,7 +2,7 @@ import { outline, Painter, speckle, type Point } from "../painter";
 import { INK, PALETTE, WHITE } from "../palette";
 import { mix, PixelImage, type Rgba } from "../pixelImage";
 import { S, twoTiles } from "./common";
-import { grass, needles, sand } from "./ground";
+import { clay, grass, needles, sand } from "./ground";
 
 const H = S * 2;
 
@@ -216,6 +216,45 @@ export const PINE = twoTiles(needles, (canvas) => {
       PALETTE.pine,
     );
     p.line([16 - rx * 0.8, y + 1], [16, y - 2], 1, PALETTE.pineLight);
+  }
+  outline(tree);
+  canvas.blit(tree, 0, 0);
+});
+
+/** A tree the drought killed: a bleached trunk and bare, crooked branches. */
+export const DEAD_TREE = twoTiles(clay, (canvas) => {
+  groundShadow(canvas, PALETTE.clay, 8);
+  const tree = new PixelImage(S, H);
+  const p = new Painter(tree);
+  const branch = (from: Point, to: Point, width: number): void => {
+    p.line(from, to, width, PALETTE.deadwood);
+  };
+  p.polygon(
+    [
+      [12, 60],
+      [14, 30],
+      [18, 30],
+      [21, 60],
+    ],
+    PALETTE.deadwood,
+  );
+  p.rect(17, 32, 2, 27, PALETTE.deadwoodDark);
+  branch([15, 34], [6, 22], 3);
+  branch([6, 22], [3, 12], 2);
+  branch([6, 22], [10, 15], 1.5);
+  branch([17, 30], [15, 14], 3);
+  branch([15, 14], [11, 5], 2);
+  branch([15, 14], [19, 4], 1.5);
+  branch([17, 38], [26, 26], 2.5);
+  branch([26, 26], [29, 16], 1.5);
+  branch([26, 26], [30, 25], 1);
+  for (const [x, y] of [
+    [14, 44],
+    [15, 52],
+    [7, 21],
+    [16, 20],
+  ] as const) {
+    tree.set(x, y, PALETTE.deadwoodLight);
   }
   outline(tree);
   canvas.blit(tree, 0, 0);

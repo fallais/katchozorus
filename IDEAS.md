@@ -9,8 +9,8 @@ Built in this order:
 1. **World structure.** Continents, regions, themes and level bands (see "World: continents"). Done.
 2. **Cave start.** The player starts in a cave home next to Fernhollow camp. Done.
 3. **Navigation.** A minimap, and region level ranges on the region banner and the world map. Done.
-4. **Quests.** The main progression, which gives the world its direction. Started: the system, place objectives, set battles, the whole Red Cliffs story, the Stillwater Lagoon chain and the first side quests.
-5. **Species by period.** Each continent hosts the species of its period. Fossil dig sites, dex filters per period. Started: Longneck Plains, Greypine Heights, Stillwater Lagoon and Tidewalk Isle host only Jurassic species.
+4. **Quests.** The main progression, which gives the world its direction. Started: the system, place objectives, set battles, the whole Red Cliffs story, the Stillwater Lagoon, Tidewalk Isle and Lastwater Basin chains, and the first side quests.
+5. **Species by period.** Each continent hosts the species of its period. Fossil dig sites, dex filters per period. Started: Longneck Plains, Greypine Heights, Stillwater Lagoon, Tidewalk Isle and Lastwater Basin host only Jurassic species.
 6. **Scale-egg catching.** An egg made of scales replaces the Amber Lure.
 7. **Professions and crafting.**
 8. **More continents.** One per period.
@@ -106,11 +106,25 @@ South of Ketu's hut, the falling tide has uncovered a sandbar to an island whose
 - When the Sea Goes Out: the tide post's notches step down faster every year. One day the island will join the mainland; Ondi sends word to Ketu, who will be Shellmound's neighbour.
 - Small Wonder (side): tame a Europasaurus and show it to Hadu, so the mainland remembers the island's long-necks.
 
+### Lastwater Basin (Lv 28–32), built
+
+South of the Longneck Plains, the plains' river has stopped running. The young long-necks that grew up alone in the bracken walk down its dry bed together, with no old cow to lead them, to the one pool left in the basin. The well-diggers of Sandwell dig down to the river still running under the sand.
+
+- The River Stops: Pell sends you after the young herd, down the riverbed to Oru the Well-Digger.
+- The Last Pool: every herd crowds the last water; the young ones stand back, with nobody to show them a safe way down.
+- The Bone Pit: the pale mud by the pool holds mostly hunters' bones. A trapped calf calls, and the hunters that come for it sink too.
+- The One Who Waits: a Torvosaurus lies on the only firm way down to the water (set battle, Lv 32). Beaten, it limps off; tamed, it follows you. Either way the young herd drinks, but the pool keeps falling.
+- Sleepers in the Mud: tame a Ceratodus, the mud-fish the diggers find asleep in the sand. It crawls downstream, and Oru remembers his grandmother's song: where the reeds stay green, the river runs under.
+- Where the Reeds Stay Green: walk ahead of the young herd down the channel to the Greenline.
+- A Herd of Their Own: tell Pell the young herd found its own water and will remember the way.
+- A Hole in the Bone (side): a hunter's tail bone in the pit has a healed hole through it. Beat two Stegosaurus, then take it to Old Kell, whose uncle met a plated one's tail.
+- Taller Than the Painting (side): Ysa sends you to face a Brachiosaurus, the giant of her grandmother's cave painting, with its head above the trees.
+
 ### Side quests by region
 
 Built: The Unfinished Flute, Stings in the Reeds, A Finished Song and Wings Against the Flies (Tavo's brother Ren, the Mossbank snorer, who carved the bone flute and can't sleep for the biting flies); Washed Ashore (a storm strands a Plesiosaurus on Ketu's beach, set battle); Her Own Share and The Last Trophy (Sefa feeds her proud grandfather Old Kell, who wants to see Old Scar the Postosuchus beaten, set battle); Lost Teeth (Ilka painted young and adult Limusaurus as two creatures); Knots Without Calves, The Run to the Bracken and A Knot for Each (Hadu's apprentice Pell finds that long-necks bury their eggs and walk away, and the calves grow up alone in the bracken); Bitter Water, A Trail With an End and Where It Was Going (Maren learns why the lagoon keeps its dead whole, and Ysa reads a crawler's last walk in stone).
 
-- **Verdant Hollow:** the cave painting of long-necked giants (Ysa tells the legend; later a Brachiosaurus herd crosses the region); the drying racks (gather herbs once professions exist).
+- **Verdant Hollow:** a Brachiosaurus herd crossing the region, now that Ysa knows the giants of her painting are real; the drying racks (gather herbs once professions exist).
 - **Mirefen:** the trader's stock grows as you bring him dried fish and amber.
 - **Saltreef Coast:** a fisher needs an Ichthyosaurus seen up close; collect spiral shells for a necklace.
 - **Redcrag Badlands:** spear-makers need flint from the rift's edge.

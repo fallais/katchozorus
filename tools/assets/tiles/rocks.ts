@@ -2,7 +2,6 @@ import { noise, outline, Painter, shadeVolume, speckle } from "../painter";
 import { INK, PALETTE } from "../palette";
 import { mix, PixelImage, type Rgba } from "../pixelImage";
 import { cellsAt, S, type Draw } from "./common";
-import { redEarth } from "./ground";
 
 const ROCK_STONES: readonly (readonly [number, number])[] = [
   [5, 5],
@@ -191,16 +190,17 @@ export function boulder(drawGround: Draw, groundColor: Rgba, stone: StoneColors)
   };
 }
 
-function bones(draw: (painter: Painter, image: PixelImage) => void): Draw {
-  return (tile) => {
-    redEarth(tile);
-    new Painter(tile).ellipse([16, 27], 14, 4, mix(PALETTE.redEarth, INK, 0.3));
-    const image = new PixelImage(S, S);
-    draw(new Painter(image), image);
-    shadeVolume(image, { highlightDepth: 1, shadowDepth: 2, shadow: 0.2 });
-    outline(image);
-    tile.blit(image, 0, 0);
-  };
+function bones(draw: (painter: Painter, image: PixelImage) => void) {
+  return (drawGround: Draw, groundColor: Rgba): Draw =>
+    (tile) => {
+      drawGround(tile);
+      new Painter(tile).ellipse([16, 27], 14, 4, mix(groundColor, INK, 0.3));
+      const image = new PixelImage(S, S);
+      draw(new Painter(image), image);
+      shadeVolume(image, { highlightDepth: 1, shadowDepth: 2, shadow: 0.2 });
+      outline(image);
+      tile.blit(image, 0, 0);
+    };
 }
 
 /** The bleached skull of a big predator, jaws half buried. */
@@ -229,7 +229,7 @@ export const skull = bones((p, image) => {
   p.line([3, 21], [22, 21], 1, PALETTE.boneDark);
 });
 
-/** A ribcage arching out of the dust. */
+/** A ribcage arching out of the ground. */
 export const ribs = bones((p) => {
   p.line([2, 26], [30, 24], 2, PALETTE.boneDark);
   for (const [x, h] of [

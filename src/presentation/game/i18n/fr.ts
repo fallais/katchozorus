@@ -173,6 +173,24 @@ export const fr: Messages = {
         "Un poteau de bois flotté blanchi, entaillé de haut en bas : une encoche pour la marée la plus basse de chaque année. Les encoches descendent lentement d'abord, puis de plus en plus vite.",
       "tidewalk.cropwood":
         "Cet arbre a été dénudé jusqu'à la hauteur d'une hutte. Au-dessus, ses frondes sont épaisses et vertes. Tous les arbres du bois sont pareils.",
+      "sandwell.camp":
+        "SANDWELL\nLe camp des puisatiers. Là où la rivière s'arrête, nous creusons.",
+      "sandwell.fire":
+        "Une marmite d'eau de puits frémit sur le feu. Ici, personne ne gaspille une goutte, pas même la vapeur.",
+      "sandwell.well":
+        "Un puits plus profond que trois personnes debout sur les épaules les unes des autres. Tout au fond, quelque chose brille : la rivière, qui coule encore, sous le sable.",
+      "sandwell.hut":
+        "Des bâtons à fouir sont appuyés contre la porte, la pointe usée jusqu'au moignon. Chacun a creusé un puits.",
+      "sandwell.shelter":
+        "Une hutte de branches sèches et de peaux. Ton équipe s'endort au raclement des puisatiers qui creusent toute la nuit...",
+      "lastwater.river-end":
+        "La rivière arrive jusqu'ici, et pas plus loin. Un pas en aval, l'eau s'enfonce dans le sable et disparaît.",
+      "lastwater.pit":
+        "Le crâne d'un grand chasseur, enfoncé jusqu'aux yeux dans la boue pâle. Tout autour, la boue est pleine d'os. Presque aucun n'est celui d'un long-cou.",
+      "lastwater.spike-bone":
+        "Un os de queue de chasseur dépasse de la boue. En plein milieu, il est percé d'un trou rond aux bords lisses, large comme ton pouce. L'os s'est ressoudé : quoi qui ait fait ça, le chasseur a survécu.",
+      "lastwater.greenline":
+        "Ici, les roseaux sont encore verts. Pose la main sur le sable entre eux : il est frais, et elle en revient humide.",
       "stillwater.bitter":
         "Ici, l'eau est claire et parfaitement immobile, et elle sent le sel. Au fond, des poissons reposent entiers, comme endormis. Rien n'est venu les manger.",
     },

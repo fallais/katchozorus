@@ -124,7 +124,16 @@ export function longneckPlains(): ZoneBlueprint {
     .scatter("boulder", { on: ["grass"], density: 0.006 })
     .scatter("ferns", { on: ["grass"], density: 0.05, clearance: 0 })
     .scatter("horsetails", { on: ["grass"], density: 0.03, clearance: 0 })
-    .scatter("sand-tufts", { on: ["sand"], density: 0.1, clearance: 0 });
+    .scatter("sand-tufts", { on: ["sand"], density: 0.1, clearance: 0 })
+    .trail(
+      [
+        [18, 30],
+        [21, 35],
+        [21, 40],
+        [20, 45],
+      ],
+      herdTrail,
+    );
 
   const north = link(zone.exit("north", "tracks", 26), "from-redcrag-badlands", {
     map: "redcrag-badlands",
@@ -134,14 +143,18 @@ export function longneckPlains(): ZoneBlueprint {
     map: "greypine-heights",
     spawn: "from-longneck-plains",
   });
+  const south = link(zone.exit("south", "tracks", 20), "from-lastwater-basin", {
+    map: "lastwater-basin",
+    spawn: "from-longneck-plains",
+  });
   return {
     id: "longneck-plains",
     name: "Longneck Plains",
     encounterTable: "longneck-plains",
     ground: "grass",
     tiles: zone.rows(),
-    spawns: [north.spawn, east.spawn],
-    warps: [north.warp, east.warp],
+    spawns: [north.spawn, east.spawn, south.spawn],
+    warps: [north.warp, east.warp, south.warp],
     signs: [
       { x: 27, y: 21, textKey: "drumstone.camp" },
       { x: DRUM[0], y: DRUM[1], textKey: "drumstone.drum" },

@@ -123,6 +123,28 @@ export const SET_BATTLES = [
       },
     },
   },
+  {
+    id: "lastwater-torvosaurus",
+    speciesId: "torvosaurus",
+    level: 32,
+    questId: "the-one-who-waits",
+    text: {
+      en: {
+        challenge: [
+          "The stones at the water's edge are warm and dry, and something huge is lying across them.",
+          "Behind you, the young long-necks have stopped at the top of the bank. They can smell the water. They can smell what is lying on it too.",
+          "The Torvosaurus lifts its long head, lets the water run out of its jaws, and stands up.",
+        ],
+      },
+      fr: {
+        challenge: [
+          "Les pierres au bord de l'eau sont chaudes et sèches, et quelque chose d'énorme est couché dessus.",
+          "Derrière toi, les jeunes long-cous se sont arrêtés en haut de la berge. Ils sentent l'eau. Ils sentent aussi ce qui est couché devant.",
+          "Le Torvosaurus lève sa longue tête, laisse l'eau couler de ses mâchoires et se dresse.",
+        ],
+      },
+    },
+  },
 ] as const satisfies readonly SetBattleContent[];
 
 export type SetBattleId = (typeof SET_BATTLES)[number]["id"];

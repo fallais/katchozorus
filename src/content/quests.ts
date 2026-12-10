@@ -1,5 +1,6 @@
 import type { QuestContent } from "./questContent";
 import { SIDE_QUESTS } from "./sideQuests";
+import { LASTWATER_QUESTS } from "./lastwaterQuests";
 import { STILLWATER_QUESTS } from "./stillwaterQuests";
 import { TIDEWALK_QUESTS } from "./tidewalkQuests";
 
@@ -1042,6 +1043,7 @@ export const QUESTS: readonly QuestContent[] = [
   ...STILLWATER_QUESTS,
   ...TIDEWALK_QUESTS,
   ...SIDE_QUESTS,
+  ...LASTWATER_QUESTS,
 ];
 
 const byId: ReadonlyMap<string, QuestContent> = new Map(QUESTS.map((quest) => [quest.id, quest]));

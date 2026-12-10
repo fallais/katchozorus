@@ -188,3 +188,33 @@ export function tidePost(drawGround: Draw, groundColor: Rgba): Draw {
     tile.blit(post, 0, 0);
   };
 }
+
+/** A well dug down through the dry riverbed to the water still running underneath, ringed with stones. */
+export function well(drawGround: Draw, groundColor: Rgba): Draw {
+  return (tile) => {
+    drawGround(tile);
+    new Painter(tile).ellipse([16, 22], 14, 7, mix(groundColor, INK, 0.3));
+    const ring = new PixelImage(S, S);
+    const p = new Painter(ring);
+    p.ellipse([16, 19], 13, 8, PALETTE.stone);
+    p.ellipse([16, 18], 9, 5, INK);
+    p.ellipse([16, 19], 7, 3.5, mix(PALETTE.waterDeep, INK, 0.55));
+    p.line([13, 20], [17, 20], 1, PALETTE.waterLight);
+    for (const [x, y] of [
+      [5, 17],
+      [9, 24],
+      [16, 26],
+      [23, 24],
+      [27, 17],
+      [11, 11],
+      [21, 11],
+    ] as const) {
+      ring.fillRect(x - 1, y - 1, 3, 1, PALETTE.stoneDark);
+    }
+    outline(ring);
+    tile.blit(ring, 0, 0);
+    const stick = new Painter(tile);
+    stick.line([25, 27], [30, 3], 2, PALETTE.wood);
+    stick.line([28, 5], [31, 2], 1, PALETTE.woodLight);
+  };
+}

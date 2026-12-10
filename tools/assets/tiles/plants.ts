@@ -2,7 +2,7 @@ import { outline, Painter, shadeVolume, speckle } from "../painter";
 import { INK, PALETTE, WHITE } from "../palette";
 import { mix, PixelImage, type Rgba } from "../pixelImage";
 import { ROW_BASELINES, S, wrapped, type PlantRow } from "./common";
-import { grass } from "./ground";
+import { clay, grass } from "./ground";
 
 interface FrondColors {
   readonly stem: Rgba;
@@ -161,6 +161,37 @@ export function reedsGround(tile: PixelImage): void {
     tile.fillRect(0, y, S, 1, y % 8 < 4 ? murk : mix(murk, PALETTE.mud, 0.25));
   }
   reedStalks(tile, ["back", "front"]);
+}
+
+/** Tufts of grass burnt to straw by the dry season, still tall enough for small creatures to hide in. */
+export function strawTufts(tile: PixelImage, rows: readonly PlantRow[]): void {
+  const blades = new PixelImage(S, S);
+  const p = new Painter(blades);
+  for (const row of rows) {
+    const base = ROW_BASELINES[row];
+    const offset = row === "back" ? 2 : 10;
+    const tuft = wrapped(S, (x) => {
+      for (const [dx, height, lean] of [
+        [-4, 9, -4],
+        [-2, 13, -2],
+        [0, 15, 1],
+        [2, 12, 3],
+        [4, 8, 5],
+      ] as const) {
+        p.line([x + dx, base], [x + dx + lean, base - height], 1, PALETTE.straw);
+        blades.set(Math.round(x + dx + lean), base - height, PALETTE.strawLight);
+      }
+      p.line([x - 1, base], [x - 3, base - 10], 1, PALETTE.strawDark);
+    });
+    for (let x = offset; x < S; x += 16) tuft(x);
+  }
+  outline(blades, PALETTE.strawDark);
+  tile.blit(blades, 0, 0);
+}
+
+export function strawGround(tile: PixelImage): void {
+  clay(tile);
+  strawTufts(tile, ["back", "front"]);
 }
 
 interface ShrubColors {

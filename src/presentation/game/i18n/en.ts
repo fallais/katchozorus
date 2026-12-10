@@ -168,6 +168,23 @@ export const en = {
         "A post of bleached driftwood, notched from top to bottom: one notch for every year's lowest tide. The notches step down slowly at first, then faster and faster.",
       "tidewalk.cropwood":
         "This tree has been stripped bare up to the height of a hut. Above that line, its fronds are thick and green. Every tree in the wood is the same.",
+      "sandwell.camp": "SANDWELL\nThe well-diggers' camp. Where the river ends, we dig.",
+      "sandwell.fire":
+        "A pot of well water simmers over the fire. Nobody here wastes a drop, not even the steam.",
+      "sandwell.well":
+        "A well, deeper than three people standing on each other's shoulders. Far down, something glints: the river, still running, under the sand.",
+      "sandwell.hut":
+        "Digging sticks lean by the door, their tips worn down to stubs. Every one has dug a well.",
+      "sandwell.shelter":
+        "A hut of dry branches and hides. Your team sleeps to the scrape of the diggers working through the night...",
+      "lastwater.river-end":
+        "The river comes this far and no further. A step downstream, the water sinks into the sand and is gone.",
+      "lastwater.pit":
+        "The skull of a big hunter, sunk to the eyes in pale mud. Around it, the mud is full of bones. Hardly any of them are long-necks'.",
+      "lastwater.spike-bone":
+        "A hunter's tail bone, sticking out of the mud. Right through the middle of it is a hole, round and smooth-edged, as wide as your thumb. It healed over: whatever made it, the hunter lived.",
+      "lastwater.greenline":
+        "The reeds here are still green. Press your hand to the sand between them: it is cool, and comes up damp.",
       "stillwater.bitter":
         "The water here is clear and dead still, and it smells of salt. On the bottom, fish lie whole, as if asleep. Nothing has come to eat them.",
     },

@@ -44,6 +44,8 @@ const TILE_FRAMES = {
   "cave-exit": 60,
   bracken: 62,
   "bracken-front": 63,
+  "dry-grass": 79,
+  "dry-grass-front": 80,
 } as const;
 
 export type TileFrameName = keyof typeof TILE_FRAMES;
@@ -61,5 +63,6 @@ export const TILESET = {
     { ground: "ash-scrub", cover: "ash-scrub-front" },
     { ground: "dry-brush", cover: "dry-brush-front" },
     { ground: "bracken", cover: "bracken-front" },
+    { ground: "dry-grass", cover: "dry-grass-front" },
   ] satisfies readonly { ground: TileFrameName; cover: TileFrameName }[],
 } as const;

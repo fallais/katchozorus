@@ -20,10 +20,12 @@ import {
   sign,
   thatch,
   tidePost,
+  well,
 } from "./tiles/camp";
 import {
   ash,
   cinder,
+  clay,
   fray,
   grass,
   mud,
@@ -51,6 +53,8 @@ import {
   reedsGround,
   reedStalks,
   shrubs,
+  strawGround,
+  strawTufts,
 } from "./tiles/plants";
 import {
   boulder,
@@ -65,7 +69,7 @@ import {
   rockWall,
   skull,
 } from "./tiles/rocks";
-import { CONIFER, JUNGLE_TREE, PALM, PINE, TREE_FERN } from "./tiles/trees";
+import { CONIFER, DEAD_TREE, JUNGLE_TREE, PALM, PINE, TREE_FERN } from "./tiles/trees";
 import { lava, shallows, shallowsFront, water } from "./tiles/water";
 
 export const TILE_SIZE = TILESET.tileSize;
@@ -140,8 +144,8 @@ export const TILES = [
   { name: "dry-brush-front", draw: (tile) => shrubs(tile, ["front"], DRY_BRUSH) },
   { name: "mesa", collides: true, draw: mesa },
   { name: "red-boulder", collides: true, draw: boulder(redEarth, PALETTE.redEarth, RED_STONE) },
-  { name: "skull", collides: true, draw: skull },
-  { name: "ribs", collides: true, draw: ribs },
+  { name: "skull", collides: true, draw: skull(redEarth, PALETTE.redEarth) },
+  { name: "ribs", collides: true, draw: ribs(redEarth, PALETTE.redEarth) },
   { name: "campfire", collides: true, draw: campfire(path, PALETTE.path) },
   { name: "palm-top", draw: PALM.top },
   { name: "palm-base", collides: true, draw: PALM.base },
@@ -182,6 +186,17 @@ export const TILES = [
   { name: "shells", draw: shells },
   { name: "tide-post", collides: true, draw: tidePost(sand, PALETTE.sand) },
   { name: "shell-campfire", collides: true, draw: campfire(shells, PALETTE.sandLight) },
+  { name: "clay", draw: clay },
+  { name: "dry-grass", encounter: true, draw: strawGround },
+  { name: "dry-grass-front", draw: (tile) => strawTufts(tile, ["front"]) },
+  { name: "dead-tree-top", draw: DEAD_TREE.top },
+  { name: "dead-tree-base", collides: true, draw: DEAD_TREE.base },
+  { name: "well", collides: true, draw: well(clay, PALETTE.clay) },
+  { name: "clay-campfire", collides: true, draw: campfire(clay, PALETTE.clay) },
+  { name: "clay-sign", collides: true, draw: sign(clay, PALETTE.clay) },
+  { name: "clay-palisade", collides: true, draw: palisade(clay, PALETTE.clay) },
+  { name: "mud-skull", collides: true, draw: skull(mud, PALETTE.mud) },
+  { name: "mud-ribs", collides: true, draw: ribs(mud, PALETTE.mud) },
 ] as const satisfies readonly TileDefinition[];
 
 export type TileName = (typeof TILES)[number]["name"];
