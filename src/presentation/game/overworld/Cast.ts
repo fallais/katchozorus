@@ -17,12 +17,16 @@ const MARKER_GAP = 3;
 const MARKER_BOB = { distance: 2, durationMs: 450 } as const;
 
 interface Actor {
-  readonly id: string;
+  readonly placement: MapCharacter;
+  readonly shadow: GameObjects.Image;
   readonly body: GameObjects.Sprite;
   readonly marker: GameObjects.Sprite;
 }
 
-/** The characters standing on the current map, with what they have for the player overhead. */
+/**
+ * The characters of the current map, with what they have for the player overhead. Every placement
+ * is drawn up front and only those the story has someone standing at are shown.
+ */
 export class Cast {
   private readonly actors: readonly Actor[];
 
@@ -30,7 +34,7 @@ export class Cast {
     this.actors = characters.map((character) => {
       const left = character.x * TILESET.tileSize;
       const top = character.y * TILESET.tileSize;
-      scene.add
+      const shadow = scene.add
         .image(left + SHADOW_IN_TILE.x, top + SHADOW_IN_TILE.y, ASSETS.shadow.key)
         .setDepth(ACTOR_DEPTH.shadow);
       const feetY = top + FEET_IN_TILE.y;
@@ -53,19 +57,28 @@ export class Cast {
         yoyo: true,
         repeat: -1,
       });
-      return { id: character.id, body, marker };
+      return { placement: character, shadow, body, marker };
     });
   }
 
-  showMarkers(markerOf: (characterId: string) => QuestMarker | null): void {
+  /** Shows the placements given, with what each character has for the player, and hides the rest. */
+  show(
+    present: readonly MapCharacter[],
+    markerOf: (characterId: string) => QuestMarker | null,
+  ): void {
     for (const actor of this.actors) {
-      const marker = markerOf(actor.id);
+      const here = present.includes(actor.placement);
+      actor.shadow.setVisible(here);
+      actor.body.setVisible(here);
+      const marker = here ? markerOf(actor.placement.id) : null;
       actor.marker.setVisible(marker !== null);
       if (marker !== null) actor.marker.setFrame(QUEST_MARKER_SHEET.frames[marker]);
     }
   }
 
-  turn(characterId: string, direction: Direction): void {
-    this.actors.find((actor) => actor.id === characterId)?.body.setFrame(playerFrame(direction));
+  turn(placement: MapCharacter, direction: Direction): void {
+    this.actors
+      .find((actor) => actor.placement === placement)
+      ?.body.setFrame(playerFrame(direction));
   }
 }

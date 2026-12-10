@@ -3,6 +3,7 @@ import { OVERHEAD_LAYER_PROPERTY, type WorldMapDecoder } from "@/application/por
 import { findCharacter } from "@/content/characters";
 import { ENCOUNTER_TABLES } from "@/content/encounters";
 import { findGatherNode } from "@/content/gatherNodes";
+import { findQuest } from "@/content/quests";
 import { findSetBattle } from "@/content/setBattles";
 import { err, ok } from "@/domain/shared/result";
 import { DIRECTIONS } from "@/domain/world/direction";
@@ -219,10 +220,19 @@ export const tiledMapDecoder: WorldMapDecoder = {
           case "character": {
             const characterId = stringProperty(object.properties, "character");
             const facing = DIRECTIONS.find((d) => d === findProperty(object.properties, "facing"));
+            const appearsAfter = stringProperty(object.properties, "appearsAfter") ?? null;
+            const leavesAfter = stringProperty(object.properties, "leavesAfter") ?? null;
+            const unknownQuest = [appearsAfter, leavesAfter].find(
+              (questId) => questId !== null && findQuest(questId) === undefined,
+            );
             if (!characterId || findCharacter(characterId) === undefined) {
               fail(`${where}: character needs a known "character"`);
             } else if (!facing) fail(`${where}: character needs a valid "facing"`);
-            else characters.push({ ...position, id: characterId, facing });
+            else if (unknownQuest !== undefined) {
+              fail(`${where}: character waits on unknown quest "${unknownQuest}"`);
+            } else {
+              characters.push({ ...position, id: characterId, facing, appearsAfter, leavesAfter });
+            }
             break;
           }
           case "setBattle": {

@@ -1,7 +1,7 @@
 import type { GameObjects } from "phaser";
 import type { Direction } from "@/domain/world/direction";
 import { planStep } from "@/domain/world/movement";
-import type { Terrain, TilePosition, WorldMap } from "@/domain/world/worldMap";
+import type { MapPresence, Terrain, TilePosition, WorldMap } from "@/domain/world/worldMap";
 import type { InputController } from "../input/InputController";
 import type { LegCovers } from "./legCovers";
 import { PLAYER_SHEET, TILESET } from "../sprites/sheetLayouts";
@@ -69,8 +69,8 @@ export class GridWalker {
     start: TilePosition,
     facing: Direction,
     private readonly listener: StepListener,
-    /** The set battles whose creatures stand in the way right now. */
-    private readonly waitingSetBattles: () => ReadonlySet<string>,
+    /** The characters and set-battle creatures standing in the way right now. */
+    private readonly present: () => MapPresence,
   ) {
     this.sprite = rig.body;
     rig.body.setOrigin(0.5, 1);
@@ -131,7 +131,7 @@ export class GridWalker {
       return;
     }
 
-    const plan = planStep(this.map, this.position, direction, this.waitingSetBattles());
+    const plan = planStep(this.map, this.position, direction, this.present());
     if (plan.kind === "blocked") {
       this.blockedDirection = direction;
       this.walkedLastFrame = false;

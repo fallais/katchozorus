@@ -116,6 +116,8 @@ function buildObjects(zone: ZoneBlueprint) {
       point("", "character", c.x, c.y, [
         property("character", c.character),
         property("facing", c.facing),
+        ...(c.appearsAfter === undefined ? [] : [property("appearsAfter", c.appearsAfter)]),
+        ...(c.leavesAfter === undefined ? [] : [property("leavesAfter", c.leavesAfter)]),
       ]),
     ),
     ...(zone.setBattles ?? []).map((b) => ({

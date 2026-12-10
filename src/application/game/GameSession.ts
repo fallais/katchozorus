@@ -41,7 +41,8 @@ import type { Result } from "@/domain/shared/result";
 import type { Rng } from "@/domain/shared/random";
 import { rollEncounter } from "@/domain/world/encounter";
 import type { PlayerLocation } from "@/domain/world/location";
-import type { MapGatherSpot } from "@/domain/world/worldMap";
+import { charactersPresent } from "@/domain/world/presence";
+import type { MapCharacter, MapGatherSpot } from "@/domain/world/worldMap";
 import { applyFieldItem, type FieldItemError } from "@/domain/item/fieldItems";
 import { removeItems } from "@/domain/item/inventory";
 import { craft, craftError, type CraftError } from "@/domain/profession/crafting";
@@ -216,6 +217,11 @@ export class GameSession {
   }
 
   /** The set battles whose creatures wait for the player right now. */
+  /** The placements of a map's characters that the story has them standing at now. */
+  presentCharacters(characters: readonly MapCharacter[]): readonly MapCharacter[] {
+    return charactersPresent(characters, this.current.quests);
+  }
+
   waitingSetBattles(): ReadonlySet<string> {
     const { quests, flags } = this.current;
     return new Set(

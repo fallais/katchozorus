@@ -9,7 +9,7 @@ import { REGIONS, WORLD } from "@/content/world";
 import { continentOf, findRegion, onContinent } from "@/domain/world/continent";
 import { DIRECTIONS } from "@/domain/world/direction";
 import { facedSetBattle, neighbor, planStep } from "@/domain/world/movement";
-import type { TilePosition, WorldMap } from "@/domain/world/worldMap";
+import type { MapCharacter, TilePosition, WorldMap } from "@/domain/world/worldMap";
 import { areaAt, terrainAt, warpAt } from "@/domain/world/worldMap";
 import { tiledMapDecoder } from "./tiledMapDecoder";
 
@@ -129,7 +129,9 @@ describe("tiledMapDecoder", () => {
       { x: 1, y: 0, textKey: "town.hello", effect: "read" },
       { x: 2, y: 1, textKey: "town.home", effect: "rest" },
     ]);
-    expect(map.characters).toEqual([{ x: 1, y: 1, id: "tavo", facing: "left" }]);
+    expect(map.characters).toEqual([
+      { x: 1, y: 1, id: "tavo", facing: "left", appearsAfter: null, leavesAfter: null },
+    ]);
     expect(areaAt(map, 2, 1)).toEqual({ x: 1, y: 0, width: 2, height: 2, name: "Camp" });
     expect(areaAt(map, 0, 0)).toBeUndefined();
   });
@@ -144,7 +146,12 @@ describe("tiledMapDecoder", () => {
   });
 
   it("rejects unknown characters and characters standing where they cannot be reached", () => {
-    const withCharacter = (x: number, y: number, id = "tavo") =>
+    const withCharacter = (
+      x: number,
+      y: number,
+      id = "tavo",
+      bounds: readonly ReturnType<typeof prop>[] = [],
+    ) =>
       fixture({
         layers: [
           ...fixture().layers.filter((layer) => layer.type === "tilelayer"),
@@ -166,12 +173,15 @@ describe("tiledMapDecoder", () => {
                 type: "character",
                 x,
                 y,
-                properties: [prop("character", id), prop("facing", "down")],
+                properties: [prop("character", id), prop("facing", "down"), ...bounds],
               },
             ],
           },
         ],
       });
+    expect(
+      decodeErrors(withCharacter(24, 24, "tavo", [prop("leavesAfter", "no-such-quest")])),
+    ).toContainEqual(expect.stringContaining('unknown quest "no-such-quest"'));
     expect(decodeErrors(withCharacter(24, 24, "nobody"))).toContainEqual(
       expect.stringContaining('known "character"'),
     );
@@ -330,7 +340,10 @@ function reachableFrom(
   const queue = [start];
   for (let next = queue.shift(); next; next = queue.shift()) {
     for (const direction of DIRECTIONS) {
-      const plan = planStep(map, next, direction, waiting);
+      const plan = planStep(map, next, direction, {
+        characters: map.characters,
+        setBattles: waiting,
+      });
       if (plan.kind === "walk" && !seen.has(key(plan.to))) {
         seen.add(key(plan.to));
         queue.push(plan.to);
@@ -452,6 +465,19 @@ describe("shipped maps", () => {
         expect(faceable, `${name} → ${spot.id}`).toBe(true);
       }
     }
+  });
+
+  it("never shows a character in two places at once", () => {
+    const placements = [...maps.values()].flatMap((map) => map.characters);
+    const handOver = (from: MapCharacter, to: MapCharacter): boolean =>
+      from.leavesAfter !== null && from.leavesAfter === to.appearsAfter;
+    placements.forEach((placement, i) => {
+      for (const other of placements.slice(i + 1)) {
+        if (other.id !== placement.id) continue;
+        const where = `${placement.id} at ${placement.x},${placement.y} and ${other.x},${other.y}`;
+        expect(handOver(placement, other) || handOver(other, placement), where).toBe(true);
+      }
+    });
   });
 
   it.each(GATHER_NODES.map((node) => node.id))("places %s somewhere in the world", (id) => {

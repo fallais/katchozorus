@@ -28,10 +28,24 @@ export interface Interaction extends TilePosition {
   readonly effect: InteractionEffect;
 }
 
-/** Someone standing on a tile; they block the way and can be talked to. */
+/**
+ * Someone standing on a tile; they block the way and can be talked to. A character the story
+ * moves has one placement per stage, each kept for the quests between its two bounds.
+ */
 export interface MapCharacter extends TilePosition {
   readonly id: string;
   readonly facing: Direction;
+  /** The quest that, once completed, brings them here; `null` if they are here from the start. */
+  readonly appearsAfter: string | null;
+  /** The quest that, once completed, takes them away; `null` if they stay for good. */
+  readonly leavesAfter: string | null;
+}
+
+/** What stands on a map right now, beyond its fixed terrain and gathering spots. */
+export interface MapPresence {
+  readonly characters: readonly MapCharacter[];
+  /** Set battles whose creatures wait on the map. */
+  readonly setBattles: ReadonlySet<string>;
 }
 
 /**
@@ -116,8 +130,12 @@ export function areaAt(map: WorldMap, x: number, y: number): Area | undefined {
   return map.areas.find((area) => covers(area, x, y));
 }
 
-export function characterAt(map: WorldMap, x: number, y: number): MapCharacter | undefined {
-  return map.characters.find((character) => character.x === x && character.y === y);
+export function characterAt(
+  characters: readonly MapCharacter[],
+  x: number,
+  y: number,
+): MapCharacter | undefined {
+  return characters.find((character) => character.x === x && character.y === y);
 }
 
 /** The set battle whose creature fills this tile, among those waiting right now. */

@@ -20,6 +20,7 @@ import {
   type Area,
   type MapCharacter,
   type MapGatherSpot,
+  type MapPresence,
   type Terrain,
   type TilePosition,
   type WorldMap,
@@ -106,8 +107,7 @@ export class OverworldScene extends Scene implements StepListener {
   private cast!: Cast;
   private creatures!: WaitingCreatures;
   private spots!: GatherSpots;
-  /** The set battles whose creatures stand on the map right now. */
-  private waiting: ReadonlySet<string> = new Set();
+  private present: MapPresence = { characters: [], setBattles: new Set() };
 
   constructor(
     private readonly services: GameServices,
@@ -140,9 +140,8 @@ export class OverworldScene extends Scene implements StepListener {
     };
     this.playerBody = rig.body;
     this.cast = new Cast(this, this.world.characters);
-    this.showQuestMarkers();
     this.creatures = new WaitingCreatures(this, this.world.setBattles);
-    this.showWaitingCreatures();
+    this.showWhoIsHere();
     this.spots = new GatherSpots(this, this.world.gatherSpots);
     this.showGatherSpots();
     if (this.world.gatherSpots.length > 0) {
@@ -160,7 +159,7 @@ export class OverworldScene extends Scene implements StepListener {
       start,
       start.facing,
       this,
-      () => this.waiting,
+      () => this.present,
     );
     if (this.world.dark) {
       this.darkness = new Darkness(this, tilemap.widthInPixels, tilemap.heightInPixels, lights);
@@ -202,7 +201,11 @@ export class OverworldScene extends Scene implements StepListener {
     }
     if (!this.controls.justPressed("a")) return;
 
-    const character = facedCharacter(this.world, this.walker.position, this.walker.facing);
+    const character = facedCharacter(
+      this.present.characters,
+      this.walker.position,
+      this.walker.facing,
+    );
     if (character) {
       this.talkTo(character);
       return;
@@ -211,7 +214,7 @@ export class OverworldScene extends Scene implements StepListener {
       this.world,
       this.walker.position,
       this.walker.facing,
-      this.waiting,
+      this.present.setBattles,
     );
     if (setBattle) {
       this.challenge(setBattle.id);
@@ -304,8 +307,7 @@ export class OverworldScene extends Scene implements StepListener {
       return;
     }
     this.playRegionMusic();
-    this.showQuestMarkers();
-    this.showWaitingCreatures();
+    this.showWhoIsHere();
     this.transitioning = false;
     this.cameras.main.fadeIn(FADE_MS);
   }
@@ -320,7 +322,7 @@ export class OverworldScene extends Scene implements StepListener {
     const battle = this.sessions.current.startSetBattle(setBattleId);
     if (battle.ok) this.startBattle(battle.value);
     else if (battle.error === "teamWornOut") this.dialog.open(t().overworld.tooWornOutToFace);
-    else this.showWaitingCreatures();
+    else this.showWhoIsHere();
   }
 
   private showGatherSpots(): void {
@@ -335,6 +337,7 @@ export class OverworldScene extends Scene implements StepListener {
     const name = gatherSpotName(spot.nodeId);
     const gathered = this.sessions.current.gather(spot);
     this.showGatherSpots();
+    this.showWhoIsHere();
     if (!gathered.ok) {
       const messages = t().overworld.gather;
       switch (gathered.error) {
@@ -371,9 +374,15 @@ export class OverworldScene extends Scene implements StepListener {
     sayFrom(0);
   }
 
-  private showWaitingCreatures(): void {
-    this.waiting = this.sessions.current.waitingSetBattles();
-    this.creatures.show(this.waiting);
+  /** Brings the characters and waiting creatures in line with how far the story has gone. */
+  private showWhoIsHere(): void {
+    const session = this.sessions.current;
+    this.present = {
+      characters: session.presentCharacters(this.world.characters),
+      setBattles: session.waitingSetBattles(),
+    };
+    this.cast.show(this.present.characters, (id) => questMarker(session.questTalk(id), id));
+    this.creatures.show(this.present.setBattles);
   }
 
   private interactionText(key: string): string {
@@ -384,25 +393,21 @@ export class OverworldScene extends Scene implements StepListener {
 
   private talkTo(character: MapCharacter): void {
     this.hideBanner();
-    this.cast.turn(character.id, opposite(this.walker.facing));
+    this.cast.turn(character, opposite(this.walker.facing));
     this.events.once(Scenes.Events.RESUME, () => {
-      this.cast.turn(character.id, character.facing);
-      this.showQuestMarkers();
-      this.showWaitingCreatures();
+      this.cast.turn(character, character.facing);
+      this.showWhoIsHere();
     });
     const data: ConversationData = { characterId: character.id };
     this.scene.launch(SCENE_KEYS.conversation, data);
     this.scene.pause();
   }
 
-  private showQuestMarkers(): void {
-    const session = this.sessions.current;
-    this.cast.showMarkers((id) => questMarker(session.questTalk(id), id));
-  }
-
   private openMenu(): void {
     // Pausing would freeze the banner's fade halfway, so drop it instead.
     this.hideBanner();
+    // Crafting, using items or reordering the team can settle a quest that asks to bring something.
+    this.events.once(Scenes.Events.RESUME, () => this.showWhoIsHere());
     this.scene.launch(SCENE_KEYS.menu);
     this.scene.pause();
   }

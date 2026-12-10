@@ -36,6 +36,10 @@ export interface ZoneCharacter {
   readonly x: number;
   readonly y: number;
   readonly facing: Direction;
+  /** The quest whose completion brings them here, for characters the story moves. */
+  readonly appearsAfter?: string;
+  /** The quest whose completion takes them elsewhere. */
+  readonly leavesAfter?: string;
 }
 
 /** Where a set battle's creature waits; see `src/content/setBattles.ts`. */
