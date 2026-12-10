@@ -130,6 +130,9 @@ import { belemnotheutis } from "./belemnotheutis";
 import { kalligramma } from "./kalligramma";
 import { volaticotherium } from "./volaticotherium";
 import { castorocauda } from "./castorocauda";
+import { lourinhanosaurus } from "./lourinhanosaurus";
+import { plesiochelys } from "./plesiochelys";
+import { miragaia } from "./miragaia";
 
 /** Every species in dex order. Each one lives in its own file next to this one. */
 export const SPECIES = [
@@ -265,6 +268,9 @@ export const SPECIES = [
   kalligramma,
   volaticotherium,
   castorocauda,
+  lourinhanosaurus,
+  plesiochelys,
+  miragaia,
 ] as const;
 
 export type SpeciesId = (typeof SPECIES)[number]["id"];

@@ -69,6 +69,9 @@ import { belemnotheutis } from "./belemnotheutis";
 import { kalligramma } from "./kalligramma";
 import { volaticotherium } from "./volaticotherium";
 import { castorocauda } from "./castorocauda";
+import { lourinhanosaurus } from "./lourinhanosaurus";
+import { plesiochelys } from "./plesiochelys";
+import { miragaia } from "./miragaia";
 import { mamenchisaurus } from "./mamenchisaurus";
 import { mammuthus } from "./mammuthus";
 import { mastodonsaurus } from "./mastodonsaurus";
@@ -267,4 +270,7 @@ export const CREATURE_ART: Readonly<Record<SpeciesId, CreatureArt>> = {
   kalligramma,
   volaticotherium,
   castorocauda,
+  lourinhanosaurus,
+  plesiochelys,
+  miragaia,
 };
