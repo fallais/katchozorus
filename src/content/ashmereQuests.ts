@@ -61,7 +61,7 @@ export const ASHMERE_QUESTS: readonly QuestContent[] = [
     requires: ["grey-snow-in-summer"],
     level: 32,
     objectives: [{ kind: "catch", speciesId: "volaticotherium", mapId: "ashmere-woods", count: 1 }],
-    reward: { xp: 1800, money: 0, items: { "fern-salve": 3 } },
+    reward: { xp: 1800, money: 0, items: { "horsetail-poultice": 2 } },
     text: {
       en: {
         title: "The Quiet Nights",
@@ -154,7 +154,7 @@ export const ASHMERE_QUESTS: readonly QuestContent[] = [
     objectives: [
       { kind: "defeat", speciesId: "monolophosaurus", mapId: "ashmere-woods", count: 3 },
     ],
-    reward: { xp: 2100, money: 500, items: { "cycad-nut": 3 } },
+    reward: { xp: 2100, money: 500, items: { "cone-flower-nectar": 2 } },
     text: {
       en: {
         title: "Crests by Torchlight",
@@ -302,7 +302,7 @@ export const ASHMERE_QUESTS: readonly QuestContent[] = [
     requires: ["the-last-verse"],
     level: 35,
     objectives: [{ kind: "visit", mapId: "ashmere-woods", area: "Fiddlehead Slope", count: 1 }],
-    reward: { xp: 2400, money: 500, items: { "fern-salve": 3 } },
+    reward: { xp: 2400, money: 500, items: { "horsetail-poultice": 2 } },
     text: {
       en: {
         title: "Ferns First",
@@ -347,7 +347,7 @@ export const ASHMERE_QUESTS: readonly QuestContent[] = [
     requires: ["ferns-first"],
     level: 36,
     objectives: [{ kind: "catch", speciesId: "kalligramma", mapId: "ashmere-woods", count: 1 }],
-    reward: { xp: 3200, money: 800, items: { "amber-lure": 5 } },
+    reward: { xp: 3200, money: 800, items: { "clear-amber": 3 } },
     text: {
       en: {
         title: "The Night Sings Again",
@@ -393,7 +393,7 @@ export const ASHMERE_QUESTS: readonly QuestContent[] = [
     requires: ["the-quiet-nights"],
     level: 33,
     objectives: [{ kind: "catch", speciesId: "castorocauda", mapId: "ashmere-woods", count: 1 }],
-    reward: { xp: 1800, money: 300, items: { "cycad-nut": 2 } },
+    reward: { xp: 1800, money: 300, items: { "cone-flower-nectar": 2 } },
     text: {
       en: {
         title: "The Net Thief",

@@ -368,7 +368,7 @@ export const SIDE_QUESTS: readonly QuestContent[] = [
     requires: ["signal-fire"],
     level: 21,
     objectives: [{ kind: "defeat", speciesId: "limusaurus", mapId: "greypine-heights", count: 3 }],
-    reward: { xp: 1100, money: 0, items: { "cycad-nut": 2 } },
+    reward: { xp: 1100, money: 0, items: { "cone-flower-nectar": 2 } },
     text: {
       en: {
         title: "Lost Teeth",
@@ -658,7 +658,7 @@ export const SIDE_QUESTS: readonly QuestContent[] = [
     requires: ["a-trail-with-an-end"],
     level: 28,
     objectives: [],
-    reward: { xp: 1600, money: 400, items: { "amber-lure": 3 } },
+    reward: { xp: 1600, money: 400, items: { "clear-amber": 2 } },
     text: {
       en: {
         title: "Where It Was Going",
@@ -848,7 +848,7 @@ export const SIDE_QUESTS: readonly QuestContent[] = [
     objectives: [
       { kind: "catch", speciesId: "belemnotheutis", mapId: "stillwater-lagoon", count: 1 },
     ],
-    reward: { xp: 1700, money: 0, items: { "amber-lure": 3 } },
+    reward: { xp: 1700, money: 0, items: { "clear-amber": 2 } },
     text: {
       en: {
         title: "The Colour of the Living",
@@ -894,7 +894,7 @@ export const SIDE_QUESTS: readonly QuestContent[] = [
     requires: ["the-colour-of-the-living"],
     level: 27,
     objectives: [],
-    reward: { xp: 1500, money: 400, items: { "cycad-nut": 2 } },
+    reward: { xp: 1500, money: 400, items: { "cone-flower-nectar": 2 } },
     text: {
       en: {
         title: "Ink Returned",

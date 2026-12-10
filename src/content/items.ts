@@ -50,6 +50,55 @@ export const ITEMS = [
       },
     },
   },
+  {
+    id: "horsetail-poultice",
+    price: 700,
+    effect: { kind: "restoreHp", amount: 70 },
+    text: {
+      en: {
+        name: "Horsetail Poultice",
+        description: "Horsetail stems boiled soft and bound in a leaf. Restores 70 HP.",
+      },
+      fr: {
+        name: "Cataplasme de prêle",
+        description: "Des tiges de prêle bouillies et liées dans une feuille. Rend 70 PV.",
+      },
+    },
+  },
+  {
+    id: "cone-flower-nectar",
+    price: 650,
+    effect: { kind: "restoreStamina", amount: 30 },
+    text: {
+      en: {
+        name: "Cone-Flower Nectar",
+        description:
+          "Sweet night drops from a cone-flower, sealed in a shell. Restores 30 stamina.",
+      },
+      fr: {
+        name: "Nectar de fleur-cône",
+        description:
+          "Les gouttes sucrées qu'une fleur-cône offre la nuit, scellées dans une coquille. Rend 30 points d'endurance.",
+      },
+    },
+  },
+  {
+    id: "clear-amber",
+    price: 600,
+    effect: { kind: "lure", bonus: 1.5 },
+    text: {
+      en: {
+        name: "Clear Amber",
+        description:
+          "Amber so clear the light passes straight through. Calms wild creatures better than an Amber Lure.",
+      },
+      fr: {
+        name: "Ambre limpide",
+        description:
+          "Un ambre si clair que la lumière le traverse. Apaise les créatures sauvages mieux qu'un leurre d'ambre.",
+      },
+    },
+  },
 ] as const satisfies readonly ItemContent[];
 
 export type ItemId = (typeof ITEMS)[number]["id"];

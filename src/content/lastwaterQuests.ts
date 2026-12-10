@@ -62,7 +62,7 @@ export const LASTWATER_QUESTS: readonly QuestContent[] = [
     requires: ["the-river-stops"],
     level: 29,
     objectives: [{ kind: "visit", mapId: "lastwater-basin", area: "Lastwater", count: 1 }],
-    reward: { xp: 1600, money: 0, items: { "fern-salve": 3 } },
+    reward: { xp: 1600, money: 0, items: { "horsetail-poultice": 2 } },
     text: {
       en: {
         title: "The Last Pool",
@@ -208,7 +208,7 @@ export const LASTWATER_QUESTS: readonly QuestContent[] = [
     requires: ["the-one-who-waits"],
     level: 31,
     objectives: [{ kind: "catch", speciesId: "ceratodus", mapId: "lastwater-basin", count: 1 }],
-    reward: { xp: 2000, money: 400, items: { "cycad-nut": 3 } },
+    reward: { xp: 2000, money: 400, items: { "cone-flower-nectar": 2 } },
     text: {
       en: {
         title: "Sleepers in the Mud",
@@ -303,7 +303,7 @@ export const LASTWATER_QUESTS: readonly QuestContent[] = [
     requires: ["where-the-reeds-stay-green"],
     level: 31,
     objectives: [],
-    reward: { xp: 1800, money: 600, items: { "amber-lure": 5 } },
+    reward: { xp: 1800, money: 600, items: { "clear-amber": 3 } },
     text: {
       en: {
         title: "A Herd of Their Own",
@@ -399,7 +399,7 @@ export const LASTWATER_QUESTS: readonly QuestContent[] = [
     objectives: [
       { kind: "defeat", speciesId: "brachiosaurus", mapId: "lastwater-basin", count: 1 },
     ],
-    reward: { xp: 2100, money: 500, items: { "fern-salve": 3 } },
+    reward: { xp: 2100, money: 500, items: { "horsetail-poultice": 2 } },
     text: {
       en: {
         title: "Taller Than the Painting",

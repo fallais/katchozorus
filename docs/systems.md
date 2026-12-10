@@ -15,7 +15,7 @@ Gathering and crafting professions, like the trades of a large online RPG.
 - Gathering: herb picking (ferns, cycads, horsetails), mining (amber, flint, ore), fishing, fossil digging.
 - Crafting: healing potions and salves from herbs, scales and tools, gear.
 - Leatherworking clashes with befriending creatures. A softer version could use shed scales, molted feathers or eggshell fragments instead.
-- Recipes could unlock with profession level, giving progression outside battles. Fern Salve and Cycad Nut become craftable rather than only bought.
+- Recipes could unlock with profession level, giving progression outside battles. Fern Salve, Cycad Nut, Horsetail Poultice and Cone-Flower Nectar become craftable rather than only quest rewards.
 
 ## Multiplayer
 

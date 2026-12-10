@@ -68,7 +68,7 @@ export const STILLWATER_QUESTS: readonly QuestContent[] = [
     objectives: [
       { kind: "catch", speciesId: "archaeopteryx", mapId: "stillwater-lagoon", count: 1 },
     ],
-    reward: { xp: 1500, money: 0, items: { "amber-lure": 3 } },
+    reward: { xp: 1500, money: 0, items: { "clear-amber": 2 } },
     text: {
       en: {
         title: "Stone-Birds",
@@ -168,7 +168,7 @@ export const STILLWATER_QUESTS: readonly QuestContent[] = [
     objectives: [
       { kind: "defeat", speciesId: "machimosaurus", mapId: "stillwater-lagoon", count: 3 },
     ],
-    reward: { xp: 1800, money: 0, items: { "fern-salve": 4 } },
+    reward: { xp: 1800, money: 0, items: { "horsetail-poultice": 2 } },
     text: {
       en: {
         title: "Shell-Crackers",
@@ -275,7 +275,7 @@ export const STILLWATER_QUESTS: readonly QuestContent[] = [
     requires: ["the-shadow-under-the-rafts"],
     level: 28,
     objectives: [],
-    reward: { xp: 1800, money: 500, items: { "cycad-nut": 3 } },
+    reward: { xp: 1800, money: 500, items: { "cone-flower-nectar": 2 } },
     text: {
       en: {
         title: "Stone and Colour",

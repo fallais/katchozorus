@@ -747,7 +747,7 @@ const RED_CLIFFS: readonly QuestContent[] = [
     requires: ["the-long-tracks"],
     level: 20,
     objectives: [{ kind: "visit", mapId: "greypine-heights", area: "Signal Ridge", count: 1 }],
-    reward: { xp: 1100, money: 0, items: { "amber-lure": 4 } },
+    reward: { xp: 1100, money: 0, items: { "clear-amber": 2 } },
     text: {
       en: {
         title: "Signal Fire",
@@ -838,7 +838,7 @@ const RED_CLIFFS: readonly QuestContent[] = [
     requires: ["crested-raiders"],
     level: 22,
     objectives: [{ kind: "catch", speciesId: "anchiornis", mapId: "greypine-heights", count: 1 }],
-    reward: { xp: 1350, money: 400, items: { "cycad-nut": 3 } },
+    reward: { xp: 1350, money: 400, items: { "cone-flower-nectar": 2 } },
     text: {
       en: {
         title: "Painted Wings",
@@ -932,7 +932,7 @@ const RED_CLIFFS: readonly QuestContent[] = [
     requires: ["home-is-burning"],
     level: 25,
     objectives: [{ kind: "setBattle", setBattleId: "rift-allosaurus", count: 1 }],
-    reward: { xp: 2200, money: 600, items: { "fern-salve": 4 } },
+    reward: { xp: 2200, money: 600, items: { "horsetail-poultice": 2 } },
     text: {
       en: {
         title: "Before the Spears",
@@ -995,7 +995,7 @@ const RED_CLIFFS: readonly QuestContent[] = [
     requires: ["before-the-spears"],
     level: 25,
     objectives: [],
-    reward: { xp: 1600, money: 500, items: { "amber-lure": 5 } },
+    reward: { xp: 1600, money: 500, items: { "clear-amber": 3 } },
     text: {
       en: {
         title: "The Long-Necks' Road",

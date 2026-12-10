@@ -61,7 +61,7 @@ export const EMBERSTRAND_QUESTS: readonly QuestContent[] = [
     requires: ["the-message-stick"],
     level: 36,
     objectives: [{ kind: "defeat", speciesId: "lourinhanosaurus", mapId: "emberstrand", count: 3 }],
-    reward: { xp: 2600, money: 500, items: { "cycad-nut": 3 } },
+    reward: { xp: 2600, money: 500, items: { "cone-flower-nectar": 2 } },
     text: {
       en: {
         title: "Round the Wall",
@@ -243,7 +243,7 @@ export const EMBERSTRAND_QUESTS: readonly QuestContent[] = [
     requires: ["under-the-store-hut"],
     level: 38,
     objectives: [{ kind: "catch", speciesId: "lourinhanosaurus", mapId: "emberstrand", count: 1 }],
-    reward: { xp: 3000, money: 600, items: { "fern-salve": 3 } },
+    reward: { xp: 3000, money: 600, items: { "horsetail-poultice": 2 } },
     text: {
       en: {
         title: "The Same Call",
@@ -343,7 +343,7 @@ export const EMBERSTRAND_QUESTS: readonly QuestContent[] = [
     requires: ["the-mother-on-the-nest"],
     level: 39,
     objectives: [],
-    reward: { xp: 2600, money: 600, items: { "amber-lure": 5 } },
+    reward: { xp: 2600, money: 600, items: { "clear-amber": 3 } },
     text: {
       en: {
         title: "A New Message Stick",
@@ -388,7 +388,7 @@ export const EMBERSTRAND_QUESTS: readonly QuestContent[] = [
     requires: ["the-mother-on-the-nest", "toward-the-brightest-light"],
     level: 39,
     objectives: [{ kind: "catch", speciesId: "plesiochelys", mapId: "emberstrand", count: 1 }],
-    reward: { xp: 3000, money: 600, items: { "fern-salve": 2 } },
+    reward: { xp: 3000, money: 600, items: { "horsetail-poultice": 2 } },
     text: {
       en: {
         title: "The Moon on the Water",
