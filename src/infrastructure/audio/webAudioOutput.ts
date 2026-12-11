@@ -5,6 +5,8 @@ import type { SoundOutput } from "./soundEffects";
 const FADE_IN_SECONDS = 2;
 const FADE_OUT_SECONDS = 1.5;
 const VOLUME_SMOOTHING_SECONDS = 0.05;
+/** Full volume sits 6 dB below the files' level, which played too loud even on laptop speakers. */
+const FULL_VOLUME_GAIN = 0.5;
 
 /** Inputs browsers count as the user's permission to start audio. */
 const UNLOCKING_EVENTS = ["pointerdown", "pointerup", "keydown", "touchend"] as const;
@@ -68,7 +70,8 @@ function masterGain(context: AudioContext): {
     node,
     setVolume(volume) {
       // Loudness is heard on a log scale; squaring makes each volume step sound about even.
-      node.gain.setTargetAtTime(volume * volume, context.currentTime, VOLUME_SMOOTHING_SECONDS);
+      const gain = FULL_VOLUME_GAIN * volume * volume;
+      node.gain.setTargetAtTime(gain, context.currentTime, VOLUME_SMOOTHING_SECONDS);
     },
   };
 }
