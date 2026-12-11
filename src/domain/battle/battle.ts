@@ -4,6 +4,7 @@ import type { Move } from "../creature/move";
 import { countOf } from "../item/inventory";
 import { isTending } from "../item/item";
 import { applyRestore } from "../item/restore";
+import { clamp } from "../shared/numbers";
 
 /** Placeholder trainer id for wild creatures; replaced by the player's id once tamed. */
 export const WILD_TRAINER_ID = "wild";
@@ -26,6 +27,8 @@ export interface BattleState {
   readonly failedFlees: number;
   /** The set battle being fought, which cannot be fled; `null` for a wild encounter. */
   readonly setBattleId: string | null;
+  /** Hits on the wild creature are divided by this; 1 for a wild encounter. */
+  readonly wildToughness: number;
   readonly phase: BattlePhase;
   readonly outcome: BattleOutcome | null;
 }
@@ -108,16 +111,37 @@ export interface NewWildBattle {
 }
 
 export function startWildBattle(battle: NewWildBattle): BattleState {
-  return startBattle(battle, null);
+  return startBattle(battle, null, 1);
+}
+
+/** Levels below the team's best at which a member stops adding to a set creature's toughness. */
+export const TOUGHNESS_LEVEL_SPAN = 10;
+
+/**
+ * A set creature stands alone against the whole team, so it has to be worn down once for every
+ * member able to fight when the battle begins, and one on one it is the same fight as in the wild.
+ * Members far below the team's best could not hold it off for long, so they count for less, down
+ * to nothing at `TOUGHNESS_LEVEL_SPAN` levels below; carrying a newly tamed hatchling costs nothing.
+ */
+export function setBattleToughness(party: readonly Creature[]): number {
+  const standing = party.filter((creature) => !isFainted(creature));
+  const best = Math.max(0, ...standing.map((creature) => creature.level));
+  const weight = (creature: Creature): number =>
+    clamp(1 - (best - creature.level) / TOUGHNESS_LEVEL_SPAN, 0, 1);
+  return Math.max(
+    1,
+    standing.reduce((sum, creature) => sum + weight(creature), 0),
+  );
 }
 
 export function startSetBattle(battle: NewWildBattle, setBattleId: string): BattleState {
-  return startBattle(battle, setBattleId);
+  return startBattle(battle, setBattleId, setBattleToughness(battle.party));
 }
 
 function startBattle(
   { trainerId, party, inventory, wild }: NewWildBattle,
   setBattleId: string | null,
+  wildToughness: number,
 ): BattleState {
   const activeIndex = party.findIndex((creature) => !isFainted(creature));
   const active = party[activeIndex];
@@ -132,6 +156,7 @@ function startBattle(
     participants: [active.uid],
     failedFlees: 0,
     setBattleId,
+    wildToughness,
     phase: "choose",
     outcome: null,
   };

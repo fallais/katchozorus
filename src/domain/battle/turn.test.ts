@@ -13,6 +13,7 @@ import {
 } from "../testing/fixtures";
 import type { Rng } from "../shared/random";
 import {
+  setBattleToughness,
   startSetBattle,
   startWildBattle,
   teachMove,
@@ -120,7 +121,9 @@ describe("startWildBattle", () => {
   });
 
   it("is a wild encounter, not a set battle", () => {
-    expect(battle([creature(SLOW, "a")], creature(SLOW, "wild")).setBattleId).toBeNull();
+    const state = battle([creature(SLOW, "a"), creature(SLOW, "b")], creature(SLOW, "wild"));
+    expect(state.setBattleId).toBeNull();
+    expect(state.wildToughness).toBe(1);
   });
 });
 
@@ -319,6 +322,55 @@ describe("resolveTurn: set battles", () => {
       play(setBattle, { kind: "item", itemId: "lure", targetIndex: null }, constantRng(0)).state
         .outcome,
     ).toBe("caught");
+  });
+});
+
+describe("setBattleToughness", () => {
+  it("counts every member able to fight", () => {
+    const party = [creature(SLOW, "a", 20), creature(SLOW, "b", 20), creature(SLOW, "c", 20)];
+    expect(setBattleToughness(party)).toBe(3);
+    expect(setBattleToughness([...party, { ...creature(SLOW, "d", 20), hp: 0 }])).toBe(3);
+  });
+
+  it("counts members less the further they stand below the team's best", () => {
+    const lead = creature(SLOW, "a", 30);
+    expect(setBattleToughness([lead, creature(SLOW, "b", 25)])).toBeCloseTo(1.5);
+    expect(setBattleToughness([lead, creature(SLOW, "b", 20)])).toBe(1);
+    expect(setBattleToughness([lead, creature(SLOW, "b", 5)])).toBe(1);
+  });
+
+  it("is never below one", () => {
+    expect(setBattleToughness([creature(SLOW, "a", 30)])).toBe(1);
+  });
+});
+
+describe("resolveTurn: a set creature against a team", () => {
+  const party = [creature(FAST, "a"), creature(FAST, "b"), creature(FAST, "c")];
+  const wild = creature(SLOW, "wild");
+  const hitTaken = (state: BattleState): number => {
+    const { events } = play(state, { kind: "fight", moveId: "bite" });
+    const hit = events.find((event) => event.kind === "damaged" && event.side === "wild");
+    if (hit?.kind !== "damaged") throw new Error("Expected the wild creature to be hit");
+    return hit.amount;
+  };
+
+  it("takes each hit divided by its toughness", () => {
+    const start = (team: readonly Creature[]) =>
+      startSetBattle({ trainerId: "me", party: team, inventory: {}, wild }, "beast");
+    const alone = hitTaken(start(party.slice(0, 1)));
+    expect(start(party).wildToughness).toBe(3);
+    expect(hitTaken(start(party))).toBe(Math.max(1, Math.round(alone / 3)));
+    expect(hitTaken(start(party))).toBeLessThan(alone);
+    expect(hitTaken(battle(party, wild))).toBe(alone);
+  });
+
+  it("deals its own blows as hard as ever", () => {
+    const team = startSetBattle({ trainerId: "me", party, inventory: {}, wild }, "beast");
+    const { events } = play(team, { kind: "fight", moveId: "bite" });
+    const wildHit = events.find((event) => event.kind === "damaged" && event.side === "player");
+    const { events: alone } = play(battle(party, wild), { kind: "fight", moveId: "bite" });
+    const wildHitAlone = alone.find((event) => event.kind === "damaged" && event.side === "player");
+    expect(wildHit).toEqual(wildHitAlone);
   });
 });
 

@@ -77,6 +77,10 @@ export function resolveTurn(
   return ok({ state: turn.state, events: turn.events });
 }
 
+/** A hit that lands always takes something off, however tough the target. */
+const toughened = (damage: number, toughness: number): number =>
+  damage === 0 ? 0 : Math.max(1, Math.round(damage / toughness));
+
 class Turn {
   readonly events: BattleEvent[] = [];
   private readonly catalog: Catalog;
@@ -177,7 +181,9 @@ class Turn {
       },
       this.rng,
     );
-    const hp = Math.max(0, defender.hp - result.damage);
+    const damage =
+      targetSide === "wild" ? toughened(result.damage, this.state.wildToughness) : result.damage;
+    const hp = Math.max(0, defender.hp - damage);
     this.setCreature(targetSide, { ...defender, hp });
     this.events.push({
       kind: "damaged",

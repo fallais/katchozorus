@@ -28,7 +28,7 @@ Built too, the trade quests: The Drying Racks, A Salve for the Gate and The Join
 ## Mechanics to add as the quests need them
 
 - Objective kinds, built: bring items (the turn-in character takes them) and have a species in the team, both checked when handing in. Still to add: win a battle with a given species in the team, dig a fossil (with fossils).
-- Set battles, built: a fixed creature and level waiting on the map while its quest is under way, that cannot be fled and leaves once beaten or tamed.
+- Set battles, built: a fixed creature and level waiting on the map while its quest is under way, that cannot be fled and leaves once beaten or tamed. It stands against the whole team, so it takes hits divided by the number of members able to fight when the battle begins; members far below the team's best count for less, down to nothing ten levels below. A team of three then needs about the levels a lone creature does.
 - Choices: answers that change the next quest or the ending of a chain. Built so far: a set battle's outcome (beaten or tamed) picks how its quest ends.
 - The world reacting: built, characters who appear, leave or move when a quest is completed. Still to add: tracks drawn on the ground at the ford, the rockslide cleared later in the story. Ysa stays at the ford: the main story ends there, where the first tracks were found.
 - Guidance: quest givers and targets on the minimap and the world map, one tracked quest shown on the overworld, abandoning a quest.
