@@ -40,6 +40,25 @@ export const MUSIC_RECIPES: Readonly<Record<MusicTrackId, MusicRecipe>> = {
     start: 0.44,
     end: 211.3,
   },
+  // Fades out by itself, then ends on four seconds of silence that would hang before each loop.
+  thunderbird: {
+    download: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Thunderbird.mp3",
+    sha256: "93deff776caddd2e2a0bf38cd68d8bffcc04623182c310342002adeba83fb693",
+    end: 356,
+  },
+  // Both open and close on silence, which would leave a gap each time they loop.
+  healing: {
+    download: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Healing.mp3",
+    sha256: "7392a8a0b9c088d640e5c28f72d9f54a74cfa9344d41040e2058b998e3fc6987",
+    start: 2,
+    end: 515.8,
+  },
+  "river-fire": {
+    download: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/River%20Fire.mp3",
+    sha256: "144bee0ef41d730a5dfcef7f2499321f14c39681274054e6183d5884fb4d6b95",
+    start: 2.2,
+    end: 396.5,
+  },
   // Published as a seamless loop: no cut.
   "battle-loop": {
     download: "https://d19p7hqu4j8vx0.cloudfront.net/media/media/Battle_Loop.mp3",

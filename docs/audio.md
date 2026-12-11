@@ -17,11 +17,16 @@
 | Jungle (Verdant Hollow, the start region) | [Tranquil Fields (Peaceful, Loop Ready)](https://creatorchords.com/music/tranquil-fields-peaceful-loop-ready/), Alexander Nakarada | CC-BY 4.0 | Ready to loop. A paid license ($20) only removes the credit |
 | Highland                                  | [Borealis](https://www.scottbuckley.com.au/library/borealis/), Scott Buckley                                                       | CC-BY 4.0 |                                                             |
 | Plains (Longneck Plains, Lastwater Basin) | [Invocation](https://www.scottbuckley.com.au/library/invocation/), Scott Buckley                                                   | CC-BY 4.0 | Solemn. A gentle swell from 1:20 to 2:16, no cut needed     |
+| Marsh (Mirefen)                           | [Thunderbird](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600017), Kevin MacLeod                              | CC-BY 4.0 | Bass flute and drones. Ends at 5:56, before its silence     |
+| Shore (Saltreef, Tidewalk)                | [Healing](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200048), Kevin MacLeod                                  | CC-BY 4.0 | Flute, guitar and strings                                   |
+| Badlands (Redcrag)                        | [River Fire](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700055), Kevin MacLeod                               | CC-BY 4.0 | Flute and hand drums                                        |
 | Every battle                              | [Battle Loop](https://creatorchords.com/music/battle-loop/), Alexander Nakarada                                                    | CC-BY 4.0 | A 57 s loop, 134 BPM, heavy percussion                      |
 
 Credit lines asked by the artists:
 
 - `"Bumba Crossing" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/`
+- `"Thunderbird" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/`
+- `"Healing"` and `"River Fire"`: the same form as Thunderbird.
 - `Music: Tranquil Fields (Peaceful - Loop Ready) by Alexander Nakarada (https://creatorchords.com) Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0) https://creativecommons.org/licenses/by/4.0/`
 - `'Borealis' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au` (same form for Invocation)
 
@@ -44,10 +49,8 @@ Chosen by name and length, not yet by ear: open to swapping, including the steel
 
 - [Peaceful Tribal Humble](https://freemusicarchive.org/music/lenny-pixels/the-noise-of-the-jungle/peaceful-tribal-humble/), Lenny Pixels: CC-BY 4.0, not AI. Tribal percussion, peaceful village feel, 1:39. Liked; a camp or village theme.
 - [Sanctum](https://scottbuckley.com.au/library/sanctum), Scott Buckley: CC-BY 4.0. The first minute is close to perfect, then it gets epic (louder from 1:08). The calm ending from 3:32 could be a night or cave version.
-- [The Sky of our Ancestors](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700056) and [River Fire](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700055), Kevin MacLeod: CC-BY 4.0. Flute and drums, 54 BPM. Jungle or camps.
+- [The Sky of our Ancestors](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700056), Kevin MacLeod: CC-BY 4.0. Flute and drums, 54 BPM, with a quiet middle section (3:30–5:10).
 - [Ascending the Vale](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600064), Kevin MacLeod: CC-BY 4.0. Harp, flute, choir, pastoral, ships with a loop.
-- [Healing](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200048), Kevin MacLeod: CC-BY 4.0. Flute, guitar and strings, pentatonic.
-- [Thunderbird](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600017), Kevin MacLeod: CC-BY 4.0. Bass flute and drones, somber. Night or cave.
 - [The Forest Whispers](https://mysticflute.itch.io/free-music-pack), Nathan David McWilliams: free for commercial use with credit, no AI. Live flutes and hand percussion, looped OGG.
 - [Permafrost](https://www.scottbuckley.com.au/library/permafrost/) and [First Snow](https://www.scottbuckley.com.au/library/first-snow/), Scott Buckley: CC-BY 4.0. Ashmere's grey snow, or night.
 - [Cicadas](https://www.scottbuckley.com.au/library/cicadas/), Scott Buckley: CC-BY 4.0. Strings over real cicada recordings.
@@ -64,7 +67,6 @@ Kevin MacLeod's three dinosaur-inspired percussion pieces, all CC-BY 4.0 on inco
 
 ## Still to find
 
-- Themes for marsh, shore and badlands.
 - Sound effects: steps, a sound per move type, creature cries, doors and caves.
 
 ## Sources

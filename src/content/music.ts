@@ -47,6 +47,30 @@ export const MUSIC_TRACKS = [
     excerpt: false,
   }),
   track({
+    id: "thunderbird",
+    title: "Thunderbird",
+    artist: "Kevin MacLeod",
+    license: "CC BY 4.0",
+    source: "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600017",
+    excerpt: false,
+  }),
+  track({
+    id: "healing",
+    title: "Healing",
+    artist: "Kevin MacLeod",
+    license: "CC BY 4.0",
+    source: "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200048",
+    excerpt: false,
+  }),
+  track({
+    id: "river-fire",
+    title: "River Fire",
+    artist: "Kevin MacLeod",
+    license: "CC BY 4.0",
+    source: "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700055",
+    excerpt: false,
+  }),
+  track({
     id: "battle-loop",
     title: "Battle Loop",
     artist: "Alexander Nakarada",
@@ -65,6 +89,9 @@ export const BATTLE_MUSIC: MusicTrackId = "battle-loop";
 /** Lands without a track yet stay silent rather than borrowing another land's music. */
 const THEME_MUSIC: Readonly<Partial<Record<Theme, MusicTrackId>>> = {
   jungle: "tranquil-fields",
+  marsh: "thunderbird",
+  shore: "healing",
+  badlands: "river-fire",
   plains: "invocation",
   highland: "borealis",
 };
