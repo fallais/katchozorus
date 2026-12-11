@@ -24,6 +24,7 @@ import { AboutScreen } from "./AboutScreen";
 import { OptionsScreen } from "./OptionsScreen";
 import { QuestsScreen } from "./QuestsScreen";
 import { SaveScreen } from "./SaveScreen";
+import { StorageScreen } from "./StorageScreen";
 import { SummaryScreen } from "./SummaryScreen";
 import { TeamScreen } from "./TeamScreen";
 import { centreStage } from "../../ui/stage";
@@ -33,6 +34,7 @@ import { splitPlaytime } from "../../text/format";
 
 const ENTRIES = [
   "team",
+  "storage",
   "quests",
   "dex",
   "fossils",
@@ -45,7 +47,7 @@ const ENTRIES = [
   "close",
 ] as const;
 type Entry = (typeof ENTRIES)[number];
-const ROOT = { width: 160, rowHeight: 23, padding: 16 } as const;
+const ROOT = { width: 160, rowHeight: 21, padding: 16 } as const;
 const PLAYED = { gap: 4, height: 54, padding: 12, lineHeight: 18 } as const;
 
 interface Screen {
@@ -104,6 +106,7 @@ export class StartMenuScene extends Scene {
     };
     this.screens = {
       team: new TeamScreen(context, new SummaryScreen(context)),
+      storage: new StorageScreen(context),
       quests: new QuestsScreen(context),
       dex: new DexScreen(context, new DexEntryScreen(context)),
       fossils: new FossilsScreen(context),

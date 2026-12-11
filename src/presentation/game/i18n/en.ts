@@ -324,6 +324,7 @@ export const en = {
   menu: {
     entries: {
       team: "Team",
+      storage: "Storage",
       quests: "Quests",
       dex: "Dino-Dex",
       fossils: "Fossils",
@@ -361,9 +362,26 @@ export const en = {
     },
     team: {
       choose: "Choose a team member.",
-      options: { summary: "Summary", move: "Move", back: "Back" },
+      options: { summary: "Summary", move: "Move", store: "Store", back: "Back" },
       whatAbout: (name: string): string => `What about ${name}?`,
       moveWhere: (name: string): string => `Move ${name} where?`,
+    },
+    storage: {
+      title: "Storage",
+      count: (stored: number, max: number): string => `${stored}/${max}`,
+      empty: "Nobody is in storage.",
+      choose: "Choose a creature to bring into the team.",
+      options: { take: "Take", swap: "Swap", back: "Back" },
+      swapWith: (name: string): string => `Swap ${name} with which team member?`,
+      taken: (name: string): string => `${name} joined the team.`,
+      swapped: (joined: string, left: string): string =>
+        `${joined} joined the team, and ${left} went to storage.`,
+      stored: (name: string): string => `${name} went to storage.`,
+      errors: {
+        noneStanding: "Your team must keep one member who can still battle.",
+        storageFull: "Storage is full.",
+        teamFull: "Your team is full.",
+      },
     },
     summary: {
       stageAndSpecies: (stage: string, species: string): string => `${stage} ${species}`,

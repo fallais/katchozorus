@@ -327,6 +327,7 @@ export const fr: Messages = {
   menu: {
     entries: {
       team: "Équipe",
+      storage: "Réserve",
       quests: "Quêtes",
       dex: "Dino-Dex",
       fossils: "Fossiles",
@@ -365,9 +366,25 @@ export const fr: Messages = {
     },
     team: {
       choose: "Choisis un membre de l'équipe.",
-      options: { summary: "Résumé", move: "Déplacer", back: "Retour" },
+      options: { summary: "Résumé", move: "Déplacer", store: "En réserve", back: "Retour" },
       whatAbout: (name) => `Que faire avec ${name} ?`,
       moveWhere: (name) => `Déplacer ${name} où ?`,
+    },
+    storage: {
+      title: "Réserve",
+      count: (stored, max) => `${stored}/${max}`,
+      empty: "Personne n'est en réserve.",
+      choose: "Choisis une créature à faire venir dans l'équipe.",
+      options: { take: "Prendre", swap: "Échanger", back: "Retour" },
+      swapWith: (name) => `Échanger ${name} avec quel membre de l'équipe ?`,
+      taken: (name) => `${name} rejoint l'équipe.`,
+      swapped: (joined, left) => `${joined} rejoint l'équipe et ${left} part en réserve.`,
+      stored: (name) => `${name} part en réserve.`,
+      errors: {
+        noneStanding: "Ton équipe doit garder un membre capable de combattre.",
+        storageFull: "La réserve est pleine.",
+        teamFull: "Ton équipe est complète.",
+      },
     },
     summary: {
       stageAndSpecies: (stage, species) => `${species} ${stage.toLowerCase()}`,

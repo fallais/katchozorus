@@ -1,42 +1,20 @@
-import type { GameObjects } from "phaser";
 import { t } from "../../i18n/language";
 import { creatureName } from "../../text/names";
-import { Menu } from "../../ui/Menu";
-import { addWindow } from "../../ui/window";
-import { maxHpOf, prompt, type MenuContext } from "./MenuContext";
-import { MENU_DEPTH, MENU_LAYOUT } from "./menuLayout";
+import { ChoicePopup } from "./ChoicePopup";
+import { maxHpOf, prompt, say, type MenuContext } from "./MenuContext";
 import type { SummaryScreen } from "./SummaryScreen";
 
-const OPTIONS = ["summary", "move", "back"] as const;
-const OPTIONS_WIDTH = 160;
+const OPTIONS = ["summary", "move", "store", "back"] as const;
 
-/** Lists the team; each member can be inspected or moved to another slot. */
+/** Lists the team; each member can be inspected, moved to another slot or left in storage. */
 export class TeamScreen {
-  private readonly options: Menu;
-  private readonly optionsPanel: GameObjects.Container;
+  private readonly options: ChoicePopup;
 
   constructor(
     private readonly context: MenuContext,
     private readonly summary: SummaryScreen,
   ) {
-    const { scene } = context;
-    const box = MENU_LAYOUT.message;
-    const x = box.x + box.width - OPTIONS_WIDTH;
-    this.options = new Menu(scene, {
-      x: x + 22,
-      y: box.y + 12,
-      columns: 1,
-      columnWidth: 0,
-      rowHeight: 22,
-      capacity: OPTIONS.length,
-    });
-    this.optionsPanel = scene.add
-      .container(0, 0, [
-        addWindow(scene, x, box.y, OPTIONS_WIDTH, box.height),
-        ...this.options.objects,
-      ])
-      .setDepth(MENU_DEPTH.popups)
-      .setVisible(false);
+    this.options = new ChoicePopup(context, OPTIONS.length);
   }
 
   async open(): Promise<void> {
@@ -54,6 +32,8 @@ export class TeamScreen {
           team.menu.select(await this.summary.open(index));
         } else if (option === "move") {
           await this.move(index);
+        } else if (option === "store") {
+          await this.store(index);
         }
       }
     } finally {
@@ -66,26 +46,30 @@ export class TeamScreen {
   }
 
   private async chooseOption(index: number): Promise<(typeof OPTIONS)[number] | null> {
-    const { flow, session } = this.context;
+    const { session } = this.context;
     const creature = session.data.party[index];
     if (creature === undefined) return null;
     prompt(this.context, t().menu.team.whatAbout(creatureName(creature)));
-    const canMove = session.data.party.length > 1;
-    this.options.setItems(
+    const several = session.data.party.length > 1;
+    const choice = await this.options.choose(
       OPTIONS.map((option) => t().menu.team.options[option]),
-      [true, canMove, true],
+      [true, several, several, true],
     );
-    this.options.select(0);
-    this.optionsPanel.setVisible(true);
-    try {
-      for (;;) {
-        const choice = await flow.choose(this.options, true);
-        if (choice === null) return null;
-        if (this.options.isEnabled(choice)) return OPTIONS[choice] ?? null;
-      }
-    } finally {
-      this.optionsPanel.setVisible(false);
+    return choice === null ? null : (OPTIONS[choice] ?? null);
+  }
+
+  private async store(index: number): Promise<void> {
+    const { team, session } = this.context;
+    const creature = session.data.party[index];
+    if (creature === undefined) return;
+    const stored = session.storeMember(index);
+    if (!stored.ok) {
+      await say(this.context, t().menu.storage.errors[stored.error]);
+      return;
     }
+    this.refresh();
+    team.menu.select(Math.min(index, session.data.party.length - 1));
+    await say(this.context, t().menu.storage.stored(creatureName(creature)));
   }
 
   private async move(from: number): Promise<void> {
