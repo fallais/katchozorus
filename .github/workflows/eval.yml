@@ -6,6 +6,9 @@ on:
       runs:
         description: Simulated battles per measurement
         default: "500"
+      playthroughs:
+        description: Bot playthroughs per starter and route
+        default: "3"
       seed:
         description: Random seed
         default: "1"
@@ -24,9 +27,10 @@ jobs:
           node-version: lts/*
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm -s eval --runs "$RUNS" --seed "$SEED" --json eval.json > eval.md
+      - run: pnpm -s eval --runs "$RUNS" --playthroughs "$PLAYTHROUGHS" --seed "$SEED" --json eval.json > eval.md
         env:
           RUNS: ${{ inputs.runs }}
+          PLAYTHROUGHS: ${{ inputs.playthroughs }}
           SEED: ${{ inputs.seed }}
       - run: cat eval.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
