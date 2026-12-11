@@ -11,7 +11,7 @@ Several continents, each with its own regions and camps, like the zones of a lar
 
 Decided:
 
-- Each continent belongs to one geological period. The Jurassic continent comes first. Other candidates: Triassic, Cretaceous, Ice Age, and one for the older eras (Cambrian to Permian) so every species has a home.
+- Each continent belongs to one geological period, or to two neighbouring ones. The Jurassic continent comes first. Other candidates: Ice Age, and one for the older eras (Cambrian to Carboniferous) so every species has a home.
 - A continent has several regions. Each region keeps roughly the same creature level band throughout, so its level range can be shown ("Mirefen · Lv 5–9").
 - Each region has a theme that sets its look (tiles, battle background) and its music. Themes are shared between regions and continents: sand and bones, jungle, marsh, shore, and so on. There is one theme per kind of land, not one per region.
 
@@ -20,6 +20,33 @@ Built: a continent is a grid of 44 × 44 tile cells, and every map covers whole 
 Open:
 
 - Are level bands only guidance, with quests doing the real gating (blocked passes, places that need a quest done first)?
+
+## Continents in order
+
+Decided:
+
+1. **Laurasia** (Jurassic, Lv 2–40), the home continent. Built. Mirefen, Saltreef and Redcrag keep their Permian, Triassic and older wildlife for now, to be revisited once Pangaea is playable.
+2. **Pangaea** (Permian and Triassic, Lv 40–60), next. The way in is the Smoke Road from the Smoking Rift in Redcrag, opened by a quest once Emberstrand is done (see [the Smoke Road](stories/smoke-road.md)).
+3. **A Cretaceous continent** (Lv 60–80), the finale, with the most famous animals.
+
+Pangaea is a grid of 8 × 3 cells with seven regions and three wilds (column, row, width × height):
+
+| Region             | Cells     | Theme    | Lv    | Settlement                                                                             |
+| ------------------ | --------- | -------- | ----- | -------------------------------------------------------------------------------------- |
+| Cinder Gate        | (2,1) 2×2 | badlands | 40–44 | Capital round a cooled lava tower (placeholder name Kilnhold), with the digging master |
+| Redbed Flats       | (4,1) 2×1 | plains   | 43–47 | Village                                                                                |
+| Monsoon Fens       | (4,0) 2×1 | marsh    | 46–50 | Village                                                                                |
+| Tethys Shallows    | (6,0) 2×1 | shore    | 48–52 | Village on stilts                                                                      |
+| Panthalassa Reach  | (0,1) 2×1 | shore    | 52–56 | Hamlet on the cliffs                                                                   |
+| The Dry Heart      | (2,0) 2×1 | desert   | 54–58 | Hamlet at a hot spring                                                                 |
+| Fernwall Highlands | (0,0) 2×1 | highland | 57–60 | Village                                                                                |
+
+- Wilds: Panthalassa (0,2) 2×1, the Salt Pans (4,2) 2×1, the Tethys Sea (6,1) 2×2.
+- Trails: Cinder Gate to Redbed Flats, Panthalassa Reach and The Dry Heart; Redbed Flats to Monsoon Fens; Monsoon Fens to Tethys Shallows; The Dry Heart to Fernwall Highlands; Fernwall Highlands to Panthalassa Reach.
+- Rivers: Redbed Flats into the Salt Pans, Panthalassa Reach into Panthalassa.
+- Desert is a new theme (tiles, battle background, music) for The Dry Heart.
+- Nineteen new species, all real: Saurosuchus, Hyperodapedon, Placerias, Kannemeyeria, Cynognathus, Metoposaurus, Gerrothorax, Longisquama, Henodus, Mixosaurus, Cymbospondylus, Atopodentatus, Preondactylus, Riojasaurus, Mussaurus, Sharovipteryx and Erythrosuchus from the Triassic; Inostrancevia and Estemmenosuchus from the Permian.
+- Expected length: about 2.5–3 h of bot time for the story (Laurasia's is about 4 h). The finished game aims for a 12–15 h story and 25–30 h for everything.
 
 ## Settlements
 
@@ -38,7 +65,7 @@ Open: grow the other regions one by one, starting with a capital for Redcrag and
 Built: a minimap with the nearby exits, a key and a touch button for the world map, and level ranges on the region banner and the world map. A continent too wide to read whole opens centred on the player and pans with the direction buttons.
 
 - Still open: a hand-drawn world overview per continent, on top of the map painted from the Tiled maps.
-- Once there are several continents, the world map could switch between them.
+- Decided: once there are several continents, the world map opens on the one the player is on, and a key or touch button switches to the others already visited. Continents not yet visited stay hidden.
 
 ## Habitats
 
