@@ -1,0 +1,37 @@
+name: Balance report
+
+on:
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: Simulated battles per measurement
+        default: "500"
+      seed:
+        description: Random seed
+        default: "1"
+
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm -s eval --runs "$RUNS" --seed "$SEED" --json eval.json > eval.md
+        env:
+          RUNS: ${{ inputs.runs }}
+          SEED: ${{ inputs.seed }}
+      - run: cat eval.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: balance-report
+          path: |
+            eval.md
+            eval.json
