@@ -53,10 +53,10 @@ export function createGame(
       new TitleScene(services, input, sessions, preferences),
       new StarterScene(services, input, sessions),
       new OverworldScene(services, input, sessions),
-      new BattleScene(input, sessions),
+      new BattleScene(input, sessions, services.sounds),
       new StartMenuScene(services, input, sessions, preferences, textEntry),
       new WorldMapScene(input, sessions),
-      new ConversationScene(input, sessions),
+      new ConversationScene(input, sessions, services.sounds),
     ],
   });
 

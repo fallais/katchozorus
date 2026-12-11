@@ -1,5 +1,7 @@
 import type { Scene, Types } from "phaser";
 import type { InputController } from "../input/InputController";
+import type { SoundEffectId } from "@/content/soundEffects";
+import type { SoundPlayer } from "../sounds";
 import type { Menu } from "./Menu";
 import type { Typewriter } from "./Typewriter";
 
@@ -15,6 +17,7 @@ export class SceneFlow {
   constructor(
     private readonly scene: Scene,
     private readonly controls: InputController,
+    private readonly sounds: SoundPlayer,
   ) {}
 
   reset(): void {
@@ -41,13 +44,22 @@ export class SceneFlow {
     return new Promise((resolve) => {
       this.pending = () => {
         const event = menu.update(this.controls, cancelable);
-        if (event === "moved") onMove?.();
+        if (event === "moved") {
+          this.sounds.play("move");
+          onMove?.();
+        }
         if (event !== "chosen" && event !== "cancelled") return false;
+        this.sounds.play(event === "chosen" ? "confirm" : "back");
         this.pending = null;
         resolve(event === "chosen" ? menu.index : null);
         return true;
       };
     });
+  }
+
+  /** For sounds that belong to a step of the flow rather than to a menu, like a refusal. */
+  play(effect: SoundEffectId): void {
+    this.sounds.play(effect);
   }
 
   say(typewriter: Typewriter, text: string): Promise<void> {

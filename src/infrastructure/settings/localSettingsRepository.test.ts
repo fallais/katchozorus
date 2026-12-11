@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_MUSIC_VOLUME } from "@/application/settings/volume";
+import { DEFAULT_EFFECTS_VOLUME, DEFAULT_MUSIC_VOLUME } from "@/application/settings/volume";
 import type { KeyValueStorage } from "../save/localSaveRepository";
 import { createLocalSettingsRepository, LOCAL_SETTINGS_KEY } from "./localSettingsRepository";
 
@@ -17,17 +17,24 @@ describe("local settings repository", () => {
     const storage = memory();
     const settings = createLocalSettingsRepository(() => storage);
     expect(await settings.load()).toEqual({ ok: true, value: null });
-    await settings.save({ language: "fr", musicVolume: 2 });
-    expect(await settings.load()).toEqual({ ok: true, value: { language: "fr", musicVolume: 2 } });
+    await settings.save({ language: "fr", musicVolume: 2, effectsVolume: 3 });
+    expect(await settings.load()).toEqual({
+      ok: true,
+      value: { language: "fr", musicVolume: 2, effectsVolume: 3 },
+    });
   });
 
-  it("gives settings stored before music existed the default volume", async () => {
+  it("gives settings stored before music or sounds existed the default volumes", async () => {
     const storage = memory();
     storage.setItem(LOCAL_SETTINGS_KEY, '{"language":"fr"}');
     const settings = createLocalSettingsRepository(() => storage);
     expect(await settings.load()).toEqual({
       ok: true,
-      value: { language: "fr", musicVolume: DEFAULT_MUSIC_VOLUME },
+      value: {
+        language: "fr",
+        musicVolume: DEFAULT_MUSIC_VOLUME,
+        effectsVolume: DEFAULT_EFFECTS_VOLUME,
+      },
     });
   });
 

@@ -4,6 +4,7 @@ import { STONE_READER_ID } from "@/content/fossils";
 import { questDeliveries } from "@/domain/quest/quest";
 import type { RewardGrowth } from "@/domain/save/rewards";
 import type { InputController } from "../input/InputController";
+import type { SoundPlayer } from "../sounds";
 import type { SessionStore } from "../SessionStore";
 import {
   characterText,
@@ -52,13 +53,14 @@ export class ConversationScene extends Scene {
   constructor(
     private readonly controls: InputController,
     private readonly sessions: SessionStore,
+    private readonly sounds: SoundPlayer,
   ) {
     super(SCENE_KEYS.conversation);
   }
 
   create(data: ConversationData): void {
     centreStage(this);
-    this.flow = new SceneFlow(this, this.controls);
+    this.flow = new SceneFlow(this, this.controls, this.sounds);
     this.message = addMessageBox(this, BOX);
     this.addNameTag(characterText(data.characterId).name);
     this.yesNo = new YesNoPanel(
@@ -135,6 +137,7 @@ export class ConversationScene extends Scene {
     for (const { itemId, count } of questDeliveries(quest)) {
       await this.say(t().quests.handedOver(receiver, itemName(itemId), count));
     }
+    this.sounds.play("questDone");
     await this.say(t().quests.completed(text.title));
     if (granted.money > 0) await this.say(t().quests.money(t().number(granted.money)));
     for (const [itemId, count] of Object.entries(granted.items)) {

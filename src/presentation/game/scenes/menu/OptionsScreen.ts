@@ -12,7 +12,7 @@ import { prompt, say, type MenuContext } from "./MenuContext";
 import { MENU_DEPTH, MENU_LAYOUT } from "./menuLayout";
 
 const PANEL = { width: 300, rowHeight: 28, padding: 18 } as const;
-const ROWS = ["music", "fullScreen", "account", "back"] as const;
+const ROWS = ["music", "effects", "fullScreen", "account", "back"] as const;
 type Row = (typeof ROWS)[number];
 type AccountStatus = Result<Account | null, AccountError>;
 
@@ -70,6 +70,10 @@ export class OptionsScreen {
           await this.preferences.update({
             musicVolume: nextVolumeStep(this.preferences.current.musicVolume),
           });
+        } else if (row === "effects") {
+          await this.preferences.update({
+            effectsVolume: nextVolumeStep(this.preferences.current.effectsVolume),
+          });
         } else if (row === "fullScreen") await this.toggleFullScreen();
         else if (account !== null) {
           status =
@@ -88,6 +92,10 @@ export class OptionsScreen {
     if (row === "music") {
       const percent = Math.round(volumeOfStep(this.preferences.current.musicVolume) * 100);
       return text.menu.options.music(percent);
+    }
+    if (row === "effects") {
+      const percent = Math.round(volumeOfStep(this.preferences.current.effectsVolume) * 100);
+      return text.menu.options.effects(percent);
     }
     if (row === "fullScreen")
       return text.menu.options.fullScreen(document.fullscreenElement !== null);

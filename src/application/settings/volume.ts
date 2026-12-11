@@ -1,6 +1,7 @@
 /** Few enough steps to cycle through with one button. */
 export const VOLUME_STEPS = 5;
 export const DEFAULT_MUSIC_VOLUME = 4;
+export const DEFAULT_EFFECTS_VOLUME = 3;
 
 /** The next louder step, wrapping from full back to off. */
 export function nextVolumeStep(step: number): number {

@@ -8,7 +8,7 @@ export class SettingsStore {
     private settings: Settings,
     private readonly services: GameServices,
   ) {
-    services.music.setVolume(volumeOfStep(settings.musicVolume));
+    this.apply();
   }
 
   get current(): Settings {
@@ -17,8 +17,13 @@ export class SettingsStore {
 
   async update(change: Partial<Settings>): Promise<void> {
     this.settings = { ...this.settings, ...change };
-    this.services.music.setVolume(volumeOfStep(this.settings.musicVolume));
+    this.apply();
     // A failed write only means the choice is not remembered next time; it still applies now.
     await this.services.saveSettings(this.settings);
+  }
+
+  private apply(): void {
+    this.services.music.setVolume(volumeOfStep(this.settings.musicVolume));
+    this.services.sounds.setVolume(volumeOfStep(this.settings.effectsVolume));
   }
 }

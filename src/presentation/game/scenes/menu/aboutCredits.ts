@@ -1,9 +1,11 @@
 import { MUSIC_TRACKS } from "@/content/music";
+import { SOUND_PACKS } from "@/content/soundEffects";
 import { FONT_LAYOUT } from "../../text/fontLayout";
 import { MENU_LAYOUT } from "./menuLayout";
 
 interface AboutMessages {
   readonly music: string;
+  readonly sounds: string;
   readonly excerpt: string;
   readonly licence: string;
 }
@@ -23,11 +25,17 @@ export const ABOUT_CAPACITY = {
   chars: Math.floor((PAGE.width - 2 * ABOUT_LAYOUT.padding) / FONT_LAYOUT.cellWidth),
 } as const;
 
-/** The music credits, one track per line, as its CC BY licence asks. */
+/** The music credits, one track per line, as its CC BY licence asks, then the sound packs'. */
 export function aboutCredits(text: AboutMessages): readonly string[] {
   const tracks = MUSIC_TRACKS.map(
     (track) =>
       `${track.title}${track.excerpt ? ` ${text.excerpt}` : ""} – ${track.artist}, ${track.license}`,
   );
-  return [text.music, ...tracks, "", text.licence];
+  const titlesBy = new Map<string, string[]>();
+  for (const pack of SOUND_PACKS) {
+    const by = `${pack.author}, ${pack.license}`;
+    titlesBy.set(by, [...(titlesBy.get(by) ?? []), pack.title]);
+  }
+  const packs = [...titlesBy].map(([by, titles]) => `${titles.join(", ")} – ${by}`);
+  return [text.music, ...tracks, "", text.sounds, ...packs, "", text.licence];
 }

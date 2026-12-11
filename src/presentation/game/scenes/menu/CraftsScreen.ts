@@ -80,6 +80,7 @@ export class CraftsScreen {
   private async craft(recipe: RecipeContent): Promise<void> {
     const crafted = this.context.session.craft(recipe.id);
     if (!crafted.ok) {
+      this.context.flow.play("denied");
       await say(this.context, this.problem(recipe, crafted.error));
       return;
     }

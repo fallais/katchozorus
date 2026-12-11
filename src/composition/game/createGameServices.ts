@@ -1,16 +1,26 @@
 import { GameSession, type GameSessionDependencies } from "@/application/game/GameSession";
 import { createGameSaves } from "@/application/save/gameSaves";
 import { loadSettings } from "@/application/settings/loadSettings";
-import { DEFAULT_MUSIC_VOLUME } from "@/application/settings/volume";
+import { DEFAULT_EFFECTS_VOLUME, DEFAULT_MUSIC_VOLUME } from "@/application/settings/volume";
 import { catalog } from "@/content/catalog";
 import { NEW_GAME } from "@/content/newGame";
+import { SOUND_SPRITE } from "@/content/soundSprite";
 import {
   createBetterAuthAccountGateway,
   takeSignInFailure,
 } from "@/infrastructure/auth/betterAuthAccountGateway";
-import { createHttpMusicSource } from "@/infrastructure/audio/httpMusicSource";
+import {
+  createHttpMusicSource,
+  createHttpSoundSprite,
+} from "@/infrastructure/audio/httpMusicSource";
 import { createMusicPlayer } from "@/infrastructure/audio/musicPlayer";
-import { webAudioDecoder, webAudioOutput } from "@/infrastructure/audio/webAudioOutput";
+import { createSoundEffects } from "@/infrastructure/audio/soundEffects";
+import {
+  unlockWebAudio,
+  webAudioDecoder,
+  webMusicOutput,
+  webSoundOutput,
+} from "@/infrastructure/audio/webAudioOutput";
 import { readClientEnv } from "@/infrastructure/config/clientEnv";
 import { tiledMapDecoder } from "@/infrastructure/maps/tiledMapDecoder";
 import { createRuntimeRng, cryptoIdGenerator, systemClock } from "@/infrastructure/runtime/runtime";
@@ -42,12 +52,21 @@ export function createGameServices(): GameServices {
     rules: NEW_GAME,
   };
   const assetsBaseUrl = `${env.NEXT_PUBLIC_BASE_PATH}/`;
+  const audio = unlockWebAudio(window, () => new AudioContext(), reportError);
+  const decode = webAudioDecoder((options) => new OfflineAudioContext(options));
   const music = createMusicPlayer({
     fetchTrack: createHttpMusicSource(assetsBaseUrl, (url) => fetch(url)),
-    decode: webAudioDecoder((options) => new OfflineAudioContext(options)),
-    output: webAudioOutput(window, () => new AudioContext(), reportError),
+    decode,
+    output: audio.then(webMusicOutput),
     report: (trackId, error) =>
       reportError(new Error(`Music "${trackId}" could not play`, { cause: error })),
+  });
+  const sounds = createSoundEffects({
+    fetchSprite: createHttpSoundSprite(assetsBaseUrl, (url) => fetch(url)),
+    decode,
+    output: audio.then(webSoundOutput),
+    cues: SOUND_SPRITE,
+    report: (error) => reportError(new Error("Sound effects could not play", { cause: error })),
   });
   let signInFailed = online && takeSignInFailure(window.location, window.history);
   return {
@@ -56,6 +75,7 @@ export function createGameServices(): GameServices {
     version: packageManifest.version,
     account: online ? createBetterAuthAccountGateway() : null,
     music,
+    sounds,
     takeSignInFailure: () => {
       const failed = signInFailed;
       signInFailed = false;
@@ -65,6 +85,7 @@ export function createGameServices(): GameServices {
       loadSettings(settings, {
         language: preferredLanguage(navigator.languages),
         musicVolume: DEFAULT_MUSIC_VOLUME,
+        effectsVolume: DEFAULT_EFFECTS_VOLUME,
       }),
     saveSettings: (value) => settings.save(value),
     loadSavedGame: () => GameSession.load(dependencies),

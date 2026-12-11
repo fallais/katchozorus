@@ -100,13 +100,17 @@ export class ShopPanel {
     const most = session.mostAffordable(itemId);
     if (most === 0) {
       const refused = session.buy(keeperId, itemId, 1);
-      if (!refused.ok) await this.say(this.problem(refused.error));
+      if (!refused.ok) {
+        this.flow.play("denied");
+        await this.say(this.problem(refused.error));
+      }
       return;
     }
     const count = await this.pickCount(itemId, most);
     if (count === null) return;
     const bought = session.buy(keeperId, itemId, count);
     if (!bought.ok) {
+      this.flow.play("denied");
       await this.say(this.problem(bought.error));
       return;
     }

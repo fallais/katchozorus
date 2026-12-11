@@ -6,7 +6,7 @@
 - Music follows the region theme (jungle, marsh, shore, badlands, plains, highland), not each region.
 - Licenses must allow selling the game: CC0, CC-BY or OGA-BY only. No NC, no ND, no AI-generated tracks. Every track is credited in-game, with "excerpt" when trimmed.
 - Format: Opus in WebM only, no AAC fallback. Music stereo at 48 kbps; sound effects mono in one sprite file. Raise the music bitrate if flutes or strings sound harsh in game.
-- Loading: music downloads only when it is about to play, and not at all while the music volume is off. Web Audio keeps only the playing track and the one fading out, for gapless loops without the memory cost. The menu theme is decoded before the first input and starts on it without a fade; later tracks fade in. The sound-effect sprite, once there is one, loads in the Boot scene.
+- Loading: music downloads only when it is about to play, and not at all while the music volume is off. Web Audio keeps only the playing track and the one fading out, for gapless loops without the memory cost. The menu theme is decoded before the first input and starts on it without a fade; later tracks fade in. The sound-effect sprite loads as the game starts, decoded the same way, and a sound asked for before audio is allowed is skipped rather than played late.
 - YouTube claims: Scott Buckley and Alexander Nakarada tracks can trigger copyright claims on videos of the game unless the credit is in the video description.
 
 ## Chosen
@@ -24,6 +24,21 @@ Credit lines asked by the artists:
 - `"Bumba Crossing" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/`
 - `Music: Tranquil Fields (Peaceful - Loop Ready) by Alexander Nakarada (https://creatorchords.com) Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0) https://creativecommons.org/licenses/by/4.0/`
 - `'Borealis' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au` (same form for Invocation)
+
+## Sound effects
+
+One mono Opus sprite (`public/assets/audio/effects.webm`, 64 kbps), built by `pnpm audio --effects` from pinned archives; `tools/audio/effectRecipes.ts` says which file plays for each sound and how loud. Each sound is levelled to its own peak: menu clicks quiet, jingles full. The Options screen sets their volume apart from the music.
+
+| Sound                    | File                                 | Pack                                                                                          |
+| ------------------------ | ------------------------------------ | --------------------------------------------------------------------------------------------- |
+| Menu move, confirm, back | tick_002, select_002, back_002       | [Interface Sounds](https://opengameart.org/content/interface-sounds), Kenney, CC0             |
+| Refused action           | error_004                            | Interface Sounds                                                                              |
+| Hit in battle            | chop                                 | [50 RPG Sound Effects](https://opengameart.org/content/50-rpg-sound-effects), Kenney, CC0     |
+| Gathering, digging       | handleSmallLeather, dropLeather      | 50 RPG Sound Effects                                                                          |
+| Tamed, level up          | PIZZA07, PIZZA03 (pizzicato strings) | [85 Short Music Jingles](https://opengameart.org/content/85-short-music-jingles), Kenney, CC0 |
+| Quest done, wild beaten  | PIZZA12, PIZZA01                     | 85 Short Music Jingles                                                                        |
+
+Chosen by name and length, not yet by ear: open to swapping, including the steel-drum jingles of the same pack.
 
 ## Candidates
 
@@ -50,8 +65,7 @@ Kevin MacLeod's three dinosaur-inspired percussion pieces, all CC-BY 4.0 on inco
 ## Still to find
 
 - Themes for marsh, shore and badlands.
-- Short jingles: catch, level up, quest done, victory.
-- Sound effects: steps, menus, hits, moves, creature cries, doors and caves.
+- Sound effects: steps, a sound per move type, creature cries, doors and caves.
 
 ## Sources
 

@@ -12,3 +12,15 @@ export function createHttpMusicSource(
     return response.arrayBuffer();
   };
 }
+
+/** Every sound effect sits in one Opus file next to the music. */
+export function createHttpSoundSprite(
+  assetsBaseUrl: string,
+  fetcher: Fetch,
+): () => Promise<ArrayBuffer> {
+  return async () => {
+    const response = await fetcher(`${assetsBaseUrl}assets/audio/effects.webm`);
+    if (!response.ok) throw new Error(`Sound effects failed to load: HTTP ${response.status}`);
+    return response.arrayBuffer();
+  };
+}

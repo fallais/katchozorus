@@ -73,7 +73,7 @@ export class StartMenuScene extends Scene {
 
   create(): void {
     centreStage(this);
-    this.flow = new SceneFlow(this, this.controls);
+    this.flow = new SceneFlow(this, this.controls, this.services.sounds);
     const message = addMessageBox(this, MENU_LAYOUT.message);
     message.container.setDepth(MENU_DEPTH.message).setVisible(false);
     this.message = message.container;

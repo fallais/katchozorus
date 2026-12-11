@@ -1,4 +1,6 @@
+import type { SoundCue } from "@/content/soundEffects";
 import type { MusicOutput, MusicVoice } from "./musicPlayer";
+import type { SoundOutput } from "./soundEffects";
 
 const FADE_IN_SECONDS = 2;
 const FADE_OUT_SECONDS = 1.5;
@@ -56,28 +58,53 @@ function startVoice(
   };
 }
 
-function createOutput(context: AudioContext): MusicOutput<AudioBuffer> {
-  const master = context.createGain();
-  master.connect(context.destination);
+function masterGain(context: AudioContext): {
+  readonly node: GainNode;
+  setVolume(volume: number): void;
+} {
+  const node = context.createGain();
+  node.connect(context.destination);
   return {
-    start: (buffer, fadeIn) => startVoice(context, master, buffer, fadeIn),
+    node,
     setVolume(volume) {
       // Loudness is heard on a log scale; squaring makes each volume step sound about even.
-      master.gain.setTargetAtTime(volume * volume, context.currentTime, VOLUME_SMOOTHING_SECONDS);
+      node.gain.setTargetAtTime(volume * volume, context.currentTime, VOLUME_SMOOTHING_SECONDS);
     },
+  };
+}
+
+export function webMusicOutput(context: AudioContext): MusicOutput<AudioBuffer> {
+  const master = masterGain(context);
+  return {
+    start: (buffer, fadeIn) => startVoice(context, master.node, buffer, fadeIn),
+    setVolume: master.setVolume,
+  };
+}
+
+export function webSoundOutput(context: AudioContext): SoundOutput<AudioBuffer> {
+  const master = masterGain(context);
+  return {
+    play(sprite: AudioBuffer, { start, duration }: SoundCue) {
+      const source = context.createBufferSource();
+      source.buffer = sprite;
+      source.connect(master.node);
+      source.onended = () => source.disconnect();
+      source.start(context.currentTime, start, duration);
+    },
+    setVolume: master.setVolume,
   };
 }
 
 /**
  * Creates the audio context on the player's first input, since browsers refuse to start one
- * before, and keeps trying to resume it on later inputs until the browser lets it run. The music
+ * before, and keeps trying to resume it on later inputs until the browser lets it run. Audio
  * pauses while the page is hidden.
  */
-export function webAudioOutput(
+export function unlockWebAudio(
   host: Window,
   createContext: () => AudioContext,
   report: (error: unknown) => void,
-): Promise<MusicOutput<AudioBuffer>> {
+): Promise<AudioContext> {
   return new Promise((resolve, reject) => {
     let context: AudioContext | null = null;
     const listening = { capture: true, passive: true } as const;
@@ -103,7 +130,7 @@ export function webAudioOutput(
           return;
         }
         followPage(context);
-        resolve(createOutput(context));
+        resolve(context);
       }
       const unlocked = context;
       if (unlocked.state === "running") {

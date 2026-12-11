@@ -15,4 +15,10 @@ describe("about credits", () => {
     expect(lines).toContain("Bumba Crossing (excerpt) – Kevin MacLeod, CC BY 4.0");
     expect(lines).toContain("Borealis – Scott Buckley, CC BY 4.0");
   });
+
+  it("credits the sound packs by author", () => {
+    expect(aboutCredits(MESSAGES.en.menu.about)).toContain(
+      "Interface Sounds, 50 RPG Sound Effects, 85 Short Music Jingles – Kenney, CC0 1.0",
+    );
+  });
 });

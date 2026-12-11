@@ -63,7 +63,7 @@ export class TitleScene extends Scene {
   create(): void {
     centreStage(this);
     this.elapsed = 0;
-    this.flow = new SceneFlow(this, this.controls);
+    this.flow = new SceneFlow(this, this.controls, this.services.sounds);
     this.services.music.play(TITLE_MUSIC);
     this.savedGame = this.services.loadSavedGame();
 

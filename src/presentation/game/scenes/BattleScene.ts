@@ -16,6 +16,7 @@ import {
 } from "@/domain/battle/battle";
 import { MAX_MOVES, statsOf, type Creature } from "@/domain/creature/creature";
 import { xpForLevel } from "@/domain/creature/experience";
+import type { SoundPlayer } from "../sounds";
 import type { SessionStore } from "../SessionStore";
 import { ASSETS, backdropKey, creatureKey } from "../assets";
 import { BATTLE_LAYOUT } from "../battle/battleLayout";
@@ -80,13 +81,14 @@ export class BattleScene extends Scene {
   constructor(
     private readonly controls: InputController,
     private readonly sessions: SessionStore,
+    private readonly sounds: SoundPlayer,
   ) {
     super(SCENE_KEYS.battle);
   }
 
   create(data: BattleData): void {
     centreStage(this);
-    this.flow = new SceneFlow(this, this.controls);
+    this.flow = new SceneFlow(this, this.controls, this.sounds);
     this.state = data.battle;
     this.shownIndex = data.battle.activeIndex;
 
@@ -332,6 +334,7 @@ export class BattleScene extends Scene {
           await this.say(t().battle.missed);
           break;
         case "damaged":
+          this.sounds.play("hit");
           await this.blink(this.sprites[event.side]);
           await this.drainHp(event.side, event.hp);
           if (event.critical) await this.say(t().battle.critical);
@@ -345,6 +348,7 @@ export class BattleScene extends Scene {
             alpha: 0,
             duration: 350,
           });
+          if (event.side === "wild") this.sounds.play("victory");
           await this.say(t().battle.collapsed(this.nameOf(event.side)));
           break;
         case "staminaRecovered":
@@ -402,6 +406,7 @@ export class BattleScene extends Scene {
             this.huds.player.setLevel(growth.level);
           }
           xp = xpForLevel(growth.level);
+          this.sounds.play("levelUp");
           await this.say(t().battle.levelUp(name, growth.level));
           break;
         case "stageChanged":
@@ -482,6 +487,7 @@ export class BattleScene extends Scene {
 
     if (caught) {
       lure.setTint(0xfff0a0);
+      this.sounds.play("catch");
       await this.say(t().battle.tamed(creatureName(this.state.wild)));
       return;
     }

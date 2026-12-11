@@ -342,6 +342,7 @@ export class OverworldScene extends Scene implements StepListener {
     this.showGatherSpots();
     this.showWhoIsHere();
     if (!gathered.ok) {
+      if (gathered.error !== "regrowing") this.services.sounds.play("denied");
       const messages = t().overworld.gather;
       switch (gathered.error) {
         case "regrowing":
@@ -355,6 +356,7 @@ export class OverworldScene extends Scene implements StepListener {
           return;
       }
     }
+    this.services.sounds.play(node.profession === "digging" ? "dig" : "gather");
     const { items, levelBefore, levelAfter, needsMaster, questAdvanced, fossil } = gathered.value;
     const lines = [t().overworld.gather.took(name, itemList(items))];
     if (fossil !== null) {

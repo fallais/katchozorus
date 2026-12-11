@@ -344,6 +344,7 @@ export const en = {
     },
     about: {
       music: "Music",
+      sounds: "Sounds",
       excerpt: "(excerpt)",
       licence: "CC BY 4.0: creativecommons.org/licenses/by/4.0",
     },
@@ -351,6 +352,7 @@ export const en = {
       checking: "Checking your account...",
       fullScreen: (on: boolean): string => `Full screen: ${on ? "on" : "off"}`,
       music: (percent: number): string => `Music: ${percent === 0 ? "off" : `${percent}%`}`,
+      effects: (percent: number): string => `Sounds: ${percent === 0 ? "off" : `${percent}%`}`,
       fullScreenFailed: "The browser did not allow full screen.",
       back: "Back",
       signInQuestion: "Back your game up online? You will get a sign-in link by email.",

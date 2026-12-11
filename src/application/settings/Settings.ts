@@ -5,4 +5,6 @@ export interface Settings {
   readonly language: Language;
   /** A step from 0 (off) to `VOLUME_STEPS`. */
   readonly musicVolume: number;
+  /** Sound effects, in the same steps as the music. */
+  readonly effectsVolume: number;
 }

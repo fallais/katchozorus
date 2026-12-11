@@ -347,6 +347,7 @@ export const fr: Messages = {
     },
     about: {
       music: "Musique",
+      sounds: "Sons",
       excerpt: "(extrait)",
       licence: "CC BY 4.0 : creativecommons.org/licenses/by/4.0",
     },
@@ -354,6 +355,7 @@ export const fr: Messages = {
       checking: "Vérification du compte...",
       fullScreen: (on) => `Plein écran : ${on ? "oui" : "non"}`,
       music: (percent) => `Musique : ${percent === 0 ? "non" : `${percent} %`}`,
+      effects: (percent) => `Sons : ${percent === 0 ? "non" : `${percent} %`}`,
       fullScreenFailed: "Le navigateur a refusé le plein écran.",
       back: "Retour",
       signInQuestion:
