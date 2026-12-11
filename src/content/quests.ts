@@ -1041,18 +1041,27 @@ const RED_CLIFFS: readonly QuestContent[] = [
   },
 ];
 
-/** Every quest, each chain in story order; a quest only ever requires quests listed before it. */
-export const QUESTS: readonly QuestContent[] = [
-  ...RED_CLIFFS,
-  ...STILLWATER_QUESTS,
-  ...TIDEWALK_QUESTS,
-  ...SIDE_QUESTS,
-  ...LASTWATER_QUESTS,
-  ...ASHMERE_QUESTS,
-  ...EMBERSTRAND_QUESTS,
-  ...TRADE_QUESTS,
-  ...HOLLOW_QUESTS,
+export interface QuestChain {
+  readonly id: string;
+  /** Story chains carry a region's main thread; side chains are optional detours. */
+  readonly kind: "story" | "side";
+  readonly quests: readonly QuestContent[];
+}
+
+export const QUEST_CHAINS: readonly QuestChain[] = [
+  { id: "red-cliffs", kind: "story", quests: RED_CLIFFS },
+  { id: "stillwater-lagoon", kind: "story", quests: STILLWATER_QUESTS },
+  { id: "tidewalk-isle", kind: "story", quests: TIDEWALK_QUESTS },
+  { id: "side", kind: "side", quests: SIDE_QUESTS },
+  { id: "lastwater-basin", kind: "story", quests: LASTWATER_QUESTS },
+  { id: "ashmere-woods", kind: "story", quests: ASHMERE_QUESTS },
+  { id: "emberstrand", kind: "story", quests: EMBERSTRAND_QUESTS },
+  { id: "trade", kind: "side", quests: TRADE_QUESTS },
+  { id: "verdant-hollow", kind: "side", quests: HOLLOW_QUESTS },
 ];
+
+/** Every quest, each chain in story order; a quest only ever requires quests listed before it. */
+export const QUESTS: readonly QuestContent[] = QUEST_CHAINS.flatMap((chain) => chain.quests);
 
 const byId: ReadonlyMap<string, QuestContent> = new Map(QUESTS.map((quest) => [quest.id, quest]));
 
