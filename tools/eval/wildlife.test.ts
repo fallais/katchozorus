@@ -43,8 +43,8 @@ describe("shareOf and bestGroundFor", () => {
   });
 
   it("finds where a species is met most often", () => {
-    expect(bestGroundFor(table, "big")).toBe(table.habitats.Shore);
-    expect(bestGroundFor(table, "small")).toBe(table.slots);
+    expect(bestGroundFor(table, "big")).toEqual({ area: "Shore", slots: table.habitats.Shore });
+    expect(bestGroundFor(table, "small")).toEqual({ area: null, slots: table.slots });
     expect(bestGroundFor(table, "nobody")).toBeNull();
   });
 });

@@ -13,6 +13,13 @@ export interface FightResult {
   /** Choices made, counting forced replacements. */
   readonly turns: number;
   readonly itemsUsed: Readonly<Record<string, number>>;
+  /** Moves that party members could have learned on levelling up, but had no free slot for. */
+  readonly offers: readonly MoveOffer[];
+}
+
+export interface MoveOffer {
+  readonly partyIndex: number;
+  readonly moveId: string;
 }
 
 /** Plays a battle to its end with the bot's choices. */
@@ -25,6 +32,7 @@ export function fight(
   let state = start;
   let turns = 0;
   const itemsUsed: Record<string, number> = {};
+  const offers: MoveOffer[] = [];
   while (state.outcome === null) {
     if (turns >= MAX_TURNS) throw new Error(`Battle against ${state.wild.speciesId} never ended`);
     const action = chooseAction(state, catalog, policy);
@@ -35,8 +43,15 @@ export function fight(
       );
     }
     if (action.kind === "item") itemsUsed[action.itemId] = (itemsUsed[action.itemId] ?? 0) + 1;
+    for (const event of played.value.events) {
+      if (event.kind !== "experience") continue;
+      for (const growth of event.growth) {
+        if (growth.kind === "moveOffered")
+          offers.push({ partyIndex: event.partyIndex, moveId: growth.moveId });
+      }
+    }
     state = played.value.state;
     turns += 1;
   }
-  return { state, outcome: state.outcome, turns, itemsUsed };
+  return { state, outcome: state.outcome, turns, itemsUsed, offers };
 }

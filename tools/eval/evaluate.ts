@@ -1,8 +1,12 @@
+import type { GameRules } from "@/application/game/GameSession";
 import type { SetBattle } from "@/domain/battle/setBattle";
 import { effectiveness } from "@/domain/creature/creatureType";
 import type { Shop } from "@/domain/item/shop";
 import { createSeededRng } from "@/domain/shared/random";
 import { levelRange } from "@/domain/world/encounter";
+import { Navigator } from "./playthrough/navigation";
+import type { QuestScript } from "./playthrough/playQuest";
+import { playthrough, type PlaythroughResult } from "./playthrough/playthrough";
 import { regionFacts, type RegionFacts } from "./regions";
 import { levelForWinRate, setBattleCurve, type TeamSetup, type WinCurve } from "./setBattleOdds";
 import { progressStory, questRoute, type Chain, type StoryStep } from "./story";
@@ -20,6 +24,8 @@ const SALVES_CARRIED = 3;
 export interface EvalSettings {
   readonly runs: number;
   readonly seed: number;
+  /** Full playthroughs per starter and route. */
+  readonly playthroughs: number;
 }
 
 export interface EvalInput {
@@ -27,9 +33,8 @@ export interface EvalInput {
   readonly chains: readonly Chain[];
   readonly starters: readonly string[];
   readonly shops: readonly Shop[];
-  readonly starterLevel: number;
-  readonly startingMoney: number;
-  readonly dialogue: (questId: string) => readonly string[];
+  readonly rules: GameRules;
+  readonly script: QuestScript;
   readonly time: TimeModel;
 }
 
@@ -68,6 +73,11 @@ export interface EvalReport {
   readonly everythingUntrained: readonly StoryStep[];
   /** Every quest, training up to a comfortable win before each set battle. */
   readonly everythingTrained: readonly StoryStep[];
+  readonly playthroughs: readonly PlaythroughReport[];
+}
+
+export interface PlaythroughReport extends PlaythroughResult {
+  readonly route: "story" | "all";
 }
 
 export const TEAM_LABEL = "Team of 3";
@@ -89,6 +99,31 @@ function turnsAt(curve: WinCurve, level: number): number {
     curve.find((candidate) => candidate.level === level) ??
     (level < first.level ? first : (curve.at(-1) ?? first));
   return point.averageTurns;
+}
+
+function playthroughs(input: EvalInput, settings: EvalSettings): PlaythroughReport[] {
+  const navigator = new Navigator(input.world.maps);
+  const reports: PlaythroughReport[] = [];
+  for (const route of ["story", "all"] as const) {
+    const steps = questRoute(input.chains, route);
+    for (let run = 0; run < settings.playthroughs; run += 1) {
+      for (const starter of input.starters) {
+        const result = playthrough({
+          world: input.world,
+          navigator,
+          rules: input.rules,
+          starter,
+          seed: settings.seed + run,
+          route: steps,
+          script: input.script,
+          time: input.time,
+          shopKeepers: input.shops.map((shop) => shop.keeperId),
+        });
+        reports.push({ ...result, route });
+      }
+    }
+  }
+  return reports;
 }
 
 export function evaluate(input: EvalInput, settings: EvalSettings): EvalReport {
@@ -152,9 +187,9 @@ export function evaluate(input: EvalInput, settings: EvalSettings): EvalReport {
     progressStory({
       world,
       route: questRoute(input.chains, scope),
-      starterLevel: input.starterLevel,
-      startingMoney: input.startingMoney,
-      dialogue: input.dialogue,
+      starterLevel: input.rules.starterLevel,
+      startingMoney: input.rules.startingMoney,
+      dialogue: (questId) => [...input.script.offer(questId), ...input.script.complete(questId)],
       targetLevel: (setBattle) => (train ? teamCurve(setBattle).comfortableLevel : null),
       wildTurns: (mapId) => wildTurns.get(mapId) ?? 0,
       setBattleTurns: (setBattle, level) => turnsAt(teamCurve(setBattle).curve, level),
@@ -170,5 +205,6 @@ export function evaluate(input: EvalInput, settings: EvalSettings): EvalReport {
     storyTrained: story("story", true),
     everythingUntrained: story("all", false),
     everythingTrained: story("all", true),
+    playthroughs: playthroughs(input, settings),
   };
 }

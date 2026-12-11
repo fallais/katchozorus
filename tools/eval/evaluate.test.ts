@@ -1,30 +1,13 @@
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { catalog } from "@/content/catalog";
-import { NEW_GAME } from "@/content/newGame";
-import { QUEST_CHAINS, QUESTS } from "@/content/quests";
-import { SHOPS } from "@/content/shops";
+import { QUESTS } from "@/content/quests";
 import { STARTER_SPECIES_IDS } from "@/content/species";
 import { evaluate } from "./evaluate";
 import { duration, renderReport } from "./report";
-import { TIME_MODEL } from "./timeModel";
-import { createEvalWorld, loadMaps } from "./world";
+import { shippedGame } from "./shippedGame";
 
 describe("evaluate on the shipped game", () => {
-  const world = createEvalWorld(catalog, loadMaps(join(process.cwd(), "public/assets/maps")));
-  const report = evaluate(
-    {
-      world,
-      chains: QUEST_CHAINS,
-      starters: STARTER_SPECIES_IDS,
-      shops: SHOPS,
-      starterLevel: NEW_GAME.starterLevel,
-      startingMoney: NEW_GAME.startingMoney,
-      dialogue: () => [],
-      time: TIME_MODEL,
-    },
-    { runs: 3, seed: 1 },
-  );
+  const report = evaluate(shippedGame(process.cwd()), { runs: 3, seed: 1, playthroughs: 1 });
 
   it("follows every quest and measures every set battle and wild region", () => {
     expect(report.everythingTrained).toHaveLength(QUESTS.length);
@@ -32,6 +15,13 @@ describe("evaluate on the shipped game", () => {
     expect(report.setBattles.every((entry) => entry.mapId !== null)).toBe(true);
     expect(report.wild.length).toBeGreaterThan(0);
     expect(report.regions).toHaveLength(report.wild.length);
+  });
+
+  it("plays every route to its end with each starter", () => {
+    expect(report.playthroughs).toHaveLength(2 * STARTER_SPECIES_IDS.length);
+    for (const run of report.playthroughs) {
+      expect(run.stuck, `${run.route} with ${run.starter}`).toEqual([]);
+    }
   });
 
   it("renders a report with every section", () => {
@@ -42,6 +32,7 @@ describe("evaluate on the shipped game", () => {
       "## Story progression",
       "## Wild battles",
       "## Regions",
+      "## Playthroughs",
     ]) {
       expect(text).toContain(heading);
     }

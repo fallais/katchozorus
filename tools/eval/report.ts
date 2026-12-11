@@ -1,4 +1,10 @@
-import { COMFORTABLE_WIN_RATE, EVEN_WIN_RATE, type EvalReport } from "./evaluate";
+import {
+  COMFORTABLE_WIN_RATE,
+  EVEN_WIN_RATE,
+  type EvalReport,
+  type PlaythroughReport,
+} from "./evaluate";
+import { ACTIVITIES } from "./playthrough/bot";
 import { winRateAt } from "./setBattleOdds";
 import type { StoryStep } from "./story";
 
@@ -46,7 +52,7 @@ function lengthSection(report: EvalReport): string {
       ]),
     ),
     "",
-    "Time counts dialogue, battles and walking the grass between them. Travel between places is not counted yet.",
+    "Time counts dialogue, battles and walking the grass between them, but not travel between places: the playthroughs below walk every step.",
   ].join("\n");
 }
 
@@ -159,6 +165,92 @@ function regionSection(report: EvalReport): string {
   ].join("\n");
 }
 
+function median(values: readonly number[]): number {
+  const sorted = [...values].sort((a, b) => a - b);
+  const middle = Math.floor(sorted.length / 2);
+  if (sorted.length === 0) return 0;
+  return sorted.length % 2 === 1
+    ? (sorted[middle] ?? 0)
+    : ((sorted[middle - 1] ?? 0) + (sorted[middle] ?? 0)) / 2;
+}
+
+const ROUTES = [
+  ["story", "Story"],
+  ["all", "Every quest"],
+] as const;
+
+function playthroughSection(report: EvalReport): string {
+  const runsOf = (route: "story" | "all") =>
+    report.playthroughs.filter((run) => run.route === route);
+  const summary = ROUTES.map(([route, label]) => {
+    const runs = runsOf(route);
+    const middle = (pick: (run: PlaythroughReport) => number) => median(runs.map(pick));
+    const times = runs.map((run) => run.totalMs);
+    return [
+      label,
+      String(runs.length),
+      duration(middle((run) => run.totalMs)),
+      `${duration(Math.min(...times))}–${duration(Math.max(...times))}`,
+      ...ACTIVITIES.map((activity) => duration(middle((run) => run.spent[activity]))),
+      middle((run) => run.wildBattles).toFixed(0),
+      middle((run) => run.losses).toFixed(0),
+      middle((run) => run.madeLures).toFixed(0),
+      middle((run) => run.finalLevel).toFixed(0),
+    ];
+  });
+
+  const chains = [
+    ...new Set(report.playthroughs.flatMap((run) => run.completed.map((m) => m.chainId))),
+  ];
+  const finished = (run: PlaythroughReport, chainId: string): number | null => {
+    const milestones = run.completed.filter((milestone) => milestone.chainId === chainId);
+    return milestones.at(-1)?.atMs ?? null;
+  };
+  const chainRows = chains.map((chainId) => [
+    chainId,
+    ...ROUTES.map(([route]) => {
+      const times = runsOf(route).flatMap((run) => finished(run, chainId) ?? []);
+      return times.length === 0 ? "-" : duration(median(times));
+    }),
+  ]);
+
+  const stuck = report.playthroughs.flatMap((run) =>
+    run.stuck.map(
+      (entry) =>
+        `- ${run.route} route, ${run.starter}, seed ${run.seed}: **${entry.questId}**: ${entry.reason}`,
+    ),
+  );
+
+  return [
+    "## Playthroughs",
+    "",
+    "A bot plays a fresh game with each starter, on the real maps and rules: it walks every step, fights whatever it meets, rests, shops, gathers and crafts. It always knows where to go, so real players will take longer. Columns after the range are medians.",
+    "",
+    table(
+      [
+        "Route",
+        "Runs",
+        "Time",
+        "Range",
+        ...ACTIVITIES.map((activity) => activity[0]?.toUpperCase() + activity.slice(1)),
+        "Wild battles",
+        "Losses",
+        "Lures made",
+        "Final level",
+      ],
+      summary,
+    ),
+    "",
+    "Play time at which each chain's last quest is handed in, median of the runs:",
+    "",
+    table(["Chain", ...ROUTES.map(([, label]) => label)], chainRows),
+    "",
+    stuck.length === 0
+      ? "Every run finished every quest."
+      : ["Quests the bot could not finish:", "", ...stuck].join("\n"),
+  ].join("\n");
+}
+
 export function renderReport(report: EvalReport): string {
   const { runs, seed } = report.settings;
   return [
@@ -175,6 +267,8 @@ export function renderReport(report: EvalReport): string {
     wildSection(report),
     "",
     regionSection(report),
+    "",
+    playthroughSection(report),
     "",
   ].join("\n");
 }

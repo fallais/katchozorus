@@ -1,0 +1,81 @@
+import { Stuck, type Bot } from "./bot";
+import type { EvalWorld } from "../world";
+
+const LURES_TO_CARRY = 10;
+const LURES_TO_RESTOCK_AT = 3;
+
+/** Gathers once from the spots that yield the item, practising the profession first if needed. */
+export function obtainByGathering(bot: Bot, world: EvalWorld, itemId: string): void {
+  const nodes = gatherNodesFor(world, itemId);
+  const easiest = nodes.reduce<(typeof nodes)[number] | undefined>(
+    (best, node) => (best === undefined || node.level < best.level ? node : best),
+    undefined,
+  );
+  if (easiest === undefined) throw new Stuck(`Nothing yields ${itemId}`);
+  bot.trainProfession(easiest.profession, easiest.level);
+  const skill = bot.professionLevel(easiest.profession);
+  bot.gatherFrom(new Set(nodes.filter((node) => node.level <= skill).map((node) => node.id)));
+}
+
+function gatherNodesFor(world: EvalWorld, itemId: string) {
+  const { catalog } = world;
+  const ids = new Set(
+    [...world.maps.values()].flatMap((map) => map.gatherSpots.map((spot) => spot.nodeId)),
+  );
+  return [...ids]
+    .map((id) => catalog.gatherNode(id))
+    .filter((node) => node.yield.itemId === itemId);
+}
+
+/** Makes the item once, gathering what it needs and practising the profession first if needed. */
+export function craftOnce(bot: Bot, world: EvalWorld, itemId: string): void {
+  const recipe = world.catalog.allRecipes.find((candidate) => candidate.output.itemId === itemId);
+  if (recipe === undefined) throw new Stuck(`No recipe makes ${itemId}`);
+  bot.trainProfession(recipe.profession, recipe.level);
+  for (const [ingredient, needed] of Object.entries(recipe.ingredients)) {
+    while (bot.count(ingredient) < needed) obtain(bot, world, ingredient);
+  }
+  bot.craft(recipe.id);
+}
+
+/** Gets one more of an item by whatever means the game offers: gathering, crafting or buying. */
+export function obtain(bot: Bot, world: EvalWorld, itemId: string): void {
+  if (gatherNodesFor(world, itemId).length > 0) {
+    obtainByGathering(bot, world, itemId);
+    return;
+  }
+  const before = bot.count(itemId);
+  if (bot.buy(itemId, 1) > 0 && bot.count(itemId) > before) return;
+  if (world.catalog.allRecipes.some((recipe) => recipe.output.itemId === itemId)) {
+    craftOnce(bot, world, itemId);
+    return;
+  }
+  throw new Stuck(`No way to get ${itemId}`);
+}
+
+/**
+ * Tops the bag up with lures before going out to tame: bought from a trader when the purse allows,
+ * made from gathered amber and flint otherwise.
+ */
+export function stockLures(bot: Bot, world: EvalWorld): void {
+  if (bot.lures() >= LURES_TO_RESTOCK_AT) return;
+  const { catalog } = world;
+  const lures = catalog.allRecipes
+    .map((recipe) => recipe.output.itemId)
+    .concat(bot.waresOnSale())
+    .filter((itemId) => catalog.item(itemId).effect.kind === "lure");
+  const cheapest = [...new Set(lures)].sort(
+    (a, b) => catalog.item(a).price - catalog.item(b).price,
+  );
+  for (const itemId of cheapest) {
+    if (bot.buy(itemId, LURES_TO_CARRY - bot.lures()) > 0) return;
+  }
+  const recipe = catalog.allRecipes
+    .filter((candidate) => catalog.item(candidate.output.itemId).effect.kind === "lure")
+    .sort((a, b) => a.level - b.level)[0];
+  if (recipe === undefined) throw new Stuck("No lures left, none affordable and none to make");
+  while (bot.lures() < LURES_TO_RESTOCK_AT) {
+    bot.madeLures += recipe.output.count;
+    craftOnce(bot, world, recipe.output.itemId);
+  }
+}

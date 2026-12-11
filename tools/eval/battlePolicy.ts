@@ -151,13 +151,18 @@ function bestLure(state: BattleState, catalog: Catalog): BattleAction | null {
   return best === undefined ? null : { kind: "item", itemId: best.id, targetIndex: null };
 }
 
-/** While taming, the hardest hit that should leave the creature standing; `null` if every move could fell it. */
+/**
+ * While taming, the hardest hit that cannot fell the creature; failing that, one that should not on
+ * an ordinary roll. `null` when every move would fell it.
+ */
 function weakeningMove(state: BattleState, moves: readonly Move[], catalog: Catalog): Move | null {
   const active = activeCreature(state);
-  const safe = moves.filter(
-    (move) => hitDamage(active, state.wild, move, catalog, BEST_HIT) < state.wild.hp,
+  const leaving = (roll: Rng) =>
+    moves.filter((move) => hitDamage(active, state.wild, move, catalog, roll) < state.wild.hp);
+  return (
+    strongest(active, state.wild, leaving(BEST_HIT), catalog) ??
+    strongest(active, state.wild, leaving(TYPICAL_HIT), catalog)
   );
-  return strongest(active, state.wild, safe, catalog);
 }
 
 function strongest(

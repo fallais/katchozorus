@@ -92,8 +92,11 @@ export interface StoryStep {
   readonly timeMs: number;
 }
 
-interface Ground {
+/** Where on the world a player looks for wildlife. */
+export interface HuntingGround {
   readonly mapId: string;
+  /** The habitat to walk in, or `null` for the map's open grass. */
+  readonly area: string | null;
   readonly slots: readonly EncounterSlot[];
   readonly rate: number;
 }
@@ -103,7 +106,11 @@ function questMap(world: EvalWorld, quest: Quest): string | undefined {
 }
 
 /** Where a player would hunt for an objective's creatures. */
-function huntingGround(world: EvalWorld, quest: Quest, objective: CreatureObjective): Ground {
+export function huntingGround(
+  world: EvalWorld,
+  quest: Quest,
+  objective: CreatureObjective,
+): HuntingGround {
   const { speciesId } = objective;
   const mapIds = objective.mapId !== null ? [objective.mapId] : [...world.maps.keys()];
   if (speciesId === null) {
@@ -112,15 +119,15 @@ function huntingGround(world: EvalWorld, quest: Quest, objective: CreatureObject
     if (mapId === undefined || table === undefined) {
       throw new Error(`Quest ${quest.id} asks for creatures where none live`);
     }
-    return { mapId, slots: table.slots, rate: table.rate };
+    return { mapId, area: null, slots: table.slots, rate: table.rate };
   }
-  let best: Ground | null = null;
+  let best: HuntingGround | null = null;
   for (const mapId of mapIds) {
     const table = world.tableOf(mapId);
-    const slots = table === undefined ? null : bestGroundFor(table, speciesId);
-    if (table === undefined || slots === null) continue;
-    if (best === null || shareOf(slots, speciesId) > shareOf(best.slots, speciesId)) {
-      best = { mapId, slots, rate: table.rate };
+    const ground = table === undefined ? null : bestGroundFor(table, speciesId);
+    if (table === undefined || ground === null) continue;
+    if (best === null || shareOf(ground.slots, speciesId) > shareOf(best.slots, speciesId)) {
+      best = { mapId, ...ground, rate: table.rate };
     }
   }
   if (best === null)
@@ -128,17 +135,23 @@ function huntingGround(world: EvalWorld, quest: Quest, objective: CreatureObject
   return best;
 }
 
-/** The wildlife a player trains on to reach a level: the set battle's own map, if it has any. */
-function trainingGround(world: EvalWorld, mapId: string | undefined, level: number): Ground {
+/** The wildlife a player trains on to reach a level: the given map's own, if it has any. */
+export function trainingGround(
+  world: EvalWorld,
+  mapId: string | undefined,
+  level: number,
+): HuntingGround {
   const own = mapId === undefined ? undefined : world.tableOf(mapId);
-  if (mapId !== undefined && own !== undefined) return { mapId, slots: own.slots, rate: own.rate };
-  let best: (Ground & { readonly min: number }) | null = null;
+  if (mapId !== undefined && own !== undefined) {
+    return { mapId, area: null, slots: own.slots, rate: own.rate };
+  }
+  let best: (HuntingGround & { readonly min: number }) | null = null;
   for (const id of world.maps.keys()) {
     const table = world.tableOf(id);
     const range = table === undefined ? null : levelRange(table);
     if (table === undefined || range === null || range.min > level) continue;
     if (best === null || range.min > best.min) {
-      best = { mapId: id, slots: table.slots, rate: table.rate, min: range.min };
+      best = { mapId: id, area: null, slots: table.slots, rate: table.rate, min: range.min };
     }
   }
   if (best === null) throw new Error(`Nowhere to train for level ${level}`);
@@ -151,7 +164,7 @@ export function progressStory(input: StoryInput): readonly StoryStep[] {
   const { catalog } = world;
   let xp = xpForLevel(input.starterLevel);
   let money = input.startingMoney;
-  const fightOn = (ground: Ground, battles: number, xpEach: number): number => {
+  const fightOn = (ground: HuntingGround, battles: number, xpEach: number): number => {
     xp += battles * xpEach;
     const each = battleMs(time, input.wildTurns(ground.mapId)) + searchMs(time, ground.rate);
     return battles * each;

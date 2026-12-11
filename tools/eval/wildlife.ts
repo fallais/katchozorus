@@ -35,16 +35,22 @@ export function shareOf(slots: readonly EncounterSlot[], speciesId: string): num
   return matching / total;
 }
 
-/** The part of a table, its open grass or one habitat, where a species is met most often. */
-export function bestGroundFor(
-  table: EncounterTable,
-  speciesId: string,
-): readonly EncounterSlot[] | null {
-  const grounds = [table.slots, ...Object.values(table.habitats ?? {})];
-  let best: readonly EncounterSlot[] | null = null;
+/** A part of a map's wildlife: its open grass (`area` is `null`) or one named habitat. */
+export interface Ground {
+  readonly area: string | null;
+  readonly slots: readonly EncounterSlot[];
+}
+
+/** The part of a table where a species is met most often, or `null` if it lives nowhere in it. */
+export function bestGroundFor(table: EncounterTable, speciesId: string): Ground | null {
+  const grounds: Ground[] = [
+    { area: null, slots: table.slots },
+    ...Object.entries(table.habitats ?? {}).map(([area, slots]) => ({ area, slots })),
+  ];
+  let best: Ground | null = null;
   let bestShare = 0;
   for (const ground of grounds) {
-    const share = shareOf(ground, speciesId);
+    const share = shareOf(ground.slots, speciesId);
     if (share > bestShare) {
       best = ground;
       bestShare = share;
