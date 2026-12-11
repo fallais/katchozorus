@@ -21,6 +21,7 @@ import {
   type BattleState,
   type TurnResult,
 } from "./battle";
+import { levelGapFactor } from "../creature/experience";
 import { resolveTurn } from "./turn";
 
 const stats = (speed: number, hp = 60): Stats => ({
@@ -221,6 +222,20 @@ describe("resolveTurn: fighting", () => {
     expect(gains.map(([index]) => index)).toEqual([0, 1]);
     expect(gains[0]?.[1]).toBe(gains[1]?.[1]);
     expect(state.party[2]?.xp).toBe(benched.xp);
+  });
+
+  it("teaches a creature far above the wild one less than one of its level", () => {
+    const wild = { ...creature(SLOW, "wild", 10), hp: 1 };
+    const gain = (level: number): number => {
+      const { events } = play(battle([creature(FAST, "a", level)], wild), {
+        kind: "fight",
+        moveId: "nibble",
+      });
+      const earned = events.find((event) => event.kind === "experience");
+      return earned?.kind === "experience" ? earned.amount : 0;
+    };
+    expect(gain(12)).toBe(Math.floor(gain(10) * levelGapFactor(10, 12)));
+    expect(gain(12)).toBeLessThan(gain(10));
   });
 
   it("asks for a replacement when the active creature collapses and others can fight", () => {

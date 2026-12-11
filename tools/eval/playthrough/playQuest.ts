@@ -58,6 +58,7 @@ export function playQuest(bot: Bot, world: EvalWorld, quest: Quest, script: Ques
   bot.talkTo(quest.turnInId, script.complete(quest.id));
   const granted = session.completeQuest(quest.id);
   for (const growth of granted.growth) {
+    bot.xp.quests += growth.after.xp - growth.before.xp;
     bot.learn(
       growth.events.flatMap((event) =>
         event.kind === "moveOffered"

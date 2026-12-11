@@ -81,7 +81,7 @@ export interface Quest {
   readonly turnInId: string;
   /** Quests that must be completed before this one is offered. */
   readonly requires: readonly string[];
-  /** Shown to the player as guidance only. */
+  /** The level it is meant for: shown to the player, and what its experience is scaled against. */
   readonly level: number;
   /** Empty for quests that only ask the player to go and talk to someone. */
   readonly objectives: readonly QuestObjective[];

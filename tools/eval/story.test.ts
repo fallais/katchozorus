@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { levelForXp, xpForLevel, xpReward } from "@/domain/creature/experience";
+import { levelForXp, scaledXp, xpForLevel, xpReward } from "@/domain/creature/experience";
 import type { Quest } from "@/domain/quest/quest";
 import { makeCatalog, makeSpecies } from "@/domain/testing/fixtures";
 import type { WorldMap } from "@/domain/world/worldMap";
@@ -115,7 +115,11 @@ describe("progressStory", () => {
   it("counts the battles met while looking for a species, and the experience they bring", () => {
     const [hunt] = progressStory(input(null));
     const met = 2 / 0.25;
-    const xp = xpForLevel(5) + met * averageXp(slots, catalog) + 100;
+    let xp = xpForLevel(5);
+    for (let battle = 0; battle < met; battle += 1) {
+      xp += averageXp(slots, catalog, levelForXp(xp));
+    }
+    xp += scaledXp(100, 5, levelForXp(xp));
     expect(hunt).toMatchObject({ battles: met, arrivalLevel: 5, money: 140 });
     expect(hunt?.leavingLevel).toBe(levelForXp(xp));
   });
@@ -127,7 +131,7 @@ describe("progressStory", () => {
     expect(trained?.trainingBattles).toBeGreaterThan(0);
     expect(trained?.setBattleLevel).toBe(20);
     expect(trained?.timeMs).toBeGreaterThan(untrained?.timeMs ?? 0);
-    const after = xpForLevel(20) + xpReward(boss, 12);
-    expect(trained?.leavingLevel).toBeGreaterThanOrEqual(levelForXp(after));
+    const after = xpForLevel(20) + scaledXp(xpReward(boss, 12), 12, 20);
+    expect(trained?.leavingLevel).toBe(levelForXp(after));
   });
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { xpReward } from "@/domain/creature/experience";
+import { levelGapFactor, scaledXp, xpReward } from "@/domain/creature/experience";
 import { makeCatalog, makeSpecies } from "@/domain/testing/fixtures";
 import { averageXp, bestGroundFor, expectedLures, shareOf } from "./wildlife";
 
@@ -13,12 +13,20 @@ describe("averageXp", () => {
       { speciesId: "small", minLevel: 5, maxLevel: 5, weight: 3 },
       { speciesId: "big", minLevel: 4, maxLevel: 6, weight: 1 },
     ];
-    const bigAverage = (xpReward(big, 4) + xpReward(big, 5) + xpReward(big, 6)) / 3;
-    expect(averageXp(slots, catalog)).toBeCloseTo((3 * xpReward(small, 5) + bigAverage) / 4);
+    const bigAt = (level: number) => scaledXp(xpReward(big, level), level, 5);
+    const bigAverage = (bigAt(4) + bigAt(5) + bigAt(6)) / 3;
+    expect(averageXp(slots, catalog, 5)).toBeCloseTo((3 * xpReward(small, 5) + bigAverage) / 4);
+  });
+
+  it("teaches less to a creature that has outgrown the wildlife", () => {
+    const slots = [{ speciesId: "small", minLevel: 5, maxLevel: 5, weight: 1 }];
+    expect(averageXp(slots, catalog, 7)).toBe(
+      Math.floor(xpReward(small, 5) * levelGapFactor(5, 7)),
+    );
   });
 
   it("is zero with no wildlife", () => {
-    expect(averageXp([], catalog)).toBe(0);
+    expect(averageXp([], catalog, 5)).toBe(0);
   });
 });
 

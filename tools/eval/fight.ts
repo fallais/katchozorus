@@ -15,6 +15,8 @@ export interface FightResult {
   readonly itemsUsed: Readonly<Record<string, number>>;
   /** Moves that party members could have learned on levelling up, but had no free slot for. */
   readonly offers: readonly MoveOffer[];
+  /** Experience earned by the whole party. */
+  readonly xp: number;
 }
 
 export interface MoveOffer {
@@ -33,6 +35,7 @@ export function fight(
   let turns = 0;
   const itemsUsed: Record<string, number> = {};
   const offers: MoveOffer[] = [];
+  let xp = 0;
   while (state.outcome === null) {
     if (turns >= MAX_TURNS) throw new Error(`Battle against ${state.wild.speciesId} never ended`);
     const action = chooseAction(state, catalog, policy);
@@ -45,6 +48,7 @@ export function fight(
     if (action.kind === "item") itemsUsed[action.itemId] = (itemsUsed[action.itemId] ?? 0) + 1;
     for (const event of played.value.events) {
       if (event.kind !== "experience") continue;
+      xp += event.amount;
       for (const growth of event.growth) {
         if (growth.kind === "moveOffered")
           offers.push({ partyIndex: event.partyIndex, moveId: growth.moveId });
@@ -53,5 +57,5 @@ export function fight(
     state = played.value.state;
     turns += 1;
   }
-  return { state, outcome: state.outcome, turns, itemsUsed, offers };
+  return { state, outcome: state.outcome, turns, itemsUsed, offers, xp };
 }

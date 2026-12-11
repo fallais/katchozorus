@@ -65,6 +65,8 @@ export class Bot {
   losses = 0;
   /** Lures made because none could be bought. */
   madeLures = 0;
+  /** Experience earned by the whole party, by where it came from. */
+  readonly xp = { battles: 0, quests: 0 };
   private area: string | undefined;
   private readonly restSpots: readonly Approach[];
 
@@ -84,6 +86,10 @@ export class Bot {
   get place(): Place {
     const { mapId, x, y } = this.session.data.player;
     return { mapId, x, y };
+  }
+
+  get leadLevel(): number {
+    return this.session.data.party[0]?.level ?? 0;
   }
 
   get totalMs(): number {
@@ -218,6 +224,7 @@ export class Bot {
     const result = fight(battle, catalog, this.context.rng, policy);
     this.session.finishBattle(result.state);
     this.spend("battles", battleMs(this.context.time, result.turns));
+    this.xp.battles += result.xp;
     if (result.outcome === "lost") {
       this.losses += 1;
       this.arrive();
@@ -271,8 +278,12 @@ export class Bot {
     return max === 0 ? 0 : hp / max;
   }
 
+  /** Worn out when the team as a whole is, or when the creature that leads it is. */
   private isWorn(): boolean {
-    return this.hpShare() < REST_BELOW;
+    const lead = this.session.data.party[0];
+    if (lead === undefined) return true;
+    const leadMax = statsOf(lead, this.context.world.catalog.species(lead.speciesId)).hp;
+    return this.hpShare() < REST_BELOW || lead.hp < leadMax * REST_BELOW;
   }
 
   private restIfWorn(): void {

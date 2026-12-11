@@ -1,10 +1,13 @@
 import type { SetBattle } from "@/domain/battle/setBattle";
-import { levelForXp, xpForLevel, xpReward } from "@/domain/creature/experience";
+import { levelForXp, scaledXp, xpForLevel, xpReward } from "@/domain/creature/experience";
 import type { CreatureObjective, Quest } from "@/domain/quest/quest";
 import { levelRange, type EncounterSlot } from "@/domain/world/encounter";
 import { battleMs, dialogueMs, searchMs, type TimeModel } from "./timeModel";
 import { averageXp, bestGroundFor, shareOf } from "./wildlife";
 import type { EvalWorld } from "./world";
+
+/** Far beyond any sensible amount of training: only content no wildlife can train for gets here. */
+const MAX_TRAINING_BATTLES = 10_000;
 
 export interface Chain {
   readonly id: string;
@@ -164,10 +167,14 @@ export function progressStory(input: StoryInput): readonly StoryStep[] {
   const { catalog } = world;
   let xp = xpForLevel(input.starterLevel);
   let money = input.startingMoney;
-  const fightOn = (ground: HuntingGround, battles: number, xpEach: number): number => {
-    xp += battles * xpEach;
-    const each = battleMs(time, input.wildTurns(ground.mapId)) + searchMs(time, ground.rate);
-    return battles * each;
+  const battleTime = (ground: HuntingGround): number =>
+    battleMs(time, input.wildTurns(ground.mapId)) + searchMs(time, ground.rate);
+  /** Fights battles one by one, each teaching less as the lead outgrows the ground. */
+  const fightOn = (ground: HuntingGround, battles: number, learns: boolean): number => {
+    if (learns) {
+      for (let i = 0; i < battles; i += 1) xp += averageXp(ground.slots, catalog, levelForXp(xp));
+    }
+    return battles * battleTime(ground);
   };
 
   return input.route.map(({ quest, chainId }) => {
@@ -184,8 +191,8 @@ export function progressStory(input: StoryInput): readonly StoryStep[] {
         const share = objective.speciesId === null ? 1 : shareOf(ground.slots, objective.speciesId);
         const met = Math.ceil(objective.count / share);
         const fought = objective.kind === "defeat" ? met : met - objective.count;
-        timeMs += fightOn(ground, fought, averageXp(ground.slots, catalog));
-        if (objective.kind === "catch") timeMs += fightOn(ground, objective.count, 0);
+        timeMs += fightOn(ground, fought, true);
+        if (objective.kind === "catch") timeMs += fightOn(ground, objective.count, false);
         battles += met;
       } else if (objective.kind === "setBattle") {
         const found = catalog.allSetBattles.find(
@@ -196,17 +203,25 @@ export function progressStory(input: StoryInput): readonly StoryStep[] {
         const target = input.targetLevel(found);
         if (target !== null && levelForXp(xp) < target) {
           const ground = trainingGround(world, world.setBattleMap(found.id), target);
-          const xpEach = averageXp(ground.slots, catalog);
-          trainingBattles = Math.ceil((xpForLevel(target) - xp) / xpEach);
-          timeMs += fightOn(ground, trainingBattles, xpEach);
+          while (levelForXp(xp) < target) {
+            if (trainingBattles >= MAX_TRAINING_BATTLES) {
+              throw new Error(
+                `Training for ${found.id} on ${ground.mapId} never reaches ${target}`,
+              );
+            }
+            xp += averageXp(ground.slots, catalog, levelForXp(xp));
+            trainingBattles += 1;
+          }
+          timeMs += trainingBattles * battleTime(ground);
         }
         setBattleLevel = levelForXp(xp);
         timeMs += battleMs(time, input.setBattleTurns(found, setBattleLevel));
-        xp += xpReward(catalog.species(found.speciesId), found.level);
+        const reward = xpReward(catalog.species(found.speciesId), found.level);
+        xp += scaledXp(reward, found.level, setBattleLevel);
       }
     }
 
-    xp += quest.reward.xp;
+    xp += scaledXp(quest.reward.xp, quest.level, levelForXp(xp));
     money += quest.reward.money;
     return {
       questId: quest.id,

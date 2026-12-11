@@ -1,6 +1,6 @@
 import type { Catalog } from "../catalog";
 import { gainExperience, isFainted, statsOf, type Creature } from "../creature/creature";
-import { xpReward } from "../creature/experience";
+import { scaledXp, xpReward } from "../creature/experience";
 import { consumeItem } from "../item/inventory";
 import { applyRestore } from "../item/restore";
 import type { Stats } from "../creature/stats";
@@ -215,7 +215,8 @@ class Turn {
     for (const index of earners) {
       const before = party[index];
       if (before === undefined) continue;
-      const growth = gainExperience(before, this.catalog.species(before.speciesId), share);
+      const earned = scaledXp(share, wild.level, before.level);
+      const growth = gainExperience(before, this.catalog.species(before.speciesId), earned);
       party[index] = growth.creature;
       this.events.push({
         kind: "experience",

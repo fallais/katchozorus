@@ -1,7 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { makeSpecies } from "../testing/fixtures";
 import { createCreature, gainExperience, latestMovesAt, replaceMove, statsOf } from "./creature";
-import { MAX_XP, levelForXp, xpForLevel } from "./experience";
+import {
+  LEVEL_GAP_STEP,
+  MAX_LEVEL_GAP_FACTOR,
+  MAX_XP,
+  MIN_LEVEL_GAP_FACTOR,
+  levelForXp,
+  levelGapFactor,
+  scaledXp,
+  xpForLevel,
+} from "./experience";
 import { computeStats } from "./stats";
 
 const species = makeSpecies();
@@ -43,6 +52,27 @@ describe("experience curve", () => {
     for (const level of [1, 2, 10, 57, 100]) expect(levelForXp(xpForLevel(level))).toBe(level);
     expect(levelForXp(xpForLevel(10) - 1)).toBe(9);
     expect(levelForXp(MAX_XP * 2)).toBe(100);
+  });
+});
+
+describe("levelGapFactor", () => {
+  it("is neutral at the challenge's level and moves a step per level of difference", () => {
+    expect(levelGapFactor(20, 20)).toBe(1);
+    expect(levelGapFactor(20, 22)).toBeCloseTo(1 - 2 * LEVEL_GAP_STEP);
+    expect(levelGapFactor(20, 19)).toBeCloseTo(1 + LEVEL_GAP_STEP);
+  });
+
+  it("is bounded both ways", () => {
+    expect(levelGapFactor(5, 60)).toBe(MIN_LEVEL_GAP_FACTOR);
+    expect(levelGapFactor(60, 5)).toBe(MAX_LEVEL_GAP_FACTOR);
+  });
+});
+
+describe("scaledXp", () => {
+  it("scales and rounds down, but always teaches something", () => {
+    expect(scaledXp(100, 20, 22)).toBe(Math.floor(100 * levelGapFactor(20, 22)));
+    expect(scaledXp(3, 5, 60)).toBe(1);
+    expect(scaledXp(0, 20, 20)).toBe(0);
   });
 });
 

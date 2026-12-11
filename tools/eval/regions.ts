@@ -25,7 +25,7 @@ export function regionFacts(world: EvalWorld): readonly RegionFacts[] {
     const range = table === undefined ? null : levelRange(table);
     if (table === undefined || range === null) continue;
     const slots = allSlots(table);
-    const xpPerBattle = averageXp(slots, world.catalog);
+    const xpPerBattle = averageXp(slots, world.catalog, range.min);
     facts.push({
       mapId: map.id,
       name: map.name,

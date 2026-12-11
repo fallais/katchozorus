@@ -342,7 +342,7 @@ export class GameSession {
       this.current.inventory,
     );
     const completed = { ...this.current, quests, inventory };
-    const granted = grantReward(completed, quest.reward, this.deps.catalog);
+    const granted = grantReward(completed, quest.reward, quest.level, this.deps.catalog);
     this.current = granted.data;
     return granted;
   }

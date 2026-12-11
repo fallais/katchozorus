@@ -1,6 +1,6 @@
 import { catchProbability } from "@/domain/battle/catching";
 import type { Catalog } from "@/domain/catalog";
-import { xpReward } from "@/domain/creature/experience";
+import { scaledXp, xpReward } from "@/domain/creature/experience";
 import type { EncounterSlot, EncounterTable } from "@/domain/world/encounter";
 
 /** The HP share a player wears a creature down to before throwing lures. */
@@ -9,8 +9,12 @@ export const TAMING_HP_SHARE = 1 / 4;
 const totalWeight = (slots: readonly EncounterSlot[]): number =>
   slots.reduce((sum, slot) => sum + slot.weight, 0);
 
-/** Average experience for beating one creature drawn from these slots. */
-export function averageXp(slots: readonly EncounterSlot[], catalog: Catalog): number {
+/** Average experience a creature of `earnerLevel` gets for beating one drawn from these slots. */
+export function averageXp(
+  slots: readonly EncounterSlot[],
+  catalog: Catalog,
+  earnerLevel: number,
+): number {
   const total = totalWeight(slots);
   if (total === 0) return 0;
   let sum = 0;
@@ -18,7 +22,7 @@ export function averageXp(slots: readonly EncounterSlot[], catalog: Catalog): nu
     const species = catalog.species(slot.speciesId);
     let levels = 0;
     for (let level = slot.minLevel; level <= slot.maxLevel; level += 1) {
-      levels += xpReward(species, level);
+      levels += scaledXp(xpReward(species, level), level, earnerLevel);
     }
     sum += (slot.weight * levels) / (slot.maxLevel - slot.minLevel + 1);
   }

@@ -23,6 +23,10 @@ export interface PlaythroughInput {
 export interface QuestMilestone {
   readonly questId: string;
   readonly chainId: string;
+  /** The level the quest suggests to the player. */
+  readonly guideLevel: number;
+  /** The lead's level when the bot set out on it. */
+  readonly arrivalLevel: number;
   /** Play time when it was handed in. */
   readonly atMs: number;
   readonly leadLevel: number;
@@ -45,6 +49,8 @@ export interface PlaythroughResult {
   /** Lures made from gathered materials because none could be bought. */
   readonly madeLures: number;
   readonly finalLevel: number;
+  /** Experience earned by the whole party, by where it came from. */
+  readonly xp: { readonly battles: number; readonly quests: number };
   readonly completed: readonly QuestMilestone[];
   /** Quests the bot could not finish, and why. */
   readonly stuck: readonly StuckQuest[];
@@ -76,6 +82,7 @@ export function playthrough(input: PlaythroughInput): PlaythroughResult {
         quest.requires.every((id) => isCompleted(session.data.quests, id)),
     );
     if (next === undefined) break;
+    const arrivalLevel = bot.leadLevel;
     try {
       playQuest(bot, world, next.quest, input.script);
     } catch (error) {
@@ -86,8 +93,10 @@ export function playthrough(input: PlaythroughInput): PlaythroughResult {
     completed.push({
       questId: next.quest.id,
       chainId: next.chainId,
+      guideLevel: next.quest.level,
+      arrivalLevel,
       atMs: bot.totalMs,
-      leadLevel: session.data.party[0]?.level ?? 0,
+      leadLevel: bot.leadLevel,
     });
     pending = pending.filter((step) => step !== next);
     blocked.clear();
@@ -102,7 +111,8 @@ export function playthrough(input: PlaythroughInput): PlaythroughResult {
     wildBattles: bot.wildBattles,
     losses: bot.losses,
     madeLures: bot.madeLures,
-    finalLevel: session.data.party[0]?.level ?? 0,
+    finalLevel: bot.leadLevel,
+    xp: { ...bot.xp },
     completed,
     stuck: pending.map(({ quest }) => ({
       questId: quest.id,

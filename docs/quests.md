@@ -33,7 +33,7 @@ Built too, the trade quests: The Drying Racks, A Salve for the Gate and The Join
 - Guidance: quest givers and targets on the minimap and the world map, one tracked quest shown on the overworld, abandoning a quest.
 - Repeatable hunts for players who like farming: a daily task board in each camp, small rewards, never needed for the story.
 - Rewards later on: recipes, silver and gold scale eggs, outfits for the player, standing with each camp that improves its trader's stock.
-- Quest levels shown against the team's level; quests far below the team could give less experience.
+- Quest levels shown against the team's level. Built: every creature learns less from quests and battles below its level and more from those above it, so the team stays near the story's levels whatever order quests are done in.
 
 ## Open
 
