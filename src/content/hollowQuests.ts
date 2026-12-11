@@ -601,4 +601,53 @@ export const HOLLOW_QUESTS: readonly QuestContent[] = [
       },
     },
   },
+  {
+    id: "marks-that-last",
+    giverId: "hanno",
+    turnInId: "hanno",
+    requires: ["the-elders-apprentice"],
+    level: 6,
+    objectives: [{ kind: "deliver", itemId: "bone-shard", count: 3 }],
+    reward: { xp: 180, money: 90, items: {} },
+    text: {
+      en: {
+        title: "Marks That Last",
+        offer: [
+          "The post is full. Marks from the top to the ground, and the bottom ones are going soft. Wood remembers for a lifetime, no longer.",
+          "At the Old Bones, east of Fernhollow, the ground gives up splinters of bone gone to stone after the rain. Heavier than bone, and they carve just the same.",
+          "Dig me three. With your hands, not a spear. Bone breaks where you rush it.",
+        ],
+        accepted:
+          "Dig slowly. The ground has kept them a long time. It can let them go slowly too.",
+        summary:
+          "Hanno's carving post is full, and wood rots. Dig three Bone Shards out of the ground at the Old Bones, east of Fernhollow, and bring them to Hanno at Greatroot to carve the marks on.",
+        reminder: "Three shards from the Old Bones. Bone gone to stone, heavy in the hand.",
+        complete: [
+          "Heavy, aren't they? Feel the cold in them. That's the stone. The bone is still there, it only changed what it's made of.",
+          "The first marks of the new post go on these: Miro's three. They'll outlast the post, and me, and maybe the great tree.",
+          "Did the ground show you a shape as you dug? Ribs, a jaw, the curl of a tail? It does that, sometimes.",
+          "I carve shapes. I don't read them. Maren the Stone-Reader does, at Stillwater, if you ever walk that far. Take Maren what you find.",
+        ],
+      },
+      fr: {
+        title: "Des marques qui durent",
+        offer: [
+          "Le poteau est plein. Des marques du haut jusqu'au sol, et celles du bas commencent à pourrir. Le bois se souvient le temps d'une vie, pas plus.",
+          "Aux Old Bones, à l'est de Fernhollow, la terre rend des éclats d'os changés en pierre après la pluie. Plus lourds que l'os, et ils se gravent pareil.",
+          "Déterre-m'en trois. Avec les mains, pas avec une lance. L'os casse là où on le brusque.",
+        ],
+        accepted:
+          "Creuse doucement. La terre les garde depuis longtemps. Elle peut bien les rendre doucement.",
+        summary:
+          "Le poteau gravé de Hanno est plein, et le bois pourrit. Déterre trois éclats d'os aux Old Bones, à l'est de Fernhollow, et rapporte-les à Hanno, à Greatroot, pour y graver les marques.",
+        reminder: "Trois éclats des Old Bones. De l'os devenu pierre, lourd dans la main.",
+        complete: [
+          "Lourds, hein ? Sens le froid dedans. C'est la pierre. L'os est toujours là, il a seulement changé de matière.",
+          "Les premières marques du nouveau poteau iront là-dessus : les trois de Miro. Elles dureront plus que le poteau, plus que moi, et peut-être plus que le grand arbre.",
+          "La terre t'a montré une forme, pendant que tu creusais ? Des côtes, une mâchoire, une queue enroulée ? Ça lui arrive.",
+          "Moi, je grave les formes. Je ne les lis pas. Maren, la liseuse de pierres, sait les lire, à Stillwater, si tu marches un jour jusque-là. Apporte à Maren ce que tu trouves.",
+        ],
+      },
+    },
+  },
 ];
