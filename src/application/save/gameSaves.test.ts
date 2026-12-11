@@ -15,14 +15,14 @@ const saveAt = (savedAt: number): SaveData => ({
   player: { name: "Ari", trainerId: "t-1", mapId: "town", x: 1, y: 1, facing: "down" },
   party: [],
   storage: [],
-  dex: { seen: [], caught: [] },
+  dex: { seen: [], caught: [], fossils: {} },
   inventory: {},
   money: 0,
   badges: [],
   flags: {},
   quests: {},
-  professions: { herbalism: 0, mining: 0 },
-  professionCaps: { herbalism: 10, mining: 10 },
+  professions: { herbalism: 0, mining: 0, digging: 0 },
+  professionCaps: { herbalism: 10, mining: 10, digging: 10 },
   gathered: {},
 });
 

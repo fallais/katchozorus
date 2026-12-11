@@ -55,12 +55,16 @@ describe("gather", () => {
 
   it("refuses spots above the player's skill", () => {
     const hard = makeGatherNode({ level: 3 });
-    const novice = makeSave({ professions: { herbalism: professionXpForLevel(2), mining: 0 } });
+    const novice = makeSave({
+      professions: { herbalism: professionXpForLevel(2), mining: 0, digging: 0 },
+    });
     expect(gather(novice, KEY, hard, 0, sequenceRng())).toEqual({
       ok: false,
       error: "skillTooLow",
     });
-    const skilled = makeSave({ professions: { herbalism: professionXpForLevel(3), mining: 0 } });
+    const skilled = makeSave({
+      professions: { herbalism: professionXpForLevel(3), mining: 0, digging: 0 },
+    });
     expect(gather(skilled, KEY, hard, 0, sequenceRng(0, 0.9)).ok).toBe(true);
   });
 
@@ -74,14 +78,41 @@ describe("gather", () => {
   });
 
   it("teaches less from spots far below the player's skill", () => {
-    const expert = makeSave({ professions: { herbalism: professionXpForLevel(16), mining: 0 } });
+    const expert = makeSave({
+      professions: { herbalism: professionXpForLevel(16), mining: 0, digging: 0 },
+    });
     const result = gather(expert, KEY, node, 0, sequenceRng(0, 0.9));
     expect(result.ok && result.value.xp).toBe(0);
   });
 
   it("reports a level gained", () => {
-    const close = makeSave({ professions: { herbalism: professionXpForLevel(2) - 1, mining: 0 } });
+    const close = makeSave({
+      professions: { herbalism: professionXpForLevel(2) - 1, mining: 0, digging: 0 },
+    });
     const result = gather(close, KEY, node, 0, sequenceRng(0, 0.9));
     expect(result.ok && result.value).toMatchObject({ levelBefore: 1, levelAfter: 2 });
+  });
+
+  it("turns up one of a dig site's creatures kept in stone, and notes it once", () => {
+    const dig = makeGatherNode({
+      profession: "digging",
+      yield: { itemId: "bone-shard", min: 1, max: 1 },
+      bonus: null,
+      finds: [
+        { speciesId: "trilobite", weight: 1 },
+        { speciesId: "lungfish", weight: 3 },
+      ],
+    });
+    const first = gather(makeSave(), KEY, dig, 0, sequenceRng(0, 0.9));
+    expect(first.ok && first.value.fossil).toEqual({ speciesId: "lungfish", isNew: true });
+    if (!first.ok) return;
+    expect(first.value.data.dex.fossils).toEqual({ lungfish: "found" });
+    const again = gather(first.value.data, KEY, dig, 60_000, sequenceRng(0, 0.9));
+    expect(again.ok && again.value.fossil).toEqual({ speciesId: "lungfish", isNew: false });
+  });
+
+  it("finds nothing in stone at a spot that is not a dig site", () => {
+    const result = gather(makeSave(), KEY, node, 0, sequenceRng(0.5, 0.9));
+    expect(result.ok && result.value.fossil).toBeNull();
   });
 });

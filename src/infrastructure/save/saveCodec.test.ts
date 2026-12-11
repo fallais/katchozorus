@@ -19,7 +19,7 @@ const save: SaveData = {
   player: { name: "Ada", trainerId: "trainer-1", mapId: "town", x: 4, y: 7, facing: "down" },
   party: [starter],
   storage: [],
-  dex: { seen: ["baryonyx", "compsognathus"], caught: ["baryonyx"] },
+  dex: { seen: ["baryonyx", "compsognathus"], caught: ["baryonyx"], fossils: {} },
   inventory: { "amber-lure": 5 },
   money: 3000,
   badges: [],
@@ -28,8 +28,8 @@ const save: SaveData = {
     "before-dawn": { state: "completed" },
     "small-teeth": { state: "active", progress: [2] },
   },
-  professions: { herbalism: 140, mining: 25 },
-  professionCaps: { herbalism: 10, mining: 10 },
+  professions: { herbalism: 140, mining: 25, digging: 25 },
+  professionCaps: { herbalism: 10, mining: 10, digging: 10 },
   gathered: { "verdant-hollow/fern-1": 3_000_000 },
 };
 
@@ -74,7 +74,7 @@ describe("save codec", () => {
   it("starts version-3 saves with no profession skill and nothing gathered", () => {
     const { professions: _professions, gathered: _gathered, ...older } = encodeSave(save);
     const result = roundTrip({ ...older, version: 3 });
-    expect(result.ok && result.value.professions).toEqual({ herbalism: 0, mining: 0 });
+    expect(result.ok && result.value.professions).toEqual({ herbalism: 0, mining: 0, digging: 0 });
     expect(result.ok && result.value.gathered).toEqual({});
   });
 
@@ -88,17 +88,42 @@ describe("save codec", () => {
       gathered: { "verdant-hollow/fern-1": 1000 },
     });
     expect(result.ok && result.value.player).toEqual({ ...save.player, ...CAVE });
-    expect(result.ok && result.value.professionCaps).toEqual({ herbalism: 20, mining: 10 });
+    expect(result.ok && result.value.professionCaps).toEqual({
+      herbalism: 20,
+      mining: 10,
+      digging: 10,
+    });
     expect(result.ok && result.value.gathered).toEqual({});
+  });
+
+  it("starts version-5 saves with no digging skill and nothing found in stone", () => {
+    const { professions, professionCaps, dex, ...rest } = encodeSave(save);
+    const result = roundTrip({
+      ...rest,
+      version: 5,
+      dex: { seen: dex.seen, caught: dex.caught },
+      professions: { herbalism: professions.herbalism, mining: professions.mining },
+      professionCaps: { herbalism: 20, mining: professionCaps.mining },
+    });
+    expect(result.ok && result.value.dex).toEqual({ ...dex, fossils: {} });
+    expect(result.ok && result.value.professions).toEqual({ ...professions, digging: 0 });
+    expect(result.ok && result.value.professionCaps).toEqual({
+      herbalism: 20,
+      mining: professionCaps.mining,
+      digging: 10,
+    });
   });
 
   it("rejects impossible profession and gathering state", () => {
     expectInvalid(
-      { ...encodeSave(save), professions: { herbalism: professionXpForLevel(10) + 1, mining: 0 } },
+      {
+        ...encodeSave(save),
+        professions: { herbalism: professionXpForLevel(10) + 1, mining: 0, digging: 0 },
+      },
       "professions.herbalism",
     );
     expectInvalid(
-      { ...encodeSave(save), professionCaps: { herbalism: 9, mining: 10 } },
+      { ...encodeSave(save), professionCaps: { herbalism: 9, mining: 10, digging: 10 } },
       "professionCaps.herbalism",
     );
     expectInvalid(
@@ -106,12 +131,12 @@ describe("save codec", () => {
       "professionCaps.mining",
     );
     expectInvalid(
-      { ...encodeSave(save), professions: { herbalism: -1, mining: 0 } },
+      { ...encodeSave(save), professions: { herbalism: -1, mining: 0, digging: 0 } },
       "professions.herbalism",
     );
     expectInvalid({ ...encodeSave(save), professions: { herbalism: 0 } }, "professions.mining");
     expectInvalid(
-      { ...encodeSave(save), professions: { herbalism: 99_999_999, mining: 0 } },
+      { ...encodeSave(save), professions: { herbalism: 99_999_999, mining: 0, digging: 0 } },
       "professions.herbalism",
     );
     expectInvalid(
@@ -158,7 +183,10 @@ describe("save codec", () => {
       },
       "party",
     );
-    expectInvalid({ ...encodeSave(save), dex: { seen: [], caught: ["baryonyx"] } }, "dex.caught");
+    expectInvalid(
+      { ...encodeSave(save), dex: { seen: [], caught: ["baryonyx"], fossils: {} } },
+      "dex.caught",
+    );
     expectInvalid({ ...encodeSave(save), money: -1 }, "money");
   });
 

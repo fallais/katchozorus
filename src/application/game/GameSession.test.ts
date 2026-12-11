@@ -36,6 +36,13 @@ const catalog = makeCatalog({
       yield: { itemId: "frond", min: 2, max: 2 },
       bonus: null,
     }),
+    makeGatherNode({
+      id: "bones",
+      profession: "digging",
+      yield: { itemId: "frond", min: 1, max: 1 },
+      bonus: null,
+      finds: [{ speciesId: "wildling", weight: 1 }],
+    }),
   ],
   shops: [{ keeperId: "trader", stock: [{ itemId: "lure", afterQuest: null }] }],
   recipes: [
@@ -158,7 +165,7 @@ describe("GameSession", () => {
       level: 5,
       originalTrainerId: "id-1",
     });
-    expect(data.dex).toEqual({ seen: ["starter"], caught: ["starter"] });
+    expect(data.dex).toEqual({ seen: ["starter"], caught: ["starter"], fossils: {} });
     expect(data).toMatchObject({
       inventory: { salve: 5 },
       money: 300,
@@ -440,6 +447,7 @@ describe("GameSession", () => {
         levelAfter: 2,
         needsMaster: false,
         questAdvanced: false,
+        fossil: null,
       },
     });
     expect(game.data.inventory).toMatchObject({ frond: 2 });
@@ -448,6 +456,15 @@ describe("GameSession", () => {
     expect(game.gather(spot)).toEqual({ ok: false, error: "regrowing" });
     game.addPlaytime(60_000);
     expect(game.isSpotReady(spot)).toBe(true);
+  });
+
+  it("keeps what a dig turns up in stone until the stone-reader reads it", () => {
+    const game = newGame();
+    const dug = game.gather({ id: "dig-1", nodeId: "bones" });
+    expect(dug.ok && dug.value.fossil).toEqual({ speciesId: "wildling", isNew: true });
+    expect(game.readFossils()).toEqual(["wildling"]);
+    expect(game.data.dex.fossils).toEqual({ wildling: "read" });
+    expect(game.readFossils()).toEqual([]);
   });
 
   it("keeps spots apart by map", () => {

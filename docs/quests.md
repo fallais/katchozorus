@@ -22,7 +22,7 @@ Built: The Unfinished Flute, Stings in the Reeds, A Finished Song and Wings Agai
 Built too, the trade quests: The Drying Racks, A Salve for the Gate and The Jointed Reed (Nema the healer teaches herbalism, and the last one hands over an Emberroot Tonic); Spearheads, Sap Turned to Stone and Glass From the Rift (Oskel the flint-knapper teaches mining).
 
 - **Mirefen:** the trader's stock grows as you bring him dried fish and amber.
-- **Saltreef Coast:** a fisher needs an Ichthyosaurus seen up close; Asi's stone spirals lead to the first fossil dig once digging exists.
+- **Saltreef Coast:** a fisher needs an Ichthyosaurus seen up close; Asi's stone spirals become a dig site for older sea creatures.
 
 ## Mechanics to add as the quests need them
 

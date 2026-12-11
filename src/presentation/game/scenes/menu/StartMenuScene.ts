@@ -17,6 +17,7 @@ import { BagScreen } from "./BagScreen";
 import { CraftsScreen } from "./CraftsScreen";
 import { DexEntryScreen } from "./DexEntryScreen";
 import { DexScreen } from "./DexScreen";
+import { FossilsScreen } from "./FossilsScreen";
 import type { MenuContext } from "./MenuContext";
 import { MENU_DEPTH, MENU_LAYOUT } from "./menuLayout";
 import { AboutScreen } from "./AboutScreen";
@@ -34,6 +35,7 @@ const ENTRIES = [
   "team",
   "quests",
   "dex",
+  "fossils",
   "bag",
   "crafts",
   "map",
@@ -104,6 +106,7 @@ export class StartMenuScene extends Scene {
       team: new TeamScreen(context, new SummaryScreen(context)),
       quests: new QuestsScreen(context),
       dex: new DexScreen(context, new DexEntryScreen(context)),
+      fossils: new FossilsScreen(context),
       bag: new BagScreen(context),
       crafts: new CraftsScreen(context),
       save: new SaveScreen(context),

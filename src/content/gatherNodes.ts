@@ -1,12 +1,14 @@
 import type { GatherNode } from "@/domain/profession/gathering";
 import type { Localized } from "@/domain/shared/language";
 import type { ItemId } from "./items";
+import type { SpeciesId } from "./species";
 
 const MINUTE_MS = 60_000;
 
 export interface GatherNodeContent extends GatherNode {
   readonly yield: GatherNode["yield"] & { readonly itemId: ItemId };
   readonly bonus: (NonNullable<GatherNode["bonus"]> & { readonly itemId: ItemId }) | null;
+  readonly finds: readonly (GatherNode["finds"][number] & { readonly speciesId: SpeciesId })[];
   /** What the player sees when they face it. */
   readonly name: Localized<string>;
 }
@@ -21,6 +23,7 @@ export const GATHER_NODES = [
     regrowMs: 4 * MINUTE_MS,
     yield: { itemId: "fern-frond", min: 1, max: 3 },
     bonus: null,
+    finds: [],
     name: { en: "a patch of young ferns", fr: "un carré de jeunes fougères" },
   },
   {
@@ -31,6 +34,7 @@ export const GATHER_NODES = [
     regrowMs: 6 * MINUTE_MS,
     yield: { itemId: "cycad-nut", min: 1, max: 2 },
     bonus: null,
+    finds: [],
     name: { en: "a cycad heavy with seed", fr: "un cycas chargé de graines" },
   },
   {
@@ -41,6 +45,7 @@ export const GATHER_NODES = [
     regrowMs: 5 * MINUTE_MS,
     yield: { itemId: "horsetail-stem", min: 1, max: 3 },
     bonus: { itemId: "fern-frond", chance: 0.2 },
+    finds: [],
     name: { en: "a bed of horsetails", fr: "un lit de prêles" },
   },
   {
@@ -51,6 +56,7 @@ export const GATHER_NODES = [
     regrowMs: 6 * MINUTE_MS,
     yield: { itemId: "cone-flower-bud", min: 1, max: 2 },
     bonus: null,
+    finds: [],
     name: { en: "a cone-flower in bud", fr: "une fleur-cône en bouton" },
   },
   {
@@ -61,6 +67,7 @@ export const GATHER_NODES = [
     regrowMs: 8 * MINUTE_MS,
     yield: { itemId: "emberroot", min: 1, max: 2 },
     bonus: null,
+    finds: [],
     name: { en: "a red tuft of emberroot", fr: "une touffe rouge de braiseracine" },
   },
   {
@@ -71,6 +78,7 @@ export const GATHER_NODES = [
     regrowMs: 4 * MINUTE_MS,
     yield: { itemId: "flint", min: 1, max: 3 },
     bonus: null,
+    finds: [],
     name: { en: "flint nodules in the chalk", fr: "des rognons de silex dans la craie" },
   },
   {
@@ -81,6 +89,7 @@ export const GATHER_NODES = [
     regrowMs: 6 * MINUTE_MS,
     yield: { itemId: "raw-amber", min: 1, max: 2 },
     bonus: { itemId: "clear-amber", chance: 0.05 },
+    finds: [],
     name: { en: "a seam of amber in the rock", fr: "un filon d'ambre dans la roche" },
   },
   {
@@ -91,7 +100,40 @@ export const GATHER_NODES = [
     regrowMs: 8 * MINUTE_MS,
     yield: { itemId: "obsidian", min: 1, max: 2 },
     bonus: null,
+    finds: [],
     name: { en: "a black flow of obsidian", fr: "une coulée noire d'obsidienne" },
+  },
+  {
+    id: "bone-bed",
+    profession: "digging",
+    level: 1,
+    xp: 12,
+    regrowMs: 6 * MINUTE_MS,
+    yield: { itemId: "bone-shard", min: 1, max: 2 },
+    bonus: null,
+    finds: [
+      { speciesId: "coelophysis", weight: 35 },
+      { speciesId: "plateosaurus", weight: 30 },
+      { speciesId: "desmatosuchus", weight: 20 },
+      { speciesId: "mastodonsaurus", weight: 15 },
+    ],
+    name: { en: "a bed of crumbling bone", fr: "un lit d'os qui s'effrite" },
+  },
+  {
+    id: "shale-bank",
+    profession: "digging",
+    level: 6,
+    xp: 18,
+    regrowMs: 8 * MINUTE_MS,
+    yield: { itemId: "shale-flake", min: 1, max: 2 },
+    bonus: null,
+    finds: [
+      { speciesId: "hyneria", weight: 35 },
+      { speciesId: "ichthyostega", weight: 30 },
+      { speciesId: "arthropleura", weight: 20 },
+      { speciesId: "dunkleosteus", weight: 15 },
+    ],
+    name: { en: "a bank of layered shale", fr: "un talus de schiste feuilleté" },
   },
 ] as const satisfies readonly GatherNodeContent[];
 

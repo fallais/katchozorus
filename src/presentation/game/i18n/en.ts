@@ -99,10 +99,14 @@ export const en = {
       regrowing: {
         herbalism: "It has been picked clean. It will grow back in a while.",
         mining: "It has been dug out. More will show in a while.",
+        digging: "Freshly dug. The rain will wash more out of the ground in a while.",
       },
       skillTooLow: (spot: string, profession: string, level: number): string =>
         `${spot}. You need ${profession} level ${level} to gather here.`,
       bagFull: (item: string): string => `Your bag can't hold any more ${item}.`,
+      newFossil: (species: string): string =>
+        `A shape in the rock: ${species}, kept in stone! A stone-reader could tell you more.`,
+      knownFossil: (species: string): string => `Another ${species}, kept in stone.`,
     },
     signs: {
       "fernhollow.camp": "FERNHOLLOW\nA camp at the jungle's edge. Fossils sleep under every fern.",
@@ -322,6 +326,7 @@ export const en = {
       team: "Team",
       quests: "Quests",
       dex: "Dino-Dex",
+      fossils: "Fossils",
       bag: "Bag",
       map: "Map",
       save: "Save",
@@ -378,6 +383,13 @@ export const en = {
       moves: "MOVES",
       move: (name: string, type: string, power: number, cost: number): string =>
         `${name.padEnd(20)}${type.padEnd(12)}Pow ${String(power).padEnd(5)}SP ${cost}`,
+    },
+    fossils: {
+      title: "KEPT IN STONE",
+      total: (count: number): string => `Found ${count}`,
+      empty: "You haven't found anything kept in stone yet. Dig where the ground is old.",
+      unread: (name: string): string =>
+        `${name}, kept in stone. A stone-reader could tell you more about it.`,
     },
     dex: {
       title: "DINO-DEX",
@@ -451,6 +463,7 @@ export const en = {
   professions: {
     herbalism: "Herbalism",
     mining: "Mining",
+    digging: "Digging",
   },
   quests: {
     acceptPrompt: (title: string): string => `Take on "${title}"?`,

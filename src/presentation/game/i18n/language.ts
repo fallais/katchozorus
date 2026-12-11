@@ -7,6 +7,7 @@ import {
   getSetBattle,
   getSpecies,
 } from "@/content/catalog";
+import { findFossilReading, STONE_READING, type StoneReading } from "@/content/fossils";
 import { getCharacter, type CharacterText } from "@/content/characters";
 import type { ItemText } from "@/content/items";
 import type { QuestText } from "@/content/quests";
@@ -52,6 +53,14 @@ export const typeNames = (types: readonly CreatureType[]): string =>
 export const characterText = (id: string): CharacterText => getCharacter(id).text[current];
 
 export const questText = (id: string): QuestText => getQuest(id).text[current];
+
+export const stoneReading = (): StoneReading => STONE_READING[current];
+
+export function fossilReading(speciesId: string): string {
+  const reading = findFossilReading(speciesId);
+  if (reading === undefined) throw new Error(`No stone reading for "${speciesId}"`);
+  return reading[current];
+}
 
 export const setBattleText = (id: string): SetBattleText => getSetBattle(id).text[current];
 

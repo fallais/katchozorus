@@ -19,14 +19,14 @@ const save = (party: readonly Creature[], overrides: Partial<SaveData> = {}): Sa
   player: { name: "Ari", trainerId: "me", mapId: "route", x: 0, y: 0, facing: "up" },
   party,
   storage: [],
-  dex: { seen: ["dino"], caught: ["dino"] },
+  dex: { seen: ["dino"], caught: ["dino"], fossils: {} },
   inventory: {},
   money: 100,
   badges: [],
   flags: {},
   quests: {},
-  professions: { herbalism: 0, mining: 0 },
-  professionCaps: { herbalism: 10, mining: 10 },
+  professions: { herbalism: 0, mining: 0, digging: 0 },
+  professionCaps: { herbalism: 10, mining: 10, digging: 10 },
   gathered: {},
   ...overrides,
 });
@@ -63,7 +63,7 @@ describe("grantReward", () => {
       mastery: { profession: "herbalism", upTo: 20 },
     } as const;
     const taught = grantReward(save([make("lead")]), lesson, catalog);
-    expect(taught.data.professionCaps).toEqual({ herbalism: 20, mining: 10 });
+    expect(taught.data.professionCaps).toEqual({ herbalism: 20, mining: 10, digging: 10 });
     expect(taught.mastery).toEqual(lesson.mastery);
     const again = grantReward(taught.data, lesson, catalog);
     expect(again.data.professionCaps).toBe(taught.data.professionCaps);

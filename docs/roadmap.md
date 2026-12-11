@@ -6,7 +6,7 @@ Built in this order:
 2. **Cave start.** The player starts in a cave home next to Fernhollow camp. Done.
 3. **Navigation.** A minimap, and region level ranges on the region banner and the world map. Done.
 4. **Quests.** The main progression, which gives the world its direction. Started: the system, place objectives, set battles, the whole Red Cliffs story, the Stillwater Lagoon, Tidewalk Isle, Lastwater Basin, Ashmere Woods and Emberstrand chains, and the first side quests.
-5. **Species by period.** Each continent hosts the species of its period. Fossil dig sites, dex filters per period. Started: Verdant Hollow, Longneck Plains, Greypine Heights, Stillwater Lagoon, Tidewalk Isle, Lastwater Basin, Ashmere Woods and Emberstrand host only Jurassic species.
+5. **Species by period.** Each continent hosts the species of its period. Fossil dig sites, dex filters per period. Started: Verdant Hollow, Longneck Plains, Greypine Heights, Stillwater Lagoon, Tidewalk Isle, Lastwater Basin, Ashmere Woods and Emberstrand host only Jurassic species. Fossil dig sites started in Verdant Hollow.
 6. **Scale-egg catching.** An egg made of scales replaces the Amber Lure.
 7. **Professions and crafting.** Started: herbalism and mining, gathering spots, the Crafts screen, the teachers' quests and masters who teach past level 10.
 8. **More continents.** One per period.

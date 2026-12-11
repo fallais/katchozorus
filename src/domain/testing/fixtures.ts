@@ -132,14 +132,14 @@ export function makeSave(overrides: Partial<SaveData> = {}): SaveData {
     player: { name: "Ari", trainerId: "me", mapId: "town", x: 0, y: 0, facing: "down" },
     party: [],
     storage: [],
-    dex: { seen: [], caught: [] },
+    dex: { seen: [], caught: [], fossils: {} },
     inventory: {},
     money: 0,
     badges: [],
     flags: {},
     quests: {},
-    professions: { herbalism: 0, mining: 0 },
-    professionCaps: { herbalism: 10, mining: 10 },
+    professions: { herbalism: 0, mining: 0, digging: 0 },
+    professionCaps: { herbalism: 10, mining: 10, digging: 10 },
     gathered: {},
     ...overrides,
   };
@@ -154,6 +154,7 @@ export function makeGatherNode(overrides: Partial<GatherNode> = {}): GatherNode 
     regrowMs: 60_000,
     yield: { itemId: "frond", min: 1, max: 3 },
     bonus: null,
+    finds: [],
     ...overrides,
   };
 }

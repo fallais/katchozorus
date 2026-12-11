@@ -1,6 +1,7 @@
 import { addItems, roomFor } from "../item/inventory";
 import type { SaveData } from "../save/saveData";
-import { chance, randomInt, type Rng } from "../shared/random";
+import { recordFossil } from "../save/fossils";
+import { chance, pickWeighted, randomInt, type Rng } from "../shared/random";
 import { err, ok, type Result } from "../shared/result";
 import { gainProfessionXp, professionLevel, workXp, type ProfessionId } from "./profession";
 
@@ -16,6 +17,13 @@ export interface GatherNode {
   readonly yield: { readonly itemId: string; readonly min: number; readonly max: number };
   /** Sometimes found alongside the main yield. */
   readonly bonus: { readonly itemId: string; readonly chance: number } | null;
+  /** For dig sites: the creatures whose fossils the rock holds, one of which each dig turns up. */
+  readonly finds: readonly FossilFind[];
+}
+
+export interface FossilFind {
+  readonly speciesId: string;
+  readonly weight: number;
 }
 
 /** When each spot was last gathered, in playtime milliseconds, keyed by `spotKey`. */
@@ -45,6 +53,8 @@ export interface Gathered {
   readonly levelAfter: number;
   /** The profession has reached a cap that only a master can lift. */
   readonly needsMaster: boolean;
+  /** The creature a dig turned up kept in stone, if the spot is a dig site. */
+  readonly fossil: { readonly speciesId: string; readonly isNew: boolean } | null;
 }
 
 /**
@@ -72,6 +82,8 @@ export function gather(
   };
   take(node.yield.itemId, randomInt(rng, node.yield.min, node.yield.max));
   if (node.bonus !== null && chance(rng, node.bonus.chance)) take(node.bonus.itemId, 1);
+  const found = node.finds.length === 0 ? null : pickWeighted(rng, node.finds).speciesId;
+  const dex = found === null ? data.dex : recordFossil(data.dex, found);
 
   const growth = gainProfessionXp(
     data.professions,
@@ -83,6 +95,7 @@ export function gather(
     data: {
       ...data,
       inventory,
+      dex,
       professions: growth.professions,
       gathered: { ...data.gathered, [key]: playtimeMs },
     },
@@ -91,5 +104,6 @@ export function gather(
     levelBefore: growth.levelBefore,
     levelAfter: growth.levelAfter,
     needsMaster: growth.needsMaster,
+    fossil: found === null ? null : { speciesId: found, isNew: dex !== data.dex },
   });
 }

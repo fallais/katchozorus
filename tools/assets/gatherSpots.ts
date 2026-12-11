@@ -276,6 +276,64 @@ function obsidian(image: PixelImage, ready: boolean): void {
 const obsidianReady: Draw = (image) => obsidian(image, true);
 const obsidianSpent: Draw = (image) => obsidian(image, false);
 
+const SHALE = hex("#7c8088");
+const SHALE_DARK = hex("#565a64");
+const SHALE_LIGHT = hex("#a4a8b0");
+
+function mound(image: PixelImage, height: number): Painter {
+  const p = new Painter(image);
+  p.ellipse([16, BASE - height / 2], 11, height / 2 + 1, PALETTE.clayDark);
+  p.ellipse([14, BASE - height / 2 - 1], 6, height / 3, PALETTE.clay);
+  speckle(image, 331, 0.1, 0.12);
+  return p;
+}
+
+function boneBed(image: PixelImage, ready: boolean): void {
+  if (!ready) {
+    const p = mound(image, 3);
+    p.ellipse([16, BASE - 1], 6, 1.5, mix(PALETTE.clayDark, INK, 0.3));
+    image.set(21, BASE - 2, PALETTE.bone);
+    finish(image, mix(PALETTE.clayDark, INK, 0.5));
+    return;
+  }
+  const p = mound(image, 8);
+  for (const x of [10, 14, 18]) {
+    p.line([x, BASE - 5], [x + 2, BASE - 12], 2, PALETTE.bone);
+    image.set(x + 2, BASE - 12, PALETTE.boneDark);
+  }
+  p.ellipse([23, BASE - 6], 2.5, 2, PALETTE.bone);
+  image.set(23, BASE - 6, PALETTE.boneDark);
+  finish(image, mix(PALETTE.clayDark, INK, 0.5));
+}
+
+const boneBedReady: Draw = (image) => boneBed(image, true);
+const boneBedSpent: Draw = (image) => boneBed(image, false);
+
+function shaleBank(image: PixelImage, ready: boolean): void {
+  const p = new Painter(image);
+  const layers = ready ? 4 : 2;
+  for (let i = 0; i < layers; i += 1) {
+    const inset = i * 2;
+    const y = BASE - 3 - i * 3;
+    p.rect(5 + inset, y, 22 - 2 * inset, 3, i % 2 === 0 ? SHALE : SHALE_LIGHT);
+    p.line([5 + inset, y + 2], [26 - inset, y + 2], 1, SHALE_DARK);
+  }
+  finish(image, SHALE_DARK);
+  if (ready) {
+    p.line([11, BASE - 11], [18, BASE - 11], 1, PALETTE.bone);
+    for (const x of [12, 14, 16]) image.set(x, BASE - 12, PALETTE.boneDark);
+    for (const x of [12, 14, 16]) image.set(x, BASE - 10, PALETTE.boneDark);
+    image.set(19, BASE - 12, PALETTE.bone);
+    image.set(19, BASE - 10, PALETTE.bone);
+  } else {
+    image.set(24, BASE, SHALE_LIGHT);
+    image.set(27, BASE - 1, SHALE);
+  }
+}
+
+const shaleBankReady: Draw = (image) => shaleBank(image, true);
+const shaleBankSpent: Draw = (image) => shaleBank(image, false);
+
 const SPOTS: Readonly<Record<GatherNodeId, readonly [ready: Draw, spent: Draw]>> = {
   "fern-patch": [fernReady, fernSpent],
   "cycad-cone": [cycadReady, cycadSpent],
@@ -285,6 +343,8 @@ const SPOTS: Readonly<Record<GatherNodeId, readonly [ready: Draw, spent: Draw]>>
   "flint-nodule": [flintReady, flintSpent],
   "amber-seam": [amberReady, amberSpent],
   "obsidian-flow": [obsidianReady, obsidianSpent],
+  "bone-bed": [boneBedReady, boneBedSpent],
+  "shale-bank": [shaleBankReady, shaleBankSpent],
 };
 
 const isNodeId = (id: string): id is GatherNodeId => Object.hasOwn(SPOTS, id);

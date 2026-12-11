@@ -22,14 +22,14 @@ const save: SaveData = {
     }),
   ],
   storage: [],
-  dex: { seen: ["baryonyx"], caught: ["baryonyx"] },
+  dex: { seen: ["baryonyx"], caught: ["baryonyx"], fossils: {} },
   inventory: { "amber-lure": 5 },
   money: 500,
   badges: [],
   flags: {},
   quests: {},
-  professions: { herbalism: 0, mining: 0 },
-  professionCaps: { herbalism: 10, mining: 10 },
+  professions: { herbalism: 0, mining: 0, digging: 0 },
+  professionCaps: { herbalism: 10, mining: 10, digging: 10 },
   gathered: {},
 };
 

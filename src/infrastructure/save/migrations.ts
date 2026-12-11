@@ -52,6 +52,15 @@ export const SAVE_MIGRATIONS: Readonly<Record<number, SaveMigration>> = {
     professionCaps: capsFor(payload.professions),
     gathered: {},
   }),
+  5: (payload) => ({
+    ...payload,
+    dex: { ...(isRecord(payload.dex) ? payload.dex : {}), fossils: {} },
+    professions: { ...(isRecord(payload.professions) ? payload.professions : {}), digging: 0 },
+    professionCaps: {
+      ...(isRecord(payload.professionCaps) ? payload.professionCaps : {}),
+      digging: SELF_TAUGHT_LEVEL,
+    },
+  }),
 };
 
 export function migrateSave(

@@ -16,6 +16,7 @@ import { continentOf } from "@/domain/world/continent";
 import { allSlots } from "@/domain/world/encounter";
 import { findSpecies } from "./catalog";
 import { ENCOUNTER_TABLES } from "./encounters";
+import { findFossilReading } from "./fossils";
 import { GATHER_NODES } from "./gatherNodes";
 import { ITEMS } from "./items";
 import { RECIPES } from "./recipes";
@@ -197,6 +198,28 @@ describe("recipes", () => {
   });
 });
 
+describe("fossils", () => {
+  it("can be read by the stone-reader, in every language, for every creature a dig turns up", () => {
+    for (const node of GATHER_NODES) {
+      for (const { speciesId } of node.finds) {
+        const reading = findFossilReading(speciesId);
+        expect(reading, `${node.id}: ${speciesId}`).toBeDefined();
+        const name = findSpecies(speciesId)?.name;
+        expect(name, speciesId).toBeDefined();
+        for (const language of LANGUAGES) {
+          expect(reading?.[language], `${speciesId} (${language})`).toContain(name);
+        }
+      }
+    }
+  });
+
+  it("are only dug up by digging", () => {
+    for (const node of GATHER_NODES) {
+      expect(node.finds.length > 0, node.id).toBe(node.profession === "digging");
+    }
+  });
+});
+
 describe("encounter tables", () => {
   it.each(Object.entries(ENCOUNTER_TABLES))("%s has valid slots", (_, table) => {
     expect(table.rate).toBeGreaterThan(0);
@@ -274,6 +297,7 @@ describe("quests", () => {
     const widest = (a: ProfessionCaps, b: ProfessionCaps): ProfessionCaps => ({
       herbalism: Math.max(a.herbalism, b.herbalism),
       mining: Math.max(a.mining, b.mining),
+      digging: Math.max(a.digging, b.digging),
     });
     const capsBefore = (questId: string): ProfessionCaps =>
       (byId.get(questId)?.requires ?? []).map(capsAfter).reduce(widest, SELF_TAUGHT_CAPS);

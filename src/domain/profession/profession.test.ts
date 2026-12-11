@@ -13,7 +13,11 @@ import {
   type ProfessionCaps,
 } from "./profession";
 
-const MASTERED: ProfessionCaps = { herbalism: MAX_PROFESSION_LEVEL, mining: MAX_PROFESSION_LEVEL };
+const MASTERED: ProfessionCaps = {
+  herbalism: MAX_PROFESSION_LEVEL,
+  mining: MAX_PROFESSION_LEVEL,
+  digging: MAX_PROFESSION_LEVEL,
+};
 
 describe("profession levels", () => {
   it("asks one more step of experience for each level", () => {
@@ -72,7 +76,7 @@ describe("gainProfessionXp", () => {
   it("adds experience to one profession and reports the levels crossed", () => {
     const growth = gainProfessionXp(NO_PROFESSION_XP, SELF_TAUGHT_CAPS, "herbalism", 35);
     expect(growth).toEqual({
-      professions: { herbalism: 35, mining: 0 },
+      professions: { herbalism: 35, mining: 0, digging: 0 },
       xp: 35,
       levelBefore: 1,
       levelAfter: 3,
@@ -81,12 +85,12 @@ describe("gainProfessionXp", () => {
   });
 
   it("stops at the last level and keeps the same object when nothing changes", () => {
-    const nearTop = { herbalism: MAX_PROFESSION_XP - 5, mining: 0 };
+    const nearTop = { herbalism: MAX_PROFESSION_XP - 5, mining: 0, digging: 0 };
     expect(gainProfessionXp(nearTop, MASTERED, "herbalism", 20)).toMatchObject({
       xp: 5,
       needsMaster: false,
     });
-    const full = { herbalism: MAX_PROFESSION_XP, mining: 0 };
+    const full = { herbalism: MAX_PROFESSION_XP, mining: 0, digging: 0 };
     expect(gainProfessionXp(full, MASTERED, "herbalism", 20).professions).toBe(full);
     expect(gainProfessionXp(NO_PROFESSION_XP, MASTERED, "mining", 0).professions).toBe(
       NO_PROFESSION_XP,
@@ -94,7 +98,7 @@ describe("gainProfessionXp", () => {
   });
 
   it("holds experience at the cap until a master lifts it", () => {
-    const nearCap = { herbalism: professionXpForLevel(10) - 5, mining: 0 };
+    const nearCap = { herbalism: professionXpForLevel(10) - 5, mining: 0, digging: 0 };
     const growth = gainProfessionXp(nearCap, SELF_TAUGHT_CAPS, "herbalism", 50);
     expect(growth).toMatchObject({ xp: 5, levelBefore: 9, levelAfter: 10, needsMaster: true });
     expect(gainProfessionXp(growth.professions, SELF_TAUGHT_CAPS, "herbalism", 50).xp).toBe(0);
@@ -120,11 +124,12 @@ describe("teachProfession", () => {
     expect(teachProfession(SELF_TAUGHT_CAPS, { profession: "mining", upTo: 20 })).toEqual({
       herbalism: 10,
       mining: 20,
+      digging: 10,
     });
   });
 
   it("never lowers a cap", () => {
-    const taught = { herbalism: 20, mining: 10 };
+    const taught = { herbalism: 20, mining: 10, digging: 10 };
     expect(teachProfession(taught, { profession: "herbalism", upTo: 20 })).toBe(taught);
     expect(teachProfession(taught, { profession: "herbalism", upTo: 10 })).toBe(taught);
   });

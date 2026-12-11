@@ -1,6 +1,6 @@
 import { Cameras, Scene, Scenes, type GameObjects, type Tilemaps } from "phaser";
 import { OVERHEAD_LAYER_PROPERTY } from "@/application/ports/WorldMapDecoder";
-import { catalog, getGatherNode } from "@/content/catalog";
+import { catalog, getGatherNode, getSpecies } from "@/content/catalog";
 import { BATTLE_MUSIC, musicOfTheme } from "@/content/music";
 import { WORLD } from "@/content/world";
 import type { BattleState } from "@/domain/battle/battle";
@@ -355,8 +355,16 @@ export class OverworldScene extends Scene implements StepListener {
           return;
       }
     }
-    const { items, levelBefore, levelAfter, needsMaster, questAdvanced } = gathered.value;
+    const { items, levelBefore, levelAfter, needsMaster, questAdvanced, fossil } = gathered.value;
     const lines = [t().overworld.gather.took(name, itemList(items))];
+    if (fossil !== null) {
+      const species = getSpecies(fossil.speciesId).name;
+      lines.push(
+        fossil.isNew
+          ? t().overworld.gather.newFossil(species)
+          : t().overworld.gather.knownFossil(species),
+      );
+    }
     if (levelAfter > levelBefore) {
       const profession = professionName(node.profession);
       lines.push(t().overworld.gather.levelUp(profession, levelAfter));

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { makeSpecies } from "../testing/fixtures";
 import { dexListings, dexStatus, dexTotals } from "./dex";
 
-const dex = { seen: ["b", "c"], caught: ["c"] };
+const dex = { seen: ["b", "c"], caught: ["c"], fossils: {} };
 
 describe("dex", () => {
   it("tells whether a species is unknown, seen or caught", () => {

@@ -49,5 +49,5 @@ Built: a named area of a region can have wildlife of its own, so the land reads 
 Every dex entry already records its period ("Late Jurassic, ~155–145 million years ago"). Options:
 
 - Decide where a species lives: the continent of its period.
-- Fossil dig sites per period, for reviving creatures from fossils.
+- Fossil dig sites per period, built in Verdant Hollow (see Fossils in systems.md).
 - Dex filters and completion rewards per period.

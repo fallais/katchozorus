@@ -92,10 +92,14 @@ export const fr: Messages = {
       regrowing: {
         herbalism: "Tout a déjà été cueilli. Ça repoussera dans un moment.",
         mining: "Tout a déjà été extrait. Il en affleurera d'autre dans un moment.",
+        digging: "Fraîchement fouillé. La pluie en dégagera d'autres dans un moment.",
       },
       skillTooLow: (spot, profession, level) =>
         `${spot}. Il faut ${profession} niveau ${level} pour récolter ici.`,
       bagFull: (item) => `Plus de place dans ton sac pour : ${item}.`,
+      newFossil: (species) =>
+        `C'est la forme d'un ${species}, gardée dans la pierre ! Un liseur de pierres t'en dirait plus.`,
+      knownFossil: (species) => `Encore un ${species}, gardé dans la pierre.`,
     },
     signs: {
       "fernhollow.camp":
@@ -325,6 +329,7 @@ export const fr: Messages = {
       team: "Équipe",
       quests: "Quêtes",
       dex: "Dino-Dex",
+      fossils: "Fossiles",
       bag: "Sac",
       map: "Carte",
       save: "Sauver",
@@ -376,6 +381,12 @@ export const fr: Messages = {
       moves: "CAPACITÉS",
       move: (name, type, power, cost) =>
         `${name.padEnd(20)}${type.padEnd(12)}Pui ${String(power).padEnd(5)}EN ${cost}`,
+    },
+    fossils: {
+      title: "GARDÉS DANS LA PIERRE",
+      total: (count) => `Trouvés ${count}`,
+      empty: "Tu n'as encore rien trouvé dans la pierre. Creuse là où la terre est vieille.",
+      unread: (name) => `Un ${name}, gardé dans la pierre. Un liseur de pierres t'en dirait plus.`,
     },
     dex: {
       title: "DINO-DEX",
@@ -444,6 +455,7 @@ export const fr: Messages = {
   professions: {
     herbalism: "Herboristerie",
     mining: "Minage",
+    digging: "Fouille",
   },
   quests: {
     acceptPrompt: (title) => `Accepter « ${title} » ?`,

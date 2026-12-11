@@ -2,7 +2,7 @@
  * Trades the player learns by doing: each gather or craft teaches its profession something, and a
  * higher level opens richer spots and harder recipes.
  */
-export const PROFESSIONS = ["herbalism", "mining"] as const;
+export const PROFESSIONS = ["herbalism", "mining", "digging"] as const;
 export type ProfessionId = (typeof PROFESSIONS)[number];
 
 /** Experience earned in each profession. */
@@ -12,7 +12,7 @@ export const MIN_PROFESSION_LEVEL = 1;
 export const MAX_PROFESSION_LEVEL = 30;
 const XP_STEP = 10;
 
-export const NO_PROFESSION_XP: ProfessionXp = { herbalism: 0, mining: 0 };
+export const NO_PROFESSION_XP: ProfessionXp = { herbalism: 0, mining: 0, digging: 0 };
 
 /**
  * The highest level each profession can reach for now. Practice alone takes a profession to
@@ -24,6 +24,7 @@ export const SELF_TAUGHT_LEVEL = 10;
 export const SELF_TAUGHT_CAPS: ProfessionCaps = {
   herbalism: SELF_TAUGHT_LEVEL,
   mining: SELF_TAUGHT_LEVEL,
+  digging: SELF_TAUGHT_LEVEL,
 };
 
 export const isProfessionCap = (level: number): boolean =>

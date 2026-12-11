@@ -289,6 +289,11 @@ export function verdantHollow(): ZoneBlueprint {
         on: ["grass", "horsetails"],
         beside: ["reeds", "shallows"],
       },
+      { node: "bone-bed", near: [61, 63], on: ["grass"] },
+      { node: "bone-bed", near: [65, 59], on: ["grass"] },
+      { node: "bone-bed", near: [68, 61], on: ["grass"] },
+      { node: "shale-bank", near: [28, 35], on: ["grass"], beside: ["shallows"] },
+      { node: "shale-bank", near: [9, 40], on: ["grass"], beside: ["shallows"] },
     ],
   );
 

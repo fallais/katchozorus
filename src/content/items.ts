@@ -27,6 +27,23 @@ export const ITEMS = [
     },
   },
   {
+    id: "bone-lure",
+    price: 350,
+    effect: { kind: "lure", bonus: 1.2 },
+    text: {
+      en: {
+        name: "Bone Lure",
+        description:
+          "Carved from bone gone to stone. Heavier than amber, and creatures trust its smell of old earth.",
+      },
+      fr: {
+        name: "Leurre d'os",
+        description:
+          "Taillé dans de l'os devenu pierre. Plus lourd que l'ambre, et les créatures se fient à son odeur de vieille terre.",
+      },
+    },
+  },
+  {
     id: "fern-salve",
     price: 300,
     effect: { kind: "restoreHp", amount: 25 },
@@ -117,6 +134,23 @@ export const ITEMS = [
     },
   },
   {
+    id: "warming-stone",
+    price: 800,
+    effect: { kind: "revive", hpShare: 0.25 },
+    text: {
+      en: {
+        name: "Warming Stone",
+        description:
+          "Shale wrapped in horsetail and warmed over embers. Held to a worn-out creature, its slow heat wakes it with a little strength.",
+      },
+      fr: {
+        name: "Pierre chauffante",
+        description:
+          "Du schiste enveloppé de prêle et chauffé sur les braises. Tenue contre une créature épuisée, sa chaleur lente la réveille avec un peu de force.",
+      },
+    },
+  },
+  {
     id: "fern-frond",
     price: 20,
     effect: { kind: "material" },
@@ -192,6 +226,40 @@ export const ITEMS = [
         name: "Silex",
         description:
           "Un rognon sombre dans une croûte blanche. Bien frappé, il éclate en éclats tranchants.",
+      },
+    },
+  },
+  {
+    id: "bone-shard",
+    price: 30,
+    effect: { kind: "material" },
+    text: {
+      en: {
+        name: "Bone Shard",
+        description:
+          "A splinter of old bone turned to stone. It is heavier than bone, and carves like it.",
+      },
+      fr: {
+        name: "Éclat d'os",
+        description:
+          "Un éclat de vieil os changé en pierre. Plus lourd qu'un os, il se sculpte pourtant pareil.",
+      },
+    },
+  },
+  {
+    id: "shale-flake",
+    price: 40,
+    effect: { kind: "material" },
+    text: {
+      en: {
+        name: "Shale Flake",
+        description:
+          "Grey stone that splits into thin sheets. Now and then a fin lies pressed between two of them.",
+      },
+      fr: {
+        name: "Plaque de schiste",
+        description:
+          "Une pierre grise qui se fend en feuilles fines. Parfois, une nageoire est pressée entre deux.",
       },
     },
   },

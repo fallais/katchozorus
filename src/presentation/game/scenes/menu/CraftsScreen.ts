@@ -16,7 +16,7 @@ import { MENU_DEPTH, MENU_LAYOUT } from "./menuLayout";
 const MAIN = MENU_LAYOUT.main;
 const LIST = { x: MAIN.x + 18, y: MAIN.y + 60, rowHeight: 22, rows: 8 } as const;
 const SKILLS = { x: MAIN.x + 250, y: MAIN.y + 12 } as const;
-const DETAIL = { x: MAIN.x + 250, y: MAIN.y + 50, width: 360, height: 198, padding: 16 } as const;
+const DETAIL = { x: MAIN.x + 250, y: MAIN.y + 66, width: 360, height: 186, padding: 16 } as const;
 const DETAIL_CHARS = Math.floor((DETAIL.width - 2 * DETAIL.padding) / FONT_LAYOUT.cellWidth);
 /** Wide enough for the longest item name in every language, then the count or level. */
 const NAME_COLUMN = 24;
@@ -136,7 +136,6 @@ export class CraftsScreen {
     const crafts = t().menu.crafts;
     const lines = [
       `${professionName(recipe.profession)} ${t().common.level(recipe.level)}`,
-      "",
       `${crafts.needs}:`,
       ...Object.entries(recipe.ingredients).map(
         ([itemId, needed]) => `  ${itemName(itemId)} ${countOf(inventory, itemId)}/${needed}`,

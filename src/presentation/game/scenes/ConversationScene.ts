@@ -1,10 +1,20 @@
 import { Scene, type GameObjects } from "phaser";
 import { getQuest } from "@/content/catalog";
+import { STONE_READER_ID } from "@/content/fossils";
 import { questDeliveries } from "@/domain/quest/quest";
 import type { RewardGrowth } from "@/domain/save/rewards";
 import type { InputController } from "../input/InputController";
 import type { SessionStore } from "../SessionStore";
-import { characterText, itemName, moveName, professionName, questText, t } from "../i18n/language";
+import {
+  characterText,
+  fossilReading,
+  itemName,
+  moveName,
+  professionName,
+  questText,
+  stoneReading,
+  t,
+} from "../i18n/language";
 import { creatureName } from "../text/names";
 import { addText } from "../text/pixelFont";
 import { FONT_LAYOUT } from "../text/fontLayout";
@@ -69,11 +79,13 @@ export class ConversationScene extends Scene {
     const handedIn = session.questTalk(characterId).ready;
     for (const quest of handedIn) await this.handIn(quest.id);
 
+    const readFossils = characterId === STONE_READER_ID ? await this.readFossils() : false;
+
     const { offers, pending } = session.questTalk(characterId);
     const offer = offers[0];
     const waiting = pending[0];
     if (offer !== undefined) await this.offer(offer.id);
-    else if (handedIn.length === 0) {
+    else if (handedIn.length === 0 && !readFossils) {
       await this.say(
         waiting === undefined ? characterText(characterId).idle : questText(waiting.id).reminder,
       );
@@ -86,6 +98,17 @@ export class ConversationScene extends Scene {
 
     this.scene.resume(SCENE_KEYS.overworld);
     this.scene.stop();
+  }
+
+  /** Reads the player's new finds to them; says whether there were any. */
+  private async readFossils(): Promise<boolean> {
+    const finds = this.sessions.current.readFossils();
+    if (finds.length === 0) return false;
+    const reading = stoneReading();
+    await this.say(reading.before);
+    for (const speciesId of finds) await this.say(fossilReading(speciesId));
+    await this.say(reading.after);
+    return true;
   }
 
   private async offer(questId: string): Promise<void> {

@@ -14,9 +14,14 @@ export interface PlayerState extends PlayerLocation {
   readonly trainerId: string;
 }
 
+/** A fossil the player dug up, and whether the stone-reader has read it to them yet. */
+export type FossilState = "found" | "read";
+
 export interface DexRecord {
   readonly seen: readonly string[];
   readonly caught: readonly string[];
+  /** Species found kept in stone, by species id. */
+  readonly fossils: Readonly<Record<string, FossilState>>;
 }
 
 export interface SaveData {

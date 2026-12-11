@@ -23,7 +23,7 @@ import {
 } from "@/domain/save/saveData";
 import { DIRECTIONS } from "@/domain/world/direction";
 
-export const CURRENT_SAVE_VERSION = 5;
+export const CURRENT_SAVE_VERSION = 6;
 
 const id = z.string().min(1).max(64);
 const count = z.int().min(0);
@@ -69,12 +69,14 @@ const professionXp = count.max(MAX_PROFESSION_XP);
 const professionsSchema = z.object({
   herbalism: professionXp,
   mining: professionXp,
+  digging: professionXp,
 }) satisfies z.ZodType<ProfessionXp>;
 
 const professionCap = z.int().refine(isProfessionCap, "Invalid profession cap");
 const professionCapsSchema = z.object({
   herbalism: professionCap,
   mining: professionCap,
+  digging: professionCap,
 }) satisfies z.ZodType<ProfessionCaps>;
 
 const uniqueIds = <T extends z.ZodType<string>>(item: T) =>
@@ -94,7 +96,11 @@ const saveDataSchema = z
     }),
     party: z.array(creatureSchema).max(MAX_PARTY_SIZE),
     storage: z.array(creatureSchema).max(MAX_STORAGE_SIZE),
-    dex: z.object({ seen: uniqueIds(speciesId), caught: uniqueIds(speciesId) }),
+    dex: z.object({
+      seen: uniqueIds(speciesId),
+      caught: uniqueIds(speciesId),
+      fossils: z.record(speciesId, z.enum(["found", "read"])),
+    }),
     inventory: z.record(
       id.refine((value) => findItem(value) !== undefined, "Unknown item"),
       z.int().min(1).max(MAX_ITEM_STACK),

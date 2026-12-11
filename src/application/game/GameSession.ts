@@ -28,6 +28,7 @@ import {
   type QuestEvent,
   type QuestTalk,
 } from "@/domain/quest/quest";
+import { markFossilsRead, unreadFossils } from "@/domain/save/fossils";
 import { grantReward, type GrantedReward } from "@/domain/save/rewards";
 import {
   concludeBattle,
@@ -89,6 +90,8 @@ export interface WorkReport {
   readonly needsMaster: boolean;
   /** Whether it counted towards a quest. */
   readonly questAdvanced: boolean;
+  /** The creature a dig turned up kept in stone, and whether it is a new find. */
+  readonly fossil: { readonly speciesId: string; readonly isNew: boolean } | null;
 }
 
 export interface NewGame {
@@ -135,7 +138,7 @@ export class GameSession {
       player: { name: playerName, trainerId, ...rules.startLocation },
       party: [starter],
       storage: [],
-      dex: { seen: [starterSpeciesId], caught: [starterSpeciesId] },
+      dex: { seen: [starterSpeciesId], caught: [starterSpeciesId], fossils: {} },
       inventory: rules.startingInventory,
       money: rules.startingMoney,
       badges: [],
@@ -393,7 +396,7 @@ export class GameSession {
     const node = this.deps.catalog.gatherNode(spot.nodeId);
     const gathered = gather(this.current, key, node, this.playtimeMs, this.deps.rng);
     if (!gathered.ok) return gathered;
-    const { data, items, xp, levelBefore, levelAfter, needsMaster } = gathered.value;
+    const { data, items, xp, levelBefore, levelAfter, needsMaster, fossil } = gathered.value;
     this.current = data;
     const before = this.current.quests;
     for (const [itemId, amount] of Object.entries(items)) {
@@ -406,7 +409,15 @@ export class GameSession {
       levelAfter,
       needsMaster,
       questAdvanced: this.current.quests !== before,
+      fossil,
     });
+  }
+
+  /** The finds the stone-reader has yet to read, which count as read from now on. */
+  readFossils(): readonly string[] {
+    const unread = unreadFossils(this.current.dex);
+    this.current = { ...this.current, dex: markFossilsRead(this.current.dex) };
+    return unread;
   }
 
   /** Why a recipe cannot be made right now, or `null` when it can. */
@@ -431,6 +442,7 @@ export class GameSession {
       levelAfter,
       needsMaster,
       questAdvanced: this.current.quests !== before,
+      fossil: null,
     });
   }
 

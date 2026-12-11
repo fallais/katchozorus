@@ -29,14 +29,14 @@ const save = (party: readonly Creature[]): SaveData => ({
   player: { name: "Ari", trainerId: "me", mapId: "route", x: 9, y: 9, facing: "up" },
   party,
   storage: [],
-  dex: { seen: ["dino"], caught: ["dino"] },
+  dex: { seen: ["dino"], caught: ["dino"], fossils: {} },
   inventory: { lure: 2 },
   money: 0,
   badges: [],
   flags: {},
   quests: {},
-  professions: { herbalism: 0, mining: 0 },
-  professionCaps: { herbalism: 10, mining: 10 },
+  professions: { herbalism: 0, mining: 0, digging: 0 },
+  professionCaps: { herbalism: 10, mining: 10, digging: 10 },
   gathered: {},
 });
 
@@ -54,7 +54,7 @@ describe("dex records", () => {
 
   it("marks caught species as seen too", () => {
     const data = markCaught(save([]), "other");
-    expect(data.dex).toEqual({ seen: ["dino", "other"], caught: ["dino", "other"] });
+    expect(data.dex).toEqual({ seen: ["dino", "other"], caught: ["dino", "other"], fossils: {} });
   });
 });
 

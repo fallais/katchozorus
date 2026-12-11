@@ -33,7 +33,10 @@ describe("craft", () => {
     const hard = makeRecipe({ ...salve, level: 2 });
     const data = makeSave({ inventory: { frond: 3, resin: 1 } });
     expect(craft(data, hard)).toEqual({ ok: false, error: "skillTooLow" });
-    const skilled = { ...data, professions: { herbalism: professionXpForLevel(2), mining: 0 } };
+    const skilled = {
+      ...data,
+      professions: { herbalism: professionXpForLevel(2), mining: 0, digging: 0 },
+    };
     expect(craft(skilled, hard).ok).toBe(true);
   });
 
