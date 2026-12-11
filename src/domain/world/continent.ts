@@ -1,4 +1,4 @@
-import type { GeologicUnit } from "../creature/geologicTime";
+import { GEOLOGIC_UNITS, type GeologicUnit } from "../creature/geologicTime";
 import type { TilePosition } from "./worldMap";
 
 /** A map inside a region, such as a cave, entered from `entrance` on the region's own map. */
@@ -49,13 +49,15 @@ export interface MapCrossing {
 }
 
 /**
- * A land of one geological period, laid out on a grid of square cells. Every cell belongs to
- * exactly one region or wild, and neighbouring regions meet only at their declared crossings.
+ * A land of one geological period or a few neighbouring ones, laid out on a grid of square cells.
+ * Every cell belongs to exactly one region or wild, and neighbouring regions meet only at their
+ * declared crossings.
  */
 export interface Continent<R extends Region = Region> {
   readonly id: string;
   readonly name: string;
-  readonly period: GeologicUnit;
+  /** Oldest first, each one following the one before. */
+  readonly periods: readonly GeologicUnit[];
   /** Side of a grid cell, in tiles. */
   readonly cellSize: number;
   readonly width: number;
@@ -156,6 +158,7 @@ export function createContinent<R extends Region>(
     throw new Error(`Continent "${id}" has an invalid cell size`);
   }
   if (regions.length === 0) throw new Error(`Continent "${id}" has no regions`);
+  checkPeriods(id, definition.periods);
   const parts = [
     ...regions.map((region) => ({ id: region.mapId, label: `Region "${region.mapId}"`, region })),
     ...wilds.map((wild) => ({ id: wild.id, label: `Wild "${wild.id}"`, region: wild })),
@@ -192,6 +195,16 @@ export function createContinent<R extends Region>(
   return { ...definition, width, height };
 }
 
+function checkPeriods(id: string, periods: readonly GeologicUnit[]): void {
+  if (periods.length === 0) throw new Error(`Continent "${id}" belongs to no period`);
+  const first = GEOLOGIC_UNITS.indexOf(periods[0] ?? GEOLOGIC_UNITS[0]);
+  periods.forEach((period, offset) => {
+    if (GEOLOGIC_UNITS[first + offset] !== period) {
+      throw new Error(`Continent "${id}" must list neighbouring periods, oldest first`);
+    }
+  });
+}
+
 /** The crossings on the edges of a region or wild, in its own tiles along each edge. */
 export function crossingsOf(continent: Continent, id: string): readonly MapCrossing[] {
   const rectOf = (partId: string): Rect | undefined =>
@@ -218,11 +231,11 @@ export function createWorld<R extends Region>(continents: readonly Continent<R>[
   const maps = new Set<string>();
   for (const continent of continents) {
     if (ids.has(continent.id)) throw new Error(`Continent "${continent.id}" is listed twice`);
-    if (periods.has(continent.period)) {
-      throw new Error(`Two continents belong to the ${continent.period}`);
+    for (const period of continent.periods) {
+      if (periods.has(period)) throw new Error(`Two continents belong to the ${period}`);
+      periods.add(period);
     }
     ids.add(continent.id);
-    periods.add(continent.period);
     for (const mapId of continent.regions.flatMap(mapsOf)) {
       if (maps.has(mapId)) throw new Error(`Map "${mapId}" belongs to more than one place`);
       maps.add(mapId);

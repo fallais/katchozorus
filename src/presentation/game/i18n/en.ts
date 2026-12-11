@@ -534,7 +534,8 @@ export const en = {
     farewell: "Safe travels. Come back when your bag is light.",
   },
   worldMap: {
-    title: (continent: string, period: GeologicUnit): string => `${continent} – ${UNITS[period]}`,
+    title: (continent: string, periods: readonly GeologicUnit[]): string =>
+      `${continent} – ${new Intl.ListFormat("en").format(periods.map((period) => UNITS[period]))}`,
     youAreHere: (name: string): string => `You are here: ${name}`,
     levels: (min: number, max: number): string => (min === max ? `Lv ${min}` : `Lv ${min}–${max}`),
   },

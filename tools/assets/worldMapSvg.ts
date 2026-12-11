@@ -129,11 +129,13 @@ export function drawWorldMapSvg(mapsDirectory: string, continent: Continent): st
     }
   }
 
-  const period = continent.period.charAt(0).toUpperCase() + continent.period.slice(1);
+  const periods = new Intl.ListFormat("en").format(
+    continent.periods.map((period) => period.charAt(0).toUpperCase() + period.slice(1)),
+  );
   const viewBox = `${-MARGIN} 0 ${width + 2 * MARGIN} ${height + MARGIN}`;
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" width="${(width + 2 * MARGIN) * PIXELS_PER_TILE}" height="${(height + MARGIN) * PIXELS_PER_TILE}" shape-rendering="crispEdges">`,
-    `<title>${escape(`${continent.name} – ${period}`)}</title>`,
+    `<title>${escape(`${continent.name} – ${periods}`)}</title>`,
     "<defs>",
     `<pattern id="uncharted" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="${PARCHMENT}"/><path d="M0 2L2 0" stroke="${HATCH}" stroke-width="0.3"/></pattern>`,
     "</defs>",
@@ -143,7 +145,7 @@ export function drawWorldMapSvg(mapsDirectory: string, continent: Continent): st
     ...borders,
     "</g>",
     `<g font-family="Georgia, 'Times New Roman', serif" text-anchor="middle" fill="${INK}" stroke="${HALO}" stroke-width="0.5" paint-order="stroke" shape-rendering="geometricPrecision">`,
-    label(width / 2, 4, 3.6, `${continent.name} – ${period}`, ' font-weight="bold"'),
+    label(width / 2, 4, 3.6, `${continent.name} – ${periods}`, ' font-weight="bold"'),
     ...regionLabels,
     ...places,
     "</g>",

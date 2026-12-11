@@ -518,7 +518,8 @@ export const fr: Messages = {
     farewell: "Bonne route. Reviens quand ton sac sera léger.",
   },
   worldMap: {
-    title: (continent, period) => `${continent} – ${UNITS[period]}`,
+    title: (continent, periods) =>
+      `${continent} – ${new Intl.ListFormat("fr").format(periods.map((period) => UNITS[period]))}`,
     youAreHere: (name) => `Tu es ici : ${name}`,
     levels: (min, max) => (min === max ? `Nv ${min}` : `Nv ${min}–${max}`),
   },

@@ -25,7 +25,7 @@ const cells = (column: number, row: number, columns: number, rows: number) => ({
 const LAURASIA = createContinent({
   id: "laurasia",
   name: "Laurasia",
-  period: "jurassic",
+  periods: ["jurassic"],
   cellSize: CELL,
   regions: [
     region({

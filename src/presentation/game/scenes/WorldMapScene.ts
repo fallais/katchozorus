@@ -131,7 +131,7 @@ export class WorldMapScene extends Scene {
     const shownWidth = viewport.columns * viewport.scale;
     const shownHeight = viewport.rows * viewport.scale;
 
-    const heading = t().worldMap.title(continent.name, continent.period);
+    const heading = t().worldMap.title(continent.name, continent.periods);
     const title = addText(this, 0, 8, heading, UI_COLORS.paper);
     title.setX(Math.floor((SCREEN_WIDTH - title.width) / 2));
     addWindow(

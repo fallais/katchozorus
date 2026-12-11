@@ -39,7 +39,7 @@ const continent = (
   id: string,
   regions: readonly Region[],
   options: {
-    readonly period?: Continent["period"];
+    readonly periods?: Continent["periods"];
     readonly wilds?: readonly Wild[];
     readonly crossings?: readonly Crossing[];
   } = {},
@@ -47,7 +47,7 @@ const continent = (
   createContinent({
     id,
     name: id,
-    period: options.period ?? "jurassic",
+    periods: options.periods ?? ["jurassic"],
     cellSize: CELL,
     regions,
     wilds: options.wilds ?? [],
@@ -89,13 +89,23 @@ describe("createContinent", () => {
       createContinent({
         id: "land",
         name: "land",
-        period: "jurassic",
+        periods: ["jurassic"],
         cellSize: 0,
         regions: [region("a", 0, 0)],
         wilds: [],
         crossings: [],
       }),
     ).toThrow(/cell size/);
+  });
+
+  it("belongs to one period or neighbouring ones, oldest first", () => {
+    const land = (periods: Continent["periods"]) =>
+      continent("land", [region("a", 0, 0)], { periods });
+    expect(land(["permian", "triassic"]).periods).toEqual(["permian", "triassic"]);
+    expect(() => land([])).toThrow(/no period/);
+    expect(() => land(["triassic", "permian"])).toThrow(/neighbouring/);
+    expect(() => land(["permian", "jurassic"])).toThrow(/neighbouring/);
+    expect(() => land(["triassic", "triassic"])).toThrow(/neighbouring/);
   });
 
   it("rejects interiors entered from outside their region", () => {
@@ -190,13 +200,13 @@ describe("crossingsOf", () => {
 describe("createWorld", () => {
   it("rejects a map used twice, even as an interior", () => {
     const north = continent("north", [region("a", 0, 0, 8, 8, [cave("den", 1, 1)])]);
-    const south = continent("south", [region("den", 0, 0)], { period: "triassic" });
+    const south = continent("south", [region("den", 0, 0)], { periods: ["triassic"] });
     expect(() => createWorld([north, south])).toThrow(/more than one/);
   });
 
   it("rejects continents that share an id, a period or a map", () => {
     const north = continent("north", [region("a", 0, 0)]);
-    const triassic = { period: "triassic" } as const;
+    const triassic = { periods: ["triassic"] } as const;
     expect(() => createWorld([north, continent("north", [region("b", 0, 0)], triassic)])).toThrow(
       /twice/,
     );
@@ -212,7 +222,7 @@ describe("lookups", () => {
     region("a", 0, 0, 8, 12),
     region("b", 8, 0, 8, 12, [cave("den", 4, 2)]),
   ]);
-  const south = continent("south", [region("c", 0, 0)], { period: "triassic" });
+  const south = continent("south", [region("c", 0, 0)], { periods: ["triassic"] });
   const world = createWorld([north, south]);
 
   it("finds the continent and region a map belongs to", () => {

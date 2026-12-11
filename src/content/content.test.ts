@@ -234,8 +234,8 @@ describe("encounter tables", () => {
 
 describe("world", () => {
   it("starts the journey, and sends a beaten player home, on the Jurassic continent", () => {
-    expect(continentOf(WORLD, NEW_GAME.startLocation.mapId)?.period).toBe("jurassic");
-    expect(continentOf(WORLD, NEW_GAME.home.mapId)?.period).toBe("jurassic");
+    expect(continentOf(WORLD, NEW_GAME.startLocation.mapId)?.periods).toEqual(["jurassic"]);
+    expect(continentOf(WORLD, NEW_GAME.home.mapId)?.periods).toEqual(["jurassic"]);
   });
 });
 
