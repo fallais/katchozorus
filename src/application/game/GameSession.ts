@@ -38,6 +38,12 @@ import {
   type BattleConclusion,
 } from "@/domain/save/progress";
 import type { SaveData } from "@/domain/save/saveData";
+import {
+  storeMember,
+  swapWithStorage,
+  takeFromStorage,
+  type StorageError,
+} from "@/domain/save/storage";
 import type { Result } from "@/domain/shared/result";
 import type { Rng } from "@/domain/shared/random";
 import { rollEncounter } from "@/domain/world/encounter";
@@ -181,6 +187,24 @@ export class GameSession {
 
   swapPartyMembers(a: number, b: number): void {
     this.current = swapPartyMembers(this.current, a, b);
+  }
+
+  storeMember(partyIndex: number): Result<void, StorageError> {
+    return this.applyStorage(storeMember(this.current, partyIndex));
+  }
+
+  takeFromStorage(storageIndex: number): Result<void, StorageError> {
+    return this.applyStorage(takeFromStorage(this.current, storageIndex));
+  }
+
+  swapWithStorage(partyIndex: number, storageIndex: number): Result<void, StorageError> {
+    return this.applyStorage(swapWithStorage(this.current, partyIndex, storageIndex));
+  }
+
+  private applyStorage(moved: Result<SaveData, StorageError>): Result<void, StorageError> {
+    if (!moved.ok) return moved;
+    this.current = moved.value;
+    return ok(undefined);
   }
 
   /** Uses a bag item on a party member outside of battle. Returns the amount restored. */

@@ -382,6 +382,22 @@ describe("GameSession", () => {
     expect(game.data.party.map((c) => c.uid)).toEqual(["second", "id-2"]);
   });
 
+  it("moves creatures between the team and storage", () => {
+    const data = newGame().data;
+    const [lead] = data.party;
+    if (lead === undefined) throw new Error("Expected a starter");
+    const stored = { ...lead, uid: "stored" };
+    const game = GameSession.resume(dependencies(), { ...data, storage: [stored] });
+    expect(game.storeMember(0)).toEqual({ ok: false, error: "noneStanding" });
+    expect(game.takeFromStorage(0)).toEqual({ ok: true, value: undefined });
+    expect(game.data.party.map((c) => c.uid)).toEqual(["id-2", "stored"]);
+    expect(game.storeMember(0).ok).toBe(true);
+    expect(game.data.storage.map((c) => c.uid)).toEqual(["id-2"]);
+    expect(game.swapWithStorage(0, 0).ok).toBe(true);
+    expect(game.data.party.map((c) => c.uid)).toEqual(["id-2"]);
+    expect(game.data.storage.map((c) => c.uid)).toEqual(["stored"]);
+  });
+
   it("accumulates playtime and ignores invalid frame times", () => {
     const game = newGame();
     game.addPlaytime(16.5);
