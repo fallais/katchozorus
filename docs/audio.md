@@ -31,7 +31,7 @@ One mono Opus sprite (`public/assets/audio/effects.webm`, 64 kbps), built by `pn
 
 | Sound                    | File                                 | Pack                                                                                          |
 | ------------------------ | ------------------------------------ | --------------------------------------------------------------------------------------------- |
-| Menu move, confirm, back | tick_002, select_002, back_002       | [Interface Sounds](https://opengameart.org/content/interface-sounds), Kenney, CC0             |
+| Menu move, confirm, back | tick_002, select_005, back_002       | [Interface Sounds](https://opengameart.org/content/interface-sounds), Kenney, CC0             |
 | Refused action           | error_004                            | Interface Sounds                                                                              |
 | Hit in battle            | chop                                 | [50 RPG Sound Effects](https://opengameart.org/content/50-rpg-sound-effects), Kenney, CC0     |
 | Gathering, digging       | handleSmallLeather, dropLeather      | 50 RPG Sound Effects                                                                          |

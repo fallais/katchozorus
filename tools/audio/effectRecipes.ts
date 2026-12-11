@@ -31,7 +31,7 @@ export interface EffectRecipe {
 
 export const EFFECT_RECIPES: Readonly<Record<SoundEffectId, EffectRecipe>> = {
   move: { archive: "interface", file: "Audio/tick_002.ogg", peakDb: -16 },
-  confirm: { archive: "interface", file: "Audio/select_002.ogg", peakDb: -12 },
+  confirm: { archive: "interface", file: "Audio/select_005.ogg", peakDb: -12 },
   back: { archive: "interface", file: "Audio/back_002.ogg", peakDb: -12 },
   denied: { archive: "interface", file: "Audio/error_004.ogg", peakDb: -12 },
   hit: { archive: "rpg", file: "OGG/chop.ogg", peakDb: -6 },
