@@ -1,0 +1,46 @@
+# Main story: the Smoke Road (Pangaea)
+
+The old long-neck bull from the Red Cliffs walked into the smoke of the Smoking Rift and out into Pangaea, a land where the world is older. The player follows his tracks along the long-necks' road from Ysa's painting, to where it began: the nesting grounds of the first giants. The bull is old and slowing, and everything that hunts in Pangaea knows it.
+
+The route runs east from Cinder Gate (Redbed Flats, Monsoon Fens), waits for the rains while the player explores Tethys Shallows, then picks up again on the cliffs of Panthalassa Reach and runs north through The Dry Heart to Fernwall Highlands. Every place stays open; the levels only point the way.
+
+0. **Redcrag Badlands (Lv 40), planned.** The Smoke Road opens once Emberstrand is done.
+   - Tracks Out of the Smoke: Varga sends word to the ford: since the beast left, the rift has cooled enough to walk, and the hunters found the old bull's prints going in and tracks no hunter knows coming out.
+   - The Song for the Road: Ysa teaches the player her grandmother's song, which names the turns of the road through the smoke. Walking it from the Smoking Rift leads to Cinder Gate.
+1. **Cinder Gate (Lv 40–44), planned.** Ash fields round a cooled lava tower. Kilnhold (placeholder name), the capital, is built at its foot: Speaker Abri, Tesh the digging master, a trader and a longhouse.
+   - Out of the Smoke: come out of the Smoke Road into the ash and reach Kilnhold.
+   - The Same Giants: inside the lava tower, the Gate-folk have painted the same giants as Ysa's grandmother, but walking into the smoke, not out of it. Ysa's people painted them arriving; these people painted them leaving. The bull's tracks went east three days ago, dragging one foot.
+   - Teeth in the Ash: Saurosuchus have followed the limping bull since he came through; beat three before they catch up with him.
+   - What the Ash Covers: Tesh teaches digging past level 10 for three finds from the ash beds, and shows how the beds are laid one on another, the oldest at the bottom.
+   - Toward the Red Flats: Abri sends the player after the bull, to the herd-singers of Redbed.
+2. **Redbed Flats (Lv 43–47), planned.** Herd-singer Danu's village follows the Plateosaurus herds across the red flats.
+   - A Road Older Than Songs: follow the road's markers, heaps of smooth stones the long-necks leave where they rest. Nobody raised them; the herds have been dropping stones on the same spots longer than anyone has sung.
+   - Tusks at the Water: Placerias crowd the last water holes and the herd can't drink. Tame one so Danu can lead the rest off.
+   - Dog-Teeth: the bull has joined the Plateosaurus herd, and Cynognathus packs harry its edges at night; beat four.
+   - Where the Rains Go: the herd turns north with the clouds, and Danu sends the player after it to the Fens.
+3. **Monsoon Fens (Lv 46–50), planned.** The rains are late; the pools shrink, and what lives in them gets hungry and bold. Kiri the rain-watcher counts the days.
+   - Late Rains: walk the drying pools with Kiri. In one, the flat-headed Metoposaurus lie packed together in the last of the mud.
+   - Flat Heads in the Mud: tame a Metoposaurus to carry it to deep water. Kiri says the fen remembers droughts like this: the old mud is full of their bones, packed the same way.
+   - The Last Deep Pool: the herd and the bull wait at the one pool left, where a huge Mastodonsaurus keeps them from drinking (set battle, Lv 50).
+   - Rain From the West: the herd won't cross the Dry Heart until the rains reach its springs. Kiri says the rains come off the world ocean, and the cliff people of Panthalassa Reach know when.
+4. **Tethys Shallows (Lv 48–52), planned.** A side road on the way: a warm, shallow sea, and Pesa's reef-gatherers in a village on stilts.
+   - The Cracked Beds: the shellfish beds under the village are cracked open faster than they grow back.
+   - Blunt Teeth: Placodus come into the shallows at low tide to crush the shells; beat three.
+   - Under the Stilts: Henodus and Placodus aren't new here. The new stilt houses were built over the old beds they always grazed, so they moved to the village's.
+   - The Outer Beds: Pesa's people leave the outer beds to the shell-crushers and keep the inner ones.
+5. **Panthalassa Reach (Lv 52–56), planned.** A hamlet on the cliffs above the world ocean. Wenna the tide-reader reads the rains in the sea.
+   - The Long Shape: something longer than a longhouse beaches itself at every spring tide. Watch the bay at low water: Shonisaurus come into the shallows to give birth, and some are caught by the falling tide.
+   - The Hunters Outside: Cymbospondylus wait at the bay's mouth for the newborns; beat three.
+   - The Channel: a great Shonisaurus bull thrashes in the channel at low tide and blocks the mothers' way out (set battle, Lv 56).
+   - The Next New Moon: Wenna reads the swell: the rains will reach the Dry Heart at the next new moon. Go before the herd does.
+6. **The Dry Heart (Lv 54–58), planned.** The deep interior, where the world really is older. Sabu keeps the hot spring at the hamlet, among creatures that were old before the long-necks came: Dimetrodon turning their sails to the sun, Moschops butting heads, Scutosaurus wallowing.
+   - The Last Springs: visit the three springs the herd will drink from. Two are dry and one is still filling.
+   - Sails at Dawn: tame a Dimetrodon so Sabu can show how the old ones warm themselves before anything else can move.
+   - The Old Hunter: an Inostrancevia, the largest hunter of the old world, waits at the last spring for the herd and the slow bull (set battle, Lv 58). Beaten, it goes back into the rocks; tamed, it comes with the player, and Sabu says it may be the last of its kind.
+   - The Herd Comes Through: the rains fill the springs, and the herd drinks and walks on north to the highlands.
+7. **Fernwall Highlands (Lv 57–60), planned.** The giants' nesting grounds, where the long-necks' road ends. Teru the nest-warden keeps a painted wall older than Ysa's or Abri's.
+   - Mouse-Small: the nesting slopes are full of Mussaurus hatchlings, small enough to sit in a hand. Tame one, and Teru tells how they grow from that into giants.
+   - Red Jaws in the Ferns: Erythrosuchus come down to the nests when the herds arrive; beat three.
+   - The Bull Lies Down: the bull reaches the oldest nesting slope and lies down among the Riojasaurus mothers. He has walked back to where his kind began.
+   - Guarding the Nests: a huge Erythrosuchus comes for the nest the bull lies beside (set battle, Lv 60).
+   - The First Painting: Teru's wall shows the first giants leaving the nests, some through the smoke toward Laurasia, some west across a sea to a land where the world is younger: a lead-in to the Cretaceous continent. Carry a copy back to Ysa, who finishes her grandmother's song.

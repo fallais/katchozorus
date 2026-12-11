@@ -14,6 +14,7 @@ Decided:
 - [Lastwater Basin (Lv 28–32), built](stories/lastwater-basin.md)
 - [Ashmere Woods (Lv 32–36), built](stories/ashmere-woods.md)
 - [Emberstrand (Lv 36–40), built](stories/emberstrand.md)
+- [Main story: the Smoke Road (Pangaea, Lv 40–60), planned](stories/smoke-road.md)
 
 ## Side quests by region
 
