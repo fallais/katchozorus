@@ -326,6 +326,48 @@ export const CHARACTERS = [
     },
   },
   {
+    id: "abri",
+    look: "speaker",
+    text: {
+      en: {
+        name: "Speaker Abri",
+        idle: "Everyone who comes out of the smoke is welcome at our fire. Hardly anyone does.",
+      },
+      fr: {
+        name: "Abri, la porte-parole",
+        idle: "Tous ceux qui sortent de la fumée sont les bienvenus à notre feu. Presque personne n'en sort.",
+      },
+    },
+  },
+  {
+    id: "tesh",
+    look: "welldigger",
+    text: {
+      en: {
+        name: "Tesh the digger",
+        idle: "Every fall of ash lays a floor. Dig down and you walk back through the years.",
+      },
+      fr: {
+        name: "Tesh la fouilleuse",
+        idle: "Chaque chute de cendre pose un sol. Creuse, et tu remontes les années à pied.",
+      },
+    },
+  },
+  {
+    id: "pahi",
+    look: "trader",
+    text: {
+      en: {
+        name: "Pahi the trader",
+        idle: "Salt from the shore, salve from the fens, lures from anywhere. What do you need?",
+      },
+      fr: {
+        name: "Pahi le marchand",
+        idle: "Du sel de la côte, des baumes des marais, des leurres de partout. Qu'est-ce qu'il te faut ?",
+      },
+    },
+  },
+  {
     id: "tamu",
     look: "speaker",
     text: {

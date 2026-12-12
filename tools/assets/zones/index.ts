@@ -7,6 +7,7 @@ import { longneckPlains } from "./longneckPlains";
 import { mirefen } from "./mirefen";
 import { pangaeaSketches } from "./pangaea";
 import { redcragBadlands } from "./redcragBadlands";
+import { cinderGate } from "./cinderGate";
 import { saltreefCoast } from "./saltreefCoast";
 import { smokeRoad } from "./smokeRoad";
 import { stillwaterLagoon } from "./stillwaterLagoon";
@@ -21,6 +22,7 @@ export const ZONES: readonly ZoneBlueprint[] = [
   saltreefCoast(),
   redcragBadlands(),
   smokeRoad(),
+  cinderGate(),
   longneckPlains(),
   greypineHeights(),
   stillwaterLagoon(),

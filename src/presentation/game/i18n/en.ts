@@ -109,7 +109,6 @@ export const en = {
       knownFossil: (species: string): string => `Another ${species}, kept in stone.`,
     },
     signs: {
-      "cinder-gate.cairn": "A cairn of black, glassy stones. Ash has settled in every crack.",
       "redbed-flats.cairn":
         "A heap of round stones, far smoother than any other stone on the flats.",
       "monsoon-fens.cairn":
@@ -177,6 +176,19 @@ export const en = {
         "Old bones, half buried in the ash. Keep them at your left hand, the song says.",
       "smoke-road.stone":
         "A red stone, standing alone in the grey. Beyond it the smoke opens, and the air smells of rain on hot rock.",
+      "kilnhold.camp": "Kilnhold. The Gate-folk's town, built round the old lava tower.",
+      "kilnhold.painting":
+        "Giants painted on the black rock, a long line of them, walking into a cloud of smoke.",
+      "kilnhold.fire":
+        "A fire of black stones that hold the heat all night. Nobody here ever lets it go out.",
+      "kilnhold.digger":
+        "Tesh's hut. Shards of bone are laid out by the door in rows, oldest first.",
+      "kilnhold.trader": "Pahi's hut. Baskets of salt, salve and lures are stacked to the roof.",
+      "kilnhold.hut": "A Gate-folk hut, its walls plastered with grey ash.",
+      "kilnhold.longhouse":
+        "The longhouse. Travellers sleep here, out of the ash. You rest a while.",
+      "cinder-gate.smoke":
+        "A stone at the mouth of the smoke, carved with a long-neck walking out of it.",
       "saltreef.hut": "Ketu's hut. Strings of drying fish sway in the sea wind.",
       "saltreef.hammock":
         "A hammock of woven palm hangs in the shade. Your team dozes to the sound of the waves...",

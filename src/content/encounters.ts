@@ -153,6 +153,17 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "torvosaurus", minLevel: 39, maxLevel: 40, weight: 4 },
     ],
   },
+  "cinder-gate": {
+    rate: 0.12,
+    slots: [
+      { speciesId: "hyperodapedon", minLevel: 40, maxLevel: 42, weight: 26 },
+      { speciesId: "coelophysis", minLevel: 40, maxLevel: 42, weight: 20 },
+      { speciesId: "desmatosuchus", minLevel: 40, maxLevel: 43, weight: 16 },
+      { speciesId: "herrerasaurus", minLevel: 41, maxLevel: 43, weight: 14 },
+      { speciesId: "postosuchus", minLevel: 41, maxLevel: 44, weight: 14 },
+      { speciesId: "saurosuchus", minLevel: 42, maxLevel: 44, weight: 10 },
+    ],
+  },
 } as const satisfies Readonly<Record<string, ContentEncounterTable>>;
 
 export type EncounterTableId = keyof typeof ENCOUNTER_TABLES;

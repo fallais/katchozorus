@@ -135,6 +135,22 @@ export const GATHER_NODES = [
     ],
     name: { en: "a bank of layered shale", fr: "un talus de schiste feuilleté" },
   },
+  {
+    id: "ash-bed",
+    profession: "digging",
+    level: 8,
+    xp: 22,
+    regrowMs: 8 * MINUTE_MS,
+    yield: { itemId: "bone-shard", min: 1, max: 3 },
+    bonus: null,
+    finds: [
+      { speciesId: "dimetrodon", weight: 35 },
+      { speciesId: "edaphosaurus", weight: 30 },
+      { speciesId: "moschops", weight: 20 },
+      { speciesId: "gorgonops", weight: 15 },
+    ],
+    name: { en: "a cliff of layered ash", fr: "une falaise de cendres en couches" },
+  },
 ] as const satisfies readonly GatherNodeContent[];
 
 export type GatherNodeId = (typeof GATHER_NODES)[number]["id"];

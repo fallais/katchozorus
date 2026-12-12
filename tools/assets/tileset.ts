@@ -303,6 +303,9 @@ export const TILES = [
   { name: "salt-crust", draw: saltCrust },
   { name: "sandstone", collides: true, draw: sandstone },
   { name: "sandstone-boulder", collides: true, draw: boulder(dune, PALETTE.dune, SANDSTONE) },
+  { name: "ash-palisade", collides: true, draw: palisade(ash, PALETTE.ash) },
+  { name: "ash-sign", collides: true, draw: sign(ash, PALETTE.ash) },
+  { name: "cinder-campfire", collides: true, draw: campfire(cinder, PALETTE.cinder) },
 ] as const satisfies readonly TileDefinition[];
 
 export type TileName = (typeof TILES)[number]["name"];

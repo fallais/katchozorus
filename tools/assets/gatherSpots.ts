@@ -334,6 +334,32 @@ function shaleBank(image: PixelImage, ready: boolean): void {
 const shaleBankReady: Draw = (image) => shaleBank(image, true);
 const shaleBankSpent: Draw = (image) => shaleBank(image, false);
 
+/** Falls of grey ash laid one on another, each with a pale crust; the oldest hold bones. */
+function ashBed(image: PixelImage, ready: boolean): void {
+  const p = new Painter(image);
+  const layers = ready ? 5 : 3;
+  for (let i = 0; i < layers; i += 1) {
+    const inset = i * 2;
+    const y = BASE - 3 - i * 3;
+    p.rect(4 + inset, y, 24 - 2 * inset, 3, i % 2 === 0 ? PALETTE.ash : PALETTE.ashLight);
+    p.line([4 + inset, y], [27 - inset, y], 1, mix(PALETTE.ashLight, WHITE, 0.35));
+  }
+  finish(image, PALETTE.ashDark);
+  if (ready) {
+    p.line([9, BASE - 2], [15, BASE - 4], 1, PALETTE.bone);
+    image.set(9, BASE - 3, PALETTE.boneDark);
+    image.set(15, BASE - 5, PALETTE.boneDark);
+    p.ellipse([21, BASE - 2], 2, 1.5, PALETTE.bone);
+    image.set(21, BASE - 2, PALETTE.boneDark);
+  } else {
+    image.set(23, BASE, PALETTE.ashLight);
+    image.set(26, BASE - 1, PALETTE.ash);
+  }
+}
+
+const ashBedReady: Draw = (image) => ashBed(image, true);
+const ashBedSpent: Draw = (image) => ashBed(image, false);
+
 const SPOTS: Readonly<Record<GatherNodeId, readonly [ready: Draw, spent: Draw]>> = {
   "fern-patch": [fernReady, fernSpent],
   "cycad-cone": [cycadReady, cycadSpent],
@@ -345,6 +371,7 @@ const SPOTS: Readonly<Record<GatherNodeId, readonly [ready: Draw, spent: Draw]>>
   "obsidian-flow": [obsidianReady, obsidianSpent],
   "bone-bed": [boneBedReady, boneBedSpent],
   "shale-bank": [shaleBankReady, shaleBankSpent],
+  "ash-bed": [ashBedReady, ashBedSpent],
 };
 
 const isNodeId = (id: string): id is GatherNodeId => Object.hasOwn(SPOTS, id);

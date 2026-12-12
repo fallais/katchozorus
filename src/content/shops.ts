@@ -21,6 +21,16 @@ export const SHOPS: readonly ShopContent[] = [
       { itemId: "emberroot-tonic", afterQuest: "word-comes-back" },
     ],
   },
+  {
+    keeperId: "pahi",
+    stock: [
+      always("amber-lure"),
+      always("fern-salve"),
+      always("cycad-nut"),
+      always("horsetail-poultice"),
+      always("emberroot-tonic"),
+    ],
+  },
 ];
 
 const byKeeper: ReadonlyMap<string, ShopContent> = new Map(

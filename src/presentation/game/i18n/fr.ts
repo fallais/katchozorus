@@ -102,8 +102,6 @@ export const fr: Messages = {
       knownFossil: (species) => `Encore un ${species}, gardé dans la pierre.`,
     },
     signs: {
-      "cinder-gate.cairn":
-        "Un cairn de pierres noires et vitreuses. La cendre s'est logée dans chaque fente.",
       "redbed-flats.cairn":
         "Un tas de pierres rondes, bien plus lisses que toutes les autres pierres de la plaine.",
       "monsoon-fens.cairn":
@@ -179,6 +177,20 @@ export const fr: Messages = {
         "De vieux os, à moitié enfouis dans la cendre. Garde-les à ta main gauche, dit le chant.",
       "smoke-road.stone":
         "Une pierre rouge, seule dans le gris. Au-delà, la fumée s'ouvre, et l'air sent la pluie sur la roche chaude.",
+      "kilnhold.camp":
+        "Kilnhold. La ville des gens de la Porte, bâtie autour de la vieille tour de lave.",
+      "kilnhold.painting":
+        "Des géants peints sur la roche noire, une longue file, qui marchent dans un nuage de fumée.",
+      "kilnhold.fire":
+        "Un feu de pierres noires qui gardent la chaleur toute la nuit. Ici, personne ne le laisse jamais s'éteindre.",
+      "kilnhold.digger":
+        "La hutte de Tesh. Des éclats d'os sont alignés devant la porte, les plus vieux en premier.",
+      "kilnhold.trader":
+        "La hutte de Pahi. Des paniers de sel, de baumes et de leurres sont empilés jusqu'au toit.",
+      "kilnhold.hut": "Une hutte des gens de la Porte, aux murs enduits de cendre grise.",
+      "kilnhold.longhouse":
+        "La maison longue. Les voyageurs y dorment, à l'abri de la cendre. Tu te reposes un moment.",
+      "cinder-gate.smoke": "Une pierre à la sortie de la fumée, gravée d'un long-cou qui en sort.",
       "saltreef.hut": "La hutte de Ketu. Des chapelets de poissons sèchent au vent de la mer.",
       "saltreef.hammock":
         "Un hamac de palmes tressées pend à l'ombre. Ton équipe somnole au bruit des vagues...",

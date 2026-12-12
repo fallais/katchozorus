@@ -23,6 +23,22 @@ export const STONE_READING: Localized<StoneReading> = {
 
 /** What the stone-reader sees in each creature that can be dug up. */
 const FOSSIL_READINGS: Readonly<Partial<Record<SpeciesId, Localized<string>>>> = {
+  dimetrodon: {
+    en: "A Dimetrodon. A sail of skin on long spines down its back, and two kinds of teeth in its jaw, for stabbing and for slicing. Looks like a lizard, but it is closer kin to you than to any lizard.",
+    fr: "Un Dimetrodon. Une voile de peau tendue sur de longues épines le long du dos, et deux sortes de dents dans la mâchoire, pour percer et pour trancher. On dirait un lézard, mais il est plus proche parent de toi que d'aucun lézard.",
+  },
+  edaphosaurus: {
+    en: "An Edaphosaurus. A sail like the Dimetrodon's, but crossed with little bars like the twigs on a branch. A plant-eater, with blunt teeth on the roof of its mouth for grinding.",
+    fr: "Un Edaphosaurus. Une voile comme celle du Dimetrodon, mais hérissée de petites barres comme les rameaux d'une branche. Un mangeur de plantes, avec des dents plates au palais pour broyer.",
+  },
+  moschops: {
+    en: "A Moschops. A skull as thick as a hearthstone. They pushed heads, the way rams do, and the bone grew thick so they could. It ate the tough plants nothing else could.",
+    fr: "Un Moschops. Un crâne aussi épais qu'une pierre de foyer. Ils se poussaient tête contre tête, comme les béliers, et l'os s'est épaissi pour ça. Il mangeait les plantes coriaces dont rien d'autre ne voulait.",
+  },
+  gorgonops: {
+    en: "A Gorgonops. Look at those fangs, longer than your fingers. It was the great hunter of its day, before the ash fell for a hundred thousand years and almost everything died.",
+    fr: "Un Gorgonops. Regarde ces crocs, plus longs que tes doigts. C'était le grand chasseur de son temps, avant que la cendre tombe pendant cent mille ans et que presque tout meure.",
+  },
   coelophysis: {
     en: "A Coelophysis. A hunter no heavier than a child, with bones as hollow as reeds. Where you find one you find a hundred: a river took a whole pack at once.",
     fr: "Un Coelophysis. Un chasseur à peine plus lourd qu'un enfant, aux os creux comme des roseaux. Où l'on en trouve un, on en trouve cent : une rivière a emporté toute une bande d'un coup.",
