@@ -1,3 +1,5 @@
+import { WORLD } from "@/content/world";
+import { continentOf } from "@/domain/world/continent";
 import {
   COMFORTABLE_WIN_RATE,
   EVEN_WIN_RATE,
@@ -9,6 +11,8 @@ import { winRateAt } from "./setBattleOdds";
 import type { StoryStep } from "./story";
 
 const percent = (value: number): string => `${Math.round(value * 100)}%`;
+
+const continentName = (mapId: string): string => continentOf(WORLD, mapId)?.name ?? "-";
 
 export function duration(ms: number): string {
   const minutes = Math.round(ms / 60_000);
@@ -121,10 +125,19 @@ function wildSection(report: EvalReport): string {
     "A team of three at the region's lowest wild level, with no items, battles until its HP falls below a third.",
     "",
     table(
-      ["Region", "Team level", "Win rate", "Turns", "HP lost per battle", "Battles per rest"],
+      [
+        "Continent",
+        "Region",
+        "Team level",
+        "Win rate",
+        "Turns",
+        "HP lost per battle",
+        "Battles per rest",
+      ],
       [...report.wild]
         .sort((a, b) => a.stats.teamLevel - b.stats.teamLevel)
-        .map(({ name, stats }) => [
+        .map(({ mapId, name, stats }) => [
+          continentName(mapId),
           name,
           String(stats.teamLevel),
           percent(stats.winRate),
@@ -144,6 +157,7 @@ function regionSection(report: EvalReport): string {
     "",
     table(
       [
+        "Continent",
         "Region",
         "Levels",
         "Steps per encounter",
@@ -153,6 +167,7 @@ function regionSection(report: EvalReport): string {
         "Hardest catch",
       ],
       report.regions.map((region) => [
+        continentName(region.mapId),
         region.name,
         `${region.minLevel}–${region.maxLevel}`,
         (1 / region.encounterRate).toFixed(1),
