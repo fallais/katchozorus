@@ -356,6 +356,85 @@ function highland(image: PixelImage): void {
   pads(image, { base: PALETTE.granite, light: PALETTE.graniteLight }, PALETTE.needlesDark);
 }
 
+/** A sail-backed creature seen far off: a low, sprawling body under a tall fan of spines. */
+function sailBack(image: PixelImage, at: Point, size: number, color: Rgba): void {
+  const p = stagePainter(image);
+  const [x, y] = at;
+  p.ellipse([x, y - size * 0.42], size * 0.42, size * 0.42, color);
+  const spine = mix(color, INK, 0.25);
+  for (const dx of [-0.24, -0.08, 0.08, 0.24]) {
+    const rim = Math.sqrt(0.42 ** 2 - dx ** 2);
+    p.line(
+      [x + dx * size, y - size * 0.2],
+      [x + dx * size, y - size * (0.42 + rim * 0.9)],
+      1,
+      spine,
+    );
+  }
+  p.ellipse([x, y - size * 0.16], size * 0.6, size * 0.14, color);
+  for (const dx of [-0.42, -0.2, 0.18, 0.4]) {
+    p.rect(x + dx * size, y - size * 0.1, size * 0.07, size * 0.1, color);
+  }
+  p.ellipse([x - size * 0.72, y - size * 0.2], size * 0.16, size * 0.1, color);
+  p.line(
+    [x + size * 0.55, y - size * 0.16],
+    [x + size * 1.05, y - size * 0.06],
+    size * 0.07,
+    color,
+  );
+}
+
+function desert(image: PixelImage): void {
+  sky(image, hex("#94c0dc"), hex("#f4e2b8"));
+  const p = stagePainter(image);
+  const butte = hex("#d29a62");
+  for (const [left, right, top] of [
+    [470, 640, 54],
+    [-330, -180, 70],
+    [760, 860, 78],
+  ] as const) {
+    p.polygon(
+      [
+        [left, HORIZON],
+        [left + 18, top],
+        [right - 18, top],
+        [right, HORIZON],
+      ],
+      butte,
+    );
+    for (let y = top + 7; y < HORIZON; y += 10) {
+      p.rect(left + 12, y, right - left - 24, 2, mix(butte, INK, 0.12));
+    }
+  }
+  p.rect(LEFT, HORIZON - 2, RIGHT - LEFT, GROUND_TOP - HORIZON + 2, hex("#e4c084"));
+  across(0, 130, (x) => {
+    const h = 12 + noise(x, 11, 29) * 16;
+    p.ellipse([x, HORIZON], 96, h, hex("#e4c084"));
+  });
+  for (const [x, size] of [
+    [120, 40],
+    [196, 30],
+    [-90, 34],
+    [730, 30],
+  ] as const) {
+    sailBack(image, [x, HORIZON + 6], size, hex("#a98058"));
+  }
+  across(60, 170, (x) => {
+    const h = 16 + noise(x, 13, 31) * 14;
+    p.ellipse([x, GROUND_TOP + 8], 120, h, hex("#d4a862"));
+  });
+  for (let y = HORIZON + 6; y < GROUND_TOP; y += 7) {
+    across((y * 13) % 70, 90, (x) => p.rect(x, y, 30, 1, hex("#f0d8a6")));
+  }
+  ground(
+    image,
+    GROUND_TOP,
+    { base: PALETTE.dune, dark: PALETTE.duneDark, light: PALETTE.duneLight },
+    127,
+  );
+  pads(image, { base: PALETTE.duneLight, light: PALETTE.sandstonePale }, PALETTE.duneDark);
+}
+
 const PAINTERS: Readonly<Record<Theme, (image: PixelImage) => void>> = {
   jungle,
   marsh,
@@ -363,6 +442,7 @@ const PAINTERS: Readonly<Record<Theme, (image: PixelImage) => void>> = {
   badlands,
   plains,
   highland,
+  desert,
 };
 
 export function drawBattleBackdrop(theme: Theme): PixelImage {

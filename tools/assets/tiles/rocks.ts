@@ -35,34 +35,69 @@ export function rockWall(tile: PixelImage): void {
   }
 }
 
-/** Strata of the red sandstone mesas, each four pixels deep so the pattern repeats every tile. */
-const STRATA = [
-  PALETTE.mesaLight,
-  PALETTE.mesa,
-  PALETTE.mesa,
-  PALETTE.mesaDark,
-  PALETTE.mesaPale,
-  PALETTE.mesaLight,
-  PALETTE.mesa,
-  PALETTE.mesaDark,
-] as const;
+interface Strata {
+  /** Bands from top to bottom, each four pixels deep, so eight of them repeat every tile. */
+  readonly bands: readonly Rgba[];
+  readonly pale: Rgba;
+  readonly dark: Rgba;
+}
 
-/** Layered red cliff face, with wavy strata and a few vertical cracks. */
-export function mesa(tile: PixelImage): void {
+const MESA_STRATA: Strata = {
+  bands: [
+    PALETTE.mesaLight,
+    PALETTE.mesa,
+    PALETTE.mesa,
+    PALETTE.mesaDark,
+    PALETTE.mesaPale,
+    PALETTE.mesaLight,
+    PALETTE.mesa,
+    PALETTE.mesaDark,
+  ],
+  pale: PALETTE.mesaPale,
+  dark: PALETTE.mesaDark,
+};
+
+const SANDSTONE_STRATA: Strata = {
+  bands: [
+    PALETTE.sandstonePale,
+    PALETTE.sandstoneLight,
+    PALETTE.sandstone,
+    PALETTE.sandstone,
+    PALETTE.sandstoneDark,
+    PALETTE.sandstoneLight,
+    PALETTE.sandstonePale,
+    PALETTE.sandstone,
+  ],
+  pale: PALETTE.sandstonePale,
+  dark: PALETTE.sandstoneDark,
+};
+
+/** A layered cliff face, with wavy strata and a few vertical cracks. */
+function layeredCliff(tile: PixelImage, { bands, pale, dark }: Strata): void {
   const turn = (value: number) => (2 * Math.PI * value) / S;
   for (let y = 0; y < S; y += 1) {
     for (let x = 0; x < S; x += 1) {
       const shifted = y + Math.round(1.5 * Math.sin(turn(x)) + Math.sin(turn(2 * x + 7)));
-      const stratum = ((Math.floor(shifted / 4) % STRATA.length) + STRATA.length) % STRATA.length;
-      const band = STRATA[stratum] ?? PALETTE.mesa;
+      const stratum = ((Math.floor(shifted / 4) % bands.length) + bands.length) % bands.length;
+      const band = bands[stratum] ?? dark;
       const grain = noise(x, y, 173);
-      tile.set(x, y, grain < 0.08 ? mix(band, INK, 0.2) : grain > 0.96 ? PALETTE.mesaPale : band);
+      tile.set(x, y, grain < 0.08 ? mix(band, INK, 0.2) : grain > 0.96 ? pale : band);
     }
   }
   const cracks = new Painter(tile);
-  cracks.line([7, 0], [9, 14], 1, mix(PALETTE.mesaDark, INK, 0.4));
-  cracks.line([9, 14], [7, 22], 1, mix(PALETTE.mesaDark, INK, 0.4));
-  cracks.line([24, 12], [25, 31], 1, mix(PALETTE.mesaDark, INK, 0.4));
+  cracks.line([7, 0], [9, 14], 1, mix(dark, INK, 0.4));
+  cracks.line([9, 14], [7, 22], 1, mix(dark, INK, 0.4));
+  cracks.line([24, 12], [25, 31], 1, mix(dark, INK, 0.4));
+}
+
+/** The red sandstone of the badlands mesas. */
+export function mesa(tile: PixelImage): void {
+  layeredCliff(tile, MESA_STRATA);
+}
+
+/** The pale, wind-worn sandstone of the deep desert. */
+export function sandstone(tile: PixelImage): void {
+  layeredCliff(tile, SANDSTONE_STRATA);
 }
 
 /** Highland granite peeling off in curved sheets, each lit on its upper lip. */
@@ -163,6 +198,7 @@ interface StoneColors {
 
 export const GREY_STONE: StoneColors = { face: PALETTE.rock, crack: PALETTE.rockDark };
 export const RED_STONE: StoneColors = { face: PALETTE.mesa, crack: PALETTE.mesaDark };
+export const SANDSTONE: StoneColors = { face: PALETTE.sandstone, crack: PALETTE.sandstoneDark };
 
 export function boulder(drawGround: Draw, groundColor: Rgba, stone: StoneColors): Draw {
   return (tile) => {

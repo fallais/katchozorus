@@ -32,6 +32,8 @@ import {
   cinder,
   clutch,
   clay,
+  dune,
+  duneTrail,
   fray,
   grass,
   greyfall,
@@ -41,6 +43,7 @@ import {
   path,
   redEarth,
   redTrail,
+  saltCrust,
   sand,
   sandTufts,
   shells,
@@ -55,6 +58,7 @@ import {
   brackenGround,
   buriedCycad,
   cycad,
+  DESERT_SCRUB,
   DRY_BRUSH,
   duneGrassGround,
   ferns,
@@ -81,6 +85,8 @@ import {
   RED_STONE,
   ribs,
   rockWall,
+  SANDSTONE,
+  sandstone,
   skull,
   spiralStone,
   steamVent,
@@ -283,6 +289,20 @@ export const TILES = [
   { name: "grass-skull", collides: true, draw: skull(grass, PALETTE.grass) },
   { name: "grass-ribs", collides: true, draw: ribs(grass, PALETTE.grass) },
   ...GREAT_TREE_TILES,
+  { name: "dune", draw: dune },
+  {
+    name: "desert-scrub",
+    encounter: true,
+    draw: (tile) => {
+      dune(tile);
+      shrubs(tile, ["back", "front"], DESERT_SCRUB);
+    },
+  },
+  { name: "desert-scrub-front", draw: (tile) => shrubs(tile, ["front"], DESERT_SCRUB) },
+  { name: "dune-trail", draw: duneTrail },
+  { name: "salt-crust", draw: saltCrust },
+  { name: "sandstone", collides: true, draw: sandstone },
+  { name: "sandstone-boulder", collides: true, draw: boulder(dune, PALETTE.dune, SANDSTONE) },
 ] as const satisfies readonly TileDefinition[];
 
 export type TileName = (typeof TILES)[number]["name"];

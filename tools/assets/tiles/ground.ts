@@ -186,6 +186,74 @@ export function redTrail(tile: PixelImage): void {
   pebbles(tile, TRAIL_PEBBLES, PALETTE.redEarthDark, PALETTE.sandLight);
 }
 
+/** Deep-desert sand, combed by the wind into ripples that run across the tile and wrap. */
+export function dune(tile: PixelImage): void {
+  speckledGround(tile, 211, PALETTE.dune, PALETTE.duneDark, PALETTE.duneLight);
+  for (const [row, phase] of [
+    [6, 0],
+    [17, 2],
+    [27, 4],
+  ] as const) {
+    for (let x = 0; x < S; x += 1) {
+      const y = row + Math.round(1.5 * Math.sin((2 * Math.PI * (x + phase * 3)) / S));
+      tile.set(x, y, PALETTE.duneDark);
+      tile.set(x, y - 1, PALETTE.duneLight);
+    }
+  }
+}
+
+/** A pale trail of packed sand across the dunes. */
+export function duneTrail(tile: PixelImage): void {
+  speckledGround(tile, 223, PALETTE.sandstonePale, PALETTE.duneLight, PALETTE.saltCrustLight);
+  pebbles(tile, TRAIL_PEBBLES, PALETTE.duneDark, PALETTE.saltCrustLight);
+}
+
+/**
+ * Salt left by a dried-up lake, broken into plates. The cracks meet the edges where the next tile
+ * picks them up, so a flat of salt reads as one sheet.
+ */
+export function saltCrust(tile: PixelImage): void {
+  speckledGround(tile, 227, PALETTE.saltCrust, PALETTE.saltCrustDark, PALETTE.saltCrustLight);
+  const cracks = new Painter(tile);
+  for (const crack of [
+    [
+      [0, 10],
+      [8, 8],
+      [16, 11],
+      [24, 9],
+      [S, 10],
+    ],
+    [
+      [0, 26],
+      [6, 24],
+      [14, 27],
+      [22, 25],
+      [S, 26],
+    ],
+    [
+      [8, 8],
+      [6, 24],
+    ],
+    [
+      [24, 9],
+      [22, 25],
+    ],
+    [
+      [16, 0],
+      [16, 11],
+    ],
+    [
+      [14, 27],
+      [16, S],
+    ],
+  ] as const) {
+    crack.slice(1).forEach((to, i) => {
+      const from = crack[i];
+      if (from !== undefined) cracks.line(from, to, 1, PALETTE.saltCrustDark);
+    });
+  }
+}
+
 /** A trail churned by a long-neck herd: grass trodden flat around round, toe-rimmed prints. */
 export function tracks(tile: PixelImage): void {
   path(tile);

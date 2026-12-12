@@ -234,6 +234,7 @@ export function shrubs(tile: PixelImage, rows: readonly PlantRow[], colors: Shru
 
 export const ASH_SCRUB: ShrubColors = { body: PALETTE.scrub, twig: PALETTE.scrubDark };
 export const DRY_BRUSH: ShrubColors = { body: PALETTE.brush, twig: PALETTE.brushDark };
+export const DESERT_SCRUB: ShrubColors = { body: PALETTE.sage, twig: PALETTE.sageDark };
 
 /** A squat cycad: a scaly trunk crowned with stiff, palm-like fronds. Blocks movement. */
 export function cycad(tile: PixelImage): void {
