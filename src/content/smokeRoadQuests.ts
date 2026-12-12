@@ -100,4 +100,131 @@ export const SMOKE_ROAD_QUESTS: readonly QuestContent[] = [
       },
     },
   },
+  {
+    id: "out-of-the-smoke",
+    giverId: "ysa",
+    turnInId: "abri",
+    requires: ["the-song-for-the-road"],
+    level: 40,
+    objectives: [],
+    reward: { xp: 2700, money: 500, items: {} },
+    text: {
+      en: {
+        title: "Out of the Smoke",
+        offer: [
+          "Now you know the song. Sing it under your breath as you walk, and don't stop to listen to the smoke.",
+          "Whatever you find on the other side, be polite to it. My grandmother's song says the people there paint, too.",
+        ],
+        accepted: "Bones at your left hand. Seven holes. The red stone at your right.",
+        summary:
+          "Ysa has taught you her grandmother's song for the road through the smoke. Walk the Smoke Road from the Smoking Rift in Redcrag Badlands, and find whoever lives on the other side.",
+        reminder:
+          "The cleft in the Smoking Rift, past Tarn. Sing the song, and see where it takes you.",
+        complete: [
+          "Out of the smoke, on your own two legs, and not even coughing. You knew the turns, then. Somebody taught you the song.",
+          "So you come from the land where the giants go. Welcome to Kilnhold, and to our fire.",
+          "I am Abri, and I speak for the Gate-folk. When you've rested, come and see me by the tower. There's something you should see.",
+        ],
+      },
+      fr: {
+        title: "Sortir de la fumée",
+        offer: [
+          "Maintenant tu connais le chant. Chante-le tout bas en marchant, et ne t'arrête pas pour écouter la fumée.",
+          "Ce que tu trouveras de l'autre côté, sois poli avec. Le chant de ma grand-mère dit que les gens de là-bas peignent, eux aussi.",
+        ],
+        accepted: "Les os à ta main gauche. Sept trous. La pierre rouge à ta main droite.",
+        summary:
+          "Ysa t'a appris le chant de sa grand-mère pour la route à travers la fumée. Prends la route de la fumée depuis la faille fumante, à Redcrag Badlands, et trouve qui vit de l'autre côté.",
+        reminder:
+          "La fente de la faille fumante, après Tarn. Chante le chant, et vois où il te mène.",
+        complete: [
+          "Sorti de la fumée, sur tes deux jambes, et sans même tousser. Tu connaissais les tournants, alors. Quelqu'un t'a appris le chant.",
+          "Tu viens donc du pays où vont les géants. Bienvenue à Kilnhold, et à notre feu.",
+          "Je suis Abri, et je parle pour les gens de la Porte. Quand tu te seras reposé, viens me voir près de la tour. Il y a quelque chose que tu dois voir.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-same-giants",
+    giverId: "abri",
+    turnInId: "abri",
+    requires: ["out-of-the-smoke"],
+    level: 41,
+    objectives: [{ kind: "visit", mapId: "painted-hollow", area: "Painted Hollow", count: 1 }],
+    reward: { xp: 2800, money: 600, items: {} },
+    text: {
+      en: {
+        title: "The Same Giants",
+        offer: [
+          "Our mothers have painted inside the tower since before anyone counted the years. Go in at its foot, and look at the far wall.",
+        ],
+        accepted: "Take your time. The paint is older than the town.",
+        summary:
+          "Speaker Abri wants you to see the paintings inside the lava tower. Go into the Painted Hollow, at the foot of the tower in Kilnhold, then go back to Abri.",
+        reminder: "The hollow at the foot of the tower. Look at the far wall.",
+        complete: [
+          "You saw them. Giants in a line, walking into the smoke. We paint them leaving: they came by here, drank at our springs, walked into the smoke and never came back.",
+          "And your elder's people paint them arriving, you say. So that's where they went. Both songs are true.",
+          "One came back, though. An old bull came out of the smoke three days ago, dragging one foot, and went east. He was in no hurry. Something will make him hurry.",
+        ],
+      },
+      fr: {
+        title: "Les mêmes géants",
+        offer: [
+          "Nos mères peignent l'intérieur de la tour depuis avant qu'on compte les années. Entre par le pied de la tour, et regarde le mur du fond.",
+        ],
+        accepted: "Prends ton temps. La peinture est plus vieille que la ville.",
+        summary:
+          "Abri, la porte-parole, veut que tu voies les peintures à l'intérieur de la tour de lave. Entre dans le creux peint, au pied de la tour de Kilnhold, puis retourne voir Abri.",
+        reminder: "Le creux au pied de la tour. Regarde le mur du fond.",
+        complete: [
+          "Tu les as vus. Des géants en file, qui marchent dans la fumée. Nous, nous les peignons qui partent : ils sont passés par ici, ont bu à nos sources, sont entrés dans la fumée et ne sont jamais revenus.",
+          "Et les gens de ton ancienne les peignent qui arrivent, dis-tu. Voilà donc où ils allaient. Les deux chants disent vrai.",
+          "Il y en a un qui est revenu, pourtant. Un vieux mâle est sorti de la fumée il y a trois jours, en traînant une patte, et il est parti vers l'est. Il ne se pressait pas. Quelque chose va le presser.",
+        ],
+      },
+    },
+  },
+  {
+    id: "teeth-in-the-ash",
+    giverId: "abri",
+    turnInId: "abri",
+    requires: ["the-same-giants"],
+    level: 42,
+    objectives: [{ kind: "defeat", speciesId: "saurosuchus", mapId: "cinder-gate", count: 3 }],
+    reward: { xp: 3200, money: 800, items: { "emberroot-tonic": 2 } },
+    text: {
+      en: {
+        title: "Teeth in the Ash",
+        offer: [
+          "Since the bull came through, the big hunters have come down out of the rocks. Saurosuchus. They walk upright, like we do, and they never tire.",
+          "They're following him. They can smell a beast that's slowing down. Beat three of them back before they catch him out on the open ash.",
+        ],
+        accepted: "They'll come to you. They come to anything that walks alone.",
+        summary:
+          "Saurosuchus have followed the old bull since he came out of the smoke. Beat three of them in Cinder Gate before they catch up with him, then go back to Abri.",
+        reminder: "Three of the upright hunters, out on the ash. Then come back.",
+        complete: [
+          "Three. The rest will think twice before they follow a trail out of the Gate.",
+          "That buys the bull a few days, no more. Rest in our longhouse. The road east is long.",
+        ],
+      },
+      fr: {
+        title: "Des dents dans la cendre",
+        offer: [
+          "Depuis que le vieux mâle est passé, les grands chasseurs sont descendus des rochers. Des Saurosuchus. Ils marchent debout, comme nous, et ne se fatiguent jamais.",
+          "Ils le suivent. Ils sentent une bête qui ralentit. Repousse-en trois avant qu'ils le rattrapent sur la cendre nue.",
+        ],
+        accepted: "Ils viendront à toi. Ils viennent à tout ce qui marche seul.",
+        summary:
+          "Des Saurosuchus suivent le vieux mâle depuis qu'il est sorti de la fumée. Bats-en trois à Cinder Gate avant qu'ils le rattrapent, puis retourne voir Abri.",
+        reminder: "Trois des chasseurs qui marchent debout, là-bas sur la cendre. Puis reviens.",
+        complete: [
+          "Trois. Les autres réfléchiront à deux fois avant de suivre une piste hors de la Porte.",
+          "Ça donne quelques jours au vieux mâle, pas plus. Repose-toi dans notre maison longue. La route de l'est est longue.",
+        ],
+      },
+    },
+  },
 ];

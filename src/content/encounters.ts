@@ -156,12 +156,12 @@ export const ENCOUNTER_TABLES = {
   "cinder-gate": {
     rate: 0.12,
     slots: [
-      { speciesId: "hyperodapedon", minLevel: 40, maxLevel: 42, weight: 26 },
-      { speciesId: "coelophysis", minLevel: 40, maxLevel: 42, weight: 20 },
-      { speciesId: "desmatosuchus", minLevel: 40, maxLevel: 43, weight: 16 },
-      { speciesId: "herrerasaurus", minLevel: 41, maxLevel: 43, weight: 14 },
+      { speciesId: "hyperodapedon", minLevel: 40, maxLevel: 42, weight: 24 },
+      { speciesId: "coelophysis", minLevel: 40, maxLevel: 42, weight: 18 },
+      { speciesId: "saurosuchus", minLevel: 41, maxLevel: 44, weight: 18 },
+      { speciesId: "desmatosuchus", minLevel: 40, maxLevel: 43, weight: 14 },
       { speciesId: "postosuchus", minLevel: 41, maxLevel: 44, weight: 14 },
-      { speciesId: "saurosuchus", minLevel: 42, maxLevel: 44, weight: 10 },
+      { speciesId: "herrerasaurus", minLevel: 41, maxLevel: 43, weight: 12 },
     ],
   },
 } as const satisfies Readonly<Record<string, ContentEncounterTable>>;

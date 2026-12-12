@@ -179,7 +179,7 @@ export const fr: Messages = {
         "Une pierre rouge, seule dans le gris. Au-delà, la fumée s'ouvre, et l'air sent la pluie sur la roche chaude.",
       "kilnhold.camp":
         "Kilnhold. La ville des gens de la Porte, bâtie autour de la vieille tour de lave.",
-      "kilnhold.painting":
+      "painted-hollow.painting":
         "Des géants peints sur la roche noire, une longue file, qui marchent dans un nuage de fumée.",
       "kilnhold.fire":
         "Un feu de pierres noires qui gardent la chaleur toute la nuit. Ici, personne ne le laisse jamais s'éteindre.",

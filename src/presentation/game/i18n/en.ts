@@ -177,7 +177,7 @@ export const en = {
       "smoke-road.stone":
         "A red stone, standing alone in the grey. Beyond it the smoke opens, and the air smells of rain on hot rock.",
       "kilnhold.camp": "Kilnhold. The Gate-folk's town, built round the old lava tower.",
-      "kilnhold.painting":
+      "painted-hollow.painting":
         "Giants painted on the black rock, a long line of them, walking into a cloud of smoke.",
       "kilnhold.fire":
         "A fire of black stones that hold the heat all night. Nobody here ever lets it go out.",

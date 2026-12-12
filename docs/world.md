@@ -48,7 +48,7 @@ Pangaea is a grid of 8 × 3 cells with seven regions and three wilds (column, ro
 - Nineteen new species, all real: Saurosuchus, Hyperodapedon, Placerias, Kannemeyeria, Cynognathus, Metoposaurus, Gerrothorax, Longisquama, Henodus, Mixosaurus, Cymbospondylus, Atopodentatus, Preondactylus, Riojasaurus, Mussaurus, Sharovipteryx and Erythrosuchus from the Triassic; Inostrancevia and Estemmenosuchus from the Permian.
 - Expected length: about 2.5–3 h of bot time for the story (Laurasia's is about 4 h). The finished game aims for a 12–15 h story and 25–30 h for everything.
 
-Built: the desert theme's tiles and battle background (its music is still to choose), and Pangaea on its grid. Every region is sketched until it is built in full: its land, trails from each crossing to a cairn in the middle, and its river. Nothing leads there yet.
+Built: the desert theme's tiles and battle background (its music is still to choose), Pangaea on its grid, the Smoke Road from Redcrag's Smoking Rift, and Cinder Gate in full round its capital, Kilnhold. Every other region is sketched until it is built in full: its land, trails from each crossing to a cairn in the middle, and its river.
 
 ## Settlements
 

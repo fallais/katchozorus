@@ -1,4 +1,5 @@
 import type { TileName } from "../tileset";
+import { PAINTED_HOLLOW_ID } from "./paintedHollow";
 import { HUT, PREFAB_LEGEND } from "./prefabs";
 import { SMOKE_ROAD_ID } from "./smokeRoad";
 import {
@@ -53,7 +54,7 @@ const TOWER = [
   "RRRRMRRRR",
 ] as const;
 const TOWER_AT = kiln(11, 4);
-const PAINTED_HOLLOW: Point = [TOWER_AT[0] + 4, TOWER_AT[1] + 5];
+const HOLLOW_MOUTH: Point = [TOWER_AT[0] + 4, TOWER_AT[1] + 5];
 
 /** The long hut where travellers sleep; its door is four tiles in from the left. */
 const LONGHOUSE = ["<^^^^^^^>", "<^^^^^^^>", "WoWoDoWoW"] as const;
@@ -151,7 +152,7 @@ export function cinderGate(): ZoneBlueprint {
   const at = (point: Point) => ({ x: point[0], y: point[1] });
   const sign = (point: Point, textKey: string) => ({ ...at(point), textKey });
   const people: ZoneCharacter[] = [
-    { character: "abri", ...at([PAINTED_HOLLOW[0] + 2, PAINTED_HOLLOW[1] + 1]), facing: "left" },
+    { character: "abri", ...at([HOLLOW_MOUTH[0] + 2, HOLLOW_MOUTH[1] + 1]), facing: "left" },
     {
       character: "tesh",
       ...at([hutDoor(DIGGERS_HUT)[0] + 2, hutDoor(DIGGERS_HUT)[1] + 1]),
@@ -169,12 +170,33 @@ export function cinderGate(): ZoneBlueprint {
     encounterTable: ID,
     ground: "ash",
     tiles: zone.rows(),
-    spawns: [south.spawn, east.spawn, west.spawn, north.spawn],
-    warps: [south.warp, east.warp, west.warp, north.warp],
+    spawns: [
+      south.spawn,
+      east.spawn,
+      west.spawn,
+      north.spawn,
+      {
+        name: "from-painted-hollow",
+        ...at([HOLLOW_MOUTH[0], HOLLOW_MOUTH[1] + 1]),
+        facing: "down",
+      },
+    ],
+    warps: [
+      south.warp,
+      east.warp,
+      west.warp,
+      north.warp,
+      {
+        ...at(HOLLOW_MOUTH),
+        width: 1,
+        height: 1,
+        targetMap: PAINTED_HOLLOW_ID,
+        targetSpawn: "from-cinder-gate",
+      },
+    ],
     signs: [
       sign([45, 68], "kilnhold.camp"),
       sign([SMOKE_MOUTH_X + 2, 80], "cinder-gate.smoke"),
-      sign(PAINTED_HOLLOW, "kilnhold.painting"),
       sign(FIRE, "kilnhold.fire"),
       sign(hutDoor(DIGGERS_HUT), "kilnhold.digger"),
       sign(hutDoor(TRADERS_HUT), "kilnhold.trader"),

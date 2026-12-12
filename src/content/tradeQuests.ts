@@ -348,4 +348,52 @@ export const TRADE_QUESTS: readonly QuestContent[] = [
       },
     },
   },
+  {
+    id: "what-the-ash-covers",
+    giverId: "tesh",
+    turnInId: "tesh",
+    requires: ["out-of-the-smoke"],
+    level: 42,
+    objectives: [{ kind: "gather", itemId: "bone-shard", count: 3 }],
+    reward: {
+      xp: 2400,
+      money: 400,
+      items: {},
+      mastery: { profession: "digging", upTo: 20 },
+    },
+    text: {
+      en: {
+        title: "What the Ash Covers",
+        offer: [
+          "You dig? Then you know bone beds. Here the ground is laid down in ash instead. The mountain puts down one floor at a time, and every floor buries the one before.",
+          "Go to the ash cliffs on the west side, where the wind has cut them open. Bring me three shards, and remember which floor you took them from.",
+        ],
+        accepted: "Start at the top and work down. Down is back.",
+        summary:
+          "Tesh the digger reads the ash cliffs one layer at a time, the oldest at the bottom. Dig three bone shards out of the ash beds of Cinder Gate, and bring them to Tesh in Kilnhold.",
+        reminder: "Three shards from the ash beds, on the west side. Mind which floor.",
+        complete: [
+          "These came from low down. Look at the teeth: nothing that walks the ash today has teeth like these.",
+          "The lower the floor, the stranger the bones. Keep digging down and you'll find things that lived before anything you know.",
+          "You have the hands for it. Let me show you how to follow a layer without breaking what's in it.",
+        ],
+      },
+      fr: {
+        title: "Ce que couvre la cendre",
+        offer: [
+          "Tu fouilles ? Alors tu connais les lits d'os. Ici, le sol est fait de cendre. La montagne pose un sol à la fois, et chaque sol enterre le précédent.",
+          "Va aux falaises de cendre, du côté ouest, là où le vent les a ouvertes. Rapporte-moi trois éclats, et retiens de quel sol tu les as tirés.",
+        ],
+        accepted: "Commence en haut et descends. Descendre, c'est remonter le temps.",
+        summary:
+          "Tesh la fouilleuse lit les falaises de cendre couche par couche, les plus vieilles en bas. Extrais trois éclats d'os des lits de cendre de Cinder Gate, et rapporte-les à Tesh, à Kilnhold.",
+        reminder: "Trois éclats des lits de cendre, du côté ouest. Fais attention au sol.",
+        complete: [
+          "Ceux-là viennent de tout en bas. Regarde ces dents : rien de ce qui marche sur la cendre aujourd'hui n'a des dents pareilles.",
+          "Plus le sol est bas, plus les os sont étranges. Continue de creuser et tu trouveras des bêtes qui vivaient avant tout ce que tu connais.",
+          "Tu as les mains pour ça. Je vais te montrer comment suivre une couche sans casser ce qu'elle contient.",
+        ],
+      },
+    },
+  },
 ];

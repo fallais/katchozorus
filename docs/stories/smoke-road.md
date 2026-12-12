@@ -7,12 +7,12 @@ The route runs east from Cinder Gate (Redbed Flats, Monsoon Fens), waits for the
 0. **Redcrag Badlands (Lv 40), built.** The Smoke Road opens once Emberstrand is done.
    - Tracks Out of the Smoke: Varga sends word to the ford: since the beast left, the rift has cooled enough to walk, and the hunters found the old bull's prints going in and tracks no hunter knows coming out. Tarn keeps the cleft they come out of.
    - The Song for the Road: Ysa teaches the player her grandmother's song, which names the turns of the road through the smoke: the bones at the left hand, seven breathing holes, the red stone at the right. Tarn then lets the player into the Smoke Road, which leads to Cinder Gate.
-1. **Cinder Gate (Lv 40–44), planned.** Ash fields round a cooled lava tower. Kilnhold (placeholder name), the capital, is built at its foot: Speaker Abri, Tesh the digging master, a trader and a longhouse.
-   - Out of the Smoke: come out of the Smoke Road into the ash and reach Kilnhold.
-   - The Same Giants: inside the lava tower, the Gate-folk have painted the same giants as Ysa's grandmother, but walking into the smoke, not out of it. Ysa's people painted them arriving; these people painted them leaving. The bull's tracks went east three days ago, dragging one foot.
-   - Teeth in the Ash: Saurosuchus have followed the limping bull since he came through; beat three before they catch up with him.
-   - What the Ash Covers: Tesh teaches digging past level 10 for three finds from the ash beds, and shows how the beds are laid one on another, the oldest at the bottom.
-   - Toward the Red Flats: Abri sends the player after the bull, to the herd-singers of Redbed.
+1. **Cinder Gate (Lv 40–44), built but for its last quest.** Ash fields round a cooled lava tower. Kilnhold (placeholder name), the capital, is built round it: Speaker Abri, Tesh the digging master, Pahi the trader and a longhouse.
+   - Out of the Smoke, built: come out of the Smoke Road into the ash and reach Kilnhold.
+   - The Same Giants, built: in the Painted Hollow at the tower's foot, the Gate-folk have painted the same giants as Ysa's grandmother, but walking into the smoke, not out of it. Ysa's people painted them arriving; these people painted them leaving. The bull's tracks went east three days ago, dragging one foot.
+   - Teeth in the Ash, built: Saurosuchus have followed the limping bull since he came through; beat three before they catch up with him.
+   - What the Ash Covers, built as a side quest like the other masters' lessons: Tesh teaches digging past level 10 for three shards from the ash cliffs, where the Permian creatures lie under the Triassic ash, the oldest at the bottom.
+   - Toward the Red Flats, planned with Redbed: Abri sends the player after the bull, to the herd-singers of Redbed.
 2. **Redbed Flats (Lv 43–47), planned.** Herd-singer Danu's village follows the Plateosaurus herds across the red flats.
    - A Road Older Than Songs: follow the road's markers, heaps of smooth stones the long-necks leave where they rest. Nobody raised them; the herds have been dropping stones on the same spots longer than anyone has sung.
    - Tusks at the Water: Placerias crowd the last water holes and the herd can't drink. Tame one so Danu can lead the rest off.

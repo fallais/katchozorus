@@ -179,7 +179,7 @@ const PANGAEA = createContinent({
       mapId: "cinder-gate",
       name: "Cinder Gate",
       theme: "badlands",
-      interiors: [],
+      interiors: [{ mapId: "painted-hollow", entrance: { x: 43, y: 53 } }],
       ...cells(2, 1, 2, 2),
     }),
     region({

@@ -480,6 +480,21 @@ describe("shipped maps", () => {
     }
   });
 
+  it("never puts a spawn inside a place a quest sends the player to, since arriving there does not count", () => {
+    for (const quest of QUESTS) {
+      for (const objective of quest.objectives) {
+        if (objective.kind !== "visit") continue;
+        const map = maps.get(objective.mapId);
+        if (map === undefined) continue;
+        for (const [name, spawn] of map.spawns) {
+          expect(areaAt(map, spawn.x, spawn.y)?.name, `${quest.id}: ${name}`).not.toBe(
+            objective.area,
+          );
+        }
+      }
+    }
+  });
+
   it.each([
     ["start", NEW_GAME.startLocation],
     ["home", NEW_GAME.home],
