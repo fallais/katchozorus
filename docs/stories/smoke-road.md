@@ -4,9 +4,9 @@ The old long-neck bull from the Red Cliffs walked into the smoke of the Smoking 
 
 The route runs east from Cinder Gate (Redbed Flats, Monsoon Fens), waits for the rains while the player explores Tethys Shallows, then picks up again on the cliffs of Panthalassa Reach and runs north through The Dry Heart to Fernwall Highlands. Every place stays open; the levels only point the way.
 
-0. **Redcrag Badlands (Lv 40), planned.** The Smoke Road opens once Emberstrand is done.
-   - Tracks Out of the Smoke: Varga sends word to the ford: since the beast left, the rift has cooled enough to walk, and the hunters found the old bull's prints going in and tracks no hunter knows coming out.
-   - The Song for the Road: Ysa teaches the player her grandmother's song, which names the turns of the road through the smoke. Walking it from the Smoking Rift leads to Cinder Gate.
+0. **Redcrag Badlands (Lv 40), built.** The Smoke Road opens once Emberstrand is done.
+   - Tracks Out of the Smoke: Varga sends word to the ford: since the beast left, the rift has cooled enough to walk, and the hunters found the old bull's prints going in and tracks no hunter knows coming out. Tarn keeps the cleft they come out of.
+   - The Song for the Road: Ysa teaches the player her grandmother's song, which names the turns of the road through the smoke: the bones at the left hand, seven breathing holes, the red stone at the right. Tarn then lets the player into the Smoke Road, which leads to Cinder Gate.
 1. **Cinder Gate (Lv 40–44), planned.** Ash fields round a cooled lava tower. Kilnhold (placeholder name), the capital, is built at its foot: Speaker Abri, Tesh the digging master, a trader and a longhouse.
    - Out of the Smoke: come out of the Smoke Road into the ash and reach Kilnhold.
    - The Same Giants: inside the lava tower, the Gate-folk have painted the same giants as Ysa's grandmother, but walking into the smoke, not out of it. Ysa's people painted them arriving; these people painted them leaving. The bull's tracks went east three days ago, dragging one foot.

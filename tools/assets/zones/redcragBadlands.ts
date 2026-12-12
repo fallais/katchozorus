@@ -1,8 +1,10 @@
 import { HUT, PREFAB_LEGEND } from "./prefabs";
+import { SMOKE_ROAD_ID } from "./smokeRoad";
 import {
   canvasOf,
   crossing,
   crossTo,
+  link,
   placeBlueprint,
   placeGatherSpots,
   type ZoneBlueprint,
@@ -20,6 +22,14 @@ const at = (dx: number, dy: number): Point => [CAMP[0] + dx, CAMP[1] + dy];
 /** Old Kell's ledge above the south trail, and the dead-end gully where Old Scar sleeps. */
 const KELL: Point = [31, 31];
 const SCAR: Point = [11, 32];
+
+/**
+ * Where the Smoke Road leaves the rift: a cleft one tile wide, running up to the map's top edge.
+ * Tarn stands at its foot until the player has learned the song for the road.
+ */
+const CLEFT: Point = [69, 2];
+const CLEFT_DEPTH = 5;
+const CLEFT_FOOT: Point = [CLEFT[0], CLEFT[1] + CLEFT_DEPTH];
 
 const REDCRAG = [
   "%%%%%%%%%%%%%%%",
@@ -117,6 +127,17 @@ export function redcragBadlands(): ZoneBlueprint {
     .scatter("ribs", { on: ["red-earth"], density: 0.006, clearance: 2 })
     .scatter("ash-boulder", { on: ["ash"], density: 0.04 });
 
+  zone
+    .trail([[56, 9], [63, 10], [CLEFT[0], CLEFT_FOOT[1] + 2], CLEFT_FOOT], trail)
+    .trail([CLEFT_FOOT, [CLEFT[0], CLEFT[1] - 2]], { tile: "red-trail", radius: 0.5 });
+  for (let dy = 0; dy < CLEFT_DEPTH; dy += 1) {
+    zone.put("mesa", [CLEFT[0] - 1, CLEFT[1] + dy], [CLEFT[0] + 1, CLEFT[1] + dy]);
+  }
+  const smoke = link(zone.exit("north", "red-trail", CLEFT[0]), "from-smoke-road", {
+    map: SMOKE_ROAD_ID,
+    spawn: "from-redcrag-badlands",
+  });
+
   const west = crossTo(zone, ID, "mirefen", "red-trail");
   const south = crossTo(zone, ID, "longneck-plains", "red-trail");
   const gather = placeGatherSpots(
@@ -136,8 +157,8 @@ export function redcragBadlands(): ZoneBlueprint {
       encounterTable: "redcrag-badlands",
       ground: "red-earth",
       tiles: zone.rows(),
-      spawns: [west.spawn, south.spawn],
-      warps: [west.warp, south.warp],
+      spawns: [west.spawn, south.spawn, smoke.spawn],
+      warps: [west.warp, south.warp, smoke.warp],
       signs: [
         { x: 47, y: 21, textKey: "redcrag.gate" },
         { x: 56, y: 6, textKey: "redcrag.rift" },
@@ -151,6 +172,13 @@ export function redcragBadlands(): ZoneBlueprint {
         { character: "sefa", x: at(3, 10)[0], y: at(3, 10)[1], facing: "right" },
         { character: "oskel", x: at(12, 7)[0], y: at(12, 7)[1], facing: "down" },
         { character: "kell", x: KELL[0], y: KELL[1], facing: "left" },
+        {
+          character: "tarn",
+          x: CLEFT_FOOT[0],
+          y: CLEFT_FOOT[1],
+          facing: "down",
+          leavesAfter: "the-song-for-the-road",
+        },
       ],
       setBattles: [
         { setBattle: "rift-allosaurus", x: 59, y: 8, width: 3, height: 1, facing: "left" },

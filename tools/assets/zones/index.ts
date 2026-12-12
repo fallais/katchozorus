@@ -8,6 +8,7 @@ import { mirefen } from "./mirefen";
 import { pangaeaSketches } from "./pangaea";
 import { redcragBadlands } from "./redcragBadlands";
 import { saltreefCoast } from "./saltreefCoast";
+import { smokeRoad } from "./smokeRoad";
 import { stillwaterLagoon } from "./stillwaterLagoon";
 import { tidewalkIsle } from "./tidewalkIsle";
 import { verdantHollow } from "./verdantHollow";
@@ -19,6 +20,7 @@ export const ZONES: readonly ZoneBlueprint[] = [
   mirefen(),
   saltreefCoast(),
   redcragBadlands(),
+  smokeRoad(),
   longneckPlains(),
   greypineHeights(),
   stillwaterLagoon(),

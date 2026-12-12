@@ -312,6 +312,20 @@ export const CHARACTERS = [
     },
   },
   {
+    id: "tarn",
+    look: "hunter",
+    text: {
+      en: {
+        name: "Tarn",
+        idle: "Nobody goes into the smoke. Varga's orders, and good ones: I've heard it breathing.",
+      },
+      fr: {
+        name: "Tarn",
+        idle: "Personne n'entre dans la fumée. Ordre de Varga, et un bon : je l'ai entendue respirer.",
+      },
+    },
+  },
+  {
     id: "tamu",
     look: "speaker",
     text: {

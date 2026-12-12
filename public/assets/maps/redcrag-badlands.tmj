@@ -11,7 +11,7 @@
   "tileheight": 32,
   "compressionlevel": -1,
   "nextlayerid": 4,
-  "nextobjectid": 25,
+  "nextobjectid": 28,
   "properties": [
     {
       "name": "name",
@@ -115,7 +115,7 @@
         39,
         39,
         39,
-        27,
+        51,
         39,
         39,
         39,
@@ -202,8 +202,8 @@
         39,
         39,
         39,
-        27,
-        27,
+        39,
+        51,
         39,
         39,
         39,
@@ -290,8 +290,8 @@
         30,
         39,
         39,
-        27,
-        27,
+        39,
+        51,
         39,
         39,
         39,
@@ -378,8 +378,8 @@
         30,
         30,
         27,
-        27,
         39,
+        51,
         39,
         39,
         39,
@@ -467,7 +467,7 @@
         27,
         27,
         39,
-        39,
+        51,
         39,
         39,
         39,
@@ -555,8 +555,8 @@
         27,
         27,
         27,
-        36,
-        36,
+        51,
+        51,
         39,
         39,
         39,
@@ -630,8 +630,8 @@
         51,
         51,
         51,
+        51,
         28,
-        28,
         27,
         27,
         27,
@@ -643,8 +643,8 @@
         36,
         36,
         36,
-        36,
-        36,
+        51,
+        51,
         36,
         39,
         39,
@@ -717,22 +717,22 @@
         51,
         51,
         51,
-        28,
-        28,
-        28,
+        51,
+        51,
+        51,
         27,
         27,
         27,
         27,
         27,
         27,
-        36,
-        36,
-        36,
-        36,
-        36,
+        51,
+        51,
+        51,
+        51,
+        51,
         27,
-        36,
+        51,
         36,
         39,
         39,
@@ -806,20 +806,20 @@
         28,
         28,
         28,
-        28,
-        28,
+        51,
+        51,
         27,
         27,
         27,
         27,
-        33,
-        36,
-        36,
-        36,
-        36,
-        36,
-        36,
-        36,
+        51,
+        51,
+        51,
+        51,
+        51,
+        51,
+        51,
+        51,
         36,
         36,
         36,
@@ -901,7 +901,7 @@
         36,
         36,
         36,
-        36,
+        51,
         36,
         36,
         27,
@@ -3960,6 +3960,25 @@
         },
         {
           "id": 3,
+          "name": "from-smoke-road",
+          "type": "spawn",
+          "point": true,
+          "x": 2544,
+          "y": 48,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ]
+        },
+        {
+          "id": 4,
           "name": "",
           "type": "sign",
           "point": true,
@@ -3978,7 +3997,7 @@
           ]
         },
         {
-          "id": 4,
+          "id": 5,
           "name": "",
           "type": "sign",
           "point": true,
@@ -3997,7 +4016,7 @@
           ]
         },
         {
-          "id": 5,
+          "id": 6,
           "name": "",
           "type": "sign",
           "point": true,
@@ -4016,7 +4035,7 @@
           ]
         },
         {
-          "id": 6,
+          "id": 7,
           "name": "",
           "type": "sign",
           "point": true,
@@ -4035,7 +4054,7 @@
           ]
         },
         {
-          "id": 7,
+          "id": 8,
           "name": "",
           "type": "sign",
           "point": true,
@@ -4054,7 +4073,7 @@
           ]
         },
         {
-          "id": 8,
+          "id": 9,
           "name": "",
           "type": "rest",
           "point": true,
@@ -4073,7 +4092,7 @@
           ]
         },
         {
-          "id": 9,
+          "id": 10,
           "name": "",
           "type": "character",
           "point": true,
@@ -4097,7 +4116,7 @@
           ]
         },
         {
-          "id": 10,
+          "id": 11,
           "name": "",
           "type": "character",
           "point": true,
@@ -4121,7 +4140,7 @@
           ]
         },
         {
-          "id": 11,
+          "id": 12,
           "name": "",
           "type": "character",
           "point": true,
@@ -4145,7 +4164,7 @@
           ]
         },
         {
-          "id": 12,
+          "id": 13,
           "name": "",
           "type": "character",
           "point": true,
@@ -4169,7 +4188,36 @@
           ]
         },
         {
-          "id": 13,
+          "id": 14,
+          "name": "",
+          "type": "character",
+          "point": true,
+          "x": 2544,
+          "y": 176,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "character",
+              "type": "string",
+              "value": "tarn"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "leavesAfter",
+              "type": "string",
+              "value": "the-song-for-the-road"
+            }
+          ]
+        },
+        {
+          "id": 15,
           "x": 2208,
           "y": 192,
           "width": 96,
@@ -4192,7 +4240,7 @@
           ]
         },
         {
-          "id": 14,
+          "id": 16,
           "x": 672,
           "y": 960,
           "width": 64,
@@ -4215,7 +4263,7 @@
           ]
         },
         {
-          "id": 15,
+          "id": 17,
           "name": "flint-nodule-1",
           "type": "gather",
           "point": true,
@@ -4234,7 +4282,7 @@
           ]
         },
         {
-          "id": 16,
+          "id": 18,
           "name": "flint-nodule-2",
           "type": "gather",
           "point": true,
@@ -4253,7 +4301,7 @@
           ]
         },
         {
-          "id": 17,
+          "id": 19,
           "name": "flint-nodule-3",
           "type": "gather",
           "point": true,
@@ -4272,7 +4320,7 @@
           ]
         },
         {
-          "id": 18,
+          "id": 20,
           "name": "obsidian-flow-1",
           "type": "gather",
           "point": true,
@@ -4291,7 +4339,7 @@
           ]
         },
         {
-          "id": 19,
+          "id": 21,
           "x": 1824,
           "y": 448,
           "width": 608,
@@ -4303,7 +4351,7 @@
           "properties": []
         },
         {
-          "id": 20,
+          "id": 22,
           "x": 1856,
           "y": 0,
           "width": 640,
@@ -4315,7 +4363,7 @@
           "properties": []
         },
         {
-          "id": 21,
+          "id": 23,
           "x": 1216,
           "y": 832,
           "width": 224,
@@ -4327,7 +4375,7 @@
           "properties": []
         },
         {
-          "id": 22,
+          "id": 24,
           "x": 512,
           "y": 800,
           "width": 352,
@@ -4339,7 +4387,7 @@
           "properties": []
         },
         {
-          "id": 23,
+          "id": 25,
           "x": 0,
           "y": 704,
           "width": 32,
@@ -4362,7 +4410,7 @@
           ]
         },
         {
-          "id": 24,
+          "id": 26,
           "x": 1216,
           "y": 1376,
           "width": 32,
@@ -4376,6 +4424,29 @@
               "name": "targetMap",
               "type": "string",
               "value": "longneck-plains"
+            },
+            {
+              "name": "targetSpawn",
+              "type": "string",
+              "value": "from-redcrag-badlands"
+            }
+          ]
+        },
+        {
+          "id": 27,
+          "x": 2528,
+          "y": 0,
+          "width": 32,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "name": "",
+          "type": "warp",
+          "properties": [
+            {
+              "name": "targetMap",
+              "type": "string",
+              "value": "smoke-road"
             },
             {
               "name": "targetSpawn",

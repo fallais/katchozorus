@@ -173,6 +173,10 @@ export const en = {
       "redcrag.hut": "Spears are being sharpened inside. Nobody looks up.",
       "redcrag.fire": "Meat sizzles on the fire. A hunter waves you away from her share.",
       "redcrag.rift": "Hot smoke pours from cracks in the earth. It's far too dangerous to go on.",
+      "smoke-road.bones":
+        "Old bones, half buried in the ash. Keep them at your left hand, the song says.",
+      "smoke-road.stone":
+        "A red stone, standing alone in the grey. Beyond it the smoke opens, and the air smells of rain on hot rock.",
       "saltreef.hut": "Ketu's hut. Strings of drying fish sway in the sea wind.",
       "saltreef.hammock":
         "A hammock of woven palm hangs in the shade. Your team dozes to the sound of the waves...",

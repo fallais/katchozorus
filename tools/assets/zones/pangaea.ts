@@ -2,7 +2,7 @@ import { WORLD } from "../../../src/content/world";
 import { crossingsOf } from "../../../src/domain/world/continent";
 import type { TileName } from "../tileset";
 import type { WildBlueprint } from "./wilds";
-import { canvasOf, crossing, crossTo, type ZoneBlueprint } from "./zone";
+import { canvasOf, crossing, crossTo, link, type ZoneBlueprint } from "./zone";
 import { ZoneBuilder, type Point } from "./ZoneBuilder";
 
 /**
@@ -31,6 +31,13 @@ interface Sketch {
   }[];
   /** Where the region's river rises, for a region the continent gives one. */
   readonly spring?: Point;
+  /** Ways to maps that are not on the continent's grid, each down a trail to the given edge. */
+  readonly gates?: readonly {
+    readonly edge: "north" | "south";
+    readonly at: number;
+    readonly map: string;
+    readonly spawn: string;
+  }[];
 }
 
 const PANGAEA = WORLD.continents.find((continent) => continent.id === "pangaea");
@@ -64,6 +71,17 @@ function sketched(sketch: Sketch): ZoneBlueprint {
       radius: 1,
     });
   }
+  const gates = (sketch.gates ?? []).map((gate) => {
+    const outside = gate.edge === "north" ? -2 : zone.height + 1;
+    zone.trail([[gate.at, outside], [gate.at, (outside + hub[1]) / 2], hub], {
+      tile: sketch.trail,
+      radius: 1,
+    });
+    return link(zone.exit(gate.edge, sketch.trail, gate.at), `from-${gate.map}`, {
+      map: gate.map,
+      spawn: gate.spawn,
+    });
+  });
   const { at, tile } = sketch.cairn;
   const under = zone.get(...at);
   if (under !== sketch.ground) throw new Error(`${id}: the cairn would stand on ${under}`);
@@ -74,8 +92,8 @@ function sketched(sketch: Sketch): ZoneBlueprint {
     name: sketch.name,
     ground: sketch.ground,
     tiles: zone.rows(),
-    spawns: links.map((linked) => linked.spawn),
-    warps: links.map((linked) => linked.warp),
+    spawns: [...links, ...gates].map((linked) => linked.spawn),
+    warps: [...links, ...gates].map((linked) => linked.warp),
     signs: [{ x: at[0], y: at[1], textKey: `${id}.cairn` }],
     rests: [],
     characters: [],
@@ -93,6 +111,7 @@ const SKETCHES: readonly Sketch[] = [
     border: "rock-wall",
     trail: "cinder",
     hub: [44, 52],
+    gates: [{ edge: "south", at: 44, map: "smoke-road", spawn: "from-cinder-gate" }],
     patches: [
       { at: [44, 36], radius: [5, 4], tile: "rock-wall" },
       { at: [22, 28], radius: [10, 6], tile: "ash-scrub" },

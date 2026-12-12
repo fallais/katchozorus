@@ -46,7 +46,7 @@ const LAURASIA = createContinent({
       mapId: "redcrag-badlands",
       name: "Redcrag Badlands",
       theme: "badlands",
-      interiors: [],
+      interiors: [{ mapId: "smoke-road", entrance: { x: 79, y: 0 } }],
       ...cells(4, 0, 2, 1),
     }),
     region({

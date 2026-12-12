@@ -175,6 +175,10 @@ export const fr: Messages = {
       "redcrag.fire": "De la viande grésille sur le feu. Une chasseuse t'écarte de sa part.",
       "redcrag.rift":
         "Une fumée brûlante s'échappe des fissures du sol. Impossible d'aller plus loin.",
+      "smoke-road.bones":
+        "De vieux os, à moitié enfouis dans la cendre. Garde-les à ta main gauche, dit le chant.",
+      "smoke-road.stone":
+        "Une pierre rouge, seule dans le gris. Au-delà, la fumée s'ouvre, et l'air sent la pluie sur la roche chaude.",
       "saltreef.hut": "La hutte de Ketu. Des chapelets de poissons sèchent au vent de la mer.",
       "saltreef.hammock":
         "Un hamac de palmes tressées pend à l'ombre. Ton équipe somnole au bruit des vagues...",

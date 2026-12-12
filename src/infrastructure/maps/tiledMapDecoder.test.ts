@@ -7,10 +7,12 @@ import { NEW_GAME } from "@/content/newGame";
 import { QUESTS } from "@/content/quests";
 import { SET_BATTLES } from "@/content/setBattles";
 import { REGIONS, WORLD } from "@/content/world";
+import type { QuestLog } from "@/domain/quest/quest";
 import { continentOf, findRegion, onContinent } from "@/domain/world/continent";
 import { DIRECTIONS } from "@/domain/world/direction";
 import { facedSetBattle, neighbor, planStep } from "@/domain/world/movement";
-import type { Area, MapCharacter, TilePosition, WorldMap } from "@/domain/world/worldMap";
+import { charactersPresent } from "@/domain/world/presence";
+import type { Area, MapCharacter, TilePosition, Warp, WorldMap } from "@/domain/world/worldMap";
 import { areaAt, terrainAt, warpAt } from "@/domain/world/worldMap";
 import { tiledMapDecoder } from "./tiledMapDecoder";
 
@@ -340,21 +342,41 @@ function hasGrass(map: WorldMap, area: Area): boolean {
   return false;
 }
 
-/** Tiles a player can walk to from `start`, keyed "x,y". */
+/** A quest log where `done` are the only quests completed. */
+const storyAfter = (done: readonly string[]): QuestLog =>
+  Object.fromEntries(done.map((id) => [id, { state: "completed" }] as const));
+
+/** Where characters stand when the game starts, and once every quest is done. */
+const STORY_POINTS = [
+  ["at the start", storyAfter([])],
+  ["at the end", storyAfter(QUESTS.map((quest) => quest.id))],
+] as const;
+
+/** Exits a character stands in the way of until the story moves them. */
+const STORY_GATES = [
+  { mapId: "redcrag-badlands", to: "smoke-road", opensAfter: "the-song-for-the-road" },
+] as const;
+
+const isGated = (mapId: string, warp: Warp, quests: QuestLog): boolean =>
+  STORY_GATES.some(
+    (gate) =>
+      gate.mapId === mapId && gate.to === warp.targetMapId && quests[gate.opensAfter] === undefined,
+  );
+
+/** Tiles a player can walk to from `start`, keyed "x,y", with characters where the story has them. */
 function reachableFrom(
   map: WorldMap,
   start: TilePosition,
+  quests: QuestLog,
   waiting: ReadonlySet<string> = new Set(),
 ): ReadonlySet<string> {
   const key = ({ x, y }: TilePosition) => `${x},${y}`;
+  const characters = charactersPresent(map.characters, quests);
   const seen = new Set([key(start)]);
   const queue = [start];
   for (let next = queue.shift(); next; next = queue.shift()) {
     for (const direction of DIRECTIONS) {
-      const plan = planStep(map, next, direction, {
-        characters: map.characters,
-        setBattles: waiting,
-      });
+      const plan = planStep(map, next, direction, { characters, setBattles: waiting });
       if (plan.kind === "walk" && !seen.has(key(plan.to))) {
         seen.add(key(plan.to));
         queue.push(plan.to);
@@ -374,6 +396,17 @@ describe("shipped maps", () => {
         return [id, decodeOk(JSON.parse(readFileSync(join(directory, file), "utf8")))] as const;
       }),
   );
+
+  /** Where the player arrives through an exit the story still keeps shut. */
+  const behindGate = (mapId: string, spawn: string, quests: QuestLog): boolean =>
+    STORY_GATES.some(
+      (gate) =>
+        gate.mapId === mapId &&
+        quests[gate.opensAfter] === undefined &&
+        (maps.get(gate.to)?.warps ?? []).some(
+          (warp) => warp.targetMapId === mapId && warp.targetSpawn === spawn,
+        ),
+    );
 
   it("exist", () => {
     expect(maps.size).toBeGreaterThan(0);
@@ -413,6 +446,8 @@ describe("shipped maps", () => {
       if (continent === undefined) continue;
       for (const warp of map.warps) {
         const target = maps.get(warp.targetMapId)?.spawns.get(warp.targetSpawn);
+        // Roads between continents are journeys, not shared edges.
+        if (continentOf(WORLD, warp.targetMapId) !== continent) continue;
         const from = onContinent(continent, id, warp);
         const to = target && onContinent(continent, warp.targetMapId, target);
         expect(from && to, `${id} → ${warp.targetMapId}`).toBeTruthy();
@@ -435,7 +470,7 @@ describe("shipped maps", () => {
         const area = map.areas.find((candidate) => candidate.name === objective.area);
         expect(area, `${quest.id}: ${objective.area}`).toBeDefined();
         const reached = [...map.spawns.values()].some((spawn) =>
-          [...reachableFrom(map, spawn)].some((key) => {
+          [...reachableFrom(map, spawn, storyAfter(quest.requires))].some((key) => {
             const [x = -1, y = -1] = key.split(",").map(Number);
             return areaAt(map, x, y) === area;
           }),
@@ -454,11 +489,17 @@ describe("shipped maps", () => {
     if (map) expect(terrainAt(map, location.x, location.y)).not.toBe("blocked");
   });
 
-  it.each([...maps.keys()])("%s lets every spawn reach every exit and interaction", (id) => {
+  it.each(
+    [...maps.keys()].flatMap((id) =>
+      STORY_POINTS.map(([when, quests]) => [id, when, quests] as const),
+    ),
+  )("%s lets every spawn reach every exit and interaction %s", (id, _, quests) => {
     const map = maps.get(id) as WorldMap;
     for (const [name, spawn] of map.spawns) {
-      const reachable = reachableFrom(map, spawn);
+      if (behindGate(id, name, quests)) continue;
+      const reachable = reachableFrom(map, spawn, quests);
       for (const warp of map.warps) {
+        if (isGated(id, warp, quests)) continue;
         expect(reachable.has(`${warp.x},${warp.y}`), `${name} → ${warp.targetMapId}`).toBe(true);
       }
       for (const interaction of map.interactions) {
@@ -516,8 +557,9 @@ describe("shipped maps", () => {
       const map = placed[0];
       if (map === undefined) return;
       const waiting = new Set([id]);
+      const quests = STORY_POINTS[1][1];
       for (const [name, spawn] of map.spawns) {
-        const reachable = reachableFrom(map, spawn, waiting);
+        const reachable = reachableFrom(map, spawn, quests, waiting);
         for (const warp of map.warps) {
           expect(reachable.has(`${warp.x},${warp.y}`), `${name} → ${warp.targetMapId}`).toBe(true);
         }
@@ -529,4 +571,22 @@ describe("shipped maps", () => {
       }
     },
   );
+
+  it.each(STORY_GATES)("keeps $mapId shut to $to until $opensAfter", (gate) => {
+    const map = maps.get(gate.mapId);
+    expect(map, gate.mapId).toBeDefined();
+    if (map === undefined) return;
+    const exits = map.warps.filter((warp) => warp.targetMapId === gate.to);
+    expect(exits.length, gate.to).toBeGreaterThan(0);
+    const allBut = storyAfter(QUESTS.map((q) => q.id).filter((q) => q !== gate.opensAfter));
+    for (const [name, spawn] of map.spawns) {
+      if (behindGate(gate.mapId, name, allBut)) continue;
+      const before = reachableFrom(map, spawn, allBut);
+      const after = reachableFrom(map, spawn, STORY_POINTS[1][1]);
+      for (const exit of exits) {
+        expect(before.has(`${exit.x},${exit.y}`), `${name} before`).toBe(false);
+        expect(after.has(`${exit.x},${exit.y}`), `${name} after`).toBe(true);
+      }
+    }
+  });
 });
