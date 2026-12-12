@@ -130,7 +130,85 @@ const LAURASIA = createContinent({
   ],
 });
 
-export const WORLD = createWorld([LAURASIA]);
+/**
+ * The older land beyond the Smoke Road, eight cells by three: the way in comes out at Cinder Gate,
+ * with the Tethys to the east and the world ocean to the west.
+ */
+const PANGAEA = createContinent({
+  id: "pangaea",
+  name: "Pangaea",
+  periods: ["permian", "triassic"],
+  cellSize: CELL,
+  regions: [
+    region({
+      mapId: "fernwall-highlands",
+      name: "Fernwall Highlands",
+      theme: "highland",
+      interiors: [],
+      ...cells(0, 0, 2, 1),
+    }),
+    region({
+      mapId: "dry-heart",
+      name: "The Dry Heart",
+      theme: "desert",
+      interiors: [],
+      ...cells(2, 0, 2, 1),
+    }),
+    region({
+      mapId: "monsoon-fens",
+      name: "Monsoon Fens",
+      theme: "marsh",
+      interiors: [],
+      ...cells(4, 0, 2, 1),
+    }),
+    region({
+      mapId: "tethys-shallows",
+      name: "Tethys Shallows",
+      theme: "shore",
+      interiors: [],
+      ...cells(6, 0, 2, 1),
+    }),
+    region({
+      mapId: "panthalassa-reach",
+      name: "Panthalassa Reach",
+      theme: "shore",
+      interiors: [],
+      ...cells(0, 1, 2, 1),
+    }),
+    region({
+      mapId: "cinder-gate",
+      name: "Cinder Gate",
+      theme: "badlands",
+      interiors: [],
+      ...cells(2, 1, 2, 2),
+    }),
+    region({
+      mapId: "redbed-flats",
+      name: "Redbed Flats",
+      theme: "plains",
+      interiors: [],
+      ...cells(4, 1, 2, 1),
+    }),
+  ],
+  wilds: [
+    { id: "panthalassa", ...cells(0, 2, 2, 1) },
+    { id: "salt-pans", ...cells(4, 2, 2, 1) },
+    { id: "tethys-sea", ...cells(6, 1, 2, 2) },
+  ],
+  crossings: [
+    { kind: "trail", maps: ["cinder-gate", "redbed-flats"], at: 70 },
+    { kind: "trail", maps: ["cinder-gate", "panthalassa-reach"], at: 64 },
+    { kind: "trail", maps: ["cinder-gate", "dry-heart"], at: 140 },
+    { kind: "trail", maps: ["redbed-flats", "monsoon-fens"], at: 230 },
+    { kind: "trail", maps: ["monsoon-fens", "tethys-shallows"], at: 24 },
+    { kind: "trail", maps: ["dry-heart", "fernwall-highlands"], at: 20 },
+    { kind: "trail", maps: ["fernwall-highlands", "panthalassa-reach"], at: 30 },
+    { kind: "river", maps: ["redbed-flats", "salt-pans"], at: 210 },
+    { kind: "river", maps: ["panthalassa-reach", "panthalassa"], at: 50 },
+  ],
+});
+
+export const WORLD = createWorld([LAURASIA, PANGAEA]);
 
 export const REGIONS: readonly ContentRegion[] = WORLD.continents.flatMap(
   (continent) => continent.regions,

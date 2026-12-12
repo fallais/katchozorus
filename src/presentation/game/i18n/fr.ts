@@ -102,6 +102,19 @@ export const fr: Messages = {
       knownFossil: (species) => `Encore un ${species}, gardé dans la pierre.`,
     },
     signs: {
+      "cinder-gate.cairn":
+        "Un cairn de pierres noires et vitreuses. La cendre s'est logée dans chaque fente.",
+      "redbed-flats.cairn":
+        "Un tas de pierres rondes, bien plus lisses que toutes les autres pierres de la plaine.",
+      "monsoon-fens.cairn":
+        "Le crâne d'un grand nageur à tête plate cuit dans la boue. Les mares sèchent depuis longtemps.",
+      "tethys-shallows.cairn":
+        "Un rocher sur le sable, entouré de coquilles brisées. Quelque chose vient ici les ouvrir.",
+      "panthalassa-reach.cairn":
+        "Une pierre dressée sur le sentier de la falaise, tournée vers le large.",
+      "dry-heart.cairn": "Une borne de grès, polie par le vent. Quelqu'un y a gravé une source.",
+      "fernwall-highlands.cairn":
+        "Un cairn de pierres moussues parmi les fougères, plus vieux que les arbres alentour.",
       "fernhollow.camp":
         "FERNHOLLOW\nUn camp à l'orée de la jungle. Des fossiles dorment sous chaque fougère.",
       "fernhollow.elder":

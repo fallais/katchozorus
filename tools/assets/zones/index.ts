@@ -5,6 +5,7 @@ import { greypineHeights } from "./greypineHeights";
 import { lastwaterBasin } from "./lastwaterBasin";
 import { longneckPlains } from "./longneckPlains";
 import { mirefen } from "./mirefen";
+import { pangaeaSketches } from "./pangaea";
 import { redcragBadlands } from "./redcragBadlands";
 import { saltreefCoast } from "./saltreefCoast";
 import { stillwaterLagoon } from "./stillwaterLagoon";
@@ -25,4 +26,5 @@ export const ZONES: readonly ZoneBlueprint[] = [
   lastwaterBasin(),
   ashmereWoods(),
   emberstrand(),
+  ...pangaeaSketches(),
 ];

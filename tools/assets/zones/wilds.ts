@@ -1,5 +1,6 @@
 import type { TileName } from "../tileset";
 import { canvasOf, crossing } from "./zone";
+import { pangaeaWilds } from "./pangaea";
 import { ZoneBuilder } from "./ZoneBuilder";
 
 /** Land the player never enters, drawn only so the continent's map is whole. */
@@ -58,4 +59,9 @@ function dryFlats(): WildBlueprint {
   return { id, ground: "clay", tiles: zone.rows() };
 }
 
-export const WILDS: readonly WildBlueprint[] = [northernPeaks(), southernSea(), dryFlats()];
+export const WILDS: readonly WildBlueprint[] = [
+  northernPeaks(),
+  southernSea(),
+  dryFlats(),
+  ...pangaeaWilds(),
+];

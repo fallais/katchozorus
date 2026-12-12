@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { ENCOUNTER_TABLES } from "../../src/content/encounters";
 import { WORLD } from "../../src/content/world";
 import { worldSvgPath } from "./worldMapPaths";
 import { drawWorldMapSvg } from "./worldMapSvg";
@@ -17,11 +18,16 @@ describe("vector world maps", () => {
     },
   );
 
-  it("names every region and its wild levels", () => {
+  it("names every region, and the wild levels of those with wildlife", () => {
     for (const continent of WORLD.continents) {
       const svg = drawWorldMapSvg(join(maps), continent);
       for (const region of continent.regions) expect(svg).toContain(`>${region.name}</text>`);
-      expect(svg).toMatch(/>Lv \d+–\d+<\/text>/);
+      const withWildlife = continent.regions.filter((region) =>
+        Object.hasOwn(ENCOUNTER_TABLES, region.mapId),
+      );
+      expect(svg.match(/>Lv \d+–\d+<\/text>/g) ?? [], continent.id).toHaveLength(
+        withWildlife.length,
+      );
     }
   });
 });

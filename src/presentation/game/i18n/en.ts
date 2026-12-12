@@ -109,6 +109,18 @@ export const en = {
       knownFossil: (species: string): string => `Another ${species}, kept in stone.`,
     },
     signs: {
+      "cinder-gate.cairn": "A cairn of black, glassy stones. Ash has settled in every crack.",
+      "redbed-flats.cairn":
+        "A heap of round stones, far smoother than any other stone on the flats.",
+      "monsoon-fens.cairn":
+        "The skull of a great flat-headed swimmer lies baked in the mud. The pools have been drying for a long time.",
+      "tethys-shallows.cairn":
+        "A rock on the sand, ringed with cracked shells. Something comes here to break them open.",
+      "panthalassa-reach.cairn": "A stone set upright on the cliff path, facing the open sea.",
+      "dry-heart.cairn":
+        "A sandstone marker, worn smooth by the wind. Someone has carved a spring into it.",
+      "fernwall-highlands.cairn":
+        "A cairn of mossy stones among the ferns, older than the trees around it.",
       "fernhollow.camp": "FERNHOLLOW\nA camp at the jungle's edge. Fossils sleep under every fern.",
       "fernhollow.elder":
         "The elder is out tracking. Claw marks on the doorpost say she left before dawn.",
