@@ -72,6 +72,8 @@ import { castorocauda } from "./castorocauda";
 import { lourinhanosaurus } from "./lourinhanosaurus";
 import { plesiochelys } from "./plesiochelys";
 import { miragaia } from "./miragaia";
+import { saurosuchus } from "./saurosuchus";
+import { hyperodapedon } from "./hyperodapedon";
 import { mamenchisaurus } from "./mamenchisaurus";
 import { mammuthus } from "./mammuthus";
 import { mastodonsaurus } from "./mastodonsaurus";
@@ -273,4 +275,6 @@ export const CREATURE_ART: Readonly<Record<SpeciesId, CreatureArt>> = {
   lourinhanosaurus,
   plesiochelys,
   miragaia,
+  saurosuchus,
+  hyperodapedon,
 };

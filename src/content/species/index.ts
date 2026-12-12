@@ -133,6 +133,8 @@ import { castorocauda } from "./castorocauda";
 import { lourinhanosaurus } from "./lourinhanosaurus";
 import { plesiochelys } from "./plesiochelys";
 import { miragaia } from "./miragaia";
+import { saurosuchus } from "./saurosuchus";
+import { hyperodapedon } from "./hyperodapedon";
 
 /** Every species in dex order. Each one lives in its own file next to this one. */
 export const SPECIES = [
@@ -271,6 +273,8 @@ export const SPECIES = [
   lourinhanosaurus,
   plesiochelys,
   miragaia,
+  saurosuchus,
+  hyperodapedon,
 ] as const;
 
 export type SpeciesId = (typeof SPECIES)[number]["id"];
