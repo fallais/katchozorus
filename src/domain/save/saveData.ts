@@ -29,6 +29,8 @@ export interface SaveData {
   readonly savedAt: number;
   readonly playtimeMs: number;
   readonly player: PlayerState;
+  /** The continents the player has set foot on, in the order they first did. */
+  readonly continents: readonly string[];
   readonly party: readonly Creature[];
   readonly storage: readonly Creature[];
   readonly dex: DexRecord;

@@ -130,6 +130,7 @@ export function makeSave(overrides: Partial<SaveData> = {}): SaveData {
     savedAt: 0,
     playtimeMs: 0,
     player: { name: "Ari", trainerId: "me", mapId: "town", x: 0, y: 0, facing: "down" },
+    continents: ["land"],
     party: [],
     storage: [],
     dex: { seen: [], caught: [], fossils: {} },

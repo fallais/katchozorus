@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { findItem, findMove, findSpecies } from "@/content/catalog";
 import { findQuest } from "@/content/quests";
+import { WORLD } from "@/content/world";
 import { MAX_MOVES, MAX_NICKNAME_LENGTH, statsOf, type Creature } from "@/domain/creature/creature";
 import { MAX_XP, xpForLevel } from "@/domain/creature/experience";
 import { MAX_LEVEL, MIN_LEVEL } from "@/domain/creature/stats";
@@ -23,7 +24,7 @@ import {
 } from "@/domain/save/saveData";
 import { DIRECTIONS } from "@/domain/world/direction";
 
-export const CURRENT_SAVE_VERSION = 6;
+export const CURRENT_SAVE_VERSION = 7;
 
 const id = z.string().min(1).max(64);
 const count = z.int().min(0);
@@ -94,6 +95,12 @@ const saveDataSchema = z
       y: count,
       facing: z.enum(DIRECTIONS),
     }),
+    continents: uniqueIds(
+      id.refine(
+        (value) => WORLD.continents.some((continent) => continent.id === value),
+        "Unknown continent",
+      ),
+    ).min(1),
     party: z.array(creatureSchema).max(MAX_PARTY_SIZE),
     storage: z.array(creatureSchema).max(MAX_STORAGE_SIZE),
     dex: z.object({

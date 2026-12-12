@@ -13,6 +13,7 @@ const saveAt = (savedAt: number): SaveData => ({
   savedAt,
   playtimeMs: 0,
   player: { name: "Ari", trainerId: "t-1", mapId: "town", x: 1, y: 1, facing: "down" },
+  continents: ["laurasia"],
   party: [],
   storage: [],
   dex: { seen: [], caught: [], fossils: {} },

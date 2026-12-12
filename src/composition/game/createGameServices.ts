@@ -5,6 +5,7 @@ import { DEFAULT_EFFECTS_VOLUME, DEFAULT_MUSIC_VOLUME } from "@/application/sett
 import { catalog } from "@/content/catalog";
 import { NEW_GAME } from "@/content/newGame";
 import { SOUND_SPRITE } from "@/content/soundSprite";
+import { WORLD } from "@/content/world";
 import {
   createBetterAuthAccountGateway,
   takeSignInFailure,
@@ -42,6 +43,7 @@ export function createGameServices(): GameServices {
   const settings = createLocalSettingsRepository(storage);
   const dependencies: GameSessionDependencies = {
     catalog,
+    world: WORLD,
     rng: createRuntimeRng(),
     ids: cryptoIdGenerator,
     clock: systemClock,

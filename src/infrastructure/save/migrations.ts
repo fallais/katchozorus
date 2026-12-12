@@ -22,6 +22,9 @@ const WORLD_2_HOME = { mapId: "verdant-hollow", x: 28, y: 31, facing: "down" } a
 /** Version 5 laid every region out on the continent's grid, so their old positions moved. */
 const WORLD_5_HOME = { mapId: "fernhollow-cave", x: 3, y: 5, facing: "up" } as const;
 
+/** Version 7 remembers the continents visited; until then, there was only one to visit. */
+const WORLD_7_CONTINENTS = ["laurasia"] as const;
+
 /**
  * Version 5 caps professions until a master teaches more; a profession already past the first cap
  * keeps every level it earned, up to the cap of its rank.
@@ -61,6 +64,7 @@ export const SAVE_MIGRATIONS: Readonly<Record<number, SaveMigration>> = {
       digging: SELF_TAUGHT_LEVEL,
     },
   }),
+  6: (payload) => ({ ...payload, continents: WORLD_7_CONTINENTS }),
 };
 
 export function migrateSave(

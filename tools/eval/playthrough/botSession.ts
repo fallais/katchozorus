@@ -3,6 +3,7 @@ import type { GameSaves } from "@/application/save/gameSaves";
 import type { Catalog } from "@/domain/catalog";
 import { createSeededRng, type Rng } from "@/domain/shared/random";
 import { ok } from "@/domain/shared/result";
+import { WORLD } from "@/content/world";
 
 /** The bot never saves: its progress only lives as long as the run. */
 const NO_SAVES: GameSaves = {
@@ -27,6 +28,7 @@ export function startBotSession(
   const session = GameSession.startNew(
     {
       catalog,
+      world: WORLD,
       rng,
       ids: { next: () => `bot-${(nextId += 1)}` },
       clock: { now: () => 0 },

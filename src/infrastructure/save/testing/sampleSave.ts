@@ -15,6 +15,7 @@ export function sampleSave(overrides: Partial<SaveData> = {}): SaveData {
       y: 31,
       facing: "down",
     },
+    continents: ["laurasia"],
     party: [
       createCreature({
         uid: "c-1",

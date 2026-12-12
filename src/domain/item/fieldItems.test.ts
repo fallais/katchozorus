@@ -29,6 +29,7 @@ const save = (overrides: Partial<SaveData> = {}): SaveData => ({
   savedAt: 0,
   playtimeMs: 0,
   player: { name: "Ari", trainerId: "me", mapId: "town", x: 0, y: 0, facing: "down" },
+  continents: ["land"],
   party: [member],
   storage: [],
   dex: { seen: ["dino"], caught: ["dino"], fossils: {} },

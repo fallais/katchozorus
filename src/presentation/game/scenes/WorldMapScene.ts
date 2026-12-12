@@ -1,12 +1,19 @@
 import { Scene, type GameObjects } from "phaser";
 import { catalog } from "@/content/catalog";
 import { WORLD } from "@/content/world";
-import { continentOf, onContinent, regionOf, type Region } from "@/domain/world/continent";
+import {
+  continentOf,
+  onContinent,
+  regionOf,
+  type Continent,
+  type Region,
+} from "@/domain/world/continent";
 import type { Direction } from "@/domain/world/direction";
 import type { TilePosition } from "@/domain/world/worldMap";
 import { levelRange } from "@/domain/world/encounter";
 import { worldMapKey } from "../assets";
 import { MAX_VIEW_SCALE, SCREEN_HEIGHT, SCREEN_WIDTH } from "../display";
+import { controlHints } from "../i18n/controlHints";
 import { t } from "../i18n/language";
 import type { InputController } from "../input/InputController";
 import type { SessionStore } from "../SessionStore";
@@ -27,6 +34,8 @@ import { SCENE_KEYS } from "./sceneKeys";
 export interface WorldMapData {
   /** The start menu reopens after the map when it was opened from there. */
   readonly returnTo: "overworld" | "menu";
+  /** The continent to show, among those visited; the player's own when absent. */
+  readonly continentId?: string;
 }
 
 const FRAME = { top: 28, bottom: 34, side: 12, padding: 6 } as const;
@@ -67,10 +76,14 @@ interface MapLabel {
 /**
  * The player's continent from above, with every region named and the player's position marked. A
  * continent too wide to show whole at a readable zoom pans with the direction buttons, starting
- * centred on the player.
+ * centred on the player. A turns to the next continent the player has been to; the others stay
+ * hidden.
  */
 export class WorldMapScene extends Scene {
   private returnTo: WorldMapData["returnTo"] = "overworld";
+  private continentId: string | null = null;
+  /** The continent A turns to, when the player has been to more than one. */
+  private nextContinentId: string | null = null;
   private marker: GameObjects.Graphics | null = null;
   private markerAt: TilePosition | null = null;
   private image: GameObjects.Image | null = null;
@@ -93,6 +106,7 @@ export class WorldMapScene extends Scene {
 
   init(data: WorldMapData): void {
     this.returnTo = data.returnTo;
+    this.continentId = data.continentId ?? null;
   }
 
   create(): void {
@@ -110,11 +124,17 @@ export class WorldMapScene extends Scene {
       )
       .setOrigin(0.5, 0.5);
 
-    const { player } = this.sessions.current.data;
-    const continent = continentOf(WORLD, player.mapId);
-    if (continent === undefined) {
+    const { player, continents: visited } = this.sessions.current.data;
+    const home = continentOf(WORLD, player.mapId);
+    if (home === undefined) {
       throw new Error(`Map "${player.mapId}" is not a region of any continent`);
     }
+    const atlas = WORLD.continents.filter(
+      (candidate) => candidate === home || visited.includes(candidate.id),
+    );
+    const continent = atlas.find((candidate) => candidate.id === this.continentId) ?? home;
+    const next = atlas[(atlas.indexOf(continent) + 1) % atlas.length];
+    this.nextContinentId = next === undefined || next === continent ? null : next.id;
     this.continentSize = { width: continent.width, height: continent.height };
     const inset = FRAME.side + FRAME.padding;
     const viewport = worldMapViewport(
@@ -148,17 +168,13 @@ export class WorldMapScene extends Scene {
     this.labels = continent.regions.map((region) => this.labelRegion(viewport.scale, region));
     this.arrows = this.addArrows(viewport, shownWidth, shownHeight);
 
+    const footerY = viewport.y + shownHeight + FRAME.padding + 8;
     const here = regionOf(continent, player.mapId);
     if (here !== undefined) {
-      addText(
-        this,
-        viewport.x,
-        viewport.y + shownHeight + FRAME.padding + 8,
-        t().worldMap.youAreHere(here.name),
-        UI_COLORS.paper,
-      );
+      addText(this, viewport.x, footerY, t().worldMap.youAreHere(here.name), UI_COLORS.paper);
     }
-    this.markerAt = onContinent(continent, player.mapId, player);
+    if (next !== undefined && next !== continent) this.addSwitchHint(next, viewport, footerY);
+    this.markerAt = continent === home ? onContinent(continent, player.mapId, player) : null;
     this.marker = this.markerAt === null ? null : this.addMarker();
     this.scroll =
       this.markerAt === null
@@ -172,6 +188,11 @@ export class WorldMapScene extends Scene {
   override update(_time: number, rawDelta: number): void {
     this.elapsed += rawDelta;
     const { controls } = this;
+    if (this.nextContinentId !== null && controls.justPressed("a")) {
+      const data: WorldMapData = { returnTo: this.returnTo, continentId: this.nextContinentId };
+      this.scene.restart(data);
+      return;
+    }
     if (controls.justPressed("b") || controls.confirmPressed() || controls.justPressed("map")) {
       this.close();
       return;
@@ -296,6 +317,12 @@ export class WorldMapScene extends Scene {
       up: arrow(MAP_ARROWS.up, middleX, viewport.y - FRAME.padding - 7),
       down: arrow(MAP_ARROWS.down, middleX, viewport.y + shownHeight + FRAME.padding + 7),
     };
+  }
+
+  /** Names the continent A turns to, at the right end of the line under the map. */
+  private addSwitchHint(next: Continent, viewport: WorldMapViewport, y: number): void {
+    const hint = addText(this, 0, y, controlHints([["a", next.name]]), UI_COLORS.paper);
+    hint.setX(viewport.x + viewport.columns * viewport.scale - hint.width);
   }
 
   private addMarker(): GameObjects.Graphics {

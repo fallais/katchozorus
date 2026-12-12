@@ -8,6 +8,7 @@ import {
   isInterior,
   onContinent,
   regionOf,
+  visitedAfter,
   type Continent,
   type Crossing,
   type Region,
@@ -248,5 +249,26 @@ describe("lookups", () => {
   it("returns null for maps that are not on the continent", () => {
     expect(onContinent(north, "c", { x: 0, y: 0 })).toBeNull();
     expect(regionOf(north, "c")).toBeUndefined();
+  });
+});
+
+describe("visitedAfter", () => {
+  const world = createWorld([
+    continent("old", [region("a", 0, 0, 8, 8, [cave("a-cave", 1, 1)])]),
+    continent("young", [region("b", 0, 0)], { periods: ["cretaceous"] }),
+  ]);
+
+  it("adds a continent the first time the player stands on one of its maps", () => {
+    expect(visitedAfter(world, ["old"], "b")).toEqual(["old", "young"]);
+    expect(visitedAfter(world, [], "a-cave")).toEqual(["old"]);
+  });
+
+  it("keeps the same list when the continent was visited before", () => {
+    const visited = ["old", "young"];
+    expect(visitedAfter(world, visited, "a")).toBe(visited);
+  });
+
+  it("rejects maps that are on no continent", () => {
+    expect(() => visitedAfter(world, [], "nowhere")).toThrow(/no continent/);
   });
 });

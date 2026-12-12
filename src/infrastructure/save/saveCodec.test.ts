@@ -17,6 +17,7 @@ const save: SaveData = {
   savedAt: 1_764_000_000_000,
   playtimeMs: 3_600_000,
   player: { name: "Ada", trainerId: "trainer-1", mapId: "town", x: 4, y: 7, facing: "down" },
+  continents: ["laurasia", "pangaea"],
   party: [starter],
   storage: [],
   dex: { seen: ["baryonyx", "compsognathus"], caught: ["baryonyx"], fossils: {} },
@@ -112,6 +113,18 @@ describe("save codec", () => {
       mining: professionCaps.mining,
       digging: 10,
     });
+  });
+
+  it("remembers only Laurasia as visited in version-6 saves", () => {
+    const { continents: _, ...rest } = encodeSave(save);
+    const result = roundTrip({ ...rest, version: 6 });
+    expect(result.ok && result.value.continents).toEqual(["laurasia"]);
+  });
+
+  it("rejects unknown, repeated or missing continents", () => {
+    expectInvalid({ ...encodeSave(save), continents: ["atlantis"] }, "continents");
+    expectInvalid({ ...encodeSave(save), continents: ["laurasia", "laurasia"] }, "continents");
+    expectInvalid({ ...encodeSave(save), continents: [] }, "continents");
   });
 
   it("rejects impossible profession and gathering state", () => {

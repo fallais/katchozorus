@@ -67,7 +67,7 @@ Open: grow the other regions one by one, starting with a capital for Redcrag and
 Built: a minimap with the nearby exits, a key and a touch button for the world map, and level ranges on the region banner and the world map. A continent too wide to read whole opens centred on the player and pans with the direction buttons.
 
 - Still open: a hand-drawn world overview per continent, on top of the map painted from the Tiled maps.
-- Decided: once there are several continents, the world map opens on the one the player is on, and a key or touch button switches to the others already visited. Continents not yet visited stay hidden.
+- Built: the world map opens on the continent the player is on, and A turns to the others already visited. Continents not yet visited stay hidden.
 
 ## Habitats
 

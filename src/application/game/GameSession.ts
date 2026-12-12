@@ -47,6 +47,7 @@ import {
 import type { Result } from "@/domain/shared/result";
 import type { Rng } from "@/domain/shared/random";
 import { rollEncounter } from "@/domain/world/encounter";
+import { visitedAfter, type World } from "@/domain/world/continent";
 import type { PlayerLocation } from "@/domain/world/location";
 import { charactersPresent } from "@/domain/world/presence";
 import type { MapCharacter, MapGatherSpot } from "@/domain/world/worldMap";
@@ -73,6 +74,7 @@ export interface GameRules {
 
 export interface GameSessionDependencies {
   readonly catalog: Catalog;
+  readonly world: World;
   readonly rng: Rng;
   readonly ids: IdGenerator;
   readonly clock: Clock;
@@ -142,6 +144,7 @@ export class GameSession {
       savedAt: deps.clock.now(),
       playtimeMs: 0,
       player: { name: playerName, trainerId, ...rules.startLocation },
+      continents: visitedAfter(deps.world, [], rules.startLocation.mapId),
       party: [starter],
       storage: [],
       dex: { seen: [starterSpeciesId], caught: [starterSpeciesId], fossils: {} },
@@ -216,7 +219,15 @@ export class GameSession {
   }
 
   moveTo(location: PlayerLocation): void {
-    this.current = { ...this.current, player: { ...this.current.player, ...location } };
+    const continents =
+      location.mapId === this.current.player.mapId
+        ? this.current.continents
+        : visitedAfter(this.deps.world, this.current.continents, location.mapId);
+    this.current = {
+      ...this.current,
+      player: { ...this.current.player, ...location },
+      continents,
+    };
   }
 
   /**

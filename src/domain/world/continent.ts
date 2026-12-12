@@ -256,6 +256,20 @@ export function continentOf<R extends Region>(
   return world.continents.find((continent) => regionOf(continent, mapId) !== undefined);
 }
 
+/**
+ * The continents the player has set foot on, in the order they first did, once they stand on
+ * `mapId`. Unchanged, and the same array, when they have been on its continent before.
+ */
+export function visitedAfter(
+  world: World,
+  visited: readonly string[],
+  mapId: string,
+): readonly string[] {
+  const continent = continentOf(world, mapId);
+  if (continent === undefined) throw new Error(`Map "${mapId}" is on no continent`);
+  return visited.includes(continent.id) ? visited : [...visited, continent.id];
+}
+
 export function findRegion<R extends Region>(world: World<R>, mapId: string): R | undefined {
   const continent = continentOf(world, mapId);
   return continent === undefined ? undefined : regionOf(continent, mapId);

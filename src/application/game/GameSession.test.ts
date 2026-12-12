@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { WILD_TRAINER_ID } from "@/domain/battle/battle";
 import { statsOf } from "@/domain/creature/creature";
 import type { SaveData } from "@/domain/save/saveData";
+import type { GeologicUnit } from "@/domain/creature/geologicTime";
+import { createContinent, createWorld } from "@/domain/world/continent";
 import { err, ok } from "@/domain/shared/result";
 import type { Rng } from "@/domain/shared/random";
 import {
@@ -136,10 +138,35 @@ class MemorySaves implements GameSaves {
   }
 }
 
+const land = (id: string, period: GeologicUnit, mapIds: readonly string[]) =>
+  createContinent({
+    id,
+    name: id,
+    periods: [period],
+    cellSize: 4,
+    regions: mapIds.map((mapId, i) => ({
+      mapId,
+      name: mapId,
+      x: i * 4,
+      y: 0,
+      width: 4,
+      height: 4,
+      theme: "jungle",
+      interiors: [],
+    })),
+    wilds: [],
+    crossings: [],
+  });
+const world = createWorld([
+  land("land", "jurassic", ["town", "route", "fen"]),
+  land("far", "triassic", ["isle"]),
+]);
+
 function dependencies(overrides: Partial<GameSessionDependencies> = {}): GameSessionDependencies {
   let next = 0;
   return {
     catalog,
+    world,
     rng: constantRng(0.1),
     rules,
     ids: { next: () => `id-${(next += 1)}` },
@@ -184,6 +211,16 @@ describe("GameSession", () => {
       y: 2,
       facing: "left",
     });
+  });
+
+  it("remembers every continent the player sets foot on", () => {
+    const game = newGame();
+    expect(game.data.continents).toEqual(["land"]);
+    game.moveTo({ mapId: "route", x: 1, y: 2, facing: "left" });
+    expect(game.data.continents).toEqual(["land"]);
+    game.moveTo({ mapId: "isle", x: 0, y: 0, facing: "up" });
+    game.moveTo({ mapId: "town", x: 4, y: 5, facing: "down" });
+    expect(game.data.continents).toEqual(["land", "far"]);
   });
 
   it("starts a wild battle when the encounter roll succeeds and records the sighting", () => {

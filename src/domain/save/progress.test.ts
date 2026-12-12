@@ -27,6 +27,7 @@ const save = (party: readonly Creature[]): SaveData => ({
   savedAt: 0,
   playtimeMs: 0,
   player: { name: "Ari", trainerId: "me", mapId: "route", x: 9, y: 9, facing: "up" },
+  continents: ["land"],
   party,
   storage: [],
   dex: { seen: ["dino"], caught: ["dino"], fossils: {} },
