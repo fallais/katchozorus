@@ -145,7 +145,7 @@ function buildObjects(zone: ZoneBlueprint) {
   return { objects, nextObjectId };
 }
 
-function buildTileset() {
+export function buildTileset() {
   const rows = Math.ceil(TILES.length / TILESET_COLUMNS);
   return {
     firstgid: 1,
