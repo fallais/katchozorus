@@ -76,6 +76,8 @@ import { saurosuchus } from "./saurosuchus";
 import { hyperodapedon } from "./hyperodapedon";
 import { placerias } from "./placerias";
 import { cynognathus } from "./cynognathus";
+import { metoposaurus } from "./metoposaurus";
+import { gerrothorax } from "./gerrothorax";
 import { mamenchisaurus } from "./mamenchisaurus";
 import { mammuthus } from "./mammuthus";
 import { mastodonsaurus } from "./mastodonsaurus";
@@ -281,4 +283,6 @@ export const CREATURE_ART: Readonly<Record<SpeciesId, CreatureArt>> = {
   hyperodapedon,
   placerias,
   cynognathus,
+  metoposaurus,
+  gerrothorax,
 };
