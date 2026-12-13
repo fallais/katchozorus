@@ -368,6 +368,34 @@ export const CHARACTERS = [
     },
   },
   {
+    id: "danu",
+    look: "herder",
+    text: {
+      en: {
+        name: "Herd-singer Danu",
+        idle: "We go where the long-necks go. They know where the water is, and we know their songs.",
+      },
+      fr: {
+        name: "Danu, la chanteuse de troupeau",
+        idle: "Nous allons où vont les longs-cous. Ils savent où est l'eau, et nous savons leurs chants.",
+      },
+    },
+  },
+  {
+    id: "sira",
+    look: "weaver",
+    text: {
+      en: {
+        name: "Sira",
+        idle: "Every water skin in Redfold is full of dust. Out at the holes it's all mud and tusks now.",
+      },
+      fr: {
+        name: "Sira",
+        idle: "Toutes les outres de Redfold sont pleines de poussière. Là-bas, aux points d'eau, il n'y a plus que de la boue et des défenses.",
+      },
+    },
+  },
+  {
     id: "tamu",
     look: "speaker",
     text: {

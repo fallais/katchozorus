@@ -49,6 +49,7 @@ import {
   shells,
   slabs,
   tracks,
+  redTracks,
   turtleTracks,
 } from "./tiles/ground";
 import {
@@ -89,6 +90,7 @@ import {
   sandstone,
   skull,
   spiralStone,
+  stoneHeap,
   steamVent,
 } from "./tiles/rocks";
 import {
@@ -306,6 +308,8 @@ export const TILES = [
   { name: "ash-palisade", collides: true, draw: palisade(ash, PALETTE.ash) },
   { name: "ash-sign", collides: true, draw: sign(ash, PALETTE.ash) },
   { name: "cinder-campfire", collides: true, draw: campfire(cinder, PALETTE.cinder) },
+  { name: "red-tracks", draw: redTracks },
+  { name: "stone-heap", collides: true, draw: stoneHeap(redEarth, PALETTE.redEarth) },
 ] as const satisfies readonly TileDefinition[];
 
 export type TileName = (typeof TILES)[number]["name"];

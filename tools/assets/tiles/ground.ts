@@ -1,7 +1,7 @@
 import { noise, outline, Painter } from "../painter";
 import { INK, PALETTE, WHITE } from "../palette";
 import { mix, PixelImage, type Rgba } from "../pixelImage";
-import { arcs, cellsAt, S, speckledGround } from "./common";
+import { arcs, cellsAt, S, speckledGround, type Draw } from "./common";
 
 export function grass(tile: PixelImage): void {
   speckledGround(tile, 11, PALETTE.grass, PALETTE.grassDark, PALETTE.grassLight);
@@ -254,20 +254,25 @@ export function saltCrust(tile: PixelImage): void {
   }
 }
 
-/** A trail churned by a long-neck herd: grass trodden flat around round, toe-rimmed prints. */
-export function tracks(tile: PixelImage): void {
-  path(tile);
-  const p = new Painter(tile);
-  for (const [x, y] of [
-    [9, 9],
-    [23, 23],
-  ] as const) {
-    p.ellipse([x, y + 1], 6, 4.5, PALETTE.pathLight);
-    p.ellipse([x, y], 6, 4.5, PALETTE.pathDark);
-    p.ellipse([x, y + 1], 4, 3, mix(PALETTE.pathDark, INK, 0.2));
-    for (const dx of [-4, 0, 4]) tile.set(x + dx, y - 5, mix(PALETTE.pathDark, INK, 0.3));
-  }
+/** A trail churned by a long-neck herd: the ground trodden flat around round, toe-rimmed prints. */
+function trodden(drawGround: Draw, light: Rgba, dark: Rgba): Draw {
+  return (tile) => {
+    drawGround(tile);
+    const p = new Painter(tile);
+    for (const [x, y] of [
+      [9, 9],
+      [23, 23],
+    ] as const) {
+      p.ellipse([x, y + 1], 6, 4.5, light);
+      p.ellipse([x, y], 6, 4.5, dark);
+      p.ellipse([x, y + 1], 4, 3, mix(dark, INK, 0.2));
+      for (const dx of [-4, 0, 4]) tile.set(x + dx, y - 5, mix(dark, INK, 0.3));
+    }
+  };
 }
+
+export const tracks = trodden(path, PALETTE.pathLight, PALETTE.pathDark);
+export const redTracks = trodden(redTrail, PALETTE.redEarthLight, PALETTE.redEarthDark);
 
 /** The floor of a pine forest: a mat of brown needles with fallen twigs and cones. */
 export function needles(tile: PixelImage): void {

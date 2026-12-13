@@ -102,8 +102,6 @@ export const fr: Messages = {
       knownFossil: (species) => `Encore un ${species}, gardé dans la pierre.`,
     },
     signs: {
-      "redbed-flats.cairn":
-        "Un tas de pierres rondes, bien plus lisses que toutes les autres pierres de la plaine.",
       "monsoon-fens.cairn":
         "Le crâne d'un grand nageur à tête plate cuit dans la boue. Les mares sèchent depuis longtemps.",
       "tethys-shallows.cairn":
@@ -191,6 +189,16 @@ export const fr: Messages = {
       "kilnhold.longhouse":
         "La maison longue. Les voyageurs y dorment, à l'abri de la cendre. Tu te reposes un moment.",
       "cinder-gate.smoke": "Une pierre à la sortie de la fumée, gravée d'un long-cou qui en sort.",
+      "redfold.camp":
+        "Redfold. Le village des chanteurs de troupeau, qui se déplace quand les longs-cous se déplacent.",
+      "redfold.fire":
+        "Un feu de bouse sèche, le seul combustible de la plaine. Il brûle bas et sent le troupeau.",
+      "redfold.hut":
+        "La hutte d'un chanteur de troupeau. Ses perches sont liées, pas plantées, pour qu'on la plie en une matinée.",
+      "redfold.shelter":
+        "La hutte de Danu. Les chanteurs de troupeau s'y reposent entre deux chants. Tu te reposes un moment.",
+      "redbed-flats.heap":
+        "Un tas de pierres rondes, bien plus lisses que toutes les autres pierres de la plaine. Personne ne les a empilées.",
       "saltreef.hut": "La hutte de Ketu. Des chapelets de poissons sèchent au vent de la mer.",
       "saltreef.hammock":
         "Un hamac de palmes tressées pend à l'ombre. Ton équipe somnole au bruit des vagues...",

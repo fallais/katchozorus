@@ -109,8 +109,6 @@ export const en = {
       knownFossil: (species: string): string => `Another ${species}, kept in stone.`,
     },
     signs: {
-      "redbed-flats.cairn":
-        "A heap of round stones, far smoother than any other stone on the flats.",
       "monsoon-fens.cairn":
         "The skull of a great flat-headed swimmer lies baked in the mud. The pools have been drying for a long time.",
       "tethys-shallows.cairn":
@@ -189,6 +187,14 @@ export const en = {
         "The longhouse. Travellers sleep here, out of the ash. You rest a while.",
       "cinder-gate.smoke":
         "A stone at the mouth of the smoke, carved with a long-neck walking out of it.",
+      "redfold.camp": "Redfold. The herd-singers' village, which moves when the long-necks do.",
+      "redfold.fire":
+        "A fire of dry dung, the only fuel on the flats. It burns low and smells of the herd.",
+      "redfold.hut":
+        "A herd-singer's hut. Its poles are lashed, not dug in, so it can be packed up in a morning.",
+      "redfold.shelter": "Danu's hut. Herd-singers rest here between songs. You rest a while.",
+      "redbed-flats.heap":
+        "A heap of round stones, far smoother than any other stone on the flats. Nobody piled them up.",
       "saltreef.hut": "Ketu's hut. Strings of drying fish sway in the sea wind.",
       "saltreef.hammock":
         "A hammock of woven palm hangs in the shade. Your team dozes to the sound of the waves...",

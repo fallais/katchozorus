@@ -398,3 +398,36 @@ export function spiralStone(drawGround: Draw, groundColor: Rgba): Draw {
     }
   };
 }
+
+/** Smooth round stones, worn by a long-neck's gut and dropped in a heap where the herd rests. */
+const HEAP_STONES: readonly (readonly [x: number, y: number, radius: number, tone: number])[] = [
+  [9, 23, 4.5, 0],
+  [17, 24, 5, 1],
+  [24, 22, 4, 2],
+  [13, 17, 4.5, 2],
+  [21, 16, 4, 0],
+  [17, 10, 3.5, 1],
+];
+
+export function stoneHeap(drawGround: Draw, groundColor: Rgba): Draw {
+  const tones = [PALETTE.stone, PALETTE.limestoneDark, mix(PALETTE.stone, PALETTE.mesa, 0.3)];
+  return (tile) => {
+    drawGround(tile);
+    new Painter(tile).ellipse([17, 27], 13, 4, mix(groundColor, INK, 0.35));
+    const heap = new PixelImage(S, S);
+    const p = new Painter(heap);
+    for (const [x, y, radius, tone] of HEAP_STONES) {
+      const face = tones[tone] ?? PALETTE.stone;
+      p.ellipse([x, y], radius, radius * 0.8, face);
+      p.ellipse(
+        [x - radius * 0.35, y - radius * 0.35],
+        radius * 0.3,
+        radius * 0.22,
+        mix(face, PALETTE.limestoneLight, 0.6),
+      );
+    }
+    shadeVolume(heap, { highlightDepth: 1, shadowDepth: 2, shadow: 0.2 });
+    outline(heap);
+    tile.blit(heap, 0, 0);
+  };
+}

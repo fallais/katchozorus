@@ -164,6 +164,28 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "herrerasaurus", minLevel: 41, maxLevel: 43, weight: 12 },
     ],
   },
+  // The open brush everywhere else; the tusked Placerias hold what water is left in the riverbed.
+  "redbed-flats": {
+    rate: 0.12,
+    slots: [
+      { speciesId: "plateosaurus", minLevel: 43, maxLevel: 45, weight: 24 },
+      { speciesId: "cynognathus", minLevel: 43, maxLevel: 46, weight: 22 },
+      { speciesId: "hyperodapedon", minLevel: 43, maxLevel: 45, weight: 16 },
+      { speciesId: "coelophysis", minLevel: 43, maxLevel: 45, weight: 14 },
+      { speciesId: "desmatosuchus", minLevel: 44, maxLevel: 46, weight: 12 },
+      { speciesId: "placerias", minLevel: 44, maxLevel: 46, weight: 8 },
+      { speciesId: "postosuchus", minLevel: 45, maxLevel: 47, weight: 4 },
+    ],
+    habitats: {
+      "Water Holes": [
+        { speciesId: "placerias", minLevel: 44, maxLevel: 47, weight: 40 },
+        { speciesId: "hyperodapedon", minLevel: 43, maxLevel: 45, weight: 20 },
+        { speciesId: "plateosaurus", minLevel: 43, maxLevel: 45, weight: 16 },
+        { speciesId: "cynognathus", minLevel: 44, maxLevel: 46, weight: 12 },
+        { speciesId: "postosuchus", minLevel: 45, maxLevel: 47, weight: 12 },
+      ],
+    },
+  },
 } as const satisfies Readonly<Record<string, ContentEncounterTable>>;
 
 export type EncounterTableId = keyof typeof ENCOUNTER_TABLES;
