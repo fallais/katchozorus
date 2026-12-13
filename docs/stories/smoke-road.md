@@ -23,11 +23,11 @@ The route runs east from Cinder Gate (Redbed Flats, Monsoon Fens), waits for the
    - Flat Heads in the Mud, built: tame a Metoposaurus to carry it to deep water. Kiri says the fen remembers droughts like this: the old mud is full of their bones, packed the same way.
    - The Last Deep Pool, built: the herd and the bull wait at the one pool left, where a huge Mastodonsaurus keeps them from drinking (set battle, built at Lv 46: the team wins about 70% of the time on arrival, and Mastodonsaurus is aquatic and predator so herbivore and armored counters still work).
    - Rain From the West, planned with Panthalassa Reach: the herd won't cross the Dry Heart until the rains reach its springs. Kiri says the rains come off the world ocean, and the cliff people of Panthalassa Reach know when.
-4. **Tethys Shallows (Lv 48–52), planned.** A side road on the way: a warm, shallow sea, and Pesa's reef-gatherers in a village on stilts.
-   - The Cracked Beds: the shellfish beds under the village are cracked open faster than they grow back.
-   - Blunt Teeth: Placodus come into the shallows at low tide to crush the shells; beat three.
-   - Under the Stilts: Henodus and Placodus aren't new here. The new stilt houses were built over the old beds they always grazed, so they moved to the village's.
-   - The Outer Beds: Pesa's people leave the outer beds to the shell-crushers and keep the inner ones.
+4. **Tethys Shallows (Lv 48–52), built as a side chain.** A side road on the way, opened once Ebba sends the player to the Fens: a warm, shallow sea off a palm beach, and Pesa's reef-gatherers in Stilthaven, stilt huts joined by a boardwalk over the water.
+   - The Cracked Beds, built: the shellfish beds under the village are cracked open faster than they grow back.
+   - Blunt Teeth, built: Placodus come into the shallows to crush the shells; beat three.
+   - Under the Stilts, built: Henodus and Placodus aren't new here. A tamed Henodus swims straight under the oldest stilts: the houses were built over the old beds they always grazed, so they moved to the village's.
+   - The Outer Beds, built: the player marks the reef past the sandbar, and Pesa's people leave the outer beds to the shell-crushers and keep the inner ones.
 5. **Panthalassa Reach (Lv 52–56), planned.** A hamlet on the cliffs above the world ocean. Wenna the tide-reader reads the rains in the sea.
    - The Long Shape: something longer than a longhouse beaches itself at every spring tide. Watch the bay at low water: Shonisaurus come into the shallows to give birth, and some are caught by the falling tide.
    - The Hunters Outside: Cymbospondylus wait at the bay's mouth for the newborns; beat three.

@@ -3,6 +3,7 @@ import { ASHMERE_QUESTS } from "./ashmereQuests";
 import { HOLLOW_QUESTS } from "./hollowQuests";
 import { EMBERSTRAND_QUESTS } from "./emberstrandQuests";
 import { SMOKE_ROAD_QUESTS } from "./smokeRoadQuests";
+import { TETHYS_QUESTS } from "./tethysQuests";
 import { SIDE_QUESTS } from "./sideQuests";
 import { TRADE_QUESTS } from "./tradeQuests";
 import { LASTWATER_QUESTS } from "./lastwaterQuests";
@@ -1058,6 +1059,7 @@ export const QUEST_CHAINS: readonly QuestChain[] = [
   { id: "ashmere-woods", kind: "story", quests: ASHMERE_QUESTS },
   { id: "emberstrand", kind: "story", quests: EMBERSTRAND_QUESTS },
   { id: "smoke-road", kind: "story", quests: SMOKE_ROAD_QUESTS },
+  { id: "tethys-shallows", kind: "side", quests: TETHYS_QUESTS },
   { id: "trade", kind: "side", quests: TRADE_QUESTS },
   { id: "verdant-hollow", kind: "side", quests: HOLLOW_QUESTS },
 ];
