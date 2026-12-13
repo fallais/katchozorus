@@ -126,7 +126,7 @@ export const SET_BATTLES = [
   {
     id: "lastwater-torvosaurus",
     speciesId: "torvosaurus",
-    level: 32,
+    level: 31,
     questId: "the-one-who-waits",
     text: {
       en: {

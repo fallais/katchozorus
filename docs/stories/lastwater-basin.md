@@ -5,7 +5,7 @@ South of the Longneck Plains, the plains' river has stopped running. The young l
 - The River Stops: Pell sends you after the young herd, down the riverbed to Oru the Well-Digger.
 - The Last Pool: every herd crowds the last water; the young ones stand back, with nobody to show them a safe way down.
 - The Bone Pit: the pale mud by the pool holds mostly hunters' bones. A trapped calf calls, and the hunters that come for it sink too.
-- The One Who Waits: a Torvosaurus lies on the only firm way down to the water (set battle, Lv 32). Beaten, it limps off; tamed, it follows you. Either way the young herd drinks, but the pool keeps falling.
+- The One Who Waits: a Torvosaurus lies on the only firm way down to the water (set battle, Lv 31: the team wins about three times in four on arrival). Beaten, it limps off; tamed, it follows you. Either way the young herd drinks, but the pool keeps falling.
 - Sleepers in the Mud: tame a Ceratodus, the mud-fish the diggers find asleep in the sand. It crawls downstream, and Oru remembers his grandmother's song: where the reeds stay green, the river runs under.
 - Where the Reeds Stay Green: walk ahead of the young herd down the channel to the Greenline.
 - A Herd of Their Own: tell Pell the young herd found its own water and will remember the way.
