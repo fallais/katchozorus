@@ -424,6 +424,34 @@ export const CHARACTERS = [
     },
   },
   {
+    id: "pesa",
+    look: "shellstringer",
+    text: {
+      en: {
+        name: "Pesa the reef-gatherer",
+        idle: "At low tide the beds come up out of the water, and we go down the ladders with our baskets.",
+      },
+      fr: {
+        name: "Pesa, qui cueille le récif",
+        idle: "À marée basse, les bancs sortent de l'eau, et nous descendons les échelles avec nos paniers.",
+      },
+    },
+  },
+  {
+    id: "lomi",
+    look: "nightfisher",
+    text: {
+      en: {
+        name: "Lomi",
+        idle: "Our grandparents lived on the beach. Then the sea came up a little every year, so we stood the houses on legs.",
+      },
+      fr: {
+        name: "Lomi",
+        idle: "Nos grands-parents vivaient sur la plage. Puis la mer est montée un peu chaque année, alors nous avons mis les maisons sur des pattes.",
+      },
+    },
+  },
+  {
     id: "tamu",
     look: "speaker",
     text: {

@@ -10,6 +10,7 @@ import { redcragBadlands } from "./redcragBadlands";
 import { cinderGate } from "./cinderGate";
 import { redbedFlats } from "./redbedFlats";
 import { monsoonFens } from "./monsoonFens";
+import { tethysShallows } from "./tethysShallows";
 import { paintedHollow } from "./paintedHollow";
 import { saltreefCoast } from "./saltreefCoast";
 import { smokeRoad } from "./smokeRoad";
@@ -29,6 +30,7 @@ export const ZONES: readonly ZoneBlueprint[] = [
   paintedHollow(),
   redbedFlats(),
   monsoonFens(),
+  tethysShallows(),
   longneckPlains(),
   greypineHeights(),
   stillwaterLagoon(),

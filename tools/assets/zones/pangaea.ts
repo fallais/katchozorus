@@ -85,25 +85,6 @@ function sketched(sketch: Sketch): ZoneBlueprint {
 
 const SKETCHES: readonly Sketch[] = [
   {
-    id: "tethys-shallows",
-    cairn: { at: [39, 16], tile: "sand-boulder" },
-    name: "Tethys Shallows",
-    seed: 44,
-    ground: "sand",
-    border: "water",
-    trail: "path",
-    hub: [36, 20],
-    patches: [
-      { at: [66, 28], radius: [18, 10], tile: "shallows" },
-      { at: [70, 30], radius: [8, 5], tile: "water" },
-      { at: [22, 10], radius: [8, 4], tile: "shallows" },
-    ],
-    scatter: [
-      { tile: "palm-base", on: ["sand"], density: 0.03 },
-      { tile: "sand-tufts", on: ["sand"], density: 0.04 },
-    ],
-  },
-  {
     id: "panthalassa-reach",
     cairn: { at: [43, 22], tile: "sand-boulder" },
     name: "Panthalassa Reach",

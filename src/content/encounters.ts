@@ -207,6 +207,32 @@ export const ENCOUNTER_TABLES = {
       ],
     },
   },
+  // The open shallows everywhere else; the shell-crushers come up onto the beds at low tide.
+  "tethys-shallows": {
+    rate: 0.12,
+    slots: [
+      { speciesId: "atopodentatus", minLevel: 48, maxLevel: 50, weight: 22 },
+      { speciesId: "henodus", minLevel: 48, maxLevel: 50, weight: 18 },
+      { speciesId: "nothosaurus", minLevel: 48, maxLevel: 51, weight: 18 },
+      { speciesId: "tanystropheus", minLevel: 49, maxLevel: 51, weight: 16 },
+      { speciesId: "eudimorphodon", minLevel: 48, maxLevel: 50, weight: 14 },
+      { speciesId: "placodus", minLevel: 49, maxLevel: 52, weight: 12 },
+    ],
+    habitats: {
+      "Inner Beds": [
+        { speciesId: "placodus", minLevel: 48, maxLevel: 51, weight: 40 },
+        { speciesId: "henodus", minLevel: 48, maxLevel: 50, weight: 30 },
+        { speciesId: "atopodentatus", minLevel: 48, maxLevel: 50, weight: 20 },
+        { speciesId: "eudimorphodon", minLevel: 48, maxLevel: 50, weight: 10 },
+      ],
+      "Outer Beds": [
+        { speciesId: "placodus", minLevel: 49, maxLevel: 52, weight: 35 },
+        { speciesId: "henodus", minLevel: 49, maxLevel: 51, weight: 30 },
+        { speciesId: "nothosaurus", minLevel: 50, maxLevel: 52, weight: 20 },
+        { speciesId: "atopodentatus", minLevel: 49, maxLevel: 51, weight: 15 },
+      ],
+    },
+  },
 } as const satisfies Readonly<Record<string, ContentEncounterTable>>;
 
 export type EncounterTableId = keyof typeof ENCOUNTER_TABLES;

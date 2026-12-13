@@ -102,8 +102,6 @@ export const fr: Messages = {
       knownFossil: (species) => `Encore un ${species}, gardé dans la pierre.`,
     },
     signs: {
-      "tethys-shallows.cairn":
-        "Un rocher sur le sable, entouré de coquilles brisées. Quelque chose vient ici les ouvrir.",
       "panthalassa-reach.cairn":
         "Une pierre dressée sur le sentier de la falaise, tournée vers le large.",
       "dry-heart.cairn": "Une borne de grès, polie par le vent. Quelqu'un y a gravé une source.",
@@ -207,6 +205,12 @@ export const fr: Messages = {
         "Une hutte des gens du marais, posée sur un cercle de pierres contre des crues qui ne sont pas venues.",
       "rainmark.shelter":
         "La hutte de Kiri. Le toit est tressé pour laisser glisser les plus fortes pluies. Tu te reposes un moment.",
+      "stilthaven.camp":
+        "Stilthaven. Le village des cueilleurs de récif, qui se dresse sur des pattes au-dessus de la mer chaude.",
+      "stilthaven.hut":
+        "Une hutte sur pilotis. Une échelle pend de son plancher jusqu'à l'eau, pour la marée basse.",
+      "stilthaven.shelter":
+        "La hutte de Pesa. La mer clapote doucement contre les pilotis. Tu te reposes un moment.",
       "saltreef.hut": "La hutte de Ketu. Des chapelets de poissons sèchent au vent de la mer.",
       "saltreef.hammock":
         "Un hamac de palmes tressées pend à l'ombre. Ton équipe somnole au bruit des vagues...",

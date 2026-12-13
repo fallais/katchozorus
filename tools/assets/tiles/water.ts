@@ -105,3 +105,32 @@ export function lava(tile: PixelImage): void {
     }
   }
 }
+
+/** Shallows over a bed of shellfish: dark mussels clumped on the bottom among pale open valves. */
+export function shellBed(tile: PixelImage): void {
+  shallows(tile);
+  const p = new Painter(tile);
+  const mussel = mix(PALETTE.waterDeep, INK, 0.45);
+  for (const [x, y, turn] of [
+    [6, 7, 0.4],
+    [9, 9, -0.3],
+    [22, 6, 0.2],
+    [25, 19, -0.5],
+    [21, 21, 0.3],
+    [8, 24, 0.1],
+    [12, 26, -0.4],
+  ] as const) {
+    const dx = Math.cos(turn) * 2;
+    const dy = Math.sin(turn) * 2;
+    p.line([x - dx, y - dy], [x + dx, y + dy], 2.5, mussel);
+    tile.set(Math.round(x - dx), Math.round(y - dy) - 1, PALETTE.shallowsLight);
+  }
+  for (const [x, y] of [
+    [15, 14],
+    [28, 28],
+    [3, 16],
+  ] as const) {
+    p.ellipse([x, y], 2, 1.3, PALETTE.shell);
+    tile.set(x, y, mix(PALETTE.shell, INK, 0.3));
+  }
+}

@@ -15,12 +15,14 @@ import {
   campfire,
   driftwoodLog,
   driftwoodWall,
+  boardwalk,
   hutDoor,
   hutWindow,
   logWall,
   netRack,
   palisade,
   sign,
+  stilts,
   thatch,
   tidePost,
   well,
@@ -104,7 +106,7 @@ import {
   PINE,
   TREE_FERN,
 } from "./tiles/trees";
-import { lava, shallows, shallowsFront, water } from "./tiles/water";
+import { lava, shallows, shallowsFront, shellBed, water } from "./tiles/water";
 
 export const TILE_SIZE = TILESET.tileSize;
 export const TILESET_COLUMNS = TILESET.columns;
@@ -310,6 +312,16 @@ export const TILES = [
   { name: "cinder-campfire", collides: true, draw: campfire(cinder, PALETTE.cinder) },
   { name: "red-tracks", draw: redTracks },
   { name: "stone-heap", collides: true, draw: stoneHeap(redEarth, PALETTE.redEarth) },
+  {
+    name: "stilts",
+    collides: true,
+    animation: ["stilts", "stilts-2", "stilts-3"],
+    draw: stilts(water(0)),
+  },
+  { name: "stilts-2", collides: true, draw: stilts(water(1)) },
+  { name: "stilts-3", collides: true, draw: stilts(water(2)) },
+  { name: "boardwalk", draw: boardwalk },
+  { name: "shell-bed", encounter: true, draw: shellBed },
 ] as const satisfies readonly TileDefinition[];
 
 export type TileName = (typeof TILES)[number]["name"];

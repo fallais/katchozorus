@@ -301,3 +301,29 @@ export function driftwoodLog(drawGround: Draw, groundColor: Rgba): Draw {
     tile.blit(log, 0, 0);
   };
 }
+
+/** Planks lashed across two beams, laid over the water between the stilt huts. */
+export function boardwalk(tile: PixelImage): void {
+  tile.fillRect(0, 0, S, S, PALETTE.woodDark);
+  for (let x = 0; x < S; x += 8) {
+    box(tile, x, 1, 8, 30, PALETTE.wood, PALETTE.woodLight, PALETTE.woodDark);
+    for (const y of [6, 25]) tile.fillRect(x + 1, y, 6, 1, PALETTE.hideDark);
+    tile.set(x + 2 + (x % 3), 14, PALETTE.woodDark);
+  }
+}
+
+/** Two posts driven into the sea bed under a hut's floor, with the water moving round them. */
+export function stilts(drawWater: Draw): Draw {
+  return (tile) => {
+    drawWater(tile);
+    const posts = new PixelImage(S, S);
+    const p = new Painter(posts);
+    p.line([3, 17], [28, 17], 2, PALETTE.logDark);
+    for (const x of [4, 23]) p.rect(x, 0, 5, 26, PALETTE.log);
+    shadeVolume(posts, { highlightDepth: 1, shadowDepth: 2 });
+    outline(posts);
+    tile.blit(posts, 0, 0);
+    const ripples = new Painter(tile);
+    for (const x of [6.5, 25.5]) ripples.ellipse([x, 27], 5, 1.5, PALETTE.waterLight);
+  };
+}
