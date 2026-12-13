@@ -102,8 +102,6 @@ export const fr: Messages = {
       knownFossil: (species) => `Encore un ${species}, gardé dans la pierre.`,
     },
     signs: {
-      "panthalassa-reach.cairn":
-        "Une pierre dressée sur le sentier de la falaise, tournée vers le large.",
       "dry-heart.cairn": "Une borne de grès, polie par le vent. Quelqu'un y a gravé une source.",
       "fernwall-highlands.cairn":
         "Un cairn de pierres moussues parmi les fougères, plus vieux que les arbres alentour.",
@@ -211,6 +209,13 @@ export const fr: Messages = {
         "Une hutte sur pilotis. Une échelle pend de son plancher jusqu'à l'eau, pour la marée basse.",
       "stilthaven.shelter":
         "La hutte de Pesa. La mer clapote doucement contre les pilotis. Tu te reposes un moment.",
+      "spraycliff.camp":
+        "Spraycliff. Le hameau des liseurs de marées, au sommet de la falaise au-dessus de l'océan du monde. Les jours de gros temps, les embruns passent par-dessus les huttes.",
+      "spraycliff.fire": "Un feu de bois flotté, qui brûle vert et bleu à cause du sel.",
+      "spraycliff.hut":
+        "La hutte d'Imke, couverte de bois flotté. Un long os de quelque chose d'énorme soutient la porte.",
+      "spraycliff.shelter":
+        "La hutte de Wenna. Par les fentes du mur, on entend la mer toute la nuit. Tu te reposes un moment.",
       "saltreef.hut": "La hutte de Ketu. Des chapelets de poissons sèchent au vent de la mer.",
       "saltreef.hammock":
         "Un hamac de palmes tressées pend à l'ombre. Ton équipe somnole au bruit des vagues...",

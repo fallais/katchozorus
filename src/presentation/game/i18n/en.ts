@@ -109,7 +109,6 @@ export const en = {
       knownFossil: (species: string): string => `Another ${species}, kept in stone.`,
     },
     signs: {
-      "panthalassa-reach.cairn": "A stone set upright on the cliff path, facing the open sea.",
       "dry-heart.cairn":
         "A sandstone marker, worn smooth by the wind. Someone has carved a spring into it.",
       "fernwall-highlands.cairn":
@@ -205,6 +204,13 @@ export const en = {
         "A stilt hut. A ladder hangs from its floor down to the water, for low tide.",
       "stilthaven.shelter":
         "Pesa's hut. The sea slaps softly against the stilts below. You rest a while.",
+      "spraycliff.camp":
+        "Spraycliff. The tide-readers' hamlet, on the clifftop above the world ocean. On a rough day the spray comes over the huts.",
+      "spraycliff.fire": "A fire of driftwood, burning green and blue with the salt in it.",
+      "spraycliff.hut":
+        "Imke's hut, roofed with driftwood. A long bone from something huge holds up the door.",
+      "spraycliff.shelter":
+        "Wenna's hut. Through the gaps in the wall you can hear the sea, all night long. You rest a while.",
       "saltreef.hut": "Ketu's hut. Strings of drying fish sway in the sea wind.",
       "saltreef.hammock":
         "A hammock of woven palm hangs in the shade. Your team dozes to the sound of the waves...",

@@ -452,6 +452,34 @@ export const CHARACTERS = [
     },
   },
   {
+    id: "wenna",
+    look: "tidereader",
+    text: {
+      en: {
+        name: "Wenna the tide-reader",
+        idle: "Everything the world ocean is going to do, it does first a long way off. The swell brings the news.",
+      },
+      fr: {
+        name: "Wenna, qui lit les marées",
+        idle: "Tout ce que l'océan du monde va faire, il le fait d'abord très loin d'ici. La houle apporte la nouvelle.",
+      },
+    },
+  },
+  {
+    id: "imke",
+    look: "beachcomber",
+    text: {
+      en: {
+        name: "Imke",
+        idle: "The beach below is the best in the world for driftwood. Whole trees, from lands nobody has ever seen.",
+      },
+      fr: {
+        name: "Imke",
+        idle: "La plage d'en bas est la meilleure du monde pour le bois flotté. Des arbres entiers, venus de terres que personne n'a jamais vues.",
+      },
+    },
+  },
+  {
     id: "tamu",
     look: "speaker",
     text: {

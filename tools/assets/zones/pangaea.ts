@@ -85,25 +85,6 @@ function sketched(sketch: Sketch): ZoneBlueprint {
 
 const SKETCHES: readonly Sketch[] = [
   {
-    id: "panthalassa-reach",
-    cairn: { at: [43, 22], tile: "sand-boulder" },
-    name: "Panthalassa Reach",
-    seed: 45,
-    ground: "clay",
-    border: "limestone",
-    trail: "path",
-    hub: [40, 18],
-    spring: [56, 26],
-    patches: [
-      { at: [18, 30], radius: [10, 6], tile: "dry-grass" },
-      { at: [70, 12], radius: [8, 5], tile: "dry-grass" },
-    ],
-    scatter: [
-      { tile: "sand-boulder", on: ["clay"], density: 0.01 },
-      { tile: "dead-tree-base", on: ["clay"], density: 0.01 },
-    ],
-  },
-  {
     id: "dry-heart",
     cairn: { at: [41, 16], tile: "sandstone-boulder" },
     name: "The Dry Heart",

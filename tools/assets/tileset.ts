@@ -84,6 +84,7 @@ import {
   GRANITE_STONE,
   GREY_STONE,
   limestone,
+  seaCliff,
   mesa,
   RED_STONE,
   ribs,
@@ -106,7 +107,7 @@ import {
   PINE,
   TREE_FERN,
 } from "./tiles/trees";
-import { lava, shallows, shallowsFront, shellBed, water } from "./tiles/water";
+import { lava, shallows, shallowsFront, shellBed, water, waterfall } from "./tiles/water";
 
 export const TILE_SIZE = TILESET.tileSize;
 export const TILESET_COLUMNS = TILESET.columns;
@@ -322,6 +323,17 @@ export const TILES = [
   { name: "stilts-3", collides: true, draw: stilts(water(2)) },
   { name: "boardwalk", draw: boardwalk },
   { name: "shell-bed", encounter: true, draw: shellBed },
+  { name: "sea-cliff", collides: true, draw: seaCliff },
+  { name: "sand-driftwood", collides: true, draw: driftwoodLog(sand, PALETTE.sand) },
+  { name: "clay-boulder", collides: true, draw: boulder(clay, PALETTE.clay, GREY_STONE) },
+  {
+    name: "waterfall",
+    collides: true,
+    animation: ["waterfall", "waterfall-2", "waterfall-3"],
+    draw: waterfall(0),
+  },
+  { name: "waterfall-2", collides: true, draw: waterfall(1) },
+  { name: "waterfall-3", collides: true, draw: waterfall(2) },
 ] as const satisfies readonly TileDefinition[];
 
 export type TileName = (typeof TILES)[number]["name"];

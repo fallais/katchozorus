@@ -233,6 +233,30 @@ export const ENCOUNTER_TABLES = {
       ],
     },
   },
+  // The clifftop grass everywhere else; the sea swimmers keep to the bay, and the hunters to its mouth.
+  "panthalassa-reach": {
+    rate: 0.12,
+    slots: [
+      { speciesId: "hyperodapedon", minLevel: 52, maxLevel: 54, weight: 35 },
+      { speciesId: "eudimorphodon", minLevel: 52, maxLevel: 54, weight: 25 },
+      { speciesId: "coelophysis", minLevel: 52, maxLevel: 54, weight: 25 },
+      { speciesId: "saurosuchus", minLevel: 53, maxLevel: 55, weight: 15 },
+    ],
+    habitats: {
+      "Calving Bay": [
+        { speciesId: "mixosaurus", minLevel: 52, maxLevel: 54, weight: 35 },
+        { speciesId: "tanystropheus", minLevel: 52, maxLevel: 55, weight: 25 },
+        { speciesId: "nothosaurus", minLevel: 53, maxLevel: 55, weight: 20 },
+        { speciesId: "eudimorphodon", minLevel: 52, maxLevel: 54, weight: 15 },
+        { speciesId: "shonisaurus", minLevel: 54, maxLevel: 56, weight: 5 },
+      ],
+      "Bay Mouth": [
+        { speciesId: "cymbospondylus", minLevel: 53, maxLevel: 56, weight: 45 },
+        { speciesId: "mixosaurus", minLevel: 52, maxLevel: 54, weight: 30 },
+        { speciesId: "nothosaurus", minLevel: 53, maxLevel: 55, weight: 25 },
+      ],
+    },
+  },
 } as const satisfies Readonly<Record<string, ContentEncounterTable>>;
 
 export type EncounterTableId = keyof typeof ENCOUNTER_TABLES;

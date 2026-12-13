@@ -72,6 +72,22 @@ const SANDSTONE_STRATA: Strata = {
   dark: PALETTE.sandstoneDark,
 };
 
+/** Chalky sea-cliff limestone, greyed by the spray, so the face stands out from the pale clifftop. */
+const SEA_CLIFF_STRATA: Strata = {
+  bands: [
+    PALETTE.limestoneLight,
+    PALETTE.limestone,
+    PALETTE.limestone,
+    PALETTE.limestoneDark,
+    mix(PALETTE.limestoneDark, PALETTE.rockDark, 0.5),
+    PALETTE.limestone,
+    PALETTE.limestoneDark,
+    mix(PALETTE.limestoneDark, PALETTE.rockDark, 0.3),
+  ],
+  pale: PALETTE.limestoneLight,
+  dark: mix(PALETTE.limestoneDark, PALETTE.rockDark, 0.5),
+};
+
 /** A layered cliff face, with wavy strata and a few vertical cracks. */
 function layeredCliff(tile: PixelImage, { bands, pale, dark }: Strata): void {
   const turn = (value: number) => (2 * Math.PI * value) / S;
@@ -98,6 +114,11 @@ export function mesa(tile: PixelImage): void {
 /** The pale, wind-worn sandstone of the deep desert. */
 export function sandstone(tile: PixelImage): void {
   layeredCliff(tile, SANDSTONE_STRATA);
+}
+
+/** The face of the sea cliffs above the world ocean. */
+export function seaCliff(tile: PixelImage): void {
+  layeredCliff(tile, SEA_CLIFF_STRATA);
 }
 
 /** Highland granite peeling off in curved sheets, each lit on its upper lip. */

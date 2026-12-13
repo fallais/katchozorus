@@ -37,7 +37,7 @@ Pangaea is a grid of 8 × 3 cells with seven regions and three wilds (column, ro
 | Redbed Flats       | (4,1) 2×1 | plains   | 43–47 | Village of herd-singers (Redfold)                                                      |
 | Monsoon Fens       | (4,0) 2×1 | marsh    | 46–50 | Village of the fen-folk (Rainmark)                                                     |
 | Tethys Shallows    | (6,0) 2×1 | shore    | 48–52 | Village on stilts (Stilthaven)                                                         |
-| Panthalassa Reach  | (0,1) 2×1 | shore    | 52–56 | Hamlet on the cliffs                                                                   |
+| Panthalassa Reach  | (0,1) 2×1 | shore    | 52–56 | Hamlet on the cliffs (Spraycliff)                                                      |
 | The Dry Heart      | (2,0) 2×1 | desert   | 54–58 | Hamlet at a hot spring                                                                 |
 | Fernwall Highlands | (0,0) 2×1 | highland | 57–60 | Village                                                                                |
 
@@ -48,7 +48,7 @@ Pangaea is a grid of 8 × 3 cells with seven regions and three wilds (column, ro
 - Nineteen new species, all real: Saurosuchus, Hyperodapedon, Placerias, Kannemeyeria, Cynognathus, Metoposaurus, Gerrothorax, Longisquama, Henodus, Mixosaurus, Cymbospondylus, Atopodentatus, Preondactylus, Riojasaurus, Mussaurus, Sharovipteryx and Erythrosuchus from the Triassic; Inostrancevia and Estemmenosuchus from the Permian.
 - Expected length: about 2.5–3 h of bot time for the story (Laurasia's is about 4 h). The finished game aims for a 12–15 h story and 25–30 h for everything.
 
-Built: the desert theme's tiles and battle background (its music is still to choose), Pangaea on its grid, the Smoke Road from Redcrag's Smoking Rift, Cinder Gate in full round its capital, Kilnhold, Redbed Flats round Ebba's village, Redfold, Monsoon Fens round Kiri's village, Rainmark, and Tethys Shallows round Pesa's stilt village, Stilthaven. Every other region is sketched until it is built in full: its land, trails from each crossing to a cairn in the middle, and its river.
+Built: the desert theme's tiles and battle background (its music is still to choose), Pangaea on its grid, the Smoke Road from Redcrag's Smoking Rift, Cinder Gate in full round its capital, Kilnhold, Redbed Flats round Ebba's village, Redfold, Monsoon Fens round Kiri's village, Rainmark, Tethys Shallows round Pesa's stilt village, Stilthaven, and Panthalassa Reach round Wenna's clifftop hamlet, Spraycliff. Every other region is sketched until it is built in full: its land, trails from each crossing to a cairn in the middle, and its river.
 
 ## Settlements
 

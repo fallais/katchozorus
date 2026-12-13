@@ -8359,7 +8359,7 @@
       "imageheight": 672,
       "tilewidth": 32,
       "tileheight": 32,
-      "tilecount": 162,
+      "tilecount": 168,
       "columns": 8,
       "margin": 0,
       "spacing": 0,
@@ -9267,6 +9267,80 @@
           "properties": [
             {
               "name": "encounter",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 162,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 163,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 164,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 165,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ],
+          "animation": [
+            {
+              "tileid": 165,
+              "duration": 500
+            },
+            {
+              "tileid": 166,
+              "duration": 500
+            },
+            {
+              "tileid": 167,
+              "duration": 500
+            }
+          ]
+        },
+        {
+          "id": 166,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 167,
+          "properties": [
+            {
+              "name": "collides",
               "type": "bool",
               "value": true
             }

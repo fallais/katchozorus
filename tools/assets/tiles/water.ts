@@ -134,3 +134,28 @@ export function shellBed(tile: PixelImage): void {
     tile.set(x, y, mix(PALETTE.shell, INK, 0.3));
   }
 }
+
+/** Streaks repeat every twelve pixels and move down four a frame, so three frames loop seamlessly. */
+const FALL_PERIOD = 12;
+const FALL_STEP = FALL_PERIOD / 3;
+
+/** Water falling over a cliff, between dark wet rock at either side of the cleft. */
+export function waterfall(phase: number) {
+  return (tile: PixelImage): void => {
+    for (let x = 0; x < S; x += 1) {
+      const lag = Math.floor(noise(x, 0, 229) * FALL_PERIOD);
+      for (let y = 0; y < S; y += 1) {
+        const streak = (((y - phase * FALL_STEP - lag) % FALL_PERIOD) + FALL_PERIOD) % FALL_PERIOD;
+        const color =
+          x < 2 || x > S - 3
+            ? mix(PALETTE.waterDeep, INK, 0.45)
+            : streak < 2
+              ? mix(PALETTE.waterLight, WHITE, 0.6)
+              : streak < 5
+                ? PALETTE.waterLight
+                : PALETTE.water;
+        tile.set(x, y, color);
+      }
+    }
+  };
+}
