@@ -11,7 +11,7 @@
   "tileheight": 32,
   "compressionlevel": -1,
   "nextlayerid": 4,
-  "nextobjectid": 18,
+  "nextobjectid": 19,
   "properties": [
     {
       "name": "name",
@@ -4084,6 +4084,29 @@
         },
         {
           "id": 9,
+          "x": 1440,
+          "y": 1280,
+          "width": 96,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "name": "",
+          "type": "setBattle",
+          "properties": [
+            {
+              "name": "setBattle",
+              "type": "string",
+              "value": "channel-shonisaurus"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ]
+        },
+        {
+          "id": 10,
           "name": "flint-nodule-1",
           "type": "gather",
           "point": true,
@@ -4102,7 +4125,7 @@
           ]
         },
         {
-          "id": 10,
+          "id": 11,
           "name": "flint-nodule-2",
           "type": "gather",
           "point": true,
@@ -4121,7 +4144,7 @@
           ]
         },
         {
-          "id": 11,
+          "id": 12,
           "name": "horsetail-bed-1",
           "type": "gather",
           "point": true,
@@ -4140,7 +4163,7 @@
           ]
         },
         {
-          "id": 12,
+          "id": 13,
           "name": "fern-patch-1",
           "type": "gather",
           "point": true,
@@ -4159,7 +4182,7 @@
           ]
         },
         {
-          "id": 13,
+          "id": 14,
           "x": 1056,
           "y": 128,
           "width": 576,
@@ -4171,7 +4194,7 @@
           "properties": []
         },
         {
-          "id": 14,
+          "id": 15,
           "x": 384,
           "y": 832,
           "width": 2112,
@@ -4183,7 +4206,7 @@
           "properties": []
         },
         {
-          "id": 15,
+          "id": 16,
           "x": 960,
           "y": 1184,
           "width": 1152,
@@ -4195,7 +4218,7 @@
           "properties": []
         },
         {
-          "id": 16,
+          "id": 17,
           "x": 2784,
           "y": 640,
           "width": 32,
@@ -4218,7 +4241,7 @@
           ]
         },
         {
-          "id": 17,
+          "id": 18,
           "x": 928,
           "y": 0,
           "width": 64,

@@ -612,4 +612,196 @@ export const SMOKE_ROAD_QUESTS: readonly QuestContent[] = [
       },
     },
   },
+  {
+    id: "rain-from-the-west",
+    giverId: "kiri",
+    turnInId: "wenna",
+    requires: ["the-last-deep-pool"],
+    level: 52,
+    objectives: [],
+    reward: { xp: 4600, money: 1000, items: {} },
+    text: {
+      en: {
+        title: "Rain From the West",
+        offer: [
+          "The herd will stay by the deep pool now. But the Dry Heart is the only way north, and they won't walk into it until its springs are full.",
+          "My post counts the days, and that's all it does. Wenna the tide-reader can see the rain coming while it's still out over the world ocean.",
+          "Go back past the Gate, and on west to the cliffs. Ask Wenna when the rain will reach the Dry Heart.",
+        ],
+        accepted: "West of the Gate, where the land stops. You'll hear the sea before you see it.",
+        summary:
+          "The herd won't cross the Dry Heart until its springs fill. Go back past Cinder Gate and west to Panthalassa Reach, and ask Wenna the tide-reader in Spraycliff when the rain will come.",
+        reminder: "Wenna is at Spraycliff, on the cliffs west of the Gate. Ask her about the rain.",
+        complete: [
+          "Kiri sent you? Kiri counts days on a post. I read the swell.",
+          "Look at it. Long and slow, from the west, all the way from the far side of the world ocean. The rain is out there. But I can't tell you when; the bay is too churned up to read.",
+          "Something comes into it at every spring tide and stirs the whole bay white.",
+        ],
+      },
+      fr: {
+        title: "La pluie de l'ouest",
+        offer: [
+          "Le troupeau va rester près de la mare profonde, maintenant. Mais le désert est le seul chemin vers le nord, et ils n'y entreront pas avant que ses sources soient pleines.",
+          "Mon poteau compte les jours, et c'est tout. Wenna, qui lit les marées, voit venir la pluie quand elle est encore au-dessus de l'océan du monde.",
+          "Repasse par la Porte, et continue vers l'ouest jusqu'aux falaises. Demande à Wenna quand la pluie atteindra le désert.",
+        ],
+        accepted:
+          "À l'ouest de la Porte, là où la terre s'arrête. Tu entendras la mer avant de la voir.",
+        summary:
+          "Le troupeau ne traversera pas le désert avant que ses sources soient pleines. Repasse par Cinder Gate et va à l'ouest jusqu'à Panthalassa Reach, demander à Wenna, à Spraycliff, quand viendra la pluie.",
+        reminder:
+          "Wenna est à Spraycliff, sur les falaises à l'ouest de la Porte. Demande-lui pour la pluie.",
+        complete: [
+          "Kiri t'envoie ? Kiri compte les jours sur un poteau. Moi, je lis la houle.",
+          "Regarde-la. Longue et lente, venue de l'ouest, de l'autre bout de l'océan du monde. La pluie est là-bas. Mais je ne peux pas dire quand ; la baie est trop agitée pour être lue.",
+          "Quelque chose y entre à chaque grande marée, et toute la baie en devient blanche d'écume.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-long-shape",
+    giverId: "wenna",
+    turnInId: "wenna",
+    requires: ["rain-from-the-west"],
+    level: 53,
+    objectives: [{ kind: "visit", mapId: "panthalassa-reach", area: "Calving Bay", count: 1 }],
+    reward: { xp: 4800, money: 1050, items: {} },
+    text: {
+      en: {
+        title: "The Long Shape",
+        offer: [
+          "Whatever it is, it's longer than a longhouse. Imke's door is held up by one of its ribs, from one that died on the beach.",
+          "The tide is going out now. Take the gully down to the beach and watch the bay at low water. Then come and tell me what you saw.",
+        ],
+        accepted: "The gully is just below the fire. Watch your feet on the wet rock.",
+        summary:
+          "Something huge comes into the bay below Spraycliff at every spring tide. Take the gully down to the beach, watch the Calving Bay at low water, then go back to Wenna.",
+        reminder: "Down the gully to the beach. Watch the bay at low water.",
+        complete: [
+          "Great swimmers, dozens of them, in our bay? And the little ones, coming out tail first?",
+          "They come in to give birth. The bay is shallow, and the hunters of the open sea are too long to follow them in.",
+          "That's what churns the water. Every spring tide, for longer than there has been a Spraycliff, and we never once looked down at low water.",
+        ],
+      },
+      fr: {
+        title: "La longue forme",
+        offer: [
+          "Quoi que ce soit, c'est plus long qu'une maison longue. La porte d'Imke tient grâce à une de ses côtes, venue d'une bête morte sur la plage.",
+          "La marée descend. Prends le ravin jusqu'à la plage et regarde la baie à marée basse. Puis reviens me dire ce que tu as vu.",
+        ],
+        accepted: "Le ravin est juste sous le feu. Attention à la roche mouillée.",
+        summary:
+          "Quelque chose d'énorme entre dans la baie sous Spraycliff à chaque grande marée. Descends le ravin jusqu'à la plage, regarde la baie à marée basse, puis retourne voir Wenna.",
+        reminder: "Descends le ravin jusqu'à la plage. Regarde la baie à marée basse.",
+        complete: [
+          "Des grands nageurs, des dizaines, dans notre baie ? Et les petits, qui sortent par la queue ?",
+          "Ils viennent mettre bas. La baie est peu profonde, et les chasseurs du large sont trop longs pour les y suivre.",
+          "C'est ça qui agite l'eau. À chaque grande marée, depuis plus longtemps qu'il n'y a de Spraycliff, et nous n'avons jamais regardé en bas à marée basse.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-hunters-outside",
+    giverId: "wenna",
+    turnInId: "wenna",
+    requires: ["the-long-shape"],
+    level: 54,
+    objectives: [
+      { kind: "defeat", speciesId: "cymbospondylus", mapId: "panthalassa-reach", count: 3 },
+    ],
+    reward: { xp: 5200, money: 1150, items: { "amber-lure": 2 } },
+    text: {
+      en: {
+        title: "The Hunters Outside",
+        offer: [
+          "Imke has been watching from the cliff. The hunters can't come into the bay, so they wait outside it. Long snouts, whip tails, all teeth. Cymbospondylus.",
+          "Every calf has to go out through the mouth of the bay sooner or later. Go out along the sandspit, and drive off three of them.",
+        ],
+        accepted: "Out along the spit, to where the bay narrows. Don't go in past your knees.",
+        summary:
+          "Cymbospondylus wait at the mouth of the bay for the newborn calves to come out. Go out along the sandspit and beat three Cymbospondylus, then go back to Wenna.",
+        reminder: "Three of the long snouts, out at the bay's mouth.",
+        complete: [
+          "Three. The rest will be back. They always are, every spring tide; that's how the sea is.",
+          "But the bay is still churning, and now Imke says it's the wrong way. The mothers want to go out, and something is stopping them.",
+        ],
+      },
+      fr: {
+        title: "Les chasseurs du dehors",
+        offer: [
+          "Imke surveille depuis la falaise. Les chasseurs ne peuvent pas entrer dans la baie, alors ils attendent dehors. Longs museaux, queues en fouet, et rien que des dents. Des Cymbospondylus.",
+          "Tôt ou tard, chaque petit doit sortir par l'entrée de la baie. Va au bout de la langue de sable, et chasses-en trois.",
+        ],
+        accepted:
+          "Au bout de la langue de sable, là où la baie se resserre. Ne t'avance pas plus haut que les genoux.",
+        summary:
+          "Des Cymbospondylus attendent à l'entrée de la baie que les petits sortent. Va au bout de la langue de sable et bats trois Cymbospondylus, puis retourne voir Wenna.",
+        reminder: "Trois longs museaux, à l'entrée de la baie.",
+        complete: [
+          "Trois. Les autres reviendront. Ils reviennent toujours, à chaque grande marée ; la mer est ainsi.",
+          "Mais la baie s'agite encore, et Imke dit maintenant que c'est dans le mauvais sens. Les mères veulent sortir, et quelque chose les en empêche.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-channel",
+    giverId: "wenna",
+    turnInId: "wenna",
+    requires: ["the-hunters-outside"],
+    level: 55,
+    objectives: [{ kind: "setBattle", setBattleId: "channel-shonisaurus", count: 1 }],
+    reward: { xp: 6400, money: 1500, items: { "emberroot-tonic": 3 } },
+    text: {
+      en: {
+        title: "The Channel",
+        offer: [
+          "A bull. The biggest great swimmer Imke has ever seen came in after the mothers on the spring tide, and the falling tide has left him stuck in the channel.",
+          "He's lying right across the way out. The mothers and calves can't get past him, and the water is going down around them all.",
+          "Get him off the bar before the tide is all the way out.",
+        ],
+        accepted:
+          "The end of the sandspit. You'll hear him before you see him. He's thrashing at everything that comes near.",
+        summary:
+          "A huge Shonisaurus bull is stuck across the channel at the mouth of the bay, and the mothers and calves can't get out past him. Get him off the bar at the end of the sandspit, then go back to Wenna.",
+        reminder: "The end of the sandspit. Get the bull off the bar before the tide is out.",
+        complete: [
+          "He slid off the bar into deep water and went straight out to sea. Look: the mothers are following him out, calves and all.",
+          "And now the bay is quiet... I can read the sea again.",
+          "Give me until the tide turns. Then I'll tell you when the rain will reach the Dry Heart.",
+        ],
+        completeIfTamed: [
+          "He came with you? Something as long as the bay is wide, and he came with you?",
+          "Look: with the channel clear, the mothers are going out, calves and all. And now the bay is quiet... I can read the sea again.",
+          "Give me until the tide turns. Then I'll tell you when the rain will reach the Dry Heart.",
+        ],
+      },
+      fr: {
+        title: "Le chenal",
+        offer: [
+          "Un mâle. Le plus grand des grands nageurs qu'Imke ait jamais vu est entré derrière les mères avec la grande marée, et la marée descendante l'a laissé coincé dans le chenal.",
+          "Il est couché en travers de la sortie. Les mères et les petits ne peuvent pas passer, et l'eau baisse autour d'eux tous.",
+          "Fais-le descendre du banc avant que la marée soit tout à fait basse.",
+        ],
+        accepted:
+          "Au bout de la langue de sable. Tu l'entendras avant de le voir. Il frappe tout ce qui s'approche.",
+        summary:
+          "Un énorme Shonisaurus mâle est coincé en travers du chenal, à l'entrée de la baie, et les mères et leurs petits ne peuvent pas sortir. Fais-le descendre du banc, au bout de la langue de sable, puis retourne voir Wenna.",
+        reminder:
+          "Au bout de la langue de sable. Fais descendre le mâle du banc avant la marée basse.",
+        complete: [
+          "Il a glissé du banc dans l'eau profonde, et il est parti droit vers le large. Regarde : les mères le suivent, avec tous les petits.",
+          "Et maintenant, la baie est calme... Je peux de nouveau lire la mer.",
+          "Laisse-moi jusqu'au retour de la marée. Ensuite, je te dirai quand la pluie atteindra le désert.",
+        ],
+        completeIfTamed: [
+          "Il est venu avec toi ? Une bête aussi longue que la baie est large, et elle est venue avec toi ?",
+          "Regarde : le chenal est libre, et les mères sortent, avec tous les petits. Et maintenant, la baie est calme... Je peux de nouveau lire la mer.",
+          "Laisse-moi jusqu'au retour de la marée. Ensuite, je te dirai quand la pluie atteindra le désert.",
+        ],
+      },
+    },
+  },
 ];

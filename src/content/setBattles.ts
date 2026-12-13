@@ -233,6 +233,28 @@ export const SET_BATTLES = [
       },
     },
   },
+  {
+    id: "channel-shonisaurus",
+    speciesId: "shonisaurus",
+    level: 55,
+    questId: "the-channel",
+    text: {
+      en: {
+        challenge: [
+          "Out past the end of the sandspit, the channel is barely deep enough to cover your ankles. Something is lying right across it, as long as the bay is wide.",
+          "Behind it, in the deeper water, the mothers circle with their calves. In front, the falling tide runs out to the open sea.",
+          "The great bull rolls one huge eye toward you, and his tail comes down with a crack like a falling tree.",
+        ],
+      },
+      fr: {
+        challenge: [
+          "Au-delà du bout de la langue de sable, le chenal couvre à peine les chevilles. Quelque chose est couché en travers, aussi long que la baie est large.",
+          "Derrière, dans l'eau plus profonde, les mères tournent en rond avec leurs petits. Devant, la marée descendante file vers le large.",
+          "Le grand mâle roule vers toi un œil immense, et sa queue s'abat avec un craquement d'arbre qui tombe.",
+        ],
+      },
+    },
+  },
 ] as const satisfies readonly SetBattleContent[];
 
 export type SetBattleId = (typeof SET_BATTLES)[number]["id"];

@@ -18,21 +18,21 @@ The route runs east from Cinder Gate (Redbed Flats, Monsoon Fens), waits for the
    - Tusks at the Water, built: Placerias crowd the last water holes and the herd can't drink. Tame one so Ebba can lead the rest off.
    - Dog-Teeth, built: the bull has joined the Plateosaurus herd, and Cynognathus packs harry its edges at night; beat four.
    - Where the Rains Go, built: the herd turns north with the clouds, and Ebba sends the player after it to the Fens.
-3. **Monsoon Fens (Lv 46–50), built but for its last quest.** The rains are late; the pools shrink, and what lives in them gets hungry and bold. Kiri the rain-watcher counts the days on a post in Rainmark, the fen-folk's village.
+3. **Monsoon Fens (Lv 46–50), built.** The rains are late; the pools shrink, and what lives in them gets hungry and bold. Kiri the rain-watcher counts the days on a post in Rainmark, the fen-folk's village.
    - Late Rains, built: walk the three drying pools west of Rainmark for Kiri. In the last, the flat-headed Metoposaurus lie packed together in the last of the mud.
    - Flat Heads in the Mud, built: tame a Metoposaurus to carry it to deep water. Kiri says the fen remembers droughts like this: the old mud is full of their bones, packed the same way.
    - The Last Deep Pool, built: the herd and the bull wait at the one pool left, where a huge Mastodonsaurus keeps them from drinking (set battle, built at Lv 46: the team wins about 70% of the time on arrival, and Mastodonsaurus is aquatic and predator so herbivore and armored counters still work).
-   - Rain From the West, planned with Panthalassa Reach: the herd won't cross the Dry Heart until the rains reach its springs. Kiri says the rains come off the world ocean, and the cliff people of Panthalassa Reach know when.
+   - Rain From the West, built: the herd won't cross the Dry Heart until the rains reach its springs. Kiri says the rains come off the world ocean, and sends the player back past the Gate and west to Wenna, who reads them in the swell. But Wenna can't read it this year: something churns the bay white at every spring tide.
 4. **Tethys Shallows (Lv 48–52), built as a side chain.** A side road on the way, opened once Ebba sends the player to the Fens: a warm, shallow sea off a palm beach, and Pesa's reef-gatherers in Stilthaven, stilt huts joined by a boardwalk over the water.
    - The Cracked Beds, built: the shellfish beds under the village are cracked open faster than they grow back.
    - Blunt Teeth, built: Placodus come into the shallows to crush the shells; beat three.
    - Under the Stilts, built: Henodus and Placodus aren't new here. A tamed Henodus swims straight under the oldest stilts: the houses were built over the old beds they always grazed, so they moved to the village's.
    - The Outer Beds, built: the player marks the reef past the sandbar, and Pesa's people leave the outer beds to the shell-crushers and keep the inner ones.
-5. **Panthalassa Reach (Lv 52–56), planned.** A hamlet on the cliffs above the world ocean. Wenna the tide-reader reads the rains in the sea.
-   - The Long Shape: something longer than a longhouse beaches itself at every spring tide. Watch the bay at low water: Shonisaurus come into the shallows to give birth, and some are caught by the falling tide.
-   - The Hunters Outside: Cymbospondylus wait at the bay's mouth for the newborns; beat three.
-   - The Channel: a great Shonisaurus bull thrashes in the channel at low tide and blocks the mothers' way out (set battle, Lv 56).
-   - The Next New Moon: Wenna reads the swell: the rains will reach the Dry Heart at the next new moon. Go before the herd does.
+5. **Panthalassa Reach (Lv 52–56), built but for its last quest.** Spraycliff, two huts and a driftwood fire on the cliffs above the world ocean, where Wenna the tide-reader reads the rains in the swell. A gully runs down to a beach, a stream falls through a cleft in the cliff, and a sandspit runs out across the bay to the channel where it opens to the sea. Imke, the beachcomber, holds her door up with a great swimmer's rib.
+   - The Long Shape, built: something longer than a longhouse comes into the bay at every spring tide. Watched at low water, it is dozens of Shonisaurus, come into the shallows to give birth, the calves coming out tail first. Real Shonisaurus gathered like this: the many skeletons at Berlin–Ichthyosaur in Nevada are thought to be a calving ground.
+   - The Hunters Outside, built: Cymbospondylus are too long to follow the mothers into the bay, so they wait at its mouth for the calves; beat three.
+   - The Channel, built: a great Shonisaurus bull came in after the mothers, and the falling tide has stranded him across the channel, blocking their way out (set battle, Lv 55: the team wins about two times in three on arrival). Once he is off the bar, the mothers and calves go out, the bay calms, and Wenna can read the sea again.
+   - The Next New Moon, planned with The Dry Heart: Wenna reads the swell: the rains will reach the Dry Heart at the next new moon. Go before the herd does.
 6. **The Dry Heart (Lv 54–58), planned.** The deep interior, where the world really is older. Sabu keeps the hot spring at the hamlet, among creatures that were old before the long-necks came: Dimetrodon turning their sails to the sun, Moschops butting heads, Scutosaurus wallowing.
    - The Last Springs: visit the three springs the herd will drink from. Two are dry and one is still filling.
    - Sails at Dawn: tame a Dimetrodon so Sabu can show how the old ones warm themselves before anything else can move.

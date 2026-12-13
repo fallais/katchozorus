@@ -159,6 +159,16 @@ export function panthalassaReach(): ZoneBlueprint {
         facing: "down",
       },
     ],
+    setBattles: [
+      {
+        setBattle: "channel-shonisaurus",
+        x: BULL[0] - 1,
+        y: BULL[1],
+        width: 3,
+        height: 1,
+        facing: "left",
+      },
+    ],
     gatherSpots: gather,
     areas: [
       { name: "Spraycliff", x: WENNAS_HUT[0] - 2, y: WENNAS_HUT[1] - 2, width: 18, height: 11 },
