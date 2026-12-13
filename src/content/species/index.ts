@@ -135,6 +135,8 @@ import { plesiochelys } from "./plesiochelys";
 import { miragaia } from "./miragaia";
 import { saurosuchus } from "./saurosuchus";
 import { hyperodapedon } from "./hyperodapedon";
+import { placerias } from "./placerias";
+import { cynognathus } from "./cynognathus";
 
 /** Every species in dex order. Each one lives in its own file next to this one. */
 export const SPECIES = [
@@ -275,6 +277,8 @@ export const SPECIES = [
   miragaia,
   saurosuchus,
   hyperodapedon,
+  placerias,
+  cynognathus,
 ] as const;
 
 export type SpeciesId = (typeof SPECIES)[number]["id"];
