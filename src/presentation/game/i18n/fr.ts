@@ -196,7 +196,7 @@ export const fr: Messages = {
       "redfold.hut":
         "La hutte d'un chanteur de troupeau. Ses perches sont liées, pas plantées, pour qu'on la plie en une matinée.",
       "redfold.shelter":
-        "La hutte de Danu. Les chanteurs de troupeau s'y reposent entre deux chants. Tu te reposes un moment.",
+        "La hutte d'Ebba. Les chanteurs de troupeau s'y reposent entre deux chants. Tu te reposes un moment.",
       "redbed-flats.heap":
         "Un tas de pierres rondes, bien plus lisses que toutes les autres pierres de la plaine. Personne ne les a empilées.",
       "saltreef.hut": "La hutte de Ketu. Des chapelets de poissons sèchent au vent de la mer.",

@@ -230,7 +230,7 @@ export const SMOKE_ROAD_QUESTS: readonly QuestContent[] = [
   {
     id: "toward-the-red-flats",
     giverId: "abri",
-    turnInId: "danu",
+    turnInId: "ebba",
     requires: ["teeth-in-the-ash"],
     level: 43,
     objectives: [],
@@ -240,13 +240,13 @@ export const SMOKE_ROAD_QUESTS: readonly QuestContent[] = [
         title: "Toward the Red Flats",
         offer: [
           "The bull went east, along the old road. Past the Gate it runs out onto the red flats, where the herd-singers live.",
-          "They follow the long-necks from water to water and sing to them. If a strange bull has come among their herds, Danu will know it.",
-          "Take the east gate and follow the road. Tell Danu that Abri sent you, and that you've come a long way for one old bull.",
+          "They follow the long-necks from water to water and sing to them. If a strange bull has come among their herds, Ebba will know it.",
+          "Take the east gate and follow the road. Tell Ebba that Abri sent you, and that you've come a long way for one old bull.",
         ],
         accepted: "East gate, then follow the road. The flats begin where the ash ends.",
         summary:
-          "The old bull went east along the long-necks' road. Follow it out of Kilnhold's east gate to Redbed Flats, and find Herd-singer Danu in Redfold.",
-        reminder: "Danu is at Redfold, on the red flats east of the Gate. Follow the road.",
+          "The old bull went east along the long-necks' road. Follow it out of Kilnhold's east gate to Redbed Flats, and find Herd-singer Ebba in Redfold.",
+        reminder: "Ebba is at Redfold, on the red flats east of the Gate. Follow the road.",
         complete: [
           "Abri sent you? Then you've come out of the smoke. Sit down, before the sun cooks you.",
           "An old bull, dragging a foot. Yes. He came onto the flats four days ago and walked down the road as if he'd always known it. He didn't stop at the water. He didn't even look at it.",
@@ -257,14 +257,14 @@ export const SMOKE_ROAD_QUESTS: readonly QuestContent[] = [
         title: "Vers les plaines rouges",
         offer: [
           "Le vieux mâle est parti vers l'est, par l'ancienne route. Passé la Porte, elle sort sur les plaines rouges, où vivent les chanteurs de troupeau.",
-          "Ils suivent les longs-cous d'un point d'eau à l'autre et leur chantent. Si un mâle étranger s'est mêlé à leurs troupeaux, Danu le saura.",
-          "Prends la porte de l'est et suis la route. Dis à Danu qu'Abri t'envoie, et que tu viens de loin pour un seul vieux mâle.",
+          "Ils suivent les longs-cous d'un point d'eau à l'autre et leur chantent. Si un mâle étranger s'est mêlé à leurs troupeaux, Ebba le saura.",
+          "Prends la porte de l'est et suis la route. Dis à Ebba qu'Abri t'envoie, et que tu viens de loin pour un seul vieux mâle.",
         ],
         accepted:
           "La porte de l'est, puis suis la route. Les plaines commencent là où finit la cendre.",
         summary:
-          "Le vieux mâle est parti vers l'est par la route des longs-cous. Suis-la depuis la porte est de Kilnhold jusqu'à Redbed Flats, et trouve Danu, la chanteuse de troupeau, à Redfold.",
-        reminder: "Danu est à Redfold, sur les plaines rouges à l'est de la Porte. Suis la route.",
+          "Le vieux mâle est parti vers l'est par la route des longs-cous. Suis-la depuis la porte est de Kilnhold jusqu'à Redbed Flats, et trouve Ebba, la chanteuse de troupeau, à Redfold.",
+        reminder: "Ebba est à Redfold, sur les plaines rouges à l'est de la Porte. Suis la route.",
         complete: [
           "C'est Abri qui t'envoie ? Alors tu sors de la fumée. Assieds-toi, avant que le soleil te cuise.",
           "Un vieux mâle qui traîne une patte. Oui. Il est arrivé sur les plaines il y a quatre jours et il a suivi la route comme s'il l'avait toujours connue. Il ne s'est pas arrêté à l'eau. Il ne l'a même pas regardée.",
@@ -275,8 +275,8 @@ export const SMOKE_ROAD_QUESTS: readonly QuestContent[] = [
   },
   {
     id: "a-road-older-than-songs",
-    giverId: "danu",
-    turnInId: "danu",
+    giverId: "ebba",
+    turnInId: "ebba",
     requires: ["toward-the-red-flats"],
     level: 44,
     objectives: [
@@ -295,7 +295,7 @@ export const SMOKE_ROAD_QUESTS: readonly QuestContent[] = [
         ],
         accepted: "The ford, the mesa, the rim. Follow the tracks and you can't miss them.",
         summary:
-          "The long-necks drop the stones they swallow where the herd rests. Visit three of their heaps in Redbed Flats, then go back to Danu in Redfold.",
+          "The long-necks drop the stones they swallow where the herd rests. Visit three of their heaps in Redbed Flats, then go back to Ebba in Redfold.",
         reminder: "Three heaps: the dry ford, the lone mesa, the north rim. Then come back.",
         complete: [
           "You saw them. Now you can see the road: heap to heap, from the ford to the mesa to the rim, and on north to the fens.",
@@ -312,7 +312,7 @@ export const SMOKE_ROAD_QUESTS: readonly QuestContent[] = [
         ],
         accepted: "Le gué, la mesa, le rebord. Suis les traces, tu ne peux pas les manquer.",
         summary:
-          "Les longs-cous lâchent les pierres qu'ils avalent là où le troupeau se repose. Va voir trois de ces tas à Redbed Flats, puis retourne voir Danu à Redfold.",
+          "Les longs-cous lâchent les pierres qu'ils avalent là où le troupeau se repose. Va voir trois de ces tas à Redbed Flats, puis retourne voir Ebba à Redfold.",
         reminder: "Trois tas : le gué à sec, la mesa solitaire, le rebord nord. Puis reviens.",
         complete: [
           "Tu les as vus. Maintenant, tu vois la route : de tas en tas, du gué à la mesa et au rebord, puis plus loin au nord, jusqu'aux marais.",
@@ -324,8 +324,8 @@ export const SMOKE_ROAD_QUESTS: readonly QuestContent[] = [
   },
   {
     id: "tusks-at-the-water",
-    giverId: "danu",
-    turnInId: "danu",
+    giverId: "ebba",
+    turnInId: "ebba",
     requires: ["a-road-older-than-songs"],
     level: 45,
     objectives: [{ kind: "catch", speciesId: "placerias", mapId: "redbed-flats", count: 1 }],
@@ -340,7 +340,7 @@ export const SMOKE_ROAD_QUESTS: readonly QuestContent[] = [
         ],
         accepted: "The water holes, south of the ford. Mind the tusks; they swing them sideways.",
         summary:
-          "Placerias have crowded into the last water holes of Redbed Flats, and the long-neck herd can't drink. Tame a Placerias at the Water Holes and bring it to Danu in Redfold, so Danu can lead the rest away.",
+          "Placerias have crowded into the last water holes of Redbed Flats, and the long-neck herd can't drink. Tame a Placerias at the Water Holes and bring it to Ebba in Redfold, so Ebba can lead the rest away.",
         reminder:
           "A tusk-beast, from the water holes south of the ford. Then I can lead the rest off.",
         complete: [
@@ -358,7 +358,7 @@ export const SMOKE_ROAD_QUESTS: readonly QuestContent[] = [
         accepted:
           "Les points d'eau, au sud du gué. Attention aux défenses : ils les balancent de côté.",
         summary:
-          "Des Placerias ont envahi les derniers points d'eau de Redbed Flats, et le troupeau de longs-cous ne peut pas boire. Apprivoise un Placerias aux points d'eau et apporte-le à Danu, à Redfold, pour qu'elle éloigne les autres.",
+          "Des Placerias ont envahi les derniers points d'eau de Redbed Flats, et le troupeau de longs-cous ne peut pas boire. Apprivoise un Placerias aux points d'eau et apporte-le à Ebba, à Redfold, pour qu'elle éloigne les autres.",
         reminder:
           "Une bête à défenses, des points d'eau au sud du gué. Alors je pourrai éloigner les autres.",
         complete: [
@@ -370,8 +370,8 @@ export const SMOKE_ROAD_QUESTS: readonly QuestContent[] = [
   },
   {
     id: "dog-teeth",
-    giverId: "danu",
-    turnInId: "danu",
+    giverId: "ebba",
+    turnInId: "ebba",
     requires: ["tusks-at-the-water"],
     level: 46,
     objectives: [{ kind: "defeat", speciesId: "cynognathus", mapId: "redbed-flats", count: 4 }],
@@ -386,7 +386,7 @@ export const SMOKE_ROAD_QUESTS: readonly QuestContent[] = [
         ],
         accepted: "They lie up in the brush by day. Walk through it and they'll come out to you.",
         summary:
-          "Packs of Cynognathus harry the edges of the long-neck herd at night, and the old bull lags behind it. Beat four Cynognathus in Redbed Flats, then go back to Danu in Redfold.",
+          "Packs of Cynognathus harry the edges of the long-neck herd at night, and the old bull lags behind it. Beat four Cynognathus in Redbed Flats, then go back to Ebba in Redfold.",
         reminder: "Four of the dog-teeth, out in the brush. Then the packs will look elsewhere.",
         complete: [
           "Four. Last night not one pack came near the herd. We sang to it all night anyway, to be sure.",
@@ -404,7 +404,7 @@ export const SMOKE_ROAD_QUESTS: readonly QuestContent[] = [
         accepted:
           "Le jour, ils se couchent dans les broussailles. Marche au travers, et ils sortiront vers toi.",
         summary:
-          "Des meutes de Cynognathus harcèlent la nuit le bord du troupeau de longs-cous, et le vieux mâle traîne derrière. Bats quatre Cynognathus à Redbed Flats, puis retourne voir Danu à Redfold.",
+          "Des meutes de Cynognathus harcèlent la nuit le bord du troupeau de longs-cous, et le vieux mâle traîne derrière. Bats quatre Cynognathus à Redbed Flats, puis retourne voir Ebba à Redfold.",
         reminder:
           "Quatre des dents-de-chien, dans les broussailles. Alors les meutes iront voir ailleurs.",
         complete: [

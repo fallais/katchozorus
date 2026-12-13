@@ -13,11 +13,11 @@ The route runs east from Cinder Gate (Redbed Flats, Monsoon Fens), waits for the
    - Teeth in the Ash, built: Saurosuchus have followed the limping bull since he came through; beat three before they catch up with him.
    - What the Ash Covers, built as a side quest like the other masters' lessons: Tesh teaches digging past level 10 for three shards from the ash cliffs, where the Permian creatures lie under the Triassic ash, the oldest at the bottom.
    - Toward the Red Flats, built: Abri sends the player after the bull, to the herd-singers of Redbed.
-2. **Redbed Flats (Lv 43–47), built but for its last quest.** Herd-singer Danu's village, Redfold, follows the Plateosaurus herds across the red flats, by the long-necks' road from the Gate to the Fens. The river is all but dry, and Placerias hold its last water holes.
+2. **Redbed Flats (Lv 43–47), built but for its last quest.** Herd-singer Ebba's village, Redfold, follows the Plateosaurus herds across the red flats, by the long-necks' road from the Gate to the Fens. The river is all but dry, and Placerias hold its last water holes.
    - A Road Older Than Songs, built: follow the road's markers, heaps of smooth stones the long-necks leave where they rest. Nobody raised them; the herds have been dropping stones on the same spots longer than anyone has sung.
-   - Tusks at the Water, built: Placerias crowd the last water holes and the herd can't drink. Tame one so Danu can lead the rest off.
+   - Tusks at the Water, built: Placerias crowd the last water holes and the herd can't drink. Tame one so Ebba can lead the rest off.
    - Dog-Teeth, built: the bull has joined the Plateosaurus herd, and Cynognathus packs harry its edges at night; beat four.
-   - Where the Rains Go, planned with the Fens: the herd turns north with the clouds, and Danu sends the player after it to the Fens.
+   - Where the Rains Go, planned with the Fens: the herd turns north with the clouds, and Ebba sends the player after it to the Fens.
 3. **Monsoon Fens (Lv 46–50), planned.** The rains are late; the pools shrink, and what lives in them gets hungry and bold. Kiri the rain-watcher counts the days.
    - Late Rains: walk the drying pools with Kiri. In one, the flat-headed Metoposaurus lie packed together in the last of the mud.
    - Flat Heads in the Mud: tame a Metoposaurus to carry it to deep water. Kiri says the fen remembers droughts like this: the old mud is full of their bones, packed the same way.

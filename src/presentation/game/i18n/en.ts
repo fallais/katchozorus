@@ -192,7 +192,7 @@ export const en = {
         "A fire of dry dung, the only fuel on the flats. It burns low and smells of the herd.",
       "redfold.hut":
         "A herd-singer's hut. Its poles are lashed, not dug in, so it can be packed up in a morning.",
-      "redfold.shelter": "Danu's hut. Herd-singers rest here between songs. You rest a while.",
+      "redfold.shelter": "Ebba's hut. Herd-singers rest here between songs. You rest a while.",
       "redbed-flats.heap":
         "A heap of round stones, far smoother than any other stone on the flats. Nobody piled them up.",
       "saltreef.hut": "Ketu's hut. Strings of drying fish sway in the sea wind.",

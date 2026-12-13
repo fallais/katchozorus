@@ -179,7 +179,7 @@ export function redbedFlats(): ZoneBlueprint {
     ],
     rests: [sign(hutDoor(at(1, 1)), "redfold.shelter")],
     characters: [
-      { character: "danu", ...point(at(7, 9)), facing: "down" },
+      { character: "ebba", ...point(at(7, 9)), facing: "down" },
       { character: "sira", ...point(at(12, 5)), facing: "left" },
     ],
     gatherSpots: gather,

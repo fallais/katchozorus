@@ -368,15 +368,15 @@ export const CHARACTERS = [
     },
   },
   {
-    id: "danu",
+    id: "ebba",
     look: "herder",
     text: {
       en: {
-        name: "Herd-singer Danu",
+        name: "Herd-singer Ebba",
         idle: "We go where the long-necks go. They know where the water is, and we know their songs.",
       },
       fr: {
-        name: "Danu, la chanteuse de troupeau",
+        name: "Ebba, la chanteuse de troupeau",
         idle: "Nous allons où vont les longs-cous. Ils savent où est l'eau, et nous savons leurs chants.",
       },
     },
