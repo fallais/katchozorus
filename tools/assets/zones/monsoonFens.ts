@@ -177,6 +177,16 @@ export function monsoonFens(): ZoneBlueprint {
       { character: "kiri", ...point(at(11, 10)), facing: "left" },
       { character: "ubo", ...point(at(4, 5)), facing: "down" },
     ],
+    setBattles: [
+      {
+        setBattle: "deep-pool-mastodonsaurus",
+        x: LURKER[0] - 1,
+        y: LURKER[1],
+        width: 3,
+        height: 1,
+        facing: "left",
+      },
+    ],
     gatherSpots: gather,
     areas: [
       { name: "Rainmark", x: CAMP[0] - 1, y: CAMP[1] - 1, width: 17, height: 16 },

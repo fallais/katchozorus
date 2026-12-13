@@ -17,12 +17,12 @@ The route runs east from Cinder Gate (Redbed Flats, Monsoon Fens), waits for the
    - A Road Older Than Songs, built: follow the road's markers, heaps of smooth stones the long-necks leave where they rest. Nobody raised them; the herds have been dropping stones on the same spots longer than anyone has sung.
    - Tusks at the Water, built: Placerias crowd the last water holes and the herd can't drink. Tame one so Ebba can lead the rest off.
    - Dog-Teeth, built: the bull has joined the Plateosaurus herd, and Cynognathus packs harry its edges at night; beat four.
-   - Where the Rains Go, planned with the Fens: the herd turns north with the clouds, and Ebba sends the player after it to the Fens.
-3. **Monsoon Fens (Lv 46–50), planned.** The rains are late; the pools shrink, and what lives in them gets hungry and bold. Kiri the rain-watcher counts the days.
-   - Late Rains: walk the drying pools with Kiri. In one, the flat-headed Metoposaurus lie packed together in the last of the mud.
-   - Flat Heads in the Mud: tame a Metoposaurus to carry it to deep water. Kiri says the fen remembers droughts like this: the old mud is full of their bones, packed the same way.
-   - The Last Deep Pool: the herd and the bull wait at the one pool left, where a huge Mastodonsaurus keeps them from drinking (set battle, Lv 50).
-   - Rain From the West: the herd won't cross the Dry Heart until the rains reach its springs. Kiri says the rains come off the world ocean, and the cliff people of Panthalassa Reach know when.
+   - Where the Rains Go, built: the herd turns north with the clouds, and Ebba sends the player after it to the Fens.
+3. **Monsoon Fens (Lv 46–50), built but for its last quest.** The rains are late; the pools shrink, and what lives in them gets hungry and bold. Kiri the rain-watcher counts the days on a post in Rainmark, the fen-folk's village.
+   - Late Rains, built: walk the three drying pools west of Rainmark for Kiri. In the last, the flat-headed Metoposaurus lie packed together in the last of the mud.
+   - Flat Heads in the Mud, built: tame a Metoposaurus to carry it to deep water. Kiri says the fen remembers droughts like this: the old mud is full of their bones, packed the same way.
+   - The Last Deep Pool, built: the herd and the bull wait at the one pool left, where a huge Mastodonsaurus keeps them from drinking (set battle, built at Lv 46: the team wins about 70% of the time on arrival, and Mastodonsaurus is aquatic and predator so herbivore and armored counters still work).
+   - Rain From the West, planned with Panthalassa Reach: the herd won't cross the Dry Heart until the rains reach its springs. Kiri says the rains come off the world ocean, and the cliff people of Panthalassa Reach know when.
 4. **Tethys Shallows (Lv 48–52), planned.** A side road on the way: a warm, shallow sea, and Pesa's reef-gatherers in a village on stilts.
    - The Cracked Beds: the shellfish beds under the village are cracked open faster than they grow back.
    - Blunt Teeth: Placodus come into the shallows at low tide to crush the shells; beat three.

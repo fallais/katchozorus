@@ -415,4 +415,201 @@ export const SMOKE_ROAD_QUESTS: readonly QuestContent[] = [
       },
     },
   },
+  {
+    id: "where-the-rains-go",
+    giverId: "ebba",
+    turnInId: "kiri",
+    requires: ["dog-teeth"],
+    level: 46,
+    objectives: [],
+    reward: { xp: 3500, money: 750, items: {} },
+    text: {
+      en: {
+        title: "Where the Rains Go",
+        offer: [
+          "There. See how the whole herd is facing north? They smell the rain before we see it. When the clouds pile up over the fens, the long-necks go to meet them.",
+          "Your bull goes with them. Follow the road north to the fens. Kiri watches for the rain there; nobody knows the sky better.",
+          "Tell Kiri the herd is coming. The fen-folk like a warning before a hundred long-necks walk through their pools.",
+        ],
+        accepted: "North, along the road. You'll know you're there when the ground turns green.",
+        summary:
+          "The long-neck herd has turned north toward the clouds over the fens, and the old bull with it. Follow the road north from Redbed Flats to Monsoon Fens, and find Kiri the rain-watcher in Rainmark.",
+        reminder: "Kiri is at Rainmark, in the fens north of the flats. Say the herd is coming.",
+        complete: [
+          "The herd is coming? Then they know something I don't. Look at my post.",
+          "One notch for every day without rain. The rains should have come forty notches ago. The pools are shrinking, and everything that lives in them is getting hungry.",
+          "A hundred thirsty long-necks will find our pools half mud. Go and look at them, and you'll see.",
+        ],
+      },
+      fr: {
+        title: "Là où vont les pluies",
+        offer: [
+          "Là. Tu vois comme tout le troupeau regarde vers le nord ? Ils sentent la pluie avant qu'on la voie. Quand les nuages s'amoncellent sur les marais, les longs-cous vont à leur rencontre.",
+          "Ton mâle part avec eux. Suis la route au nord jusqu'aux marais. Kiri y guette la pluie ; personne ne connaît mieux le ciel.",
+          "Dis à Kiri que le troupeau arrive. Les gens du marais aiment être prévenus avant qu'une centaine de longs-cous traverse leurs mares.",
+        ],
+        accepted: "Au nord, par la route. Tu sauras que tu y es quand le sol deviendra vert.",
+        summary:
+          "Le troupeau de longs-cous est parti vers le nord, vers les nuages des marais, et le vieux mâle avec lui. Suis la route au nord depuis Redbed Flats jusqu'à Monsoon Fens, et trouve Kiri, qui guette la pluie à Rainmark.",
+        reminder:
+          "Kiri est à Rainmark, dans les marais au nord des plaines. Dis que le troupeau arrive.",
+        complete: [
+          "Le troupeau arrive ? Alors ils savent quelque chose que j'ignore. Regarde mon poteau.",
+          "Une entaille pour chaque jour sans pluie. Les pluies auraient dû venir il y a quarante entailles. Les mares rétrécissent, et tout ce qui vit dedans a de plus en plus faim.",
+          "Une centaine de longs-cous assoiffés vont trouver nos mares à moitié en boue. Va les voir, et tu comprendras.",
+        ],
+      },
+    },
+  },
+  {
+    id: "late-rains",
+    giverId: "kiri",
+    turnInId: "kiri",
+    requires: ["where-the-rains-go"],
+    level: 46,
+    objectives: [
+      { kind: "visit", mapId: "monsoon-fens", area: "Reed Pool", count: 1 },
+      { kind: "visit", mapId: "monsoon-fens", area: "Cracked Pool", count: 1 },
+      { kind: "visit", mapId: "monsoon-fens", area: "Packed Pool", count: 1 },
+    ],
+    reward: { xp: 3700, money: 750, items: {} },
+    text: {
+      en: {
+        title: "Late Rains",
+        offer: [
+          "There are three pools west of the village. In a wet year they're one lake, and you can't tell where one ends and the next begins.",
+          "Go and look at them: the reed pool, the cracked one and the one past it. Look at what's still living in them. Then come and tell me.",
+        ],
+        accepted: "West from the village. Watch your feet; the mud isn't all as dry as it looks.",
+        summary:
+          "The rains are late, and the pools of the fens are shrinking. Visit the three pools west of Rainmark, then go back to Kiri.",
+        reminder: "The three pools west of the village. Look at what's left in them.",
+        complete: [
+          "The reed pool still has water. The cracked one has a puddle. And the last one... you saw them. Packed into the mud like fish in a basket.",
+          "Flat-heads. Metoposaurus. When the water goes, they crowd together in the last of the mud and wait. If the rain comes, they swim away. If it doesn't, they stay there.",
+          "They can't walk to deep water, not across that much dry ground. But they can be carried.",
+        ],
+      },
+      fr: {
+        title: "Les pluies en retard",
+        offer: [
+          "Il y a trois mares à l'ouest du village. Une année humide, elles ne font qu'un lac, et on ne voit pas où l'une finit et où l'autre commence.",
+          "Va les voir : la mare aux roseaux, la mare fendue et celle d'après. Regarde ce qui vit encore dedans. Puis reviens me le dire.",
+        ],
+        accepted:
+          "À l'ouest du village. Attention où tu marches : la boue n'est pas toute aussi sèche qu'elle en a l'air.",
+        summary:
+          "Les pluies sont en retard, et les mares du marais rétrécissent. Va voir les trois mares à l'ouest de Rainmark, puis retourne voir Kiri.",
+        reminder: "Les trois mares à l'ouest du village. Regarde ce qu'il en reste.",
+        complete: [
+          "La mare aux roseaux a encore de l'eau. La mare fendue, une flaque. Et la dernière... tu les as vus. Entassés dans la boue comme des poissons dans un panier.",
+          "Des têtes-plates. Des Metoposaurus. Quand l'eau s'en va, ils se serrent dans la dernière boue et attendent. Si la pluie vient, ils repartent à la nage. Sinon, ils restent là.",
+          "Ils ne peuvent pas marcher jusqu'à l'eau profonde, pas sur une telle étendue de sol sec. Mais on peut les porter.",
+        ],
+      },
+    },
+  },
+  {
+    id: "flat-heads-in-the-mud",
+    giverId: "kiri",
+    turnInId: "kiri",
+    requires: ["late-rains"],
+    level: 46,
+    objectives: [{ kind: "catch", speciesId: "metoposaurus", mapId: "monsoon-fens", count: 1 }],
+    reward: { xp: 4000, money: 800, items: { "horsetail-poultice": 2 } },
+    text: {
+      en: {
+        title: "Flat Heads in the Mud",
+        offer: [
+          "The flat-heads in the packed pool won't last until the rain. But a tamed one lets itself be carried, and the deep pool, south-east of the village, still has water.",
+          "Tame one and bring it here. Show the fen-folk it can be done, and they'll carry the rest.",
+        ],
+        accepted:
+          "The packed pool, past the cracked one. Mind the jaws; they open wider than they look.",
+        summary:
+          "The Metoposaurus packed into the last mud of the fens won't live until the rain. Tame one at the Packed Pool and bring it to Kiri in Rainmark.",
+        reminder: "A flat-head, from the packed pool. Then the fen-folk can carry the rest.",
+        complete: [
+          "You did it. So they lie still in a wet net, and two people can carry one. The fen-folk will start at dawn.",
+          "My grandmother said the fen remembers droughts like this one. Dig anywhere round that pool and you hit their bones, packed the same way. Hundreds of them.",
+          "This time some of them will be carried out. But the deep pool has troubles of its own. Rest first, and I'll tell you.",
+        ],
+      },
+      fr: {
+        title: "Des têtes plates dans la boue",
+        offer: [
+          "Les têtes-plates de la dernière mare ne tiendront pas jusqu'à la pluie. Mais une bête apprivoisée se laisse porter, et la mare profonde, au sud-est du village, a encore de l'eau.",
+          "Apprivoise-m'en un et rapporte-le ici. Montre aux gens du marais que c'est possible, et ils porteront les autres.",
+        ],
+        accepted:
+          "La dernière mare, après la mare fendue. Attention aux mâchoires : elles s'ouvrent plus grand qu'on ne croit.",
+        summary:
+          "Les Metoposaurus entassés dans la dernière boue du marais ne vivront pas jusqu'à la pluie. Apprivoises-en un dans la mare où ils s'entassent et apporte-le à Kiri, à Rainmark.",
+        reminder:
+          "Une tête-plate, de la mare où ils s'entassent. Alors les gens du marais pourront porter les autres.",
+        complete: [
+          "Tu as réussi. Ils restent donc tranquilles dans un filet mouillé, et deux personnes peuvent en porter un. Les gens du marais commenceront à l'aube.",
+          "Ma grand-mère disait que le marais se souvient des sécheresses comme celle-ci. Creuse n'importe où autour de cette mare et tu tombes sur leurs os, entassés de la même façon. Des centaines.",
+          "Cette fois, certains seront portés dehors. Mais la mare profonde a ses propres ennuis. Repose-toi d'abord, et je te raconterai.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-last-deep-pool",
+    giverId: "kiri",
+    turnInId: "kiri",
+    requires: ["flat-heads-in-the-mud"],
+    level: 46,
+    objectives: [{ kind: "setBattle", setBattleId: "deep-pool-mastodonsaurus", count: 1 }],
+    reward: { xp: 5200, money: 1200, items: { "emberroot-tonic": 3 } },
+    text: {
+      en: {
+        title: "The Last Deep Pool",
+        offer: [
+          "The herd has come. They're standing round the deep pool, your old bull with them, and not one of them will drink.",
+          "There's a Mastodonsaurus lying in it. The biggest flat-head there is, as long as two of our huts, with a mouth that can take a long-neck by the leg. It's been in there since the other pools dried.",
+          "Nothing goes down to that water while it's there. Get it out of the pool.",
+        ],
+        accepted:
+          "South-east of the village. It's the only pool with any water left. You'll know it by the long-necks round it.",
+        summary:
+          "A huge Mastodonsaurus has taken the last deep pool in the fens, and the long-neck herd can't drink. Drive it out of the Deep Pool, south-east of Rainmark, then go back to Kiri.",
+        reminder: "The deep pool, south-east. The herd won't drink while it's in there.",
+        complete: [
+          "It's gone off down the stream into the reeds. Look at them: they're drinking. Your old bull went in up to his knees.",
+          "They'll drink here, but they won't cross the Dry Heart until the rain has filled its springs. And the rain comes from the west, off the world ocean.",
+          "The cliff people of Panthalassa Reach can read the sea. They'll know when the rain is coming.",
+        ],
+        completeIfTamed: [
+          "It came out after you? Out of the water, on those little legs? I've watched that pool all my life, and I've never seen one leave it.",
+          "Look at the herd: they're going down to drink. Your old bull went in up to his knees.",
+          "They'll drink here, but they won't cross the Dry Heart until the rain has filled its springs. The rain comes from the west, off the world ocean, and the cliff people of Panthalassa Reach can read when it's coming.",
+        ],
+      },
+      fr: {
+        title: "La dernière mare profonde",
+        offer: [
+          "Le troupeau est arrivé. Ils se tiennent autour de la mare profonde, ton vieux mâle avec eux, et aucun ne boit.",
+          "Il y a un Mastodonsaurus couché dedans. La plus grande des têtes-plates, aussi long que deux de nos huttes, avec une gueule qui peut prendre un long-cou par la patte. Il est là depuis que les autres mares ont séché.",
+          "Rien ne descend à cette eau tant qu'il y est. Fais-le sortir de la mare.",
+        ],
+        accepted:
+          "Au sud-est du village. C'est la seule mare où il reste de l'eau. Tu la reconnaîtras aux longs-cous qui l'entourent.",
+        summary:
+          "Un énorme Mastodonsaurus a pris la dernière mare profonde du marais, et le troupeau de longs-cous ne peut pas boire. Chasse-le de la mare profonde, au sud-est de Rainmark, puis retourne voir Kiri.",
+        reminder: "La mare profonde, au sud-est. Le troupeau ne boira pas tant qu'il y est.",
+        complete: [
+          "Il est reparti par le ruisseau, au fond des roseaux. Regarde-les : ils boivent. Ton vieux mâle est entré dans l'eau jusqu'aux genoux.",
+          "Ils boiront ici, mais ils ne traverseront pas le désert tant que la pluie n'aura pas rempli ses sources. Et la pluie vient de l'ouest, de l'océan du monde.",
+          "Les gens des falaises de Panthalassa Reach savent lire la mer. Ils sauront quand la pluie arrive.",
+        ],
+        completeIfTamed: [
+          "Il est sorti derrière toi ? Hors de l'eau, sur ces petites pattes ? Je surveille cette mare depuis toujours, et je n'en ai jamais vu un la quitter.",
+          "Regarde le troupeau : ils descendent boire. Ton vieux mâle est entré dans l'eau jusqu'aux genoux.",
+          "Ils boiront ici, mais ils ne traverseront pas le désert tant que la pluie n'aura pas rempli ses sources. La pluie vient de l'ouest, de l'océan du monde, et les gens des falaises de Panthalassa Reach savent lire quand elle arrive.",
+        ],
+      },
+    },
+  },
 ];

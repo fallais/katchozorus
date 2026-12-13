@@ -211,6 +211,28 @@ export const SET_BATTLES = [
       },
     },
   },
+  {
+    id: "deep-pool-mastodonsaurus",
+    speciesId: "mastodonsaurus",
+    level: 46,
+    questId: "the-last-deep-pool",
+    text: {
+      en: {
+        challenge: [
+          "The long-necks stand round the deep pool in a ring, heads low, and not one of them goes near the water.",
+          "Out in the middle, two eyes and a long, flat snout lie just above the surface. The rest of it is a shadow under the water, longer than a hut.",
+          "The Mastodonsaurus slides up onto the mud and opens its jaws.",
+        ],
+      },
+      fr: {
+        challenge: [
+          "Les longs-cous entourent la mare profonde en cercle, la tête basse, et pas un ne s'approche de l'eau.",
+          "Au milieu, deux yeux et un long museau plat affleurent à la surface. Le reste n'est qu'une ombre sous l'eau, plus longue qu'une hutte.",
+          "Le Mastodonsaurus glisse sur la boue et ouvre la gueule.",
+        ],
+      },
+    },
+  },
 ] as const satisfies readonly SetBattleContent[];
 
 export type SetBattleId = (typeof SET_BATTLES)[number]["id"];
