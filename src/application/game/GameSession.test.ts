@@ -394,6 +394,15 @@ describe("GameSession", () => {
     expect(hurt.data.party[0]?.hp).toBe(data.party[0]?.hp);
   });
 
+  it("starts linked to no shelter, and links to the one the player rests at", () => {
+    const game = newGame();
+    const shelter = { mapId: "camp", x: 4, y: 7, facing: "down" } as const;
+    expect(game.data.linkedRest).toBeNull();
+    game.linkTo(shelter);
+    expect(game.isLinkedTo(shelter)).toBe(true);
+    expect(game.data.linkedRest).toEqual(shelter);
+  });
+
   it("uses bag items on the party", () => {
     const data = newGame().data;
     const game = GameSession.resume(dependencies(), {

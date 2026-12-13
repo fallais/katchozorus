@@ -61,9 +61,25 @@ export interface BattleConclusion {
   readonly caughtTo: CreatureDestination | null;
 }
 
+/** Losing a battle will wake the player here, until they link to another shelter. */
+export function linkTo(data: SaveData, shelter: PlayerLocation): SaveData {
+  return { ...data, linkedRest: shelter };
+}
+
+export function isLinkedTo(data: SaveData, shelter: PlayerLocation): boolean {
+  const linked = data.linkedRest;
+  return (
+    linked !== null &&
+    linked.mapId === shelter.mapId &&
+    linked.x === shelter.x &&
+    linked.y === shelter.y
+  );
+}
+
 /**
  * Stamina is a per-battle resource and refills afterwards; HP carries over.
- * Losing sends the player home, where the team is tended back to full health.
+ * Losing sends the player back to the shelter they linked to, or home, where the team is tended
+ * back to full health.
  */
 export function concludeBattle(
   data: SaveData,
@@ -91,7 +107,7 @@ export function concludeBattle(
     case "lost":
       next = restParty(next, catalog);
       return {
-        data: { ...next, player: { ...next.player, ...home } },
+        data: { ...next, player: { ...next.player, ...(next.linkedRest ?? home) } },
         outcome: "lost",
         caughtTo: null,
       };

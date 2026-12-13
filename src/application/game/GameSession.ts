@@ -32,6 +32,8 @@ import { markFossilsRead, unreadFossils } from "@/domain/save/fossils";
 import { grantReward, type GrantedReward } from "@/domain/save/rewards";
 import {
   concludeBattle,
+  isLinkedTo,
+  linkTo,
   markSeen,
   restParty,
   swapPartyMembers,
@@ -156,6 +158,7 @@ export class GameSession {
       professions: NO_PROFESSION_XP,
       professionCaps: SELF_TAUGHT_CAPS,
       gathered: {},
+      linkedRest: null,
     });
   }
 
@@ -488,5 +491,14 @@ export class GameSession {
 
   restParty(): void {
     this.current = restParty(this.current, this.deps.catalog);
+  }
+
+  /** Links the player to the shelter they are resting at, to wake there after losing a battle. */
+  linkTo(shelter: PlayerLocation): void {
+    this.current = linkTo(this.current, shelter);
+  }
+
+  isLinkedTo(shelter: PlayerLocation): boolean {
+    return isLinkedTo(this.current, shelter);
   }
 }

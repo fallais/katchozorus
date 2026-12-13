@@ -43,4 +43,6 @@ export interface SaveData {
   /** How far each profession can grow until a master teaches more. */
   readonly professionCaps: ProfessionCaps;
   readonly gathered: GatheredSpots;
+  /** The shelter the player linked to, where they wake after losing; `null` wakes them at home. */
+  readonly linkedRest: PlayerLocation | null;
 }

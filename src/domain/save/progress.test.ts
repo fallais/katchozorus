@@ -5,6 +5,8 @@ import { makeCatalog, makeMove, makeSpecies } from "../testing/fixtures";
 import type { PlayerLocation } from "../world/location";
 import {
   concludeBattle,
+  isLinkedTo,
+  linkTo,
   markCaught,
   markSeen,
   receiveCreature,
@@ -39,6 +41,7 @@ const save = (party: readonly Creature[]): SaveData => ({
   professions: { herbalism: 0, mining: 0, digging: 0 },
   professionCaps: { herbalism: 10, mining: 10, digging: 10 },
   gathered: {},
+  linkedRest: null,
 });
 
 const ended = (battle: BattleState, outcome: BattleState["outcome"]): BattleState => ({
@@ -133,5 +136,35 @@ describe("concludeBattle", () => {
     expect(data.player).toMatchObject(HOME);
     expect(data.player.name).toBe("Ari");
     expect(data.party[0]?.hp).toBe(statsOf(member, species).hp);
+  });
+
+  it("wakes the player at the shelter they linked to after a loss", () => {
+    const shelter: PlayerLocation = { mapId: "camp", x: 4, y: 7, facing: "down" };
+    const linked = linkTo(save([member]), shelter);
+    const { data } = concludeBattle(linked, ended(battle, "lost"), catalog, HOME);
+    expect(data.player).toMatchObject(shelter);
+    expect(data.linkedRest).toEqual(shelter);
+    expect(data.party[0]?.hp).toBe(statsOf(member, species).hp);
+  });
+});
+
+describe("linkTo", () => {
+  const shelter: PlayerLocation = { mapId: "camp", x: 4, y: 7, facing: "down" };
+
+  it("links to one shelter at a time", () => {
+    const other: PlayerLocation = { mapId: "camp", x: 12, y: 3, facing: "left" };
+    const data = linkTo(linkTo(save([]), shelter), other);
+    expect(isLinkedTo(data, other)).toBe(true);
+    expect(isLinkedTo(data, shelter)).toBe(false);
+  });
+
+  it("knows a shelter by where it is, whichever way the player faces", () => {
+    const data = linkTo(save([]), shelter);
+    expect(isLinkedTo(data, { ...shelter, facing: "up" })).toBe(true);
+    expect(isLinkedTo(data, { ...shelter, mapId: "elsewhere" })).toBe(false);
+  });
+
+  it("is linked nowhere at first", () => {
+    expect(isLinkedTo(save([]), shelter)).toBe(false);
   });
 });

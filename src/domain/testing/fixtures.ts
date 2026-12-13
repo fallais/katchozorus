@@ -142,6 +142,7 @@ export function makeSave(overrides: Partial<SaveData> = {}): SaveData {
     professions: { herbalism: 0, mining: 0, digging: 0 },
     professionCaps: { herbalism: 10, mining: 10, digging: 10 },
     gathered: {},
+    linkedRest: null,
     ...overrides,
   };
 }

@@ -24,11 +24,13 @@ import {
 } from "@/domain/save/saveData";
 import { DIRECTIONS } from "@/domain/world/direction";
 
-export const CURRENT_SAVE_VERSION = 7;
+export const CURRENT_SAVE_VERSION = 8;
 
 const id = z.string().min(1).max(64);
 const count = z.int().min(0);
 const speciesId = id.refine((value) => findSpecies(value) !== undefined, "Unknown species");
+
+const locationSchema = z.object({ mapId: id, x: count, y: count, facing: z.enum(DIRECTIONS) });
 
 const creatureSchema = z
   .object({
@@ -87,13 +89,9 @@ const saveDataSchema = z
   .object({
     savedAt: count,
     playtimeMs: count,
-    player: z.object({
+    player: locationSchema.extend({
       name: z.string().trim().min(1).max(MAX_PLAYER_NAME_LENGTH),
       trainerId: id,
-      mapId: id,
-      x: count,
-      y: count,
-      facing: z.enum(DIRECTIONS),
     }),
     continents: uniqueIds(
       id.refine(
@@ -122,6 +120,7 @@ const saveDataSchema = z
     professions: professionsSchema,
     professionCaps: professionCapsSchema,
     gathered: z.record(z.string().min(1).max(129), count),
+    linkedRest: locationSchema.nullable(),
   })
   .superRefine((save, ctx) => {
     const uids = [...save.party, ...save.storage].map((creature) => creature.uid);

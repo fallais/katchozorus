@@ -32,6 +32,7 @@ const save: SaveData = {
   professions: { herbalism: 140, mining: 25, digging: 25 },
   professionCaps: { herbalism: 10, mining: 10, digging: 10 },
   gathered: { "verdant-hollow/fern-1": 3_000_000 },
+  linkedRest: null,
 };
 
 const roundTrip = (data: unknown) => decodeSave(JSON.parse(JSON.stringify(data)));
@@ -119,6 +120,23 @@ describe("save codec", () => {
     const { continents: _, ...rest } = encodeSave(save);
     const result = roundTrip({ ...rest, version: 6 });
     expect(result.ok && result.value.continents).toEqual(["laurasia"]);
+  });
+
+  it("links version-7 saves to no shelter, so they wake at home", () => {
+    const { linkedRest: _, ...rest } = encodeSave(save);
+    const result = roundTrip({ ...rest, version: 7 });
+    expect(result.ok && result.value.linkedRest).toBeNull();
+  });
+
+  it("keeps the shelter the player linked to, and rejects a malformed one", () => {
+    const shelter = { mapId: "cinder-gate", x: 40, y: 22, facing: "down" } as const;
+    const result = roundTrip({ ...encodeSave(save), linkedRest: shelter });
+    expect(result.ok && result.value.linkedRest).toEqual(shelter);
+    expectInvalid({ ...encodeSave(save), linkedRest: { ...shelter, x: -1 } }, "linkedRest");
+    expectInvalid(
+      { ...encodeSave(save), linkedRest: { ...shelter, facing: "up-ish" } },
+      "linkedRest",
+    );
   });
 
   it("rejects unknown, repeated or missing continents", () => {
