@@ -122,7 +122,7 @@ export const SMOKE_ROAD_QUESTS: readonly QuestContent[] = [
           "The cleft in the Smoking Rift, past Tarn. Sing the song, and see where it takes you.",
         complete: [
           "Out of the smoke, on your own two legs, and not even coughing. You knew the turns, then. Somebody taught you the song.",
-          "So you come from the land where the giants go. Welcome to Kilnhold, and to our fire.",
+          "So you come from the land where the giants go. Welcome to Stonefire, and to our fire.",
           "I am Abri, and I speak for the Gate-folk. When you've rested, come and see me by the tower. There's something you should see.",
         ],
       },
@@ -139,7 +139,7 @@ export const SMOKE_ROAD_QUESTS: readonly QuestContent[] = [
           "La fente de la faille fumante, après Tarn. Chante le chant, et vois où il te mène.",
         complete: [
           "Sorti de la fumée, sur tes deux jambes, et sans même tousser. Tu connaissais les tournants, alors. Quelqu'un t'a appris le chant.",
-          "Tu viens donc du pays où vont les géants. Bienvenue à Kilnhold, et à notre feu.",
+          "Tu viens donc du pays où vont les géants. Bienvenue à Stonefire, et à notre feu.",
           "Je suis Abri, et je parle pour les gens de la Porte. Quand tu te seras reposé, viens me voir près de la tour. Il y a quelque chose que tu dois voir.",
         ],
       },
@@ -161,7 +161,7 @@ export const SMOKE_ROAD_QUESTS: readonly QuestContent[] = [
         ],
         accepted: "Take your time. The paint is older than the town.",
         summary:
-          "Speaker Abri wants you to see the paintings inside the lava tower. Go into the Painted Hollow, at the foot of the tower in Kilnhold, then go back to Abri.",
+          "Speaker Abri wants you to see the paintings inside the lava tower. Go into the Painted Hollow, at the foot of the tower in Stonefire, then go back to Abri.",
         reminder: "The hollow at the foot of the tower. Look at the far wall.",
         complete: [
           "You saw them. Giants in a line, walking into the smoke. We paint them leaving: they came by here, drank at our springs, walked into the smoke and never came back.",
@@ -176,7 +176,7 @@ export const SMOKE_ROAD_QUESTS: readonly QuestContent[] = [
         ],
         accepted: "Prends ton temps. La peinture est plus vieille que la ville.",
         summary:
-          "Abri, la porte-parole, veut que tu voies les peintures à l'intérieur de la tour de lave. Entre dans le creux peint, au pied de la tour de Kilnhold, puis retourne voir Abri.",
+          "Abri, la porte-parole, veut que tu voies les peintures à l'intérieur de la tour de lave. Entre dans le creux peint, au pied de la tour de Stonefire, puis retourne voir Abri.",
         reminder: "Le creux au pied de la tour. Regarde le mur du fond.",
         complete: [
           "Tu les as vus. Des géants en file, qui marchent dans la fumée. Nous, nous les peignons qui partent : ils sont passés par ici, ont bu à nos sources, sont entrés dans la fumée et ne sont jamais revenus.",
@@ -245,7 +245,7 @@ export const SMOKE_ROAD_QUESTS: readonly QuestContent[] = [
         ],
         accepted: "East gate, then follow the road. The flats begin where the ash ends.",
         summary:
-          "The old bull went east along the long-necks' road. Follow it out of Kilnhold's east gate to Redbed Flats, and find Herd-singer Ebba in Redfold.",
+          "The old bull went east along the long-necks' road. Follow it out of Stonefire's east gate to Redbed Flats, and find Herd-singer Ebba in Redfold.",
         reminder: "Ebba is at Redfold, on the red flats east of the Gate. Follow the road.",
         complete: [
           "Abri sent you? Then you've come out of the smoke. Sit down, before the sun cooks you.",
@@ -263,7 +263,7 @@ export const SMOKE_ROAD_QUESTS: readonly QuestContent[] = [
         accepted:
           "La porte de l'est, puis suis la route. Les plaines commencent là où finit la cendre.",
         summary:
-          "Le vieux mâle est parti vers l'est par la route des longs-cous. Suis-la depuis la porte est de Kilnhold jusqu'à Redbed Flats, et trouve Ebba, la chanteuse de troupeau, à Redfold.",
+          "Le vieux mâle est parti vers l'est par la route des longs-cous. Suis-la depuis la porte est de Stonefire jusqu'à Redbed Flats, et trouve Ebba, la chanteuse de troupeau, à Redfold.",
         reminder: "Ebba est à Redfold, sur les plaines rouges à l'est de la Porte. Suis la route.",
         complete: [
           "C'est Abri qui t'envoie ? Alors tu sors de la fumée. Assieds-toi, avant que le soleil te cuise.",

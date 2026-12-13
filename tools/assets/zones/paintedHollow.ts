@@ -44,7 +44,7 @@ function tiles(): TileName[][] {
 
 export const PAINTED_HOLLOW_ID = "painted-hollow";
 
-/** The hollow in the foot of Kilnhold's lava tower, where the Gate-folk paint the giants. */
+/** The hollow in the foot of Stonefire's lava tower, where the Gate-folk paint the giants. */
 export function paintedHollow(): ZoneBlueprint {
   const exit = find("E");
   const painting = find("P");

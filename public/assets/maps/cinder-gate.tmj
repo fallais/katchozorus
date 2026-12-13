@@ -7902,7 +7902,7 @@
             {
               "name": "textKey",
               "type": "string",
-              "value": "kilnhold.camp"
+              "value": "stonefire.camp"
             }
           ]
         },
@@ -7940,7 +7940,7 @@
             {
               "name": "textKey",
               "type": "string",
-              "value": "kilnhold.fire"
+              "value": "stonefire.fire"
             }
           ]
         },
@@ -7959,7 +7959,7 @@
             {
               "name": "textKey",
               "type": "string",
-              "value": "kilnhold.digger"
+              "value": "stonefire.digger"
             }
           ]
         },
@@ -7978,7 +7978,7 @@
             {
               "name": "textKey",
               "type": "string",
-              "value": "kilnhold.trader"
+              "value": "stonefire.trader"
             }
           ]
         },
@@ -7997,7 +7997,7 @@
             {
               "name": "textKey",
               "type": "string",
-              "value": "kilnhold.hut"
+              "value": "stonefire.hut"
             }
           ]
         },
@@ -8016,7 +8016,7 @@
             {
               "name": "textKey",
               "type": "string",
-              "value": "kilnhold.hut"
+              "value": "stonefire.hut"
             }
           ]
         },
@@ -8035,7 +8035,7 @@
             {
               "name": "textKey",
               "type": "string",
-              "value": "kilnhold.hut"
+              "value": "stonefire.hut"
             }
           ]
         },
@@ -8054,7 +8054,7 @@
             {
               "name": "textKey",
               "type": "string",
-              "value": "kilnhold.longhouse"
+              "value": "stonefire.longhouse"
             }
           ]
         },
@@ -8290,7 +8290,7 @@
           "height": 864,
           "rotation": 0,
           "visible": true,
-          "name": "Kilnhold",
+          "name": "Stonefire",
           "type": "area",
           "properties": []
         },

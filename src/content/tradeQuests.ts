@@ -370,7 +370,7 @@ export const TRADE_QUESTS: readonly QuestContent[] = [
         ],
         accepted: "Start at the top and work down. Down is back.",
         summary:
-          "Tesh the digger reads the ash cliffs one layer at a time, the oldest at the bottom. Dig three bone shards out of the ash beds of Cinder Gate, and bring them to Tesh in Kilnhold.",
+          "Tesh the digger reads the ash cliffs one layer at a time, the oldest at the bottom. Dig three bone shards out of the ash beds of Cinder Gate, and bring them to Tesh in Stonefire.",
         reminder: "Three shards from the ash beds, on the west side. Mind which floor.",
         complete: [
           "These came from low down. Look at the teeth: nothing that walks the ash today has teeth like these.",
@@ -386,7 +386,7 @@ export const TRADE_QUESTS: readonly QuestContent[] = [
         ],
         accepted: "Commence en haut et descends. Descendre, c'est remonter le temps.",
         summary:
-          "Tesh la fouilleuse lit les falaises de cendre couche par couche, les plus vieilles en bas. Extrais trois éclats d'os des lits de cendre de Cinder Gate, et rapporte-les à Tesh, à Kilnhold.",
+          "Tesh la fouilleuse lit les falaises de cendre couche par couche, les plus vieilles en bas. Extrais trois éclats d'os des lits de cendre de Cinder Gate, et rapporte-les à Tesh, à Stonefire.",
         reminder: "Trois éclats des lits de cendre, du côté ouest. Fais attention au sol.",
         complete: [
           "Ceux-là viennent de tout en bas. Regarde ces dents : rien de ce qui marche sur la cendre aujourd'hui n'a des dents pareilles.",

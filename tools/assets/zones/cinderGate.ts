@@ -15,30 +15,30 @@ import { ZoneBuilder, type Point } from "./ZoneBuilder";
 
 const ID = "cinder-gate";
 
-/** Kilnhold's ground is cinder and its palisade stands on ash. */
+/** Stonefire's ground is cinder and its palisade stands on ash. */
 const LEGEND: Readonly<Record<string, TileName>> = {
   ...PREFAB_LEGEND,
   "#": "ash-palisade",
   "=": "cinder",
 };
 
-/** Top-left corner of the Kilnhold palisade, the capital built round the cooled lava tower. */
-const KILNHOLD_AT: Point = [28, 44];
-const kiln = (dx: number, dy: number): Point => [KILNHOLD_AT[0] + dx, KILNHOLD_AT[1] + dy];
-const KILNHOLD_SIZE: Point = [31, 23];
+/** Top-left corner of the Stonefire palisade, the capital built round the cooled lava tower. */
+const STONEFIRE_AT: Point = [28, 44];
+const town = (dx: number, dy: number): Point => [STONEFIRE_AT[0] + dx, STONEFIRE_AT[1] + dy];
+const STONEFIRE_SIZE: Point = [31, 23];
 /** Where each gate opens, three tiles wide, along its side of the palisade. */
-const KILNHOLD_GATES = { north: 14, south: 14, west: 5, east: 5 } as const;
+const STONEFIRE_GATES = { north: 14, south: 14, west: 5, east: 5 } as const;
 
 /** A capital: four gates, and the old lava tower standing in the middle. */
-function kilnholdRows(): string[] {
-  const [width, height] = KILNHOLD_SIZE;
+function stonefireRows(): string[] {
+  const [width, height] = STONEFIRE_SIZE;
   const opens = (at: number, gate: number) => at >= gate && at < gate + 3;
   return Array.from({ length: height }, (_, row) =>
     Array.from({ length: width }, (_, column) => {
-      if (row === 0) return opens(column, KILNHOLD_GATES.north) ? "=" : "#";
-      if (row === height - 1) return opens(column, KILNHOLD_GATES.south) ? "=" : "#";
-      if (column === 0) return opens(row, KILNHOLD_GATES.west) ? "=" : "#";
-      if (column === width - 1) return opens(row, KILNHOLD_GATES.east) ? "=" : "#";
+      if (row === 0) return opens(column, STONEFIRE_GATES.north) ? "=" : "#";
+      if (row === height - 1) return opens(column, STONEFIRE_GATES.south) ? "=" : "#";
+      if (column === 0) return opens(row, STONEFIRE_GATES.west) ? "=" : "#";
+      if (column === width - 1) return opens(row, STONEFIRE_GATES.east) ? "=" : "#";
       return "=";
     }).join(""),
   );
@@ -53,18 +53,18 @@ const TOWER = [
   "RRRRRRRRR",
   "RRRRMRRRR",
 ] as const;
-const TOWER_AT = kiln(11, 4);
+const TOWER_AT = town(11, 4);
 const HOLLOW_MOUTH: Point = [TOWER_AT[0] + 4, TOWER_AT[1] + 5];
 
 /** The long hut where travellers sleep; its door is four tiles in from the left. */
 const LONGHOUSE = ["<^^^^^^^>", "<^^^^^^^>", "WoWoDoWoW"] as const;
-const LONGHOUSE_AT = kiln(19, 16);
+const LONGHOUSE_AT = town(19, 16);
 
-const HOMES: readonly Point[] = [kiln(3, 2), kiln(3, 8), kiln(22, 8)];
-const DIGGERS_HUT = kiln(3, 15);
-const TRADERS_HUT = kiln(22, 2);
+const HOMES: readonly Point[] = [town(3, 2), town(3, 8), town(22, 8)];
+const DIGGERS_HUT = town(3, 15);
+const TRADERS_HUT = town(22, 2);
 const hutDoor = (hut: Point): Point => [hut[0] + 2, hut[1] + 2];
-const FIRE = kiln(15, 14);
+const FIRE = town(15, 14);
 
 /** Where the Smoke Road comes out, through a gap in the southern cliffs. */
 const SMOKE_MOUTH_X = 44;
@@ -92,13 +92,13 @@ export function cinderGate(): ZoneBlueprint {
     .blob([62, 32], [5, 4], "ash-scrub", onAsh);
 
   const trail = { tile: "cinder", radius: 1, keep: ["lava"] } as const;
-  const gate = (side: keyof typeof KILNHOLD_GATES): Point => {
-    const [width, height] = KILNHOLD_SIZE;
-    const at = KILNHOLD_GATES[side] + 1;
-    if (side === "north") return kiln(at, -1);
-    if (side === "south") return kiln(at, height);
-    if (side === "west") return kiln(-1, at);
-    return kiln(width, at);
+  const gate = (side: keyof typeof STONEFIRE_GATES): Point => {
+    const [width, height] = STONEFIRE_SIZE;
+    const at = STONEFIRE_GATES[side] + 1;
+    if (side === "north") return town(at, -1);
+    if (side === "south") return town(at, height);
+    if (side === "west") return town(-1, at);
+    return town(width, at);
   };
   zone
     .trail([[SMOKE_MOUTH_X, zone.height + 1], [SMOKE_MOUTH_X, 78], [43, 72], gate("south")], trail)
@@ -112,7 +112,7 @@ export function cinderGate(): ZoneBlueprint {
       trail,
     );
 
-  zone.stamp(KILNHOLD_AT, kilnholdRows(), LEGEND).stamp(TOWER_AT, TOWER, LEGEND);
+  zone.stamp(STONEFIRE_AT, stonefireRows(), LEGEND).stamp(TOWER_AT, TOWER, LEGEND);
   for (const hut of [...HOMES, DIGGERS_HUT, TRADERS_HUT]) zone.stamp(hut, HUT, LEGEND);
   zone
     .stamp(LONGHOUSE_AT, LONGHOUSE, LEGEND)
@@ -195,23 +195,23 @@ export function cinderGate(): ZoneBlueprint {
       },
     ],
     signs: [
-      sign([45, 68], "kilnhold.camp"),
+      sign([45, 68], "stonefire.camp"),
       sign([SMOKE_MOUTH_X + 2, 80], "cinder-gate.smoke"),
-      sign(FIRE, "kilnhold.fire"),
-      sign(hutDoor(DIGGERS_HUT), "kilnhold.digger"),
-      sign(hutDoor(TRADERS_HUT), "kilnhold.trader"),
-      ...HOMES.map((hut) => sign(hutDoor(hut), "kilnhold.hut")),
+      sign(FIRE, "stonefire.fire"),
+      sign(hutDoor(DIGGERS_HUT), "stonefire.digger"),
+      sign(hutDoor(TRADERS_HUT), "stonefire.trader"),
+      ...HOMES.map((hut) => sign(hutDoor(hut), "stonefire.hut")),
     ],
-    rests: [sign([LONGHOUSE_AT[0] + 4, LONGHOUSE_AT[1] + 2], "kilnhold.longhouse")],
+    rests: [sign([LONGHOUSE_AT[0] + 4, LONGHOUSE_AT[1] + 2], "stonefire.longhouse")],
     characters: people,
     gatherSpots: gather,
     areas: [
       {
-        name: "Kilnhold",
-        x: KILNHOLD_AT[0] - 1,
-        y: KILNHOLD_AT[1] - 1,
-        width: KILNHOLD_SIZE[0] + 2,
-        height: KILNHOLD_SIZE[1] + 4,
+        name: "Stonefire",
+        x: STONEFIRE_AT[0] - 1,
+        y: STONEFIRE_AT[1] - 1,
+        width: STONEFIRE_SIZE[0] + 2,
+        height: STONEFIRE_SIZE[1] + 4,
       },
       { name: "Smoke Mouth", x: SMOKE_MOUTH_X - 6, y: 74, width: 13, height: 14 },
       { name: "Black Flows", x: 54, y: 4, width: 30, height: 28 },

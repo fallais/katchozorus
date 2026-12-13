@@ -169,18 +169,18 @@ export const fr: Messages = {
         "De vieux os, à moitié enfouis dans la cendre. Garde-les à ta main gauche, dit le chant.",
       "smoke-road.stone":
         "Une pierre rouge, seule dans le gris. Au-delà, la fumée s'ouvre, et l'air sent la pluie sur la roche chaude.",
-      "kilnhold.camp":
-        "Kilnhold. La ville des gens de la Porte, bâtie autour de la vieille tour de lave.",
+      "stonefire.camp":
+        "Stonefire. La ville des gens de la Porte, bâtie autour de la vieille tour de lave : un feu devenu pierre.",
       "painted-hollow.painting":
         "Des géants peints sur la roche noire, une longue file, qui marchent dans un nuage de fumée.",
-      "kilnhold.fire":
+      "stonefire.fire":
         "Un feu de pierres noires qui gardent la chaleur toute la nuit. Ici, personne ne le laisse jamais s'éteindre.",
-      "kilnhold.digger":
+      "stonefire.digger":
         "La hutte de Tesh. Des éclats d'os sont alignés devant la porte, les plus vieux en premier.",
-      "kilnhold.trader":
+      "stonefire.trader":
         "La hutte de Pahi. Des paniers de sel, de baumes et de leurres sont empilés jusqu'au toit.",
-      "kilnhold.hut": "Une hutte des gens de la Porte, aux murs enduits de cendre grise.",
-      "kilnhold.longhouse":
+      "stonefire.hut": "Une hutte des gens de la Porte, aux murs enduits de cendre grise.",
+      "stonefire.longhouse":
         "La maison longue. Les voyageurs y dorment, à l'abri de la cendre. Tu te reposes un moment.",
       "cinder-gate.smoke": "Une pierre à la sortie de la fumée, gravée d'un long-cou qui en sort.",
       "redfold.camp":
