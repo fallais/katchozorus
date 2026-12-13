@@ -78,6 +78,8 @@ import { placerias } from "./placerias";
 import { cynognathus } from "./cynognathus";
 import { metoposaurus } from "./metoposaurus";
 import { gerrothorax } from "./gerrothorax";
+import { henodus } from "./henodus";
+import { atopodentatus } from "./atopodentatus";
 import { mamenchisaurus } from "./mamenchisaurus";
 import { mammuthus } from "./mammuthus";
 import { mastodonsaurus } from "./mastodonsaurus";
@@ -285,4 +287,6 @@ export const CREATURE_ART: Readonly<Record<SpeciesId, CreatureArt>> = {
   cynognathus,
   metoposaurus,
   gerrothorax,
+  henodus,
+  atopodentatus,
 };
