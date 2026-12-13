@@ -516,7 +516,8 @@ export class BattleScene extends Scene {
     }
     if (conclusion.outcome === "lost") {
       await this.say(t().battle.teamWornOut);
-      await this.say(t().battle.hurryHome);
+      const linked = this.sessions.current.data.linkedRest !== null;
+      await this.say(linked ? t().battle.hurryToShelter : t().battle.hurryHome);
     }
 
     await new Promise<void>((resolve) => {

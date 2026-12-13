@@ -377,6 +377,7 @@ export const fr: Messages = {
     released: (name) => `Il n'y a plus de place : ${name} retourne à la nature.`,
     teamWornOut: "Ton équipe est épuisée...",
     hurryHome: "Tu rentres vite à la maison, où tout le monde se repose.",
+    hurryToShelter: "Tu retournes vite à ton refuge, où tout le monde se repose.",
   },
   menu: {
     entries: {
@@ -391,7 +392,12 @@ export const fr: Messages = {
       options: "Options",
       crafts: "Métiers",
       about: "À propos",
+      link: "Se lier ici",
       close: "Fermer",
+    },
+    shelter: {
+      linked: "Ce refuge est maintenant le tien. Si ton équipe est battue, tu te réveilleras ici.",
+      alreadyLinked: "Ce refuge est déjà le tien.",
     },
     played: {
       title: "Temps de jeu",

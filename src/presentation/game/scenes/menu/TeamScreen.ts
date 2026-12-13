@@ -5,16 +5,23 @@ import { maxHpOf, prompt, say, type MenuContext } from "./MenuContext";
 import type { SummaryScreen } from "./SummaryScreen";
 
 const OPTIONS = ["summary", "move", "store", "back"] as const;
+type Option = (typeof OPTIONS)[number];
 
-/** Lists the team; each member can be inspected, moved to another slot or left in storage. */
+/**
+ * Lists the team; each member can be inspected or moved to another slot, and at a shelter left in
+ * storage.
+ */
 export class TeamScreen {
   private readonly options: ChoicePopup;
+  private readonly offered: readonly Option[];
 
   constructor(
     private readonly context: MenuContext,
     private readonly summary: SummaryScreen,
+    atShelter: boolean,
   ) {
-    this.options = new ChoicePopup(context, OPTIONS.length);
+    this.offered = atShelter ? OPTIONS : OPTIONS.filter((option) => option !== "store");
+    this.options = new ChoicePopup(context, this.offered.length);
   }
 
   async open(): Promise<void> {
@@ -45,17 +52,17 @@ export class TeamScreen {
     this.context.team.show(this.context.session.data.party, maxHpOf);
   }
 
-  private async chooseOption(index: number): Promise<(typeof OPTIONS)[number] | null> {
+  private async chooseOption(index: number): Promise<Option | null> {
     const { session } = this.context;
     const creature = session.data.party[index];
     if (creature === undefined) return null;
     prompt(this.context, t().menu.team.whatAbout(creatureName(creature)));
     const several = session.data.party.length > 1;
     const choice = await this.options.choose(
-      OPTIONS.map((option) => t().menu.team.options[option]),
-      [true, several, several, true],
+      this.offered.map((option) => t().menu.team.options[option]),
+      this.offered.map((option) => (option === "move" || option === "store" ? several : true)),
     );
-    return choice === null ? null : (OPTIONS[choice] ?? null);
+    return choice === null ? null : (this.offered[choice] ?? null);
   }
 
   private async store(index: number): Promise<void> {

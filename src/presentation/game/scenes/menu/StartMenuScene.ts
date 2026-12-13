@@ -1,4 +1,5 @@
 import { Scene, type GameObjects } from "phaser";
+import type { PlayerLocation } from "@/domain/world/location";
 import type { GameServices } from "../../GameServices";
 import type { InputController } from "../../input/InputController";
 import type { SessionStore } from "../../SessionStore";
@@ -18,7 +19,7 @@ import { CraftsScreen } from "./CraftsScreen";
 import { DexEntryScreen } from "./DexEntryScreen";
 import { DexScreen } from "./DexScreen";
 import { FossilsScreen } from "./FossilsScreen";
-import type { MenuContext } from "./MenuContext";
+import { say, type MenuContext } from "./MenuContext";
 import { MENU_DEPTH, MENU_LAYOUT } from "./menuLayout";
 import { AboutScreen } from "./AboutScreen";
 import { OptionsScreen } from "./OptionsScreen";
@@ -32,9 +33,8 @@ import { addText } from "../../text/pixelFont";
 import { UI_COLORS } from "../../ui/colors";
 import { splitPlaytime } from "../../text/format";
 
-const ENTRIES = [
+const MENU_ENTRIES = [
   "team",
-  "storage",
   "quests",
   "dex",
   "fossils",
@@ -46,7 +46,9 @@ const ENTRIES = [
   "about",
   "close",
 ] as const;
-type Entry = (typeof ENTRIES)[number];
+/** Creatures are kept at shelters, so storage is only reached there. */
+const SHELTER_ENTRIES = ["team", "storage", "link", "close"] as const;
+type Entry = (typeof MENU_ENTRIES)[number] | (typeof SHELTER_ENTRIES)[number];
 const ROOT = { width: 160, rowHeight: 21, padding: 16 } as const;
 const PLAYED = { gap: 4, height: 54, padding: 12, lineHeight: 18 } as const;
 
@@ -54,14 +56,26 @@ interface Screen {
   open(): Promise<void>;
 }
 
-/** Opened with Start from the overworld, which stays paused underneath until it closes. */
+/** Always passed in full: Phaser keeps a scene's last data when it is launched without any. */
+export interface StartMenuData {
+  /** Where the player is resting, when opened at a shelter; `null` when opened with Start. */
+  readonly shelter: PlayerLocation | null;
+}
+
+export const START_MENU: StartMenuData = { shelter: null };
+
+/** Opened with Start, or at a shelter, from the overworld, which stays paused underneath until it closes. */
 export class StartMenuScene extends Scene {
+  private shelter: PlayerLocation | null = null;
+  private entries: readonly Entry[] = MENU_ENTRIES;
   private flow!: SceneFlow;
+  private context!: MenuContext;
   private root!: Menu;
   private rootPanel!: GameObjects.Container;
-  private played!: GameObjects.BitmapText;
+  /** How long the game has been played, shown under the Start menu but not at shelters. */
+  private played: GameObjects.BitmapText | null = null;
   private message!: GameObjects.Container;
-  private screens!: Readonly<Record<Exclude<Entry, "map" | "close">, Screen>>;
+  private screens!: Readonly<Record<Exclude<Entry, "map" | "link" | "close">, Screen>>;
 
   constructor(
     private readonly services: GameServices,
@@ -71,6 +85,12 @@ export class StartMenuScene extends Scene {
     private readonly textEntry: TextEntry,
   ) {
     super(SCENE_KEYS.menu);
+  }
+
+  init(data: StartMenuData): void {
+    this.shelter = data.shelter;
+    this.entries = this.shelter === null ? MENU_ENTRIES : SHELTER_ENTRIES;
+    this.played = null;
   }
 
   create(): void {
@@ -95,7 +115,7 @@ export class StartMenuScene extends Scene {
     );
     yesNo.container.setDepth(MENU_DEPTH.popups);
 
-    const context: MenuContext = {
+    const context: MenuContext = (this.context = {
       scene: this,
       flow: this.flow,
       controls: this.controls,
@@ -103,9 +123,9 @@ export class StartMenuScene extends Scene {
       message,
       team,
       yesNo,
-    };
+    });
     this.screens = {
-      team: new TeamScreen(context, new SummaryScreen(context)),
+      team: new TeamScreen(context, new SummaryScreen(context), this.shelter !== null),
       storage: new StorageScreen(context),
       quests: new QuestsScreen(context),
       dex: new DexScreen(context, new DexEntryScreen(context)),
@@ -126,10 +146,17 @@ export class StartMenuScene extends Scene {
 
   private async run(): Promise<void> {
     for (;;) {
-      this.played.setText(t().menu.played.value(splitPlaytime(this.sessions.current.playtimeMs)));
+      this.played?.setText(t().menu.played.value(splitPlaytime(this.sessions.current.playtimeMs)));
       this.rootPanel.setVisible(true);
       const entry = await this.chooseEntry();
       if (entry === "close") break;
+      if (entry === "link") {
+        this.rootPanel.setVisible(false);
+        this.message.setVisible(true);
+        await this.linkToShelter();
+        this.message.setVisible(false);
+        continue;
+      }
       if (entry === "map") {
         const data: WorldMapData = { returnTo: "menu" };
         this.scene.launch(SCENE_KEYS.worldMap, data);
@@ -145,20 +172,33 @@ export class StartMenuScene extends Scene {
     this.scene.stop();
   }
 
+  private async linkToShelter(): Promise<void> {
+    const { shelter } = this;
+    if (shelter === null) throw new Error("Only a shelter can be linked to");
+    const session = this.sessions.current;
+    if (session.isLinkedTo(shelter)) {
+      await say(this.context, t().menu.shelter.alreadyLinked);
+      return;
+    }
+    session.linkTo(shelter);
+    await say(this.context, t().menu.shelter.linked);
+  }
+
   private async chooseEntry(): Promise<Entry> {
     let chosen: Entry = "close";
     await this.flow.until(() => {
       const event = this.root.update(this.controls, true);
       if (event === "cancelled") return true;
       if (event !== "chosen") return false;
-      chosen = ENTRIES[this.root.index] ?? "close";
+      chosen = this.entries[this.root.index] ?? "close";
       return true;
     });
     return chosen;
   }
 
   private createRoot(): void {
-    const height = ENTRIES.length * ROOT.rowHeight + 2 * ROOT.padding - (ROOT.rowHeight - 16);
+    const { entries } = this;
+    const height = entries.length * ROOT.rowHeight + 2 * ROOT.padding - (ROOT.rowHeight - 16);
     const x = MENU_LAYOUT.main.x + MENU_LAYOUT.main.width - ROOT.width;
     const y = MENU_LAYOUT.main.y;
     this.root = new Menu(this, {
@@ -167,21 +207,24 @@ export class StartMenuScene extends Scene {
       columns: 1,
       columnWidth: 0,
       rowHeight: ROOT.rowHeight,
-      capacity: ENTRIES.length,
+      capacity: entries.length,
     });
-    this.root.setItems(ENTRIES.map((entry) => t().menu.entries[entry]));
-    const playedY = y + height + PLAYED.gap;
-    const textX = x + ROOT.padding;
-    const textY = playedY + PLAYED.padding;
-    this.played = addText(this, textX, textY + PLAYED.lineHeight, "");
-    this.rootPanel = this.add
-      .container(0, 0, [
-        addWindow(this, x, y, ROOT.width, height),
-        ...this.root.objects,
+    this.root.setItems(entries.map((entry) => t().menu.entries[entry]));
+    const panel: GameObjects.GameObject[] = [
+      addWindow(this, x, y, ROOT.width, height),
+      ...this.root.objects,
+    ];
+    if (this.shelter === null) {
+      const playedY = y + height + PLAYED.gap;
+      const textX = x + ROOT.padding;
+      const textY = playedY + PLAYED.padding;
+      this.played = addText(this, textX, textY + PLAYED.lineHeight, "");
+      panel.push(
         addWindow(this, x, playedY, ROOT.width, PLAYED.height),
         addText(this, textX, textY, t().menu.played.title, UI_COLORS.muted),
         this.played,
-      ])
-      .setDepth(MENU_DEPTH.popups);
+      );
+    }
+    this.rootPanel = this.add.container(0, 0, panel).setDepth(MENU_DEPTH.popups);
   }
 }

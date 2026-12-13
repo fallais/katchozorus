@@ -370,6 +370,7 @@ export const en = {
     released: (name: string): string => `There is no room left, so ${name} returned to the wild.`,
     teamWornOut: "Your team is worn out...",
     hurryHome: "You hurry home, where everyone gets some rest.",
+    hurryToShelter: "You hurry back to your shelter, where everyone gets some rest.",
   },
   menu: {
     entries: {
@@ -384,7 +385,12 @@ export const en = {
       options: "Options",
       crafts: "Crafts",
       about: "About",
+      link: "Link here",
       close: "Close",
+    },
+    shelter: {
+      linked: "You're linked to this shelter now. If your team is beaten, you'll wake up here.",
+      alreadyLinked: "You're already linked to this shelter.",
     },
     played: {
       title: "Time played",

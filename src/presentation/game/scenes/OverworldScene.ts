@@ -60,6 +60,7 @@ import { addText } from "../text/pixelFont";
 import { DialogBox } from "../ui/DialogBox";
 import { onViewResize } from "../ui/stage";
 import type { WorldMapData } from "./WorldMapScene";
+import { START_MENU, type StartMenuData } from "./menu/StartMenuScene";
 import { addWindow } from "../ui/window";
 import type { BattleData, BattleReturn } from "./BattleScene";
 import type { ConversationData } from "./ConversationScene";
@@ -421,7 +422,7 @@ export class OverworldScene extends Scene implements StepListener {
     this.hideBanner();
     // Crafting, using items or reordering the team can settle a quest that asks to bring something.
     this.events.once(Scenes.Events.RESUME, () => this.showWhoIsHere());
-    this.scene.launch(SCENE_KEYS.menu);
+    this.scene.launch(SCENE_KEYS.menu, START_MENU);
     this.scene.pause();
   }
 
@@ -440,8 +441,20 @@ export class OverworldScene extends Scene implements StepListener {
       this.cameras.main.fadeIn(REST_FADE_MS);
       this.dialog.open(t().overworld.rested, () => {
         this.transitioning = false;
+        this.openShelter();
       });
     });
+  }
+
+  /** Storage and linking are only offered at shelters, once the team has rested. */
+  private openShelter(): void {
+    this.events.once(Scenes.Events.RESUME, () => this.showWhoIsHere());
+    const { x, y } = this.walker.position;
+    const data: StartMenuData = {
+      shelter: { mapId: this.world.id, x, y, facing: this.walker.facing },
+    };
+    this.scene.launch(SCENE_KEYS.menu, data);
+    this.scene.pause();
   }
 
   private fadeOutThen(next: () => void): void {

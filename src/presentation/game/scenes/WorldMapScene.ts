@@ -30,6 +30,7 @@ import {
   type WorldMapViewport,
 } from "../worldMap/worldMapView";
 import { SCENE_KEYS } from "./sceneKeys";
+import { START_MENU } from "./menu/StartMenuScene";
 
 export interface WorldMapData {
   /** The start menu reopens after the map when it was opened from there. */
@@ -204,7 +205,7 @@ export class WorldMapScene extends Scene {
   }
 
   private close(): void {
-    if (this.returnTo === "menu") this.scene.launch(SCENE_KEYS.menu);
+    if (this.returnTo === "menu") this.scene.launch(SCENE_KEYS.menu, START_MENU);
     else this.scene.resume(SCENE_KEYS.overworld);
     this.scene.stop();
   }
