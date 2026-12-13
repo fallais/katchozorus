@@ -53,7 +53,7 @@ function dryFlats(): WildBlueprint {
     .blob([river.at + 3, 15], [7, 4], "mud", { roughness: 0.4 })
     .trail([river.beyond, river.inward(4), [river.at + 2, 11]], { tile: "water", radius: 1.1 })
     .scatter("dead-tree-base", { on: ["clay", "dry-grass"], density: 0.03 })
-    .scatter("sand-boulder", { on: ["clay"], density: 0.01 })
+    .scatter("clay-boulder", { on: ["clay"], density: 0.01 })
     .scatter("black-sand-boulder", { on: ["black-sand"], density: 0.02 })
     .scatter("black-sand-tufts", { on: ["black-sand"], density: 0.06, clearance: 0 });
   return { id, ground: "clay", tiles: zone.rows() };
