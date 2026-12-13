@@ -227,4 +227,192 @@ export const SMOKE_ROAD_QUESTS: readonly QuestContent[] = [
       },
     },
   },
+  {
+    id: "toward-the-red-flats",
+    giverId: "abri",
+    turnInId: "danu",
+    requires: ["teeth-in-the-ash"],
+    level: 43,
+    objectives: [],
+    reward: { xp: 3300, money: 700, items: {} },
+    text: {
+      en: {
+        title: "Toward the Red Flats",
+        offer: [
+          "The bull went east, along the old road. Past the Gate it runs out onto the red flats, where the herd-singers live.",
+          "They follow the long-necks from water to water and sing to them. If a strange bull has come among their herds, Danu will know it.",
+          "Take the east gate and follow the road. Tell Danu that Abri sent you, and that you've come a long way for one old bull.",
+        ],
+        accepted: "East gate, then follow the road. The flats begin where the ash ends.",
+        summary:
+          "The old bull went east along the long-necks' road. Follow it out of Kilnhold's east gate to Redbed Flats, and find Herd-singer Danu in Redfold.",
+        reminder: "Danu is at Redfold, on the red flats east of the Gate. Follow the road.",
+        complete: [
+          "Abri sent you? Then you've come out of the smoke. Sit down, before the sun cooks you.",
+          "An old bull, dragging a foot. Yes. He came onto the flats four days ago and walked down the road as if he'd always known it. He didn't stop at the water. He didn't even look at it.",
+          "Strangers don't walk our road like that. Before you go after him, let me show you what he was following.",
+        ],
+      },
+      fr: {
+        title: "Vers les plaines rouges",
+        offer: [
+          "Le vieux mâle est parti vers l'est, par l'ancienne route. Passé la Porte, elle sort sur les plaines rouges, où vivent les chanteurs de troupeau.",
+          "Ils suivent les longs-cous d'un point d'eau à l'autre et leur chantent. Si un mâle étranger s'est mêlé à leurs troupeaux, Danu le saura.",
+          "Prends la porte de l'est et suis la route. Dis à Danu qu'Abri t'envoie, et que tu viens de loin pour un seul vieux mâle.",
+        ],
+        accepted:
+          "La porte de l'est, puis suis la route. Les plaines commencent là où finit la cendre.",
+        summary:
+          "Le vieux mâle est parti vers l'est par la route des longs-cous. Suis-la depuis la porte est de Kilnhold jusqu'à Redbed Flats, et trouve Danu, la chanteuse de troupeau, à Redfold.",
+        reminder: "Danu est à Redfold, sur les plaines rouges à l'est de la Porte. Suis la route.",
+        complete: [
+          "C'est Abri qui t'envoie ? Alors tu sors de la fumée. Assieds-toi, avant que le soleil te cuise.",
+          "Un vieux mâle qui traîne une patte. Oui. Il est arrivé sur les plaines il y a quatre jours et il a suivi la route comme s'il l'avait toujours connue. Il ne s'est pas arrêté à l'eau. Il ne l'a même pas regardée.",
+          "Les étrangers ne marchent pas sur notre route comme ça. Avant de partir après lui, viens voir ce qu'il suivait.",
+        ],
+      },
+    },
+  },
+  {
+    id: "a-road-older-than-songs",
+    giverId: "danu",
+    turnInId: "danu",
+    requires: ["toward-the-red-flats"],
+    level: 44,
+    objectives: [
+      { kind: "visit", mapId: "redbed-flats", area: "Dry Ford Heap", count: 1 },
+      { kind: "visit", mapId: "redbed-flats", area: "Lone Mesa Heap", count: 1 },
+      { kind: "visit", mapId: "redbed-flats", area: "Rim Heap", count: 1 },
+    ],
+    reward: { xp: 3400, money: 700, items: {} },
+    text: {
+      en: {
+        title: "A Road Older Than Songs",
+        offer: [
+          "Along the road there are heaps of round stones, smooth as eggs. You won't find a stone like them anywhere else on the flats.",
+          "Nobody piled them up. The long-necks swallow stones and carry them in their bellies, and when the herd rests, they drop them. They always rest in the same places, so the heaps grow.",
+          "Our oldest songs name every heap, and the heaps were there before the songs were made. Walk to three of them: by the dry ford, under the lone mesa and up on the north rim. Then tell me where the road goes.",
+        ],
+        accepted: "The ford, the mesa, the rim. Follow the tracks and you can't miss them.",
+        summary:
+          "The long-necks drop the stones they swallow where the herd rests. Visit three of their heaps in Redbed Flats, then go back to Danu in Redfold.",
+        reminder: "Three heaps: the dry ford, the lone mesa, the north rim. Then come back.",
+        complete: [
+          "You saw them. Now you can see the road: heap to heap, from the ford to the mesa to the rim, and on north to the fens.",
+          "The herds walked it before anyone sang about it. We only learned the songs to keep up.",
+          "Your old bull walked it too, heap by heap, as if he was born knowing it.",
+        ],
+      },
+      fr: {
+        title: "Une route plus vieille que les chants",
+        offer: [
+          "Le long de la route, il y a des tas de pierres rondes, lisses comme des œufs. Tu ne trouveras de pierres pareilles nulle part ailleurs sur les plaines.",
+          "Personne ne les a empilées. Les longs-cous avalent des pierres et les portent dans leur ventre, et quand le troupeau se repose, ils les lâchent. Ils se reposent toujours aux mêmes endroits, alors les tas grandissent.",
+          "Nos plus vieux chants nomment chaque tas, et les tas étaient là avant les chants. Va en voir trois : près du gué à sec, sous la mesa solitaire et là-haut, sur le rebord nord. Puis dis-moi où va la route.",
+        ],
+        accepted: "Le gué, la mesa, le rebord. Suis les traces, tu ne peux pas les manquer.",
+        summary:
+          "Les longs-cous lâchent les pierres qu'ils avalent là où le troupeau se repose. Va voir trois de ces tas à Redbed Flats, puis retourne voir Danu à Redfold.",
+        reminder: "Trois tas : le gué à sec, la mesa solitaire, le rebord nord. Puis reviens.",
+        complete: [
+          "Tu les as vus. Maintenant, tu vois la route : de tas en tas, du gué à la mesa et au rebord, puis plus loin au nord, jusqu'aux marais.",
+          "Les troupeaux la suivaient avant que quiconque la chante. Nous n'avons appris les chants que pour suivre le pas.",
+          "Ton vieux mâle l'a suivie, lui aussi, tas après tas, comme s'il était né en la connaissant.",
+        ],
+      },
+    },
+  },
+  {
+    id: "tusks-at-the-water",
+    giverId: "danu",
+    turnInId: "danu",
+    requires: ["a-road-older-than-songs"],
+    level: 45,
+    objectives: [{ kind: "catch", speciesId: "placerias", mapId: "redbed-flats", count: 1 }],
+    reward: { xp: 3700, money: 800, items: { "amber-lure": 2 } },
+    text: {
+      en: {
+        title: "Tusks at the Water",
+        offer: [
+          "The herd is thirsty. The river has shrunk to a few holes in its bed, south of the road, and the tusk-beasts have taken them.",
+          "Placerias. They come in from the dry country every year when the water goes, and they stand in the holes shoulder to shoulder. Not even a long-neck will push past those tusks.",
+          "Tame one of them for me. Where one walks off, the others follow, and I can lead them away from the water long enough for the herd to drink.",
+        ],
+        accepted: "The water holes, south of the ford. Mind the tusks; they swing them sideways.",
+        summary:
+          "Placerias have crowded into the last water holes of Redbed Flats, and the long-neck herd can't drink. Tame a Placerias at the Water Holes and bring it to Danu in Redfold, so Danu can lead the rest away.",
+        reminder:
+          "A tusk-beast, from the water holes south of the ford. Then I can lead the rest off.",
+        complete: [
+          "Good. At first light I'll walk it down the riverbed, slowly, and the others will follow it out of the holes. When one goes, they all go. They're like us that way.",
+          "And the herd will drink. Your bull too: I saw him at the back of the herd this morning. He's thin, and he drinks last, but he's still walking.",
+        ],
+      },
+      fr: {
+        title: "Des défenses au point d'eau",
+        offer: [
+          "Le troupeau a soif. La rivière n'est plus que quelques trous dans son lit, au sud de la route, et les bêtes à défenses les ont pris.",
+          "Des Placerias. Ils arrivent du pays sec chaque année quand l'eau s'en va, et ils se tiennent dans les trous, épaule contre épaule. Même un long-cou ne passe pas devant ces défenses.",
+          "Apprivoise-m'en un. Là où l'un s'en va, les autres suivent, et je pourrai les éloigner de l'eau le temps que le troupeau boive.",
+        ],
+        accepted:
+          "Les points d'eau, au sud du gué. Attention aux défenses : ils les balancent de côté.",
+        summary:
+          "Des Placerias ont envahi les derniers points d'eau de Redbed Flats, et le troupeau de longs-cous ne peut pas boire. Apprivoise un Placerias aux points d'eau et apporte-le à Danu, à Redfold, pour qu'elle éloigne les autres.",
+        reminder:
+          "Une bête à défenses, des points d'eau au sud du gué. Alors je pourrai éloigner les autres.",
+        complete: [
+          "Bien. Demain, aux premières lueurs, je le mènerai le long du lit, lentement, et les autres le suivront hors des trous. Quand l'un part, ils partent tous. Ils sont comme nous, pour ça.",
+          "Et le troupeau boira. Ton mâle aussi : je l'ai vu à l'arrière du troupeau ce matin. Il est maigre, et il boit le dernier, mais il marche encore.",
+        ],
+      },
+    },
+  },
+  {
+    id: "dog-teeth",
+    giverId: "danu",
+    turnInId: "danu",
+    requires: ["tusks-at-the-water"],
+    level: 46,
+    objectives: [{ kind: "defeat", speciesId: "cynognathus", mapId: "redbed-flats", count: 4 }],
+    reward: { xp: 4100, money: 900, items: { "emberroot-tonic": 2 } },
+    text: {
+      en: {
+        title: "Dog-Teeth",
+        offer: [
+          "The herd has drunk, and now the dog-teeth have found it. They hunt at night, in packs, round the edges of the herd.",
+          "Cynognathus. They won't go for a long-neck that stands its ground. They go for the one that lags behind. Your old bull lags behind.",
+          "Beat four of them in the brush. A pack that loses four hunters goes off to look for an easier herd.",
+        ],
+        accepted: "They lie up in the brush by day. Walk through it and they'll come out to you.",
+        summary:
+          "Packs of Cynognathus harry the edges of the long-neck herd at night, and the old bull lags behind it. Beat four Cynognathus in Redbed Flats, then go back to Danu in Redfold.",
+        reminder: "Four of the dog-teeth, out in the brush. Then the packs will look elsewhere.",
+        complete: [
+          "Four. Last night not one pack came near the herd. We sang to it all night anyway, to be sure.",
+          "The old bull slept lying down, for the first time since he came. Long-necks only lie down when they feel safe.",
+          "But look at the sky to the north. The clouds are piling up over the fens. When they do, the herd turns north to follow them, and your bull will go with it.",
+        ],
+      },
+      fr: {
+        title: "Dents de chien",
+        offer: [
+          "Le troupeau a bu, et maintenant les dents-de-chien l'ont trouvé. Ils chassent la nuit, en meute, au bord du troupeau.",
+          "Des Cynognathus. Ils ne s'attaquent pas à un long-cou qui tient bon. Ils s'attaquent à celui qui traîne derrière. Ton vieux mâle traîne derrière.",
+          "Bats-en quatre dans les broussailles. Une meute qui perd quatre chasseurs s'en va chercher un troupeau plus facile.",
+        ],
+        accepted:
+          "Le jour, ils se couchent dans les broussailles. Marche au travers, et ils sortiront vers toi.",
+        summary:
+          "Des meutes de Cynognathus harcèlent la nuit le bord du troupeau de longs-cous, et le vieux mâle traîne derrière. Bats quatre Cynognathus à Redbed Flats, puis retourne voir Danu à Redfold.",
+        reminder:
+          "Quatre des dents-de-chien, dans les broussailles. Alors les meutes iront voir ailleurs.",
+        complete: [
+          "Quatre. La nuit dernière, pas une meute ne s'est approchée du troupeau. Nous lui avons chanté toute la nuit quand même, pour être sûrs.",
+          "Le vieux mâle a dormi couché, pour la première fois depuis son arrivée. Les longs-cous ne se couchent que lorsqu'ils se sentent en sécurité.",
+          "Mais regarde le ciel, au nord. Les nuages s'amoncellent sur les marais. Quand ils s'amoncellent, le troupeau tourne au nord pour les suivre, et ton mâle partira avec lui.",
+        ],
+      },
+    },
+  },
 ];

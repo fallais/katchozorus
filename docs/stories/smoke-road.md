@@ -7,17 +7,17 @@ The route runs east from Cinder Gate (Redbed Flats, Monsoon Fens), waits for the
 0. **Redcrag Badlands (Lv 40), built.** The Smoke Road opens once Emberstrand is done.
    - Tracks Out of the Smoke: Varga sends word to the ford: since the beast left, the rift has cooled enough to walk, and the hunters found the old bull's prints going in and tracks no hunter knows coming out. Tarn keeps the cleft they come out of.
    - The Song for the Road: Ysa teaches the player her grandmother's song, which names the turns of the road through the smoke: the bones at the left hand, seven breathing holes, the red stone at the right. Tarn then lets the player into the Smoke Road, which leads to Cinder Gate.
-1. **Cinder Gate (Lv 40–44), built but for its last quest.** Ash fields round a cooled lava tower. Kilnhold (placeholder name), the capital, is built round it: Speaker Abri, Tesh the digging master, Pahi the trader and a longhouse.
+1. **Cinder Gate (Lv 40–44), built.** Ash fields round a cooled lava tower. Kilnhold (placeholder name), the capital, is built round it: Speaker Abri, Tesh the digging master, Pahi the trader and a longhouse.
    - Out of the Smoke, built: come out of the Smoke Road into the ash and reach Kilnhold.
    - The Same Giants, built: in the Painted Hollow at the tower's foot, the Gate-folk have painted the same giants as Ysa's grandmother, but walking into the smoke, not out of it. Ysa's people painted them arriving; these people painted them leaving. The bull's tracks went east three days ago, dragging one foot.
    - Teeth in the Ash, built: Saurosuchus have followed the limping bull since he came through; beat three before they catch up with him.
    - What the Ash Covers, built as a side quest like the other masters' lessons: Tesh teaches digging past level 10 for three shards from the ash cliffs, where the Permian creatures lie under the Triassic ash, the oldest at the bottom.
-   - Toward the Red Flats, planned with Redbed: Abri sends the player after the bull, to the herd-singers of Redbed.
-2. **Redbed Flats (Lv 43–47), planned.** Herd-singer Danu's village follows the Plateosaurus herds across the red flats.
-   - A Road Older Than Songs: follow the road's markers, heaps of smooth stones the long-necks leave where they rest. Nobody raised them; the herds have been dropping stones on the same spots longer than anyone has sung.
-   - Tusks at the Water: Placerias crowd the last water holes and the herd can't drink. Tame one so Danu can lead the rest off.
-   - Dog-Teeth: the bull has joined the Plateosaurus herd, and Cynognathus packs harry its edges at night; beat four.
-   - Where the Rains Go: the herd turns north with the clouds, and Danu sends the player after it to the Fens.
+   - Toward the Red Flats, built: Abri sends the player after the bull, to the herd-singers of Redbed.
+2. **Redbed Flats (Lv 43–47), built but for its last quest.** Herd-singer Danu's village, Redfold, follows the Plateosaurus herds across the red flats, by the long-necks' road from the Gate to the Fens. The river is all but dry, and Placerias hold its last water holes.
+   - A Road Older Than Songs, built: follow the road's markers, heaps of smooth stones the long-necks leave where they rest. Nobody raised them; the herds have been dropping stones on the same spots longer than anyone has sung.
+   - Tusks at the Water, built: Placerias crowd the last water holes and the herd can't drink. Tame one so Danu can lead the rest off.
+   - Dog-Teeth, built: the bull has joined the Plateosaurus herd, and Cynognathus packs harry its edges at night; beat four.
+   - Where the Rains Go, planned with the Fens: the herd turns north with the clouds, and Danu sends the player after it to the Fens.
 3. **Monsoon Fens (Lv 46–50), planned.** The rains are late; the pools shrink, and what lives in them gets hungry and bold. Kiri the rain-watcher counts the days.
    - Late Rains: walk the drying pools with Kiri. In one, the flat-headed Metoposaurus lie packed together in the last of the mud.
    - Flat Heads in the Mud: tame a Metoposaurus to carry it to deep water. Kiri says the fen remembers droughts like this: the old mud is full of their bones, packed the same way.
