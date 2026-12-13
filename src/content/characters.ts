@@ -396,6 +396,34 @@ export const CHARACTERS = [
     },
   },
   {
+    id: "kiri",
+    look: "reedcutter",
+    text: {
+      en: {
+        name: "Kiri the rain-watcher",
+        idle: "One notch for every day without rain. The post has never been this full.",
+      },
+      fr: {
+        name: "Kiri, qui guette la pluie",
+        idle: "Une entaille pour chaque jour sans pluie. Le poteau n'a jamais été aussi plein.",
+      },
+    },
+  },
+  {
+    id: "ubo",
+    look: "fisher",
+    text: {
+      en: {
+        name: "Ubo",
+        idle: "The fish have gone down into the mud to wait for the rain. I fish with a digging stick now.",
+      },
+      fr: {
+        name: "Ubo",
+        idle: "Les poissons sont descendus dans la boue attendre la pluie. Maintenant, je pêche avec un bâton à fouir.",
+      },
+    },
+  },
+  {
     id: "tamu",
     look: "speaker",
     text: {

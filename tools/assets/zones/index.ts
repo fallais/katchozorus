@@ -9,6 +9,7 @@ import { pangaeaSketches } from "./pangaea";
 import { redcragBadlands } from "./redcragBadlands";
 import { cinderGate } from "./cinderGate";
 import { redbedFlats } from "./redbedFlats";
+import { monsoonFens } from "./monsoonFens";
 import { paintedHollow } from "./paintedHollow";
 import { saltreefCoast } from "./saltreefCoast";
 import { smokeRoad } from "./smokeRoad";
@@ -27,6 +28,7 @@ export const ZONES: readonly ZoneBlueprint[] = [
   cinderGate(),
   paintedHollow(),
   redbedFlats(),
+  monsoonFens(),
   longneckPlains(),
   greypineHeights(),
   stillwaterLagoon(),

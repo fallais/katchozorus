@@ -102,8 +102,6 @@ export const fr: Messages = {
       knownFossil: (species) => `Encore un ${species}, gardé dans la pierre.`,
     },
     signs: {
-      "monsoon-fens.cairn":
-        "Le crâne d'un grand nageur à tête plate cuit dans la boue. Les mares sèchent depuis longtemps.",
       "tethys-shallows.cairn":
         "Un rocher sur le sable, entouré de coquilles brisées. Quelque chose vient ici les ouvrir.",
       "panthalassa-reach.cairn":
@@ -199,6 +197,16 @@ export const fr: Messages = {
         "La hutte d'Ebba. Les chanteurs de troupeau s'y reposent entre deux chants. Tu te reposes un moment.",
       "redbed-flats.heap":
         "Un tas de pierres rondes, bien plus lisses que toutes les autres pierres de la plaine. Personne ne les a empilées.",
+      "rainmark.camp":
+        "Rainmark. Le village des gens du marais, sur la seule butte que les crues n'atteignent jamais.",
+      "rainmark.fire":
+        "Un feu de tiges de fougères arborescentes. Une année humide, elles ne brûleraient jamais aussi bien.",
+      "rainmark.post":
+        "Le poteau de Kiri. Une entaille pour chaque jour sans pluie, en rangées qui montent presque jusqu'en haut.",
+      "rainmark.hut":
+        "Une hutte des gens du marais, posée sur un cercle de pierres contre des crues qui ne sont pas venues.",
+      "rainmark.shelter":
+        "La hutte de Kiri. Le toit est tressé pour laisser glisser les plus fortes pluies. Tu te reposes un moment.",
       "saltreef.hut": "La hutte de Ketu. Des chapelets de poissons sèchent au vent de la mer.",
       "saltreef.hammock":
         "Un hamac de palmes tressées pend à l'ombre. Ton équipe somnole au bruit des vagues...",

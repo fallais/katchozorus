@@ -186,6 +186,27 @@ export const ENCOUNTER_TABLES = {
       ],
     },
   },
+  // The reeds and ferns everywhere else; the Metoposaurus crowd into the last mud of one pool.
+  "monsoon-fens": {
+    rate: 0.12,
+    slots: [
+      { speciesId: "hyperodapedon", minLevel: 46, maxLevel: 48, weight: 20 },
+      { speciesId: "metoposaurus", minLevel: 46, maxLevel: 49, weight: 18 },
+      { speciesId: "gerrothorax", minLevel: 46, maxLevel: 48, weight: 16 },
+      { speciesId: "ceratodus", minLevel: 46, maxLevel: 48, weight: 14 },
+      { speciesId: "plateosaurus", minLevel: 46, maxLevel: 48, weight: 12 },
+      { speciesId: "coelophysis", minLevel: 47, maxLevel: 49, weight: 10 },
+      { speciesId: "postosuchus", minLevel: 48, maxLevel: 50, weight: 10 },
+    ],
+    habitats: {
+      "Packed Pool": [
+        { speciesId: "metoposaurus", minLevel: 46, maxLevel: 49, weight: 45 },
+        { speciesId: "gerrothorax", minLevel: 46, maxLevel: 48, weight: 25 },
+        { speciesId: "ceratodus", minLevel: 46, maxLevel: 48, weight: 15 },
+        { speciesId: "hyperodapedon", minLevel: 46, maxLevel: 48, weight: 15 },
+      ],
+    },
+  },
 } as const satisfies Readonly<Record<string, ContentEncounterTable>>;
 
 export type EncounterTableId = keyof typeof ENCOUNTER_TABLES;

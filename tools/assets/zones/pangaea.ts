@@ -85,26 +85,6 @@ function sketched(sketch: Sketch): ZoneBlueprint {
 
 const SKETCHES: readonly Sketch[] = [
   {
-    id: "monsoon-fens",
-    cairn: { at: [40, 18], tile: "mud-skull" },
-    name: "Monsoon Fens",
-    seed: 43,
-    ground: "mud",
-    border: "tree-base",
-    trail: "path",
-    hub: [44, 22],
-    patches: [
-      { at: [20, 14], radius: [10, 6], tile: "reeds" },
-      { at: [66, 32], radius: [9, 6], tile: "reeds" },
-      { at: [30, 32], radius: [6, 3], tile: "water" },
-      { at: [64, 12], radius: [5, 3], tile: "water" },
-    ],
-    scatter: [
-      { tile: "tree-fern-base", on: ["mud"], density: 0.03 },
-      { tile: "mud-skull", on: ["mud"], density: 0.003 },
-    ],
-  },
-  {
     id: "tethys-shallows",
     cairn: { at: [39, 16], tile: "sand-boulder" },
     name: "Tethys Shallows",
