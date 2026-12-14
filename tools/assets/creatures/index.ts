@@ -82,6 +82,8 @@ import { henodus } from "./henodus";
 import { atopodentatus } from "./atopodentatus";
 import { cymbospondylus } from "./cymbospondylus";
 import { mixosaurus } from "./mixosaurus";
+import { inostrancevia } from "./inostrancevia";
+import { estemmenosuchus } from "./estemmenosuchus";
 import { mamenchisaurus } from "./mamenchisaurus";
 import { mammuthus } from "./mammuthus";
 import { mastodonsaurus } from "./mastodonsaurus";
@@ -293,4 +295,6 @@ export const CREATURE_ART: Readonly<Record<SpeciesId, CreatureArt>> = {
   atopodentatus,
   cymbospondylus,
   mixosaurus,
+  inostrancevia,
+  estemmenosuchus,
 };
