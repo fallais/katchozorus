@@ -8229,10 +8229,10 @@
       "name": "overworld",
       "image": "../tilesets/overworld.png",
       "imagewidth": 256,
-      "imageheight": 672,
+      "imageheight": 704,
       "tilewidth": 32,
       "tileheight": 32,
-      "tilecount": 168,
+      "tilecount": 175,
       "columns": 8,
       "margin": 0,
       "spacing": 0,
@@ -9211,6 +9211,86 @@
         },
         {
           "id": 167,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 168,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 169,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 170,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 171,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 172,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 173,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ],
+          "animation": [
+            {
+              "tileid": 173,
+              "duration": 500
+            },
+            {
+              "tileid": 174,
+              "duration": 500
+            }
+          ]
+        },
+        {
+          "id": 174,
           "properties": [
             {
               "name": "collides",

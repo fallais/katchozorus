@@ -27,6 +27,7 @@ export const CHARACTER_LOOKS = [
   "trader",
   "weaver",
   "resintapper",
+  "springkeeper",
 ] as const;
 export type CharacterLook = (typeof CHARACTER_LOOKS)[number];
 
@@ -476,6 +477,20 @@ export const CHARACTERS = [
       fr: {
         name: "Imke",
         idle: "La plage d'en bas est la meilleure du monde pour le bois flotté. Des arbres entiers, venus de terres que personne n'a jamais vues.",
+      },
+    },
+  },
+  {
+    id: "sabu",
+    look: "springkeeper",
+    text: {
+      en: {
+        name: "Sabu the spring-keeper",
+        idle: "The water comes up warm from under the sand, the same as it did for my mother's mother. Out here, that's the only news that matters.",
+      },
+      fr: {
+        name: "Sabu, gardien de la source",
+        idle: "L'eau remonte chaude de sous le sable, comme pour la mère de ma mère. Ici, c'est la seule nouvelle qui compte.",
       },
     },
   },

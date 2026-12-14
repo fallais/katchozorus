@@ -109,8 +109,6 @@ export const en = {
       knownFossil: (species: string): string => `Another ${species}, kept in stone.`,
     },
     signs: {
-      "dry-heart.cairn":
-        "A sandstone marker, worn smooth by the wind. Someone has carved a spring into it.",
       "fernwall-highlands.cairn":
         "A cairn of mossy stones among the ferns, older than the trees around it.",
       "fernhollow.camp": "FERNHOLLOW\nA camp at the jungle's edge. Fossils sleep under every fern.",
@@ -210,6 +208,17 @@ export const en = {
       "spraycliff.fire": "A fire of driftwood, burning green and blue with the salt in it.",
       "spraycliff.hut":
         "Imke's hut, roofed with driftwood. A long bone from something huge holds up the door.",
+      "warmwell.camp":
+        "Warmwell. Two huts by the only water for days in any direction. Someone has carved a spring into the post, worn smooth by the wind.",
+      "warmwell.fire": "A small fire of dry scrub. Out here, wood is worth more than food.",
+      "warmwell.spring":
+        "The spring breathes steam through the salt. The water underneath is warm to the elbow, and tastes of stone.",
+      "warmwell.hut":
+        "A hut of sandstone slabs, roofed with scrub. Nobody lives in it; travellers do.",
+      "warmwell.shelter":
+        "Sabu's hut. The floor is warm from the spring beneath it. You rest a while.",
+      "dry-heart.bone-spring":
+        "Bones in the dry crust, all lying the same way: towards where the water was.",
       "spraycliff.shelter":
         "Wenna's hut. Through the gaps in the wall you can hear the sea, all night long. You rest a while.",
       "saltreef.hut": "Ketu's hut. Strings of drying fish sway in the sea wind.",

@@ -12,6 +12,7 @@ import { redbedFlats } from "./redbedFlats";
 import { monsoonFens } from "./monsoonFens";
 import { tethysShallows } from "./tethysShallows";
 import { panthalassaReach } from "./panthalassaReach";
+import { dryHeart } from "./dryHeart";
 import { paintedHollow } from "./paintedHollow";
 import { saltreefCoast } from "./saltreefCoast";
 import { smokeRoad } from "./smokeRoad";
@@ -33,6 +34,7 @@ export const ZONES: readonly ZoneBlueprint[] = [
   monsoonFens(),
   tethysShallows(),
   panthalassaReach(),
+  dryHeart(),
   longneckPlains(),
   greypineHeights(),
   stillwaterLagoon(),

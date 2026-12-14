@@ -85,22 +85,6 @@ function sketched(sketch: Sketch): ZoneBlueprint {
 
 const SKETCHES: readonly Sketch[] = [
   {
-    id: "dry-heart",
-    cairn: { at: [41, 16], tile: "sandstone-boulder" },
-    name: "The Dry Heart",
-    seed: 46,
-    ground: "dune",
-    border: "sandstone",
-    trail: "dune-trail",
-    hub: [44, 20],
-    patches: [
-      { at: [44, 32], radius: [9, 4], tile: "salt-crust" },
-      { at: [18, 30], radius: [9, 5], tile: "desert-scrub" },
-      { at: [68, 12], radius: [9, 5], tile: "desert-scrub" },
-    ],
-    scatter: [{ tile: "sandstone-boulder", on: ["dune"], density: 0.01 }],
-  },
-  {
     id: "fernwall-highlands",
     cairn: { at: [43, 16], tile: "boulder" },
     name: "Fernwall Highlands",

@@ -1,8 +1,8 @@
 import { noise, outline, Painter, shadeVolume, speckle } from "../painter";
 import { INK, PALETTE } from "../palette";
-import { mix, PixelImage, type Rgba } from "../pixelImage";
+import { hex, mix, PixelImage, type Rgba } from "../pixelImage";
 import { cellsAt, S, type Draw } from "./common";
-import { blackSand } from "./ground";
+import { blackSand, saltCrust } from "./ground";
 
 const ROCK_STONES: readonly (readonly [number, number])[] = [
   [5, 5],
@@ -361,11 +361,24 @@ const STEAM: Readonly<Record<0 | 1, readonly (readonly [x: number, y: number, r:
 };
 
 /** A crack in the black sand ringed with cinders, glowing deep down and breathing steam. */
-export function steamVent(frame: 0 | 1): Draw {
+/** The ground round a vent, and the tones its scorch mark and steam are mixed from. */
+interface VentGround {
+  readonly draw: Draw;
+  readonly dark: Rgba;
+  readonly light: Rgba;
+}
+
+const BLACK_SAND_VENT: VentGround = {
+  draw: blackSand,
+  dark: PALETTE.blackSandDark,
+  light: PALETTE.blackSandLight,
+};
+
+export function steamVent(frame: 0 | 1, ground: VentGround = BLACK_SAND_VENT): Draw {
   return (tile) => {
-    blackSand(tile);
+    ground.draw(tile);
     const p = new Painter(tile);
-    p.ellipse([16, 24], 12, 5, mix(PALETTE.blackSandDark, INK, 0.3));
+    p.ellipse([16, 24], 12, 5, mix(ground.dark, INK, 0.3));
     const vent = new PixelImage(S, S);
     const v = new Painter(vent);
     for (const [x, y] of [
@@ -385,9 +398,49 @@ export function steamVent(frame: 0 | 1): Draw {
     outline(vent);
     tile.blit(vent, 0, 0);
     for (const [x, y, r] of STEAM[frame]) {
-      p.ellipse([x, y], r, r * 0.8, mix(PALETTE.steam, PALETTE.blackSandLight, 0.35));
+      p.ellipse([x, y], r, r * 0.8, mix(PALETTE.steam, ground.light, 0.35));
       p.ellipse([x - 0.5, y - 0.5], r * 0.6, r * 0.5, PALETTE.steam);
     }
+  };
+}
+
+/** A vent in the crust a hot spring leaves round itself, breathing steam. */
+export const saltSteamVent = (frame: 0 | 1): Draw =>
+  steamVent(frame, {
+    draw: saltCrust,
+    dark: PALETTE.saltCrustDark,
+    light: PALETTE.saltCrustLight,
+  });
+
+const STONE_TRUNK = {
+  bark: hex("#a8503a"),
+  barkLight: hex("#d88a4a"),
+  barkDark: hex("#6e3a34"),
+  rings: hex("#e8c060"),
+  heart: hex("#7a4a6a"),
+} as const;
+
+/** A fallen trunk turned to stone and broken into rounds, its banded rings showing at the breaks. */
+export function stoneTrunk(drawGround: Draw, groundColor: Rgba): Draw {
+  return (tile) => {
+    drawGround(tile);
+    new Painter(tile).ellipse([16, 25], 15, 3.5, mix(groundColor, INK, 0.35));
+    const log = new PixelImage(S, S);
+    const p = new Painter(log);
+    for (const [left, right] of [
+      [2, 13],
+      [15, 29],
+    ] as const) {
+      p.rect(left, 15, right - left, 9, STONE_TRUNK.bark);
+      p.line([left, 16], [right - 1, 16], 1, STONE_TRUNK.barkLight);
+      p.line([left + 1, 21], [right - 2, 21], 1, STONE_TRUNK.barkDark);
+      p.ellipse([right, 19.5], 2.5, 4.5, STONE_TRUNK.barkLight);
+      p.ellipse([right, 19.5], 1.6, 3.2, STONE_TRUNK.rings);
+      p.ellipse([right, 19.5], 0.8, 1.4, STONE_TRUNK.heart);
+    }
+    speckle(log, 349, 0.1, 0.15);
+    outline(log);
+    tile.blit(log, 0, 0);
   };
 }
 

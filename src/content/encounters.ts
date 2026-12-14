@@ -257,6 +257,30 @@ export const ENCOUNTER_TABLES = {
       ],
     },
   },
+  // The scrub everywhere else; the sail-backs bask on the rocks, and the wallowers keep to the last spring's mud.
+  "dry-heart": {
+    rate: 0.12,
+    slots: [
+      { speciesId: "moschops", minLevel: 55, maxLevel: 57, weight: 22 },
+      { speciesId: "dimetrodon", minLevel: 55, maxLevel: 57, weight: 20 },
+      { speciesId: "estemmenosuchus", minLevel: 55, maxLevel: 58, weight: 18 },
+      { speciesId: "scutosaurus", minLevel: 54, maxLevel: 57, weight: 14 },
+      { speciesId: "edaphosaurus", minLevel: 55, maxLevel: 57, weight: 14 },
+      { speciesId: "gorgonops", minLevel: 56, maxLevel: 58, weight: 12 },
+    ],
+    habitats: {
+      "Sail Rocks": [
+        { speciesId: "dimetrodon", minLevel: 54, maxLevel: 57, weight: 45 },
+        { speciesId: "edaphosaurus", minLevel: 54, maxLevel: 57, weight: 30 },
+        { speciesId: "gorgonops", minLevel: 56, maxLevel: 58, weight: 25 },
+      ],
+      "Last Spring": [
+        { speciesId: "scutosaurus", minLevel: 55, maxLevel: 58, weight: 40 },
+        { speciesId: "estemmenosuchus", minLevel: 55, maxLevel: 58, weight: 35 },
+        { speciesId: "moschops", minLevel: 55, maxLevel: 57, weight: 25 },
+      ],
+    },
+  },
 } as const satisfies Readonly<Record<string, ContentEncounterTable>>;
 
 export type EncounterTableId = keyof typeof ENCOUNTER_TABLES;

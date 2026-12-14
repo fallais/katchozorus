@@ -102,7 +102,6 @@ export const fr: Messages = {
       knownFossil: (species) => `Encore un ${species}, gardé dans la pierre.`,
     },
     signs: {
-      "dry-heart.cairn": "Une borne de grès, polie par le vent. Quelqu'un y a gravé une source.",
       "fernwall-highlands.cairn":
         "Un cairn de pierres moussues parmi les fougères, plus vieux que les arbres alentour.",
       "fernhollow.camp":
@@ -214,6 +213,18 @@ export const fr: Messages = {
       "spraycliff.fire": "Un feu de bois flotté, qui brûle vert et bleu à cause du sel.",
       "spraycliff.hut":
         "La hutte d'Imke, couverte de bois flotté. Un long os de quelque chose d'énorme soutient la porte.",
+      "warmwell.camp":
+        "Warmwell. Deux huttes près de la seule eau à des jours de marche à la ronde. Quelqu'un a gravé une source sur le poteau, polie par le vent.",
+      "warmwell.fire":
+        "Un petit feu de broussailles sèches. Ici, le bois vaut plus cher que la nourriture.",
+      "warmwell.spring":
+        "La source souffle de la vapeur à travers le sel. Dessous, l'eau est chaude jusqu'au coude, et elle a un goût de pierre.",
+      "warmwell.hut":
+        "Une hutte en dalles de grès, couverte de broussailles. Personne n'y vit ; les voyageurs, si.",
+      "warmwell.shelter":
+        "La hutte de Sabu. Le sol est tiède, chauffé par la source en dessous. Tu te reposes un moment.",
+      "dry-heart.bone-spring":
+        "Des os dans la croûte sèche, tous couchés dans le même sens : vers l'endroit où était l'eau.",
       "spraycliff.shelter":
         "La hutte de Wenna. Par les fentes du mur, on entend la mer toute la nuit. Tu te reposes un moment.",
       "saltreef.hut": "La hutte de Ketu. Des chapelets de poissons sèchent au vent de la mer.",

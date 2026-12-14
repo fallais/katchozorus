@@ -94,7 +94,9 @@ import {
   skull,
   spiralStone,
   stoneHeap,
+  saltSteamVent,
   steamVent,
+  stoneTrunk,
 } from "./tiles/rocks";
 import {
   ASHEN_PINE,
@@ -334,6 +336,18 @@ export const TILES = [
   },
   { name: "waterfall-2", collides: true, draw: waterfall(1) },
   { name: "waterfall-3", collides: true, draw: waterfall(2) },
+  { name: "dune-campfire", collides: true, draw: campfire(dune, PALETTE.dune) },
+  { name: "dune-sign", collides: true, draw: sign(dune, PALETTE.dune) },
+  { name: "salt-skull", collides: true, draw: skull(saltCrust, PALETTE.saltCrust) },
+  { name: "salt-ribs", collides: true, draw: ribs(saltCrust, PALETTE.saltCrust) },
+  { name: "stone-trunk", collides: true, draw: stoneTrunk(saltCrust, PALETTE.saltCrust) },
+  {
+    name: "salt-steam-vent",
+    collides: true,
+    animation: ["salt-steam-vent", "salt-steam-vent-2"],
+    draw: saltSteamVent(0),
+  },
+  { name: "salt-steam-vent-2", collides: true, draw: saltSteamVent(1) },
 ] as const satisfies readonly TileDefinition[];
 
 export type TileName = (typeof TILES)[number]["name"];
