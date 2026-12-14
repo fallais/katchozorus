@@ -36,6 +36,7 @@ const SHOPPING_MS = 15_000;
 const TAMING: BattlePolicy = { healBelow: FIGHTER.healBelow, tameBelow: 1 / 4 };
 /** Gives up on a walk that keeps being cut short by lost battles. */
 const MAX_WALK_ATTEMPTS = 20;
+const FAINTED_REST_BELOW = 2 * REST_BELOW;
 
 /** Which wild creatures to tame rather than beat. */
 export type TameWanted = (speciesId: string) => boolean;
@@ -248,14 +249,18 @@ export class Bot {
     }
   }
 
-  /** Keeps the highest-level creature in front, as players tend to. */
+  /**
+   * Keeps the highest-level creature still standing in front, as players tend to. A lead that keeps
+   * fainting would otherwise send the bot back to rest after every battle.
+   */
   private putStrongestFirst(): void {
     const { party } = this.session.data;
-    let best = 0;
+    let best = -1;
     party.forEach((creature, index) => {
-      if (creature.level > (party[best]?.level ?? 0)) best = index;
+      if (creature.hp <= 0) return;
+      if (best < 0 || creature.level > (party[best]?.level ?? 0)) best = index;
     });
-    if (best !== 0) this.session.swapPartyMembers(0, best);
+    if (best > 0) this.session.swapPartyMembers(0, best);
   }
 
   /** Sends out first whoever is best placed against a known opponent. */
@@ -278,12 +283,22 @@ export class Bot {
     return max === 0 ? 0 : hp / max;
   }
 
-  /** Worn out when the team as a whole is, or when the creature that leads it is. */
+  /**
+   * Worn out when the team as a whole is, or the creature that leads it, or when one has fainted and
+   * the rest are no longer fresh. A team still mostly fresh walks on round one that faints every time.
+   */
   private isWorn(): boolean {
-    const lead = this.session.data.party[0];
+    const { party } = this.session.data;
+    const lead = party[0];
     if (lead === undefined) return true;
     const leadMax = statsOf(lead, this.context.world.catalog.species(lead.speciesId)).hp;
-    return this.hpShare() < REST_BELOW || lead.hp < leadMax * REST_BELOW;
+    const share = this.hpShare();
+    const fainted = party.some((creature) => creature.hp <= 0);
+    return (
+      share < REST_BELOW ||
+      lead.hp < leadMax * REST_BELOW ||
+      (fainted && share < FAINTED_REST_BELOW)
+    );
   }
 
   private restIfWorn(): void {
