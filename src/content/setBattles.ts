@@ -258,7 +258,7 @@ export const SET_BATTLES = [
   {
     id: "last-spring-inostrancevia",
     speciesId: "inostrancevia",
-    level: 58,
+    level: 57,
     questId: "the-old-hunter",
     text: {
       en: {
