@@ -84,6 +84,8 @@ import { cymbospondylus } from "./cymbospondylus";
 import { mixosaurus } from "./mixosaurus";
 import { inostrancevia } from "./inostrancevia";
 import { estemmenosuchus } from "./estemmenosuchus";
+import { kannemeyeria } from "./kannemeyeria";
+import { longisquama } from "./longisquama";
 import { mamenchisaurus } from "./mamenchisaurus";
 import { mammuthus } from "./mammuthus";
 import { mastodonsaurus } from "./mastodonsaurus";
@@ -297,4 +299,6 @@ export const CREATURE_ART: Readonly<Record<SpeciesId, CreatureArt>> = {
   mixosaurus,
   inostrancevia,
   estemmenosuchus,
+  kannemeyeria,
+  longisquama,
 };

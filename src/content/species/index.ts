@@ -145,6 +145,8 @@ import { cymbospondylus } from "./cymbospondylus";
 import { mixosaurus } from "./mixosaurus";
 import { inostrancevia } from "./inostrancevia";
 import { estemmenosuchus } from "./estemmenosuchus";
+import { kannemeyeria } from "./kannemeyeria";
+import { longisquama } from "./longisquama";
 
 /** Every species in dex order. Each one lives in its own file next to this one. */
 export const SPECIES = [
@@ -295,6 +297,8 @@ export const SPECIES = [
   mixosaurus,
   inostrancevia,
   estemmenosuchus,
+  kannemeyeria,
+  longisquama,
 ] as const;
 
 export type SpeciesId = (typeof SPECIES)[number]["id"];
