@@ -166,6 +166,16 @@ export function dryHeart(): ZoneBlueprint {
     ],
     rests: [sign(hutDoor(SABUS_HUT), "warmwell.shelter")],
     characters: [{ character: "sabu", ...point([FIRE[0] - 2, FIRE[1]]), facing: "right" }],
+    setBattles: [
+      {
+        setBattle: "last-spring-inostrancevia",
+        x: HUNTER[0] - 1,
+        y: HUNTER[1],
+        width: 3,
+        height: 1,
+        facing: "left",
+      },
+    ],
     gatherSpots: gather,
     areas: [
       around("Warmwell", [62, 33], [22, 14]),

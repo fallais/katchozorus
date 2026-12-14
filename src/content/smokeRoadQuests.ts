@@ -804,4 +804,239 @@ export const SMOKE_ROAD_QUESTS: readonly QuestContent[] = [
       },
     },
   },
+  {
+    id: "the-next-new-moon",
+    giverId: "wenna",
+    turnInId: "sabu",
+    requires: ["the-channel"],
+    level: 54,
+    objectives: [{ kind: "visit", mapId: "dry-heart", area: "Warmwell", count: 1 }],
+    reward: { xp: 5400, money: 1100, items: {} },
+    text: {
+      en: {
+        title: "The Next New Moon",
+        offer: [
+          "There. Now that the bay is quiet, the swell is plain as a painting. Long, low and steady: rain, a great deal of it, still far out.",
+          "It will come ashore at the next new moon and blow east over the Gate, into the Dry Heart. That's when its springs fill, and that's when your herd will cross.",
+          "Go ahead of them. North of the Gate, at the only warm water in the sand, Sabu keeps the spring at Warmwell. Nobody knows the Dry Heart better.",
+        ],
+        accepted:
+          "North from Stonefire, into the sand. If you can't see steam by midday, you've gone the wrong way.",
+        summary:
+          "Wenna reads the rain coming: it will reach the Dry Heart's springs at the next new moon, and the herd will cross then. Go ahead of it, north of Cinder Gate, and find Sabu at Warmwell.",
+        reminder: "North of Stonefire, into the Dry Heart. Sabu keeps the warm spring at Warmwell.",
+        complete: [
+          "A traveller, from the south? Sit by the spring. The water is warm, and it is free.",
+          "A herd of long-necks, and an old bull with a dragging foot, coming at the new moon? Then they will need the springs. And the springs need looking at.",
+        ],
+      },
+      fr: {
+        title: "La prochaine nouvelle lune",
+        offer: [
+          "Voilà. Maintenant que la baie est calme, la houle se lit comme une peinture. Longue, basse et régulière : de la pluie, beaucoup, encore loin au large.",
+          "Elle touchera terre à la prochaine nouvelle lune et soufflera vers l'est par-dessus la Porte, jusqu'au désert. C'est là que ses sources se rempliront, et que ton troupeau traversera.",
+          "Prends-leur de l'avance. Au nord de la Porte, à la seule eau chaude du sable, Sabu garde la source de Warmwell. Personne ne connaît mieux le désert.",
+        ],
+        accepted:
+          "Au nord de Stonefire, dans le sable. Si tu ne vois pas de vapeur à midi, tu t'es trompé de chemin.",
+        summary:
+          "Wenna voit venir la pluie : elle atteindra les sources du désert à la prochaine nouvelle lune, et le troupeau traversera alors. Prends-lui de l'avance, au nord de Cinder Gate, et trouve Sabu à Warmwell.",
+        reminder: "Au nord de Stonefire, dans le désert. Sabu garde la source chaude de Warmwell.",
+        complete: [
+          "Un voyageur, venu du sud ? Assieds-toi près de la source. L'eau est chaude, et elle est gratuite.",
+          "Un troupeau de longs-cous, et un vieux mâle qui traîne la patte, à la nouvelle lune ? Alors ils auront besoin des sources. Et les sources ont besoin qu'on aille les voir.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-last-springs",
+    giverId: "sabu",
+    turnInId: "sabu",
+    requires: ["the-next-new-moon"],
+    level: 55,
+    objectives: [
+      { kind: "visit", mapId: "dry-heart", area: "Red Spring", count: 1 },
+      { kind: "visit", mapId: "dry-heart", area: "Bone Spring", count: 1 },
+      { kind: "visit", mapId: "dry-heart", area: "Last Spring", count: 1 },
+    ],
+    reward: { xp: 5800, money: 1200, items: {} },
+    text: {
+      en: {
+        title: "The Last Springs",
+        offer: [
+          "Mine is warm, and the herds won't drink it; it tastes of stone. They drink at three cold springs on the way north: the Red Spring east of here, the Bone Spring north, and the Last Spring west, on the road to the highlands.",
+          "My legs don't walk that far any more. Go and look at all three, and tell me what's in them.",
+        ],
+        accepted: "East, north and west. Take water. Don't count on finding any.",
+        summary:
+          "The herd drinks at three springs on its way north. Look at the Red Spring to the east, the Bone Spring to the north and the Last Spring to the west, then go back to Sabu.",
+        reminder: "The Red Spring east, the Bone Spring north, the Last Spring west. All three.",
+        complete: [
+          "Dry and dry. And the last one still filling, slowly, from underneath.",
+          "That's a bad year, but not the worst. When the rain comes, the dry ones fill from the top, and fast.",
+          "The tracks round the Last Spring worry me more. Big tracks that come and don't go. Something is lying up there, waiting for whatever comes to drink.",
+        ],
+      },
+      fr: {
+        title: "Les dernières sources",
+        offer: [
+          "La mienne est chaude, et les troupeaux n'en veulent pas ; elle a un goût de pierre. Ils boivent à trois sources froides en montant vers le nord : la source Rouge à l'est d'ici, la source aux Os au nord, et la Dernière source à l'ouest, sur la route des hautes terres.",
+          "Mes jambes ne vont plus si loin. Va voir les trois, et dis-moi ce qu'il y a dedans.",
+        ],
+        accepted: "À l'est, au nord et à l'ouest. Prends de l'eau. Ne compte pas en trouver.",
+        summary:
+          "Le troupeau boit à trois sources en montant vers le nord. Va voir la source Rouge à l'est, la source aux Os au nord et la Dernière source à l'ouest, puis retourne voir Sabu.",
+        reminder:
+          "La source Rouge à l'est, la source aux Os au nord, la Dernière source à l'ouest. Les trois.",
+        complete: [
+          "Sèche, et sèche. Et la dernière qui se remplit encore, lentement, par en dessous.",
+          "C'est une mauvaise année, mais pas la pire. Quand la pluie vient, les sèches se remplissent par le haut, et vite.",
+          "Ce qui m'inquiète, ce sont les traces autour de la Dernière source. De grosses traces qui viennent et ne repartent pas. Quelque chose est couché là-bas, et attend ce qui vient boire.",
+        ],
+      },
+    },
+  },
+  {
+    id: "sails-at-dawn",
+    giverId: "sabu",
+    turnInId: "sabu",
+    requires: ["the-last-springs"],
+    level: 56,
+    objectives: [{ kind: "catch", speciesId: "dimetrodon", mapId: "dry-heart", count: 1 }],
+    reward: { xp: 6000, money: 1250, items: { "forkfern-tea": 2 } },
+    text: {
+      en: {
+        title: "Sails at Dawn",
+        offer: [
+          "Before you go near that spring, you should understand the old ones. Everything out here was old before the long-necks came, and the old ones live by the sun.",
+          "At dawn the sail-backs line up on the rocks north-east of here, sails turned to the light. Bring me one, and I'll show you.",
+        ],
+        accepted: "The Sail Rocks, at first light. They're slow then. Later, they won't be.",
+        summary:
+          "Sabu wants to show you how the old creatures of the Dry Heart live. Tame a Dimetrodon, which bask on the Sail Rocks north-east of Warmwell, then go back to Sabu.",
+        reminder: "A sail-back, from the rocks north-east. Bring it to me.",
+        complete: [
+          "Feel its sail. Cold, still? Now hold it to the sun a while... and feel again.",
+          "The sun warms the sail, and the sail warms the beast. Until it has, it can barely walk. That's how most of the old ones are.",
+          "And that's why the hunters wait. A cold beast at dawn can't run. Whatever lies at the Last Spring knows the herd will come to drink at first light, stiff from the night.",
+        ],
+      },
+      fr: {
+        title: "Des voiles à l'aube",
+        offer: [
+          "Avant d'approcher de cette source, tu dois comprendre les anciens. Tout ce qui vit ici était déjà vieux avant l'arrivée des longs-cous, et les anciens vivent par le soleil.",
+          "À l'aube, les dos-à-voile s'alignent sur les rochers au nord-est d'ici, la voile tournée vers la lumière. Ramène-m'en un, et je te montrerai.",
+        ],
+        accepted:
+          "Les rochers aux Voiles, aux premières lueurs. Ils sont lents à cette heure-là. Plus tard, beaucoup moins.",
+        summary:
+          "Sabu veut te montrer comment vivent les vieilles créatures du désert. Apprivoise un Dimetrodon, qui se chauffent sur les rochers aux Voiles au nord-est de Warmwell, puis retourne voir Sabu.",
+        reminder: "Un dos-à-voile, des rochers du nord-est. Ramène-le-moi.",
+        complete: [
+          "Touche sa voile. Froide, encore ? Maintenant, tiens-la au soleil un moment... et touche de nouveau.",
+          "Le soleil chauffe la voile, et la voile chauffe la bête. Tant que ce n'est pas fait, elle marche à peine. La plupart des anciens sont ainsi.",
+          "Et c'est pour ça que les chasseurs attendent. À l'aube, une bête froide ne peut pas courir. Ce qui est couché à la Dernière source sait que le troupeau viendra boire aux premières lueurs, raide de la nuit.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-old-hunter",
+    giverId: "sabu",
+    turnInId: "sabu",
+    requires: ["sails-at-dawn"],
+    level: 57,
+    objectives: [{ kind: "setBattle", setBattleId: "last-spring-inostrancevia", count: 1 }],
+    reward: { xp: 7200, money: 1600, items: { "forkfern-balm": 3 } },
+    text: {
+      en: {
+        title: "The Old Hunter",
+        offer: [
+          "I went up to the Last Spring last night, as close as I dared. It's one of the sabre-teeth. Not the small kind that hunt in the scrub. The big one.",
+          "My grandmother saw one once, and nobody has since. I thought they were gone.",
+          "When the herd comes to drink at dawn, the bull will be last and slowest. Get it away from the water before the new moon.",
+        ],
+        accepted:
+          "The Last Spring, on the road west. It lies in the mud on the near side. Go while you are warm and it isn't.",
+        summary:
+          "A huge Inostrancevia lies in the mud at the Last Spring, waiting for the herd and the slow old bull to come and drink. Drive it off before the new moon, then go back to Sabu.",
+        reminder: "The Last Spring, to the west. Get the sabre-tooth away from the water.",
+        complete: [
+          "It went back into the rocks? Then it will go hungry a while, and hunt the scrub like the others.",
+          "That may be the last of its kind, out there. There was a time the whole world belonged to its kind. Now one of them waits at a spring for an old long-neck.",
+        ],
+        completeIfTamed: [
+          "It came with you. The big sabre-tooth, walking behind you like a dog.",
+          "That may be the last of its kind. There was a time the whole world belonged to them, and now the last one follows a traveller from the south.",
+          "Look after it. Nobody will ever see another.",
+        ],
+      },
+      fr: {
+        title: "Le vieux chasseur",
+        offer: [
+          "Je suis monté à la Dernière source cette nuit, aussi près que j'ai osé. C'est un des dents-de-sabre. Pas les petits qui chassent dans les broussailles. Le grand.",
+          "Ma grand-mère en a vu un, une fois, et personne depuis. Je les croyais disparus.",
+          "Quand le troupeau viendra boire à l'aube, le vieux mâle sera le dernier et le plus lent. Éloigne cette bête de l'eau avant la nouvelle lune.",
+        ],
+        accepted:
+          "La Dernière source, sur la route de l'ouest. Il est couché dans la boue, du côté de la route. Vas-y pendant que tu es chaud et lui non.",
+        summary:
+          "Un énorme Inostrancevia est couché dans la boue de la Dernière source, et attend que le troupeau et le vieux mâle viennent boire. Chasse-le avant la nouvelle lune, puis retourne voir Sabu.",
+        reminder: "La Dernière source, à l'ouest. Éloigne le dent-de-sabre de l'eau.",
+        complete: [
+          "Il est reparti dans les rochers ? Alors il aura faim un moment, et il chassera dans les broussailles comme les autres.",
+          "C'est peut-être le dernier de son espèce, là-bas. Il fut un temps où le monde entier appartenait aux siens. Aujourd'hui, l'un d'eux attend un vieux long-cou au bord d'une source.",
+        ],
+        completeIfTamed: [
+          "Il est venu avec toi. Le grand dent-de-sabre, qui te suit comme un chien.",
+          "C'est peut-être le dernier de son espèce. Il fut un temps où le monde entier appartenait aux siens, et voilà que le dernier suit un voyageur venu du sud.",
+          "Prends soin de lui. Personne n'en reverra jamais un autre.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-herd-comes-through",
+    giverId: "sabu",
+    turnInId: "sabu",
+    requires: ["the-old-hunter"],
+    level: 58,
+    objectives: [{ kind: "visit", mapId: "dry-heart", area: "Last Spring", count: 1 }],
+    reward: { xp: 7600, money: 1700, items: {} },
+    text: {
+      en: {
+        title: "The Herd Comes Through",
+        offer: [
+          "Smell that? Rain, at last, on the far side of the sand. Tonight is the new moon.",
+          "By morning the springs will be full and the herd will be here. Go to the Last Spring and watch them drink. Then come and tell an old man about it.",
+        ],
+        accepted: "The Last Spring. Stand back from the water and let them come.",
+        summary:
+          "The rain has reached the Dry Heart at the new moon, and the herd is coming through. Go to the Last Spring to watch them drink, then go back to Sabu.",
+        reminder: "The Last Spring, to the west. Watch the herd drink.",
+        complete: [
+          "They all drank? And the old bull too, last of all, standing in the water up to his knees?",
+          "And then west, toward the highlands. They always go that way. The road goes up through the Fernwall to the slopes where the long-necks lay their eggs. Where they all began, my grandmother said.",
+          "If you follow him there, come back one day and tell me how it ends.",
+        ],
+      },
+      fr: {
+        title: "Le troupeau passe",
+        offer: [
+          "Tu sens ? La pluie, enfin, de l'autre côté du sable. Cette nuit, c'est la nouvelle lune.",
+          "Au matin, les sources seront pleines et le troupeau sera là. Va à la Dernière source et regarde-les boire. Puis reviens raconter ça à un vieil homme.",
+        ],
+        accepted: "La Dernière source. Tiens-toi loin de l'eau, et laisse-les venir.",
+        summary:
+          "La pluie a atteint le désert à la nouvelle lune, et le troupeau traverse. Va à la Dernière source les regarder boire, puis retourne voir Sabu.",
+        reminder: "La Dernière source, à l'ouest. Regarde le troupeau boire.",
+        complete: [
+          "Ils ont tous bu ? Et le vieux mâle aussi, le dernier, dans l'eau jusqu'aux genoux ?",
+          "Et ensuite vers l'ouest, vers les hautes terres. Ils vont toujours par là. La route monte par le Fernwall jusqu'aux pentes où les longs-cous pondent. Là où tout a commencé pour eux, disait ma grand-mère.",
+          "Si tu le suis là-bas, reviens un jour me dire comment ça finit.",
+        ],
+      },
+    },
+  },
 ];

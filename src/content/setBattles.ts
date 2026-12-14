@@ -255,6 +255,28 @@ export const SET_BATTLES = [
       },
     },
   },
+  {
+    id: "last-spring-inostrancevia",
+    speciesId: "inostrancevia",
+    level: 58,
+    questId: "the-old-hunter",
+    text: {
+      en: {
+        challenge: [
+          "The mud round the last spring is churned with tracks, all coming to drink and none going away.",
+          "What you took for a red rock at the water's edge breathes out. It is lying in the mud, waiting, and it has been waiting a long time.",
+          "The Inostrancevia rises, and its jaw drops open on two fangs as long as your hand.",
+        ],
+      },
+      fr: {
+        challenge: [
+          "La boue autour de la dernière source est labourée de traces, toutes venues boire, aucune repartie.",
+          "Ce que tu prenais pour un rocher rouge au bord de l'eau expire longuement. Il est couché dans la boue, il attend, et depuis longtemps.",
+          "L'Inostrancevia se lève, et sa mâchoire s'ouvre sur deux crocs longs comme ta main.",
+        ],
+      },
+    },
+  },
 ] as const satisfies readonly SetBattleContent[];
 
 export type SetBattleId = (typeof SET_BATTLES)[number]["id"];
