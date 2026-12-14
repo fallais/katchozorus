@@ -29,6 +29,8 @@ export const SHOPS: readonly ShopContent[] = [
       always("cycad-nut"),
       always("horsetail-poultice"),
       always("emberroot-tonic"),
+      { itemId: "forkfern-balm", afterQuest: "teeth-in-the-ash" },
+      { itemId: "forkfern-tea", afterQuest: "teeth-in-the-ash" },
     ],
   },
 ];

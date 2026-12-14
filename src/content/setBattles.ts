@@ -214,7 +214,7 @@ export const SET_BATTLES = [
   {
     id: "deep-pool-mastodonsaurus",
     speciesId: "mastodonsaurus",
-    level: 46,
+    level: 48,
     questId: "the-last-deep-pool",
     text: {
       en: {
@@ -236,7 +236,7 @@ export const SET_BATTLES = [
   {
     id: "channel-shonisaurus",
     speciesId: "shonisaurus",
-    level: 55,
+    level: 57,
     questId: "the-channel",
     text: {
       en: {

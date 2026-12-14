@@ -11,7 +11,7 @@
   "tileheight": 32,
   "compressionlevel": -1,
   "nextlayerid": 4,
-  "nextobjectid": 35,
+  "nextobjectid": 36,
   "properties": [
     {
       "name": "name",
@@ -8284,6 +8284,25 @@
         },
         {
           "id": 26,
+          "name": "stonewood-log-1",
+          "type": "gather",
+          "point": true,
+          "x": 1168,
+          "y": 2608,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "stonewood-log"
+            }
+          ]
+        },
+        {
+          "id": 27,
           "x": 864,
           "y": 1376,
           "width": 1056,
@@ -8295,7 +8314,7 @@
           "properties": []
         },
         {
-          "id": 27,
+          "id": 28,
           "x": 1216,
           "y": 2368,
           "width": 416,
@@ -8307,7 +8326,7 @@
           "properties": []
         },
         {
-          "id": 28,
+          "id": 29,
           "x": 1728,
           "y": 128,
           "width": 960,
@@ -8319,7 +8338,7 @@
           "properties": []
         },
         {
-          "id": 29,
+          "id": 30,
           "x": 128,
           "y": 704,
           "width": 512,
@@ -8331,7 +8350,7 @@
           "properties": []
         },
         {
-          "id": 30,
+          "id": 31,
           "x": 1408,
           "y": 2784,
           "width": 64,
@@ -8354,7 +8373,7 @@
           ]
         },
         {
-          "id": 31,
+          "id": 32,
           "x": 2784,
           "y": 800,
           "width": 32,
@@ -8377,7 +8396,7 @@
           ]
         },
         {
-          "id": 32,
+          "id": 33,
           "x": 0,
           "y": 608,
           "width": 32,
@@ -8400,7 +8419,7 @@
           ]
         },
         {
-          "id": 33,
+          "id": 34,
           "x": 1664,
           "y": 0,
           "width": 32,
@@ -8423,7 +8442,7 @@
           ]
         },
         {
-          "id": 34,
+          "id": 35,
           "x": 1376,
           "y": 1696,
           "width": 32,

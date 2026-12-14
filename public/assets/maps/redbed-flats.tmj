@@ -11,7 +11,7 @@
   "tileheight": 32,
   "compressionlevel": -1,
   "nextlayerid": 4,
-  "nextobjectid": 25,
+  "nextobjectid": 29,
   "properties": [
     {
       "name": "name",
@@ -4255,6 +4255,82 @@
         },
         {
           "id": 18,
+          "name": "stonewood-log-1",
+          "type": "gather",
+          "point": true,
+          "x": 368,
+          "y": 1072,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "stonewood-log"
+            }
+          ]
+        },
+        {
+          "id": 19,
+          "name": "stonewood-log-2",
+          "type": "gather",
+          "point": true,
+          "x": 2320,
+          "y": 208,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "stonewood-log"
+            }
+          ]
+        },
+        {
+          "id": 20,
+          "name": "forkfern-bush-1",
+          "type": "gather",
+          "point": true,
+          "x": 1776,
+          "y": 1264,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "forkfern-bush"
+            }
+          ]
+        },
+        {
+          "id": 21,
+          "name": "forkfern-bush-2",
+          "type": "gather",
+          "point": true,
+          "x": 400,
+          "y": 688,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "forkfern-bush"
+            }
+          ]
+        },
+        {
+          "id": 22,
           "x": 288,
           "y": 192,
           "width": 544,
@@ -4266,7 +4342,7 @@
           "properties": []
         },
         {
-          "id": 19,
+          "id": 23,
           "x": 832,
           "y": 832,
           "width": 576,
@@ -4278,7 +4354,7 @@
           "properties": []
         },
         {
-          "id": 20,
+          "id": 24,
           "x": 1120,
           "y": 480,
           "width": 288,
@@ -4290,7 +4366,7 @@
           "properties": []
         },
         {
-          "id": 21,
+          "id": 25,
           "x": 1632,
           "y": 768,
           "width": 288,
@@ -4302,7 +4378,7 @@
           "properties": []
         },
         {
-          "id": 22,
+          "id": 26,
           "x": 1856,
           "y": 192,
           "width": 288,
@@ -4314,7 +4390,7 @@
           "properties": []
         },
         {
-          "id": 23,
+          "id": 27,
           "x": 0,
           "y": 832,
           "width": 32,
@@ -4337,7 +4413,7 @@
           ]
         },
         {
-          "id": 24,
+          "id": 28,
           "x": 1696,
           "y": 0,
           "width": 64,

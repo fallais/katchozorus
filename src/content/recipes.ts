@@ -41,6 +41,22 @@ export const RECIPES = [
     output: { itemId: "emberroot-tonic", count: 1 },
   },
   {
+    id: "forkfern-balm",
+    profession: "herbalism",
+    level: 16,
+    xp: 34,
+    ingredients: { "forkfern-leaf": 3, "horsetail-stem": 1 },
+    output: { itemId: "forkfern-balm", count: 1 },
+  },
+  {
+    id: "forkfern-tea",
+    profession: "herbalism",
+    level: 18,
+    xp: 36,
+    ingredients: { "forkfern-leaf": 2, "cone-flower-bud": 2 },
+    output: { itemId: "forkfern-tea", count: 1 },
+  },
+  {
     id: "amber-lure",
     profession: "mining",
     level: 3,
@@ -55,6 +71,14 @@ export const RECIPES = [
     xp: 28,
     ingredients: { "raw-amber": 3, obsidian: 1 },
     output: { itemId: "clear-amber", count: 1 },
+  },
+  {
+    id: "stonewood-lure",
+    profession: "mining",
+    level: 16,
+    xp: 34,
+    ingredients: { stonewood: 2, obsidian: 1 },
+    output: { itemId: "stonewood-lure", count: 1 },
   },
   {
     id: "bone-lure",

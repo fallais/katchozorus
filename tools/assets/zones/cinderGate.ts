@@ -146,6 +146,7 @@ export function cinderGate(): ZoneBlueprint {
       { node: "obsidian-flow", near: [70, 20], on: ["ash"], beside: ["lava"] },
       { node: "emberroot-tuft", near: [30, 34], on: ["ash", "ash-scrub"] },
       { node: "emberroot-tuft", near: [66, 66], on: ["ash", "ash-scrub"] },
+      { node: "stonewood-log", near: [40, 60], on: ["ash"], beside: ["rock-wall"] },
     ],
   );
 

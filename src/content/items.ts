@@ -151,6 +151,57 @@ export const ITEMS = [
     },
   },
   {
+    id: "forkfern-balm",
+    price: 1500,
+    effect: { kind: "restoreHp", amount: 160 },
+    text: {
+      en: {
+        name: "Forkfern Balm",
+        description:
+          "Forkfern leaves pounded with horsetail into a thick green paste. Restores 160 HP.",
+      },
+      fr: {
+        name: "Baume de fourchefougère",
+        description:
+          "Des feuilles de fourchefougère pilées avec de la prêle en une pâte verte épaisse. Rend 160 PV.",
+      },
+    },
+  },
+  {
+    id: "forkfern-tea",
+    price: 1300,
+    effect: { kind: "restoreStamina", amount: 60 },
+    text: {
+      en: {
+        name: "Forkfern Tea",
+        description:
+          "Forkfern leaves steeped with cone-flower buds. Bitter first, sweet after. Restores 60 stamina.",
+      },
+      fr: {
+        name: "Infusion de fourchefougère",
+        description:
+          "Des feuilles de fourchefougère infusées avec des boutons de fleur-cône. Amère d'abord, sucrée ensuite. Rend 60 points d'endurance.",
+      },
+    },
+  },
+  {
+    id: "stonewood-lure",
+    price: 1000,
+    effect: { kind: "lure", bonus: 2 },
+    text: {
+      en: {
+        name: "Stonewood Lure",
+        description:
+          "Cut from a tree that turned to stone, red and gold in its rings. Creatures that would never trust amber come close for it.",
+      },
+      fr: {
+        name: "Leurre de bois-pierre",
+        description:
+          "Taillé dans un arbre changé en pierre, rouge et or dans ses cernes. Les créatures qui ne se fieraient jamais à l'ambre s'en approchent.",
+      },
+    },
+  },
+  {
     id: "fern-frond",
     price: 20,
     effect: { kind: "material" },
@@ -210,6 +261,23 @@ export const ITEMS = [
         name: "Braiseracine",
         description:
           "Une racine rouge qui pousse dans la cendre chaude. Même crue, elle pique la langue.",
+      },
+    },
+  },
+  {
+    id: "forkfern-leaf",
+    price: 110,
+    effect: { kind: "material" },
+    text: {
+      en: {
+        name: "Forkfern Leaf",
+        description:
+          "A leathery frond that splits in two at the stem, like a hand with two fingers. It grows where ferns dry out.",
+      },
+      fr: {
+        name: "Feuille de fourchefougère",
+        description:
+          "Une fronde coriace qui se partage en deux dès la tige, comme une main à deux doigts. Elle pousse là où les fougères sèchent.",
       },
     },
   },
@@ -293,6 +361,23 @@ export const ITEMS = [
         name: "Obsidienne",
         description:
           "Du verre volcanique noir. Son fil est assez fin pour polir l'ambre jusqu'à le rendre limpide.",
+      },
+    },
+  },
+  {
+    id: "stonewood",
+    price: 100,
+    effect: { kind: "material" },
+    text: {
+      en: {
+        name: "Stonewood",
+        description:
+          "A chip of a fallen trunk that turned to stone, bark and rings and all. It is banded red, gold and purple.",
+      },
+      fr: {
+        name: "Bois-pierre",
+        description:
+          "Un éclat d'un tronc tombé et changé en pierre, écorce et cernes compris. Il est veiné de rouge, d'or et de violet.",
       },
     },
   },

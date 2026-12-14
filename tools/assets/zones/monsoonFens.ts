@@ -146,6 +146,8 @@ export function monsoonFens(): ZoneBlueprint {
       },
       { node: "amber-seam", near: [40, 6], on: ["grass"], beside: ["tree-base"] },
       { node: "amber-seam", near: [84, 36], on: ["grass"], beside: ["tree-base"] },
+      { node: "forkfern-bush", near: [50, 30], on: ["grass", "ferns"] },
+      { node: "forkfern-bush", near: [10, 30], on: ["grass", "ferns"] },
     ],
   );
 

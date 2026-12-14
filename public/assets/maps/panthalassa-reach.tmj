@@ -11,7 +11,7 @@
   "tileheight": 32,
   "compressionlevel": -1,
   "nextlayerid": 4,
-  "nextobjectid": 19,
+  "nextobjectid": 21,
   "properties": [
     {
       "name": "name",
@@ -4183,6 +4183,44 @@
         },
         {
           "id": 14,
+          "name": "forkfern-bush-1",
+          "type": "gather",
+          "point": true,
+          "x": 1296,
+          "y": 336,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "forkfern-bush"
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "name": "stonewood-log-1",
+          "type": "gather",
+          "point": true,
+          "x": 1616,
+          "y": 208,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "stonewood-log"
+            }
+          ]
+        },
+        {
+          "id": 16,
           "x": 1056,
           "y": 128,
           "width": 576,
@@ -4194,7 +4232,7 @@
           "properties": []
         },
         {
-          "id": 15,
+          "id": 17,
           "x": 384,
           "y": 832,
           "width": 2112,
@@ -4206,7 +4244,7 @@
           "properties": []
         },
         {
-          "id": 16,
+          "id": 18,
           "x": 960,
           "y": 1184,
           "width": 1152,
@@ -4218,7 +4256,7 @@
           "properties": []
         },
         {
-          "id": 17,
+          "id": 19,
           "x": 2784,
           "y": 640,
           "width": 32,
@@ -4241,7 +4279,7 @@
           ]
         },
         {
-          "id": 18,
+          "id": 20,
           "x": 928,
           "y": 0,
           "width": 64,

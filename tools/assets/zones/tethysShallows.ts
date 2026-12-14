@@ -100,6 +100,7 @@ export function tethysShallows(): ZoneBlueprint {
       { node: "fern-patch", near: [10, 16], on: ["sand", "sand-tufts"], beside: ["palm-base"] },
       { node: "fern-patch", near: [14, 34], on: ["sand", "sand-tufts"], beside: ["palm-base"] },
       { node: "flint-nodule", near: [20, 8], on: ["sand"], beside: ["palm-base"] },
+      { node: "forkfern-bush", near: [26, 24], on: ["sand", "sand-tufts"], beside: ["palm-base"] },
     ],
   );
 

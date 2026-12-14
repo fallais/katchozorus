@@ -132,6 +132,8 @@ export function panthalassaReach(): ZoneBlueprint {
       { node: "flint-nodule", near: [76, 24], on: ["clay"], beside: ["limestone"] },
       { node: "horsetail-bed", near: [57, 9], on: ["clay", "dry-grass"], beside: ["water"] },
       { node: "fern-patch", near: [14, 8], on: ["clay", "dry-grass"] },
+      { node: "forkfern-bush", near: [40, 10], on: ["clay", "dry-grass"] },
+      { node: "stonewood-log", near: [50, 28], on: ["clay"], beside: ["limestone"] },
     ],
   );
 

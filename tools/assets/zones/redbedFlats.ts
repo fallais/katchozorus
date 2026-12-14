@@ -148,6 +148,10 @@ export function redbedFlats(): ZoneBlueprint {
         on: ["red-earth", "mud", "reeds"],
         beside: ["water"],
       },
+      { node: "stonewood-log", near: [20, 26], on: ["red-earth"], beside: ["mesa"] },
+      { node: "stonewood-log", near: [72, 8], on: ["red-earth"], beside: ["mesa"] },
+      { node: "forkfern-bush", near: [56, 38], on: ["red-earth"] },
+      { node: "forkfern-bush", near: [12, 20], on: ["red-earth"] },
     ],
   );
 

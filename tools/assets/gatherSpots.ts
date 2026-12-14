@@ -18,6 +18,13 @@ const EMBERROOT_LIGHT = hex("#e8644a");
 const SEED = hex("#e07a2c");
 const BUD = hex("#d86a8a");
 const BUD_LIGHT = hex("#f2a0b8");
+const FORKFERN = hex("#7a8a3a");
+const FORKFERN_LIGHT = hex("#a4b456");
+const FORKFERN_DARK = hex("#4e5a26");
+const STONEWOOD = hex("#a8503a");
+const STONEWOOD_LIGHT = hex("#d88a4a");
+const STONEWOOD_GOLD = hex("#e8c060");
+const STONEWOOD_PURPLE = hex("#7a4a6a");
 
 type Draw = (image: PixelImage) => void;
 
@@ -180,6 +187,61 @@ function emberroot(image: PixelImage, ready: boolean): void {
 
 const emberrootReady: Draw = (image) => emberroot(image, true);
 const emberrootSpent: Draw = (image) => emberroot(image, false);
+
+/** Each frond splits in two at its base, the mark of the Triassic seed fern. */
+function forkfern(image: PixelImage, ready: boolean): void {
+  const p = new Painter(image);
+  p.line([16, BASE - 1], [16, BASE - 6], 2, PALETTE.trunkDark);
+  const fronds: readonly (readonly [number, number])[] = ready
+    ? [
+        [-10, -8],
+        [-5, -14],
+        [5, -14],
+        [10, -8],
+      ]
+    : [
+        [-5, -5],
+        [5, -5],
+      ];
+  for (const [dx, dy] of fronds) {
+    const fork: [number, number] = [16 + dx * 0.35, BASE - 6 + dy * 0.35];
+    p.line([16, BASE - 6], fork, 1, FORKFERN_DARK);
+    for (const spread of [-2.5, 2.5]) {
+      const tip: [number, number] = [16 + dx + spread, BASE - 6 + dy - Math.abs(spread) * 0.4];
+      p.line(fork, tip, 2, FORKFERN);
+      p.line(fork, [tip[0] - spread * 0.3, tip[1] + 1], 1, FORKFERN_LIGHT);
+    }
+  }
+  finish(image, FORKFERN_DARK);
+}
+
+const forkfernReady: Draw = (image) => forkfern(image, true);
+const forkfernSpent: Draw = (image) => forkfern(image, false);
+
+/** A trunk lying on its side, its cut end showing rings turned to banded stone. */
+function stonewood(image: PixelImage, ready: boolean): void {
+  const p = new Painter(image);
+  const length = ready ? 18 : 9;
+  const left = 22 - length;
+  p.rect(left, BASE - 9, length, 8, STONEWOOD);
+  p.line([left, BASE - 8], [22, BASE - 8], 1, STONEWOOD_LIGHT);
+  p.line([left + 2, BASE - 4], [20, BASE - 4], 1, STONEWOOD_PURPLE);
+  speckle(image, 337, 0.1, 0.15);
+  p.ellipse([23, BASE - 5], 4, 4.5, STONEWOOD_LIGHT);
+  p.ellipse([23, BASE - 5], 2.6, 3, STONEWOOD_GOLD);
+  p.ellipse([23, BASE - 5], 1.2, 1.4, STONEWOOD_PURPLE);
+  finish(image, mix(STONEWOOD_PURPLE, INK, 0.5));
+  if (ready) {
+    image.set(9, BASE - 10, STONEWOOD_GOLD);
+    image.set(15, BASE - 10, STONEWOOD_GOLD);
+  } else {
+    image.set(9, BASE, STONEWOOD_LIGHT);
+    image.set(6, BASE - 1, STONEWOOD);
+  }
+}
+
+const stonewoodReady: Draw = (image) => stonewood(image, true);
+const stonewoodSpent: Draw = (image) => stonewood(image, false);
 
 function rock(image: PixelImage, face: Rgba, height: number, seed: number): Painter {
   const p = new Painter(image);
@@ -366,9 +428,11 @@ const SPOTS: Readonly<Record<GatherNodeId, readonly [ready: Draw, spent: Draw]>>
   "horsetail-bed": [horsetailReady, horsetailSpent],
   "cone-flower": [coneFlowerReady, coneFlowerSpent],
   "emberroot-tuft": [emberrootReady, emberrootSpent],
+  "forkfern-bush": [forkfernReady, forkfernSpent],
   "flint-nodule": [flintReady, flintSpent],
   "amber-seam": [amberReady, amberSpent],
   "obsidian-flow": [obsidianReady, obsidianSpent],
+  "stonewood-log": [stonewoodReady, stonewoodSpent],
   "bone-bed": [boneBedReady, boneBedSpent],
   "shale-bank": [shaleBankReady, shaleBankSpent],
   "ash-bed": [ashBedReady, ashBedSpent],
