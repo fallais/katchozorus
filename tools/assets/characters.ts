@@ -389,4 +389,18 @@ export const CHARACTER_OUTFITS: Readonly<Record<CharacterLook, Outfit>> = {
     pack: null,
     robe: true,
   },
+  leafcutter: {
+    ...TAN,
+    hair: hex("#1e1610"),
+    headwear: { kind: "headband", color: hex("#a4b456") },
+    top: hex("#7a8a3a"),
+    topDark: hex("#5a6628"),
+    front: hex("#c8a878"),
+    belt: hex("#8a4a2a"),
+    legs: hex("#6a5236"),
+    legsDark: hex("#503c26"),
+    boots: hex("#33241a"),
+    pack: { color: hex("#9a7a4a"), flap: hex("#7a5c34"), buckle: hex("#a4b456") },
+    robe: false,
+  },
 };

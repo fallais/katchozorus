@@ -54,6 +54,8 @@ const HEAPS = {
   rim: [62, 9],
 } as const satisfies Readonly<Record<string, Point>>;
 const LONE_MESA: Point = [60, 31];
+/** Where Odo cuts forkfern for the herd-singers, and the Kannemeyeria crop it after him. */
+const FORKFERN_SLOPE: Point = [16, 33];
 
 /**
  * Red flats under a hard sky, crossed by the long-necks' road from the Gate to the Fens. The river is
@@ -132,6 +134,8 @@ export function redbedFlats(): ZoneBlueprint {
     .scatter("skull", { on: ["red-earth"], density: 0.003, clearance: 2 })
     .scatter("ribs", { on: ["red-earth", "mud"], density: 0.004, clearance: 2 });
 
+  zone.blob(FORKFERN_SLOPE, [8, 4], "dry-brush", onEarth);
+
   const west = crossTo(zone, ID, "cinder-gate", "red-tracks");
   const north = crossTo(zone, ID, "monsoon-fens", "red-tracks");
   const gather = placeGatherSpots(
@@ -152,6 +156,8 @@ export function redbedFlats(): ZoneBlueprint {
       { node: "stonewood-log", near: [72, 8], on: ["red-earth"], beside: ["mesa"] },
       { node: "forkfern-bush", near: [56, 38], on: ["red-earth"] },
       { node: "forkfern-bush", near: [12, 20], on: ["red-earth"] },
+      { node: "forkfern-bush", near: [11, 31], on: ["red-earth"], beside: ["dry-brush"] },
+      { node: "forkfern-bush", near: [21, 37], on: ["red-earth"], beside: ["dry-brush"] },
     ],
   );
 
@@ -185,11 +191,13 @@ export function redbedFlats(): ZoneBlueprint {
     characters: [
       { character: "ebba", ...point(at(7, 9)), facing: "down" },
       { character: "sira", ...point(at(12, 5)), facing: "left" },
+      { character: "odo", ...point(at(4, 5)), facing: "right" },
     ],
     gatherSpots: gather,
     areas: [
       { name: "Redfold", x: CAMP[0] - 1, y: CAMP[1] - 1, width: 17, height: 17 },
       { name: "Water Holes", x: 26, y: 26, width: 18, height: 15 },
+      { name: "Forkfern Slope", x: 7, y: 28, width: 19, height: 12 },
       around("Dry Ford Heap", HEAPS.ford, [9, 7]),
       around("Lone Mesa Heap", HEAPS.mesa, [9, 7]),
       around("Rim Heap", HEAPS.rim, [9, 7]),

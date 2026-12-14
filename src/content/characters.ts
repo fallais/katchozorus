@@ -28,6 +28,7 @@ export const CHARACTER_LOOKS = [
   "weaver",
   "resintapper",
   "springkeeper",
+  "leafcutter",
 ] as const;
 export type CharacterLook = (typeof CHARACTER_LOOKS)[number];
 
@@ -491,6 +492,20 @@ export const CHARACTERS = [
       fr: {
         name: "Sabu, gardien de la source",
         idle: "L'eau remonte chaude de sous le sable, comme pour la mère de ma mère. Ici, c'est la seule nouvelle qui compte.",
+      },
+    },
+  },
+  {
+    id: "odo",
+    look: "leafcutter",
+    text: {
+      en: {
+        name: "Odo the leaf-cutter",
+        idle: "A herd-singer with a sore throat is no use to anyone. That's what the forkfern is for.",
+      },
+      fr: {
+        name: "Odo, coupeur de feuilles",
+        idle: "Un chanteur de troupeau qui a mal à la gorge ne sert à rien. C'est à ça que sert la fourchefougère.",
       },
     },
   },

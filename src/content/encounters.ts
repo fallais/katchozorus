@@ -164,7 +164,8 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "herrerasaurus", minLevel: 41, maxLevel: 43, weight: 12 },
     ],
   },
-  // The open brush everywhere else; the tusked Placerias hold what water is left in the riverbed.
+  // The open brush everywhere else; the tusked Placerias hold what water is left in the riverbed, and
+  // the beaked Kannemeyeria crop the forkfern by Redfold, where the plume-lizards live.
   "redbed-flats": {
     rate: 0.12,
     slots: [
@@ -175,8 +176,15 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "desmatosuchus", minLevel: 44, maxLevel: 46, weight: 12 },
       { speciesId: "placerias", minLevel: 44, maxLevel: 46, weight: 8 },
       { speciesId: "postosuchus", minLevel: 45, maxLevel: 47, weight: 4 },
+      { speciesId: "kannemeyeria", minLevel: 44, maxLevel: 46, weight: 4 },
     ],
     habitats: {
+      "Forkfern Slope": [
+        { speciesId: "kannemeyeria", minLevel: 44, maxLevel: 46, weight: 40 },
+        { speciesId: "longisquama", minLevel: 43, maxLevel: 45, weight: 30 },
+        { speciesId: "plateosaurus", minLevel: 43, maxLevel: 45, weight: 15 },
+        { speciesId: "cynognathus", minLevel: 44, maxLevel: 46, weight: 15 },
+      ],
       "Water Holes": [
         { speciesId: "placerias", minLevel: 44, maxLevel: 47, weight: 40 },
         { speciesId: "hyperodapedon", minLevel: 43, maxLevel: 45, weight: 20 },
