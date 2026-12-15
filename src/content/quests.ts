@@ -5,6 +5,9 @@ import { EMBERSTRAND_QUESTS } from "./emberstrandQuests";
 import { SMOKE_ROAD_QUESTS } from "./smokeRoadQuests";
 import { TETHYS_QUESTS } from "./tethysQuests";
 import { REDBED_QUESTS } from "./redbedQuests";
+import { MONSOON_QUESTS } from "./monsoonQuests";
+import { PANTHALASSA_QUESTS } from "./panthalassaQuests";
+import { FERNWALL_QUESTS } from "./fernwallQuests";
 import { SIDE_QUESTS } from "./sideQuests";
 import { TRADE_QUESTS } from "./tradeQuests";
 import { LASTWATER_QUESTS } from "./lastwaterQuests";
@@ -1063,6 +1066,9 @@ export const QUEST_CHAINS: readonly QuestChain[] = [
   { id: "tethys-shallows", kind: "side", quests: TETHYS_QUESTS },
   { id: "redbed-flats", kind: "side", quests: REDBED_QUESTS },
   { id: "trade", kind: "side", quests: TRADE_QUESTS },
+  { id: "monsoon-fens", kind: "side", quests: MONSOON_QUESTS },
+  { id: "panthalassa-reach", kind: "side", quests: PANTHALASSA_QUESTS },
+  { id: "fernwall-highlands", kind: "side", quests: FERNWALL_QUESTS },
   { id: "verdant-hollow", kind: "side", quests: HOLLOW_QUESTS },
 ];
 
