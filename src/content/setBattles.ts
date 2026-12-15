@@ -277,6 +277,28 @@ export const SET_BATTLES = [
       },
     },
   },
+  {
+    id: "oldest-slope-erythrosuchus",
+    speciesId: "erythrosuchus",
+    level: 60,
+    questId: "guarding-the-nests",
+    text: {
+      en: {
+        challenge: [
+          "Every mother on the slope is on her feet, head high, and not one of them makes a sound.",
+          "Down in the ferns, a head as long as a man is coming up the slope, as red as the leaves around it. Behind you, the old bull lifts his neck off the ground.",
+          "The Erythrosuchus opens its jaws and comes on, straight for the nest.",
+        ],
+      },
+      fr: {
+        challenge: [
+          "Sur la pente, toutes les mères sont debout, la tête haute, et pas une ne fait de bruit.",
+          "En bas, dans les fougères, une tête aussi longue qu'un homme monte la pente, rouge comme les feuilles autour d'elle. Derrière toi, le vieux mâle soulève son cou du sol.",
+          "L'Erythrosuchus ouvre la gueule et avance, droit sur le nid.",
+        ],
+      },
+    },
+  },
 ] as const satisfies readonly SetBattleContent[];
 
 export type SetBattleId = (typeof SET_BATTLES)[number]["id"];

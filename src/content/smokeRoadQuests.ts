@@ -1039,4 +1039,340 @@ export const SMOKE_ROAD_QUESTS: readonly QuestContent[] = [
       },
     },
   },
+  {
+    id: "up-the-fernwall",
+    giverId: "sabu",
+    turnInId: "teru",
+    requires: ["the-herd-comes-through"],
+    level: 58,
+    objectives: [{ kind: "visit", mapId: "fernwall-highlands", area: "Highnest", count: 1 }],
+    reward: { xp: 6200, money: 1300, items: {} },
+    text: {
+      en: {
+        title: "Up the Fernwall",
+        offer: [
+          "Still here? The herd left at first light. The bull went last, as always, and slower than yesterday.",
+          "The road climbs west out of the sand into the Fernwall. At the top there's a village of nest-wardens, Highnest. Teru keeps the count of the giants' eggs there, as her mother did.",
+          "Tell her Sabu sent you, and that the bull is coming. She'll want to know.",
+        ],
+        accepted: "West, past the Last Spring, and up. You'll smell the ferns before you see them.",
+        summary:
+          "The herd has left the Dry Heart for the highlands, the old bull last of all. Follow the road west into Fernwall Highlands, to the nest-wardens' village of Highnest, and find Teru.",
+        reminder: "West, up into the ferns. Highnest is at the top of the road.",
+        complete: [
+          "Sabu sent you? Then the old salt is still alive. Sit down, sit.",
+          "The bull? Yes. The herd came up this morning, and he came after it, a long way after. He's lying in the ferns below the village now, getting his breath back.",
+          "Every summer the giants come up this road to lay, and every summer a few old ones come with them who won't go down again. We call it walking home.",
+        ],
+      },
+      fr: {
+        title: "Vers le Fernwall",
+        offer: [
+          "Encore là ? Le troupeau est parti aux premières lueurs. Le vieux mâle en dernier, comme toujours, et plus lent qu'hier.",
+          "La route quitte le sable vers l'ouest et monte dans le Fernwall. Tout en haut, il y a un village de gardiens de nids, Highnest. Teru y tient le compte des œufs des géants, comme sa mère avant elle.",
+          "Dis-lui que c'est Sabu qui t'envoie, et que le vieux mâle arrive. Elle voudra le savoir.",
+        ],
+        accepted:
+          "À l'ouest, après la Dernière source, et ça monte. Tu sentiras les fougères avant de les voir.",
+        summary:
+          "Le troupeau a quitté le désert pour les hautes terres, le vieux mâle le dernier de tous. Suis la route vers l'ouest dans les Fernwall Highlands, jusqu'au village des gardiens de nids, Highnest, et trouve Teru.",
+        reminder: "À l'ouest, dans les fougères. Highnest est tout en haut de la route.",
+        complete: [
+          "Sabu t'envoie ? Alors le vieux sel est toujours en vie. Assieds-toi, assieds-toi.",
+          "Le vieux mâle ? Oui. Le troupeau est monté ce matin, et lui derrière, très loin derrière. Il est couché dans les fougères sous le village, il reprend son souffle.",
+          "Chaque été, les géants montent par cette route pour pondre, et chaque été, quelques vieux montent avec eux et ne redescendent plus. On appelle ça rentrer chez soi.",
+        ],
+      },
+    },
+  },
+  {
+    id: "mouse-small",
+    giverId: "teru",
+    turnInId: "teru",
+    requires: ["up-the-fernwall"],
+    level: 58,
+    objectives: [{ kind: "catch", speciesId: "mussaurus", mapId: "fernwall-highlands", count: 1 }],
+    reward: { xp: 6400, money: 1350, items: { "forkfern-tea": 2 } },
+    text: {
+      en: {
+        title: "Mouse-Small",
+        offer: [
+          "Before anything else, you should see what the road is for. Up on the Hatchling Slope, east of here, last summer's young are out of the nest.",
+          "Mussaurus. They come out of the egg small enough to sit in your hand, and they keep together, the young with the young, away from the grown ones. The grown ones keep to the edges of the slope.",
+          "Bring me one of the grown ones, and I'll show you something nobody believes.",
+        ],
+        accepted:
+          "The Hatchling Slope, north-east. Mind where you step: the little ones hide in the ferns.",
+        summary:
+          "Mussaurus hatchlings fill the Hatchling Slope, keeping apart from the grown ones. Tame a grown Mussaurus on the Hatchling Slope, north-east of Highnest, and bring it to Teru.",
+        reminder: "A grown Mussaurus, from the edge of the Hatchling Slope.",
+        complete: [
+          "Look at the size of it. Now look at this one, asleep in my hand. Its tail goes twice round my thumb.",
+          "That's all they are when they hatch. Eight summers later, they're that. The one you tamed sat in a warden's hand once. We keep the count, so we'd know.",
+          "The young keep with the young until they're too big for anything on the slope to take. Then they go over to the grown ones. Nobody shows them. They just go.",
+        ],
+      },
+      fr: {
+        title: "Petit comme une souris",
+        offer: [
+          "Avant tout, tu dois voir à quoi sert la route. Là-haut, sur la pente aux Petits, à l'est d'ici, les jeunes de l'été dernier sont sortis du nid.",
+          "Des Mussaurus. Ils sortent de l'œuf assez petits pour tenir dans la main, et ils restent ensemble, les jeunes avec les jeunes, loin des grands. Les grands se tiennent au bord de la pente.",
+          "Ramène-moi un des grands, et je te montrerai une chose que personne ne croit.",
+        ],
+        accepted:
+          "La pente aux Petits, au nord-est. Fais attention où tu marches : les petits se cachent dans les fougères.",
+        summary:
+          "Des petits Mussaurus remplissent la pente aux Petits, à l'écart des grands. Apprivoise un Mussaurus adulte sur la pente aux Petits, au nord-est de Highnest, et amène-le à Teru.",
+        reminder: "Un Mussaurus adulte, du bord de la pente aux Petits.",
+        complete: [
+          "Regarde comme il est grand. Maintenant, regarde celui-ci, endormi dans ma main. Sa queue fait deux fois le tour de mon pouce.",
+          "Voilà tout ce qu'ils sont à l'éclosion. Huit étés plus tard, ils sont comme ça. Celui que tu as apprivoisé a tenu dans la main d'un gardien, un jour. On tient le compte, alors on le sait.",
+          "Les jeunes restent avec les jeunes jusqu'à ce qu'ils soient trop gros pour que quoi que ce soit sur la pente les attrape. Alors ils passent chez les grands. Personne ne leur montre. Ils y vont, c'est tout.",
+        ],
+      },
+    },
+  },
+  {
+    id: "red-jaws-in-the-ferns",
+    giverId: "teru",
+    turnInId: "teru",
+    requires: ["mouse-small"],
+    level: 59,
+    objectives: [
+      { kind: "defeat", speciesId: "erythrosuchus", mapId: "fernwall-highlands", count: 3 },
+    ],
+    reward: { xp: 6800, money: 1450, items: {} },
+    text: {
+      en: {
+        title: "Red Jaws in the Ferns",
+        offer: [
+          "When the herds come up to lay, the red jaws come down. Erythrosuchus. They lie in the red ferns south-east of the village, the same colour as the leaves, and wait.",
+          "They're all head. They take eggs, hatchlings, anything slow. And there's nothing on this road slower than your bull.",
+          "Drive three of them off before he's on his feet again.",
+        ],
+        accepted:
+          "The Red Ferns, down the east road and south. You'll see them when they open their mouths, and not before.",
+        summary:
+          "Erythrosuchus have come down to the Red Ferns to hunt the nesting herds, and the old bull is slow. Beat three Erythrosuchus in Fernwall Highlands, then go back to Teru.",
+        reminder: "Three red jaws, from the ferns south-east of the village.",
+        complete: [
+          "Three? They'll keep off for a night or two, and a night or two is what he needed.",
+          "He's up. He went past the gate an hour ago without looking at any of us, straight for the Oldest Slope. He knows where he's going.",
+        ],
+      },
+      fr: {
+        title: "Des gueules rouges dans les fougères",
+        offer: [
+          "Quand les troupeaux montent pondre, les gueules rouges descendent. Des Erythrosuchus. Ils se couchent dans les fougères rousses au sud-est du village, de la même couleur que les feuilles, et ils attendent.",
+          "Ils ne sont qu'une tête. Ils prennent les œufs, les petits, tout ce qui est lent. Et il n'y a rien de plus lent sur cette route que ton vieux mâle.",
+          "Chasses-en trois avant qu'il soit de nouveau debout.",
+        ],
+        accepted:
+          "Les fougères Rousses, par la route de l'est puis vers le sud. Tu les verras quand ils ouvriront la gueule, pas avant.",
+        summary:
+          "Des Erythrosuchus sont descendus dans les fougères Rousses pour chasser les troupeaux qui pondent, et le vieux mâle est lent. Bats trois Erythrosuchus dans les Fernwall Highlands, puis retourne voir Teru.",
+        reminder: "Trois gueules rouges, des fougères au sud-est du village.",
+        complete: [
+          "Trois ? Ils se tiendront à l'écart une nuit ou deux, et c'est tout ce qu'il lui fallait.",
+          "Il est debout. Il est passé devant la porte il y a une heure sans regarder personne, droit vers la pente Ancienne. Il sait où il va.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-bull-lies-down",
+    giverId: "teru",
+    turnInId: "teru",
+    requires: ["red-jaws-in-the-ferns"],
+    level: 59,
+    objectives: [{ kind: "visit", mapId: "fernwall-highlands", area: "Oldest Slope", count: 1 }],
+    reward: { xp: 7000, money: 1500, items: {} },
+    text: {
+      en: {
+        title: "The Bull Lies Down",
+        offer: [
+          "The Oldest Slope is the first nesting ground, north-west, above the village. Only the big ones lay there now, the Riojasaurus mothers. They dig their nests into the old nests, and those were dug into older ones still.",
+          "Go up after him. Quietly. I want to know where he stops.",
+        ],
+        accepted: "North-west, up through the ferns. If the mothers lie down, you stand still.",
+        summary:
+          "The old bull has walked past Highnest to the Oldest Slope, where the Riojasaurus mothers nest. Follow him there, then go back to Teru.",
+        reminder: "The Oldest Slope, north-west of the village. Follow the bull.",
+        complete: [
+          "By the top nest? Lying down with his neck along the ground, among the mothers? And they let him?",
+          "That's the oldest nest on the slope. My mother's mother said the first giants hatched there. He's walked all the way back from your red cliffs to lie down where his kind began.",
+          "He won't get up again, I think. But he isn't done yet. You weren't the only one who saw him go up there.",
+        ],
+      },
+      fr: {
+        title: "Le vieux mâle se couche",
+        offer: [
+          "La pente Ancienne, c'est le premier lieu de ponte, au nord-ouest, au-dessus du village. Seuls les plus grands y pondent aujourd'hui, les mères Riojasaurus. Elles creusent leurs nids dans les vieux nids, et ceux-là étaient creusés dans de plus vieux encore.",
+          "Monte derrière lui. Doucement. Je veux savoir où il s'arrête.",
+        ],
+        accepted:
+          "Au nord-ouest, à travers les fougères. Si les mères se couchent, toi, tu ne bouges plus.",
+        summary:
+          "Le vieux mâle est passé devant Highnest et monte vers la pente Ancienne, où nichent les mères Riojasaurus. Suis-le jusque-là, puis retourne voir Teru.",
+        reminder: "La pente Ancienne, au nord-ouest du village. Suis le vieux mâle.",
+        complete: [
+          "Près du nid du haut ? Couché, le cou allongé sur le sol, parmi les mères ? Et elles l'ont laissé faire ?",
+          "C'est le plus vieux nid de la pente. La mère de ma mère disait que les premiers géants y ont éclos. Il est revenu à pied de tes falaises rouges pour se coucher là où les siens ont commencé.",
+          "Il ne se relèvera plus, je crois. Mais ce n'est pas fini. Tu n'es pas le seul à l'avoir vu monter là-haut.",
+        ],
+      },
+    },
+  },
+  {
+    id: "guarding-the-nests",
+    giverId: "teru",
+    turnInId: "teru",
+    requires: ["the-bull-lies-down"],
+    level: 60,
+    objectives: [{ kind: "setBattle", setBattleId: "oldest-slope-erythrosuchus", count: 1 }],
+    reward: { xp: 8400, money: 1900, items: { "forkfern-balm": 3 } },
+    text: {
+      en: {
+        title: "Guarding the Nests",
+        offer: [
+          "Last night something came up the slope, and the mothers stood up off their nests, all together. Nothing makes them do that.",
+          "It's the biggest red jaw anyone here has ever seen. It came for the nest the bull is lying by, and he lifted his head at it, and it went back down. But he can't do that twice.",
+          "Be up there before it comes back.",
+        ],
+        accepted: "The top of the Oldest Slope. Stand between it and the nest.",
+        summary:
+          "A huge Erythrosuchus is hunting the oldest nest, where the old bull lies. Stand between it and the nest on the Oldest Slope, then go back to Teru.",
+        reminder: "The top of the Oldest Slope, by the bull. Keep the red jaw off the nest.",
+        complete: [
+          "It went down into the red ferns and stayed there? Then the eggs will hatch, and he'll see them.",
+          "The mothers lay back down when it had gone. All of them at once, the way they stood up. Then the bull put his head down too.",
+        ],
+        completeIfTamed: [
+          "It came with you. The red jaw, down through the ferns behind you, past every nest on the slope, and it didn't look at one of them.",
+          "The mothers lay back down when it had gone. Then the bull put his head down too.",
+          "Keep it away from the slopes, though. It won't forget what eggs taste like.",
+        ],
+      },
+      fr: {
+        title: "La garde des nids",
+        offer: [
+          "Cette nuit, quelque chose est monté sur la pente, et les mères se sont levées de leurs nids, toutes ensemble. Rien ne leur fait faire ça.",
+          "C'est la plus grosse gueule rouge qu'on ait jamais vue ici. Elle est venue pour le nid près duquel le vieux mâle est couché, et il a levé la tête vers elle, et elle est redescendue. Mais il ne pourra pas le faire deux fois.",
+          "Sois là-haut avant qu'elle revienne.",
+        ],
+        accepted: "Le haut de la pente Ancienne. Mets-toi entre elle et le nid.",
+        summary:
+          "Un énorme Erythrosuchus chasse autour du plus vieux nid, là où le vieux mâle est couché. Mets-toi entre lui et le nid sur la pente Ancienne, puis retourne voir Teru.",
+        reminder:
+          "Le haut de la pente Ancienne, près du vieux mâle. Tiens la gueule rouge loin du nid.",
+        complete: [
+          "Elle est redescendue dans les fougères rousses, et elle y est restée ? Alors les œufs écloront, et il les verra.",
+          "Les mères se sont recouchées quand elle est partie. Toutes en même temps, comme elles s'étaient levées. Puis le vieux mâle a reposé la tête, lui aussi.",
+        ],
+        completeIfTamed: [
+          "Elle est venue avec toi. La gueule rouge, derrière toi à travers les fougères, devant chaque nid de la pente, et elle n'en a pas regardé un seul.",
+          "Les mères se sont recouchées quand elle est partie. Puis le vieux mâle a reposé la tête, lui aussi.",
+          "Garde-la loin des pentes, quand même. Elle n'oubliera pas le goût des œufs.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-first-painting",
+    giverId: "teru",
+    turnInId: "teru",
+    requires: ["guarding-the-nests"],
+    level: 60,
+    objectives: [{ kind: "visit", mapId: "first-wall", area: "The First Wall", count: 1 }],
+    reward: { xp: 7400, money: 1600, items: {} },
+    text: {
+      en: {
+        title: "The First Painting",
+        offer: [
+          "You've done what the road asked of you. Now I'll show you why it goes where it goes.",
+          "Under the ridge, north of the village, there's a cave. The first wardens painted the giants there, before Sabu's people, before your Ysa's, before the Gate-folk. Go in and look at the far wall.",
+        ],
+        accepted:
+          "North, under the ridge. Take your time in there: it's dark, and the paint is old.",
+        summary:
+          "Teru wants you to see the oldest painting of the giants, in the First Wall cave under the ridge north of Highnest. Look at it, then go back to Teru.",
+        reminder: "The cave under the ridge, north of the village. Look at the far wall.",
+        complete: [
+          "Two lines, leaving the nests. One into smoke, one into waves. You saw them.",
+          "The smoke line is your road. The giants went through the rift to your red cliffs, and Ysa's grandmother painted them coming out. The other line went west across the sea, to a land where the world is younger, my mother said, and the beasts are bigger and stranger again.",
+          "Nobody from here has followed that line. Maybe nobody ever will.",
+          "I've painted the wall for you on a hide, both lines. Take it home to your elder. She's been singing half a song all her life.",
+        ],
+      },
+      fr: {
+        title: "La première peinture",
+        offer: [
+          "Tu as fait ce que la route te demandait. Maintenant, je vais te montrer pourquoi elle va là où elle va.",
+          "Sous la crête, au nord du village, il y a une grotte. Les premiers gardiens y ont peint les géants, avant les gens de Sabu, avant ceux de ton Ysa, avant ceux de la Porte. Entre, et regarde le mur du fond.",
+        ],
+        accepted:
+          "Au nord, sous la crête. Prends ton temps là-dedans : il fait noir, et la peinture est vieille.",
+        summary:
+          "Teru veut que tu voies la plus vieille peinture des géants, dans la grotte du Premier Mur, sous la crête au nord de Highnest. Regarde-la, puis retourne voir Teru.",
+        reminder: "La grotte sous la crête, au nord du village. Regarde le mur du fond.",
+        complete: [
+          "Deux files qui quittent les nids. L'une dans la fumée, l'autre dans les vagues. Tu les as vues.",
+          "La file de la fumée, c'est ta route. Les géants sont passés par la faille jusqu'à tes falaises rouges, et la grand-mère d'Ysa les a peints en train d'en sortir. L'autre file est partie vers l'ouest, par-delà la mer, vers un pays où le monde est plus jeune, disait ma mère, et où les bêtes sont plus grandes et plus étranges encore.",
+          "Personne d'ici n'a suivi cette file-là. Peut-être que personne ne le fera jamais.",
+          "Je t'ai peint le mur sur une peau, les deux files. Rapporte-la à ton ancienne. Elle chante la moitié d'un chant depuis toujours.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-end-of-the-song",
+    giverId: "teru",
+    turnInId: "ysa",
+    requires: ["the-first-painting"],
+    level: 60,
+    objectives: [],
+    reward: { xp: 9000, money: 2500, items: { "stonewood-lure": 3 } },
+    text: {
+      en: {
+        title: "The End of the Song",
+        offer: [
+          "Take the hide. Go back the way the bull came: down to Warmwell, past the Gate, through the smoke.",
+          "Tell Sabu on your way. He asked you to, didn't he? He asks everybody.",
+          "Your elder will know what to do with it.",
+        ],
+        accepted:
+          "Down the road and through the smoke. The bull's tracks will be gone by now, but you know the way.",
+        summary:
+          "Teru has painted the First Wall on a hide for Elder Ysa. Take it home to Verdant Hollow, back through the Smoking Rift, and give it to Ysa at the river ford.",
+        reminder: "Home through the smoke, to your elder. She has waited long enough.",
+        complete: [
+          "You've come back. And you're carrying something wrapped in a hide, carefully, the way you'd carry eggs.",
+          "Two lines. Into the smoke, and into the waves. My grandmother only ever sang the first. She stopped at the smoke and said: the rest is for whoever walks it.",
+          "So. The giants came out of the eggs on the high slopes, and went out two ways. One way to us. The other across the sea, to a land where the world is younger.",
+          "And the bull lay down where he began. That's a good end for anyone. There: that's the whole song now.",
+          "Except that it has a second road in it, little one, and nobody has walked that one. Rest first. Then we'll see.",
+        ],
+      },
+      fr: {
+        title: "La fin du chant",
+        offer: [
+          "Prends la peau. Repars par où le vieux mâle est venu : en bas jusqu'à Warmwell, après la Porte, à travers la fumée.",
+          "Préviens Sabu en passant. Il te l'a demandé, non ? Il le demande à tout le monde.",
+          "Ton ancienne saura quoi en faire.",
+        ],
+        accepted:
+          "Descends la route et traverse la fumée. Les traces du vieux mâle ont disparu depuis longtemps, mais tu connais le chemin.",
+        summary:
+          "Teru a peint le Premier Mur sur une peau pour l'ancienne Ysa. Rapporte-la à Verdant Hollow, en repassant par la faille fumante, et donne-la à Ysa au gué de la rivière.",
+        reminder: "Rentre par la fumée, jusqu'à ton ancienne. Elle a assez attendu.",
+        complete: [
+          "Te voilà revenu. Et tu portes quelque chose enveloppé dans une peau, avec soin, comme on porte des œufs.",
+          "Deux files. Dans la fumée, et dans les vagues. Ma grand-mère ne chantait que la première. Elle s'arrêtait à la fumée et disait : la suite est pour celui qui la marchera.",
+          "Alors. Les géants sont sortis des œufs sur les hautes pentes, et ils sont partis de deux côtés. D'un côté, vers nous. De l'autre, par-delà la mer, vers un pays où le monde est plus jeune.",
+          "Et le vieux mâle s'est couché là où il a commencé. C'est une belle fin, pour n'importe qui. Voilà : le chant est entier, maintenant.",
+          "Sauf qu'il y a une deuxième route dedans, petit, et personne ne l'a encore marchée. Repose-toi d'abord. Ensuite, on verra.",
+        ],
+      },
+    },
+  },
 ];

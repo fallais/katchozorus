@@ -61,6 +61,8 @@ const HATCHLING_NESTS: readonly Point[] = [
 ];
 /** The nest the old bull lies down beside, at the top of the oldest slope. */
 const BULLS_NEST: Point = [13, 8];
+/** Where the great red jaw comes up the slope at the nest. */
+const RED_JAW: Point = [BULLS_NEST[0], BULLS_NEST[1] + 2];
 
 const RED_FERNS: Point = [62, 34];
 const COLD_TARN: Point = [12, 33];
@@ -142,6 +144,7 @@ export function fernwallHighlands(): ZoneBlueprint {
     .put("sign", HIGHNEST_SIGN)
     .reserve([HIGHNEST_SIGN[0] - 1, HIGHNEST_SIGN[1] - 1], [3, 3])
     .put("nest", ...OLDEST_NESTS, ...HATCHLING_NESTS)
+    .put("grass", [RED_JAW[0] - 1, RED_JAW[1]], RED_JAW, [RED_JAW[0] + 1, RED_JAW[1]])
     .reserve([BULLS_NEST[0] - 2, BULLS_NEST[1] - 1], [5, 4]);
 
   zone
@@ -209,6 +212,16 @@ export function fernwallHighlands(): ZoneBlueprint {
     characters: [
       { character: "teru", ...point(at(11, 10)), facing: "left" },
       { character: "nilo", ...point(at(5, 5)), facing: "down" },
+    ],
+    setBattles: [
+      {
+        setBattle: "oldest-slope-erythrosuchus",
+        x: RED_JAW[0] - 1,
+        y: RED_JAW[1],
+        width: 3,
+        height: 1,
+        facing: "right",
+      },
     ],
     gatherSpots: gather,
     areas: [

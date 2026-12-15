@@ -38,9 +38,11 @@ The route runs east from Cinder Gate (Redbed Flats, Monsoon Fens), waits for the
    - Sails at Dawn, built: tame a Dimetrodon so Sabu can show how the old ones warm themselves in the sun before they can move, and why the hunters strike at dawn.
    - The Old Hunter, built: an Inostrancevia, the largest hunter of the old world, lies in the mud at the Last Spring waiting for the herd and the slow bull (set battle, Lv 57: the team wins about four times in five on arrival). Beaten, it goes back into the rocks; tamed, it comes with the player, and Sabu says it may be the last of its kind. It lives nowhere else.
    - The Herd Comes Through, built: the rain comes at the new moon, the springs fill, and the herd drinks at the Last Spring and walks on west to the highlands.
-7. **Fernwall Highlands (Lv 57–60), planned.** The giants' nesting grounds, where the long-necks' road ends. Teru the nest-warden keeps a painted wall older than Ysa's or Abri's.
-   - Mouse-Small: the nesting slopes are full of Mussaurus hatchlings, small enough to sit in a hand. Tame one, and Teru tells how they grow from that into giants.
-   - Red Jaws in the Ferns: Erythrosuchus come down to the nests when the herds arrive; beat three.
-   - The Bull Lies Down: the bull reaches the oldest nesting slope and lies down among the Riojasaurus mothers. He has walked back to where his kind began.
-   - Guarding the Nests: a huge Erythrosuchus comes for the nest the bull lies beside (set battle, Lv 60).
-   - The First Painting: Teru's wall shows the first giants leaving the nests, some through the smoke toward Laurasia, some west across a sea to a land where the world is younger: a lead-in to the Cretaceous continent. Carry a copy back to Ysa, who finishes her grandmother's song.
+7. **Fernwall Highlands (Lv 57–60), built.** The giants' nesting grounds, where the long-necks' road ends. Teru the nest-warden keeps the count of the eggs at Highnest, a village inside a palisade that keeps the hatchlings out, and her people keep the First Wall, a cave under the ridge with a painting older than Ysa's or Abri's.
+   - Up the Fernwall, built: Sabu sends the player after the herd, up the road west to Teru.
+   - Mouse-Small, built: the Hatchling Slope is full of Mussaurus young, small enough to sit in a hand, keeping apart from the grown ones. Tame a grown one, and Teru shows a hatchling beside it: the young keep with the young until they are too big to take, then go over to the adults. Real Mussaurus were found buried the same way, by age.
+   - Red Jaws in the Ferns, built: Erythrosuchus come down to the nests when the herds arrive; beat three.
+   - The Bull Lies Down, built: the bull reaches the oldest nest of the Oldest Slope and lies down among the Riojasaurus mothers. He has walked back to where his kind began.
+   - Guarding the Nests, built: a huge Erythrosuchus comes for the nest the bull lies beside (set battle, Lv 60: the team arrives about three levels above it and wins about seven times in eight).
+   - The First Painting, built: the First Wall shows the first giants leaving the nests in two lines, one through the smoke toward Laurasia, one west across a sea to a land where the world is younger: a lead-in to the Cretaceous continent. Teru paints it on a hide.
+   - The End of the Song, built: carry the hide back to Ysa, who finishes her grandmother's song, and sees that it now has a second road nobody has walked.
