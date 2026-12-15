@@ -173,6 +173,25 @@ export const GATHER_NODES = [
     ],
     name: { en: "a cliff of layered ash", fr: "une falaise de cendres en couches" },
   },
+  {
+    id: "swimmer-bones",
+    profession: "digging",
+    level: 12,
+    xp: 26,
+    regrowMs: 8 * MINUTE_MS,
+    yield: { itemId: "swimmer-disc", min: 1, max: 2 },
+    bonus: null,
+    finds: [
+      { speciesId: "mixosaurus", weight: 35 },
+      { speciesId: "nothosaurus", weight: 30 },
+      { speciesId: "placodus", weight: 20 },
+      { speciesId: "cymbospondylus", weight: 15 },
+    ],
+    name: {
+      en: "a band of swimmers' bones in the cliff",
+      fr: "une bande d'os de nageurs dans la falaise",
+    },
+  },
 ] as const satisfies readonly GatherNodeContent[];
 
 export type GatherNodeId = (typeof GATHER_NODES)[number]["id"];

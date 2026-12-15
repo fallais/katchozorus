@@ -96,6 +96,22 @@ export const RECIPES = [
     ingredients: { "shale-flake": 2, "horsetail-stem": 1 },
     output: { itemId: "warming-stone", count: 1 },
   },
+  {
+    id: "disc-lure",
+    profession: "digging",
+    level: 13,
+    xp: 30,
+    ingredients: { "swimmer-disc": 2, flint: 1 },
+    output: { itemId: "disc-lure", count: 1 },
+  },
+  {
+    id: "hearth-disc",
+    profession: "digging",
+    level: 17,
+    xp: 36,
+    ingredients: { "swimmer-disc": 2, emberroot: 1, "shale-flake": 1 },
+    output: { itemId: "hearth-disc", count: 1 },
+  },
 ] as const satisfies readonly RecipeContent[];
 
 export type RecipeId = (typeof RECIPES)[number]["id"];

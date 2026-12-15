@@ -71,6 +71,22 @@ const FOSSIL_READINGS: Readonly<Partial<Record<SpeciesId, Localized<string>>>> =
     en: "A Dunkleosteus. Only the armoured head is left; the rest was soft, and the stone lost it. No teeth: its jaws were blades of bone that sharpened each other with every bite.",
     fr: "Un Dunkleosteus. Seule la tête cuirassée est restée ; le reste était mou, et la pierre l'a perdu. Pas de dents : ses mâchoires étaient des lames d'os qui s'aiguisaient l'une l'autre à chaque morsure.",
   },
+  mixosaurus: {
+    en: "A Mixosaurus. A fish-lizard no longer than your arm, with a fin on its back. Its name means mixed lizard: half like the old crawlers, half like the swimmers after it.",
+    fr: "Un Mixosaurus. Un poisson-lézard pas plus long que ton bras, avec une nageoire sur le dos. Son nom veut dire lézard mélangé : mi-vieux rampant, mi-nageur.",
+  },
+  nothosaurus: {
+    en: "A Nothosaurus. A long neck, long jaws, and teeth that close between each other like the fingers of two hands, to trap fish. Between hunts it hauled out on the rocks, the way seals do.",
+    fr: "Un Nothosaurus. Un long cou, de longues mâchoires, et des dents qui se croisent comme les doigts de deux mains, pour piéger les poissons. Entre deux chasses, il se hissait sur les rochers, comme les phoques.",
+  },
+  placodus: {
+    en: "A Placodus. Teeth like paving stones, flat and black, all over the roof of its mouth. It pulled shellfish off the rocks with its front teeth and crushed them on those.",
+    fr: "Un Placodus. Des dents comme des pavés, plates et noires, sur tout le palais. Il arrachait les coquillages des rochers avec ses dents de devant et les broyait sur celles-là.",
+  },
+  cymbospondylus: {
+    en: "A Cymbospondylus. Count the bones of its back: hundreds of them. It was one of the first giants of the sea, as long as a longhouse, only a few million years after almost everything died.",
+    fr: "Un Cymbospondylus. Compte les os de son dos : des centaines. C'était l'un des premiers géants de la mer, long comme une maison longue, quelques millions d'années à peine après que presque tout fut mort.",
+  },
 };
 
 const readings: ReadonlyMap<string, Localized<string> | undefined> = new Map(

@@ -202,6 +202,40 @@ export const ITEMS = [
     },
   },
   {
+    id: "disc-lure",
+    price: 900,
+    effect: { kind: "lure", bonus: 1.8 },
+    text: {
+      en: {
+        name: "Disc Lure",
+        description:
+          "A swimmer's disc rubbed smooth and hung on a cord. It turns in the light like a fish. Calms wild creatures better than Clear Amber.",
+      },
+      fr: {
+        name: "Leurre-disque",
+        description:
+          "Un disque de nageur poli et pendu à une cordelette. Il tourne dans la lumière comme un poisson. Apaise les créatures sauvages mieux que l'ambre limpide.",
+      },
+    },
+  },
+  {
+    id: "hearth-disc",
+    price: 1000,
+    effect: { kind: "revive", hpShare: 0.4 },
+    text: {
+      en: {
+        name: "Hearth Disc",
+        description:
+          "A swimmer's disc packed with emberroot and banked in the coals. Held to a worn-out creature, it wakes it with a good share of its strength.",
+      },
+      fr: {
+        name: "Disque-foyer",
+        description:
+          "Un disque de nageur bourré de braiseracine et couvé sous les braises. Tenu contre une créature épuisée, il la réveille avec une bonne part de ses forces.",
+      },
+    },
+  },
+  {
     id: "fern-frond",
     price: 20,
     effect: { kind: "material" },
@@ -328,6 +362,23 @@ export const ITEMS = [
         name: "Plaque de schiste",
         description:
           "Une pierre grise qui se fend en feuilles fines. Parfois, une nageoire est pressée entre deux.",
+      },
+    },
+  },
+  {
+    id: "swimmer-disc",
+    price: 70,
+    effect: { kind: "material" },
+    text: {
+      en: {
+        name: "Swimmer's Disc",
+        description:
+          "A round bone from a great swimmer's back, turned to stone. Flat on both faces, and as wide as a palm.",
+      },
+      fr: {
+        name: "Disque de nageur",
+        description:
+          "Un os rond du dos d'un grand nageur, changé en pierre. Plat sur les deux faces, et large comme une paume.",
       },
     },
   },

@@ -233,6 +233,8 @@ export const en = {
         "Sabu's hut. The floor is warm from the spring beneath it. You rest a while.",
       "dry-heart.bone-spring":
         "Bones in the dry crust, all lying the same way: towards where the water was.",
+      "spraycliff.bone-cliff":
+        "The cliff is banded with bones: round discs as wide as a palm, laid end to end in rows. Some rows are a calf's length. Some are longer than a raft.",
       "spraycliff.shelter":
         "Wenna's hut. Through the gaps in the wall you can hear the sea, all night long. You rest a while.",
       "saltreef.hut": "Ketu's hut. Strings of drying fish sway in the sea wind.",

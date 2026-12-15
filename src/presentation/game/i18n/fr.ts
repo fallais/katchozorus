@@ -239,6 +239,8 @@ export const fr: Messages = {
         "La hutte de Sabu. Le sol est tiède, chauffé par la source en dessous. Tu te reposes un moment.",
       "dry-heart.bone-spring":
         "Des os dans la croûte sèche, tous couchés dans le même sens : vers l'endroit où était l'eau.",
+      "spraycliff.bone-cliff":
+        "La falaise est rayée d'os : des disques ronds larges comme une paume, alignés bout à bout en rangées. Certaines rangées ont la longueur d'un petit. D'autres sont plus longues qu'un radeau.",
       "spraycliff.shelter":
         "La hutte de Wenna. Par les fentes du mur, on entend la mer toute la nuit. Tu te reposes un moment.",
       "saltreef.hut": "La hutte de Ketu. Des chapelets de poissons sèchent au vent de la mer.",

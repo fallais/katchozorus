@@ -27,6 +27,8 @@ const FORD: Point = [58, 14];
 /** The bay, the headlands that pinch it to a channel, and the sandspit out to where the great bull lies. */
 const BAY: Point = [50, 38];
 const BULL: Point = [46, 40];
+/** Where the cliff west of the gully is banded with the bones of swimmers, low enough to dig. */
+const BONE_CLIFF_X = 25;
 
 /** Clifftops above the world ocean, and below them the bay where the great swimmers calve. */
 export function panthalassaReach(): ZoneBlueprint {
@@ -134,6 +136,8 @@ export function panthalassaReach(): ZoneBlueprint {
       { node: "fern-patch", near: [14, 8], on: ["clay", "dry-grass"] },
       { node: "forkfern-bush", near: [40, 10], on: ["clay", "dry-grass"] },
       { node: "stonewood-log", near: [50, 28], on: ["clay"], beside: ["limestone"] },
+      { node: "swimmer-bones", near: [21, 29], on: ["sand"], beside: ["sea-cliff"] },
+      { node: "swimmer-bones", near: [29, 27], on: ["sand"], beside: ["sea-cliff"] },
     ],
   );
 
@@ -151,6 +155,7 @@ export function panthalassaReach(): ZoneBlueprint {
       sign(SPRAYCLIFF_SIGN, "spraycliff.camp"),
       sign(FIRE, "spraycliff.fire"),
       sign(hutDoor(HUT_EAST), "spraycliff.hut"),
+      sign([BONE_CLIFF_X, cliffTop(BONE_CLIFF_X) + CLIFF_ROWS - 1], "spraycliff.bone-cliff"),
     ],
     rests: [sign(hutDoor(WENNAS_HUT), "spraycliff.shelter")],
     characters: [
@@ -174,6 +179,8 @@ export function panthalassaReach(): ZoneBlueprint {
     gatherSpots: gather,
     areas: [
       { name: "Spraycliff", x: WENNAS_HUT[0] - 2, y: WENNAS_HUT[1] - 2, width: 18, height: 11 },
+      // Before the bay, so the beach under the bones is the cliff's and not the bay's.
+      { name: "Bone Cliff", x: BONE_CLIFF_X - 8, y: 22, width: 15, height: 10 },
       { name: "Calving Bay", x: 12, y: 26, width: 66, height: BULL[1] - 29 },
       { name: "Bay Mouth", x: 30, y: BULL[1] - 3, width: 36, height: zone.height - BULL[1] + 3 },
     ],

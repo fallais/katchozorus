@@ -422,6 +422,30 @@ function ashBed(image: PixelImage, ready: boolean): void {
 const ashBedReady: Draw = (image) => ashBed(image, true);
 const ashBedSpent: Draw = (image) => ashBed(image, false);
 
+/** A block fallen from the sea cliff, with a swimmer's backbone in it: a row of round discs. */
+function swimmerBones(image: PixelImage, ready: boolean): void {
+  const p = new Painter(image);
+  const height = ready ? 12 : 6;
+  p.rect(5, BASE - height, 22, height, PALETTE.limestone);
+  p.line([5, BASE - height], [26, BASE - height], 1, PALETTE.limestoneLight);
+  p.line([5, BASE - 1], [26, BASE - 1], 1, PALETTE.limestoneDark);
+  speckle(image, 347, 0.08, 0.1);
+  finish(image, PALETTE.limestoneDark);
+  if (!ready) {
+    p.ellipse([16, BASE - 3], 2, 1.5, PALETTE.bone);
+    image.set(16, BASE - 3, PALETTE.boneDark);
+    return;
+  }
+  for (const x of [9, 14, 19, 24]) {
+    p.ellipse([x, BASE - 6], 2, 2.5, PALETTE.bone);
+    image.set(x, BASE - 6, PALETTE.boneDark);
+    image.set(x, BASE - 8, PALETTE.boneDark);
+  }
+}
+
+const swimmerBonesReady: Draw = (image) => swimmerBones(image, true);
+const swimmerBonesSpent: Draw = (image) => swimmerBones(image, false);
+
 const SPOTS: Readonly<Record<GatherNodeId, readonly [ready: Draw, spent: Draw]>> = {
   "fern-patch": [fernReady, fernSpent],
   "cycad-cone": [cycadReady, cycadSpent],
@@ -436,6 +460,7 @@ const SPOTS: Readonly<Record<GatherNodeId, readonly [ready: Draw, spent: Draw]>>
   "bone-bed": [boneBedReady, boneBedSpent],
   "shale-bank": [shaleBankReady, shaleBankSpent],
   "ash-bed": [ashBedReady, ashBedSpent],
+  "swimmer-bones": [swimmerBonesReady, swimmerBonesSpent],
 };
 
 const isNodeId = (id: string): id is GatherNodeId => Object.hasOwn(SPOTS, id);
