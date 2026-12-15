@@ -86,6 +86,11 @@ import { inostrancevia } from "./inostrancevia";
 import { estemmenosuchus } from "./estemmenosuchus";
 import { kannemeyeria } from "./kannemeyeria";
 import { longisquama } from "./longisquama";
+import { mussaurus } from "./mussaurus";
+import { riojasaurus } from "./riojasaurus";
+import { erythrosuchus } from "./erythrosuchus";
+import { preondactylus } from "./preondactylus";
+import { sharovipteryx } from "./sharovipteryx";
 import { mamenchisaurus } from "./mamenchisaurus";
 import { mammuthus } from "./mammuthus";
 import { mastodonsaurus } from "./mastodonsaurus";
@@ -301,4 +306,9 @@ export const CREATURE_ART: Readonly<Record<SpeciesId, CreatureArt>> = {
   estemmenosuchus,
   kannemeyeria,
   longisquama,
+  mussaurus,
+  riojasaurus,
+  erythrosuchus,
+  preondactylus,
+  sharovipteryx,
 };

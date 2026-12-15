@@ -147,6 +147,11 @@ import { inostrancevia } from "./inostrancevia";
 import { estemmenosuchus } from "./estemmenosuchus";
 import { kannemeyeria } from "./kannemeyeria";
 import { longisquama } from "./longisquama";
+import { mussaurus } from "./mussaurus";
+import { riojasaurus } from "./riojasaurus";
+import { erythrosuchus } from "./erythrosuchus";
+import { preondactylus } from "./preondactylus";
+import { sharovipteryx } from "./sharovipteryx";
 
 /** Every species in dex order. Each one lives in its own file next to this one. */
 export const SPECIES = [
@@ -299,6 +304,11 @@ export const SPECIES = [
   estemmenosuchus,
   kannemeyeria,
   longisquama,
+  mussaurus,
+  riojasaurus,
+  erythrosuchus,
+  preondactylus,
+  sharovipteryx,
 ] as const;
 
 export type SpeciesId = (typeof SPECIES)[number]["id"];
