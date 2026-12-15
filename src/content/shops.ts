@@ -31,6 +31,7 @@ export const SHOPS: readonly ShopContent[] = [
       always("emberroot-tonic"),
       { itemId: "forkfern-balm", afterQuest: "teeth-in-the-ash" },
       { itemId: "forkfern-tea", afterQuest: "teeth-in-the-ash" },
+      { itemId: "stonewood-lure", afterQuest: "the-last-springs" },
     ],
   },
 ];
