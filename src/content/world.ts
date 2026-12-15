@@ -144,7 +144,7 @@ const PANGAEA = createContinent({
       mapId: "fernwall-highlands",
       name: "Fernwall Highlands",
       theme: "highland",
-      interiors: [],
+      interiors: [{ mapId: "first-wall", entrance: { x: 44, y: 8 } }],
       ...cells(0, 0, 2, 1),
     }),
     region({

@@ -109,8 +109,22 @@ export const en = {
       knownFossil: (species: string): string => `Another ${species}, kept in stone.`,
     },
     signs: {
-      "fernwall-highlands.cairn":
-        "A cairn of mossy stones among the ferns, older than the trees around it.",
+      "highnest.camp":
+        "Highnest. The nest-wardens' village, at the end of the long-necks' road. The post is carved with rows of tiny eggs, more than anyone could count.",
+      "highnest.fire":
+        "A fire of fern stems that smokes more than it burns. The smoke keeps the biting flies off the nests downwind.",
+      "highnest.hut":
+        "A nest-warden's hut. A string of empty eggshells, each as big as a fist, hangs across the door.",
+      "highnest.shelter":
+        "Teru's hut. A tally of notched sticks lines the walls, one for every summer of laying. You rest a while.",
+      "fernwall.oldest-nest":
+        "A nest scraped in the fern litter, wide as a hut floor. Under it, older nests; under those, older still.",
+      "fernwall.tarn":
+        "A cold tarn under the ledges. At dusk, insects rise off it in clouds, and small fliers drop from the rocks to meet them.",
+      "first-wall.leaving":
+        "The oldest painting: small giants coming out of eggs, then grown, walking away in two lines. One line goes into smoke. The other goes into waves.",
+      "first-wall.nests":
+        "Rows of nests painted in red earth, and over them, hand after hand pressed into the paint. Some are very small.",
       "fernhollow.camp": "FERNHOLLOW\nA camp at the jungle's edge. Fossils sleep under every fern.",
       "fernhollow.elder":
         "The elder is out tracking. Claw marks on the doorpost say she left before dawn.",

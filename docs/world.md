@@ -39,7 +39,7 @@ Pangaea is a grid of 8 × 3 cells with seven regions and three wilds (column, ro
 | Tethys Shallows    | (6,0) 2×1 | shore    | 48–52 | Village on stilts (Stilthaven)                                         |
 | Panthalassa Reach  | (0,1) 2×1 | shore    | 52–56 | Hamlet on the cliffs (Spraycliff)                                      |
 | The Dry Heart      | (2,0) 2×1 | desert   | 54–58 | Hamlet at a warm spring (Warmwell)                                     |
-| Fernwall Highlands | (0,0) 2×1 | highland | 57–60 | Village                                                                |
+| Fernwall Highlands | (0,0) 2×1 | highland | 57–60 | Village of nest-wardens (Highnest)                                     |
 
 - Wilds: Panthalassa (0,2) 2×1, the Salt Pans (4,2) 2×1, the Tethys Sea (6,1) 2×2.
 - Trails: Cinder Gate to Redbed Flats, Panthalassa Reach and The Dry Heart; Redbed Flats to Monsoon Fens; Monsoon Fens to Tethys Shallows; The Dry Heart to Fernwall Highlands; Fernwall Highlands to Panthalassa Reach.
@@ -48,7 +48,7 @@ Pangaea is a grid of 8 × 3 cells with seven regions and three wilds (column, ro
 - Nineteen new species, all real: Saurosuchus, Hyperodapedon, Placerias, Kannemeyeria, Cynognathus, Metoposaurus, Gerrothorax, Longisquama, Henodus, Mixosaurus, Cymbospondylus, Atopodentatus, Preondactylus, Riojasaurus, Mussaurus, Sharovipteryx and Erythrosuchus from the Triassic; Inostrancevia and Estemmenosuchus from the Permian.
 - Expected length: about 2.5–3 h of bot time for the story (Laurasia's is about 4 h). The finished game aims for a 12–15 h story and 25–30 h for everything.
 
-Built: the desert theme's tiles and battle background (its music is still to choose), Pangaea on its grid, the Smoke Road from Redcrag's Smoking Rift, Cinder Gate in full round its capital, Stonefire, Redbed Flats round Ebba's village, Redfold, Monsoon Fens round Kiri's village, Rainmark, Tethys Shallows round Pesa's stilt village, Stilthaven, Panthalassa Reach round Wenna's clifftop hamlet, Spraycliff, and The Dry Heart round Sabu's warm spring, Warmwell. Every other region is sketched until it is built in full: its land, trails from each crossing to a cairn in the middle, and its river.
+Built: the desert theme's tiles and battle background (its music is still to choose), Pangaea on its grid, the Smoke Road from Redcrag's Smoking Rift, Cinder Gate in full round its capital, Stonefire, Redbed Flats round Ebba's village, Redfold, Monsoon Fens round Kiri's village, Rainmark, Tethys Shallows round Pesa's stilt village, Stilthaven, Panthalassa Reach round Wenna's clifftop hamlet, Spraycliff, The Dry Heart round Sabu's warm spring, Warmwell, and Fernwall Highlands round Teru's village, Highnest, with the giants' two nesting slopes and the First Wall, the cave of the oldest painting. Pangaea is built in full.
 
 ## Settlements
 

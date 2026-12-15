@@ -5,7 +5,6 @@ import { greypineHeights } from "./greypineHeights";
 import { lastwaterBasin } from "./lastwaterBasin";
 import { longneckPlains } from "./longneckPlains";
 import { mirefen } from "./mirefen";
-import { pangaeaSketches } from "./pangaea";
 import { redcragBadlands } from "./redcragBadlands";
 import { cinderGate } from "./cinderGate";
 import { redbedFlats } from "./redbedFlats";
@@ -13,6 +12,8 @@ import { monsoonFens } from "./monsoonFens";
 import { tethysShallows } from "./tethysShallows";
 import { panthalassaReach } from "./panthalassaReach";
 import { dryHeart } from "./dryHeart";
+import { fernwallHighlands } from "./fernwallHighlands";
+import { firstWall } from "./firstWall";
 import { paintedHollow } from "./paintedHollow";
 import { saltreefCoast } from "./saltreefCoast";
 import { smokeRoad } from "./smokeRoad";
@@ -35,6 +36,8 @@ export const ZONES: readonly ZoneBlueprint[] = [
   tethysShallows(),
   panthalassaReach(),
   dryHeart(),
+  fernwallHighlands(),
+  firstWall(),
   longneckPlains(),
   greypineHeights(),
   stillwaterLagoon(),
@@ -42,5 +45,4 @@ export const ZONES: readonly ZoneBlueprint[] = [
   lastwaterBasin(),
   ashmereWoods(),
   emberstrand(),
-  ...pangaeaSketches(),
 ];

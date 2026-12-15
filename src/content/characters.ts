@@ -28,6 +28,7 @@ export const CHARACTER_LOOKS = [
   "weaver",
   "resintapper",
   "springkeeper",
+  "nestwarden",
   "leafcutter",
 ] as const;
 export type CharacterLook = (typeof CHARACTER_LOOKS)[number];
@@ -492,6 +493,34 @@ export const CHARACTERS = [
       fr: {
         name: "Sabu, gardien de la source",
         idle: "L'eau remonte chaude de sous le sable, comme pour la mère de ma mère. Ici, c'est la seule nouvelle qui compte.",
+      },
+    },
+  },
+  {
+    id: "teru",
+    look: "nestwarden",
+    text: {
+      en: {
+        name: "Teru the nest-warden",
+        idle: "The giants were laying on these slopes before anyone thought to paint them. All we do is keep the count.",
+      },
+      fr: {
+        name: "Teru, gardienne des nids",
+        idle: "Les géants pondaient sur ces pentes bien avant que quiconque pense à les peindre. Nous, on ne fait que tenir le compte.",
+      },
+    },
+  },
+  {
+    id: "nilo",
+    look: "apprentice",
+    text: {
+      en: {
+        name: "Nilo",
+        idle: "Teru says I'm too young to sit up with the nests. So I watch the leaf-gliders instead. They fall the wrong way.",
+      },
+      fr: {
+        name: "Nilo",
+        idle: "Teru dit que je suis trop jeune pour veiller les nids. Alors je regarde les planeurs-feuilles. Ils tombent dans le mauvais sens.",
       },
     },
   },

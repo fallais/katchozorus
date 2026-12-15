@@ -102,8 +102,22 @@ export const fr: Messages = {
       knownFossil: (species) => `Encore un ${species}, gardé dans la pierre.`,
     },
     signs: {
-      "fernwall-highlands.cairn":
-        "Un cairn de pierres moussues parmi les fougères, plus vieux que les arbres alentour.",
+      "highnest.camp":
+        "Highnest. Le village des gardiens de nids, au bout de la route des longs-cous. Le poteau est gravé de rangées de tout petits œufs, plus que personne ne pourrait en compter.",
+      "highnest.fire":
+        "Un feu de tiges de fougère qui fume plus qu'il ne brûle. La fumée chasse les mouches piqueuses des nids sous le vent.",
+      "highnest.hut":
+        "Une hutte de gardien de nids. Un chapelet de coquilles vides, chacune grosse comme un poing, pend en travers de la porte.",
+      "highnest.shelter":
+        "La hutte de Teru. Des bâtons entaillés tapissent les murs, un pour chaque été de ponte. Tu te reposes un moment.",
+      "fernwall.oldest-nest":
+        "Un nid creusé dans la litière de fougères, large comme le sol d'une hutte. Dessous, des nids plus anciens ; et dessous encore, plus anciens.",
+      "fernwall.tarn":
+        "Un lac froid sous les corniches. Au crépuscule, les insectes s'en élèvent en nuées, et de petits voleurs se laissent tomber des rochers à leur rencontre.",
+      "first-wall.leaving":
+        "La plus vieille peinture : de petits géants qui sortent des œufs, puis grandis, qui s'éloignent en deux files. L'une entre dans la fumée. L'autre entre dans les vagues.",
+      "first-wall.nests":
+        "Des rangées de nids peints à la terre rouge, et par-dessus, des mains et encore des mains pressées dans la peinture. Certaines sont toutes petites.",
       "fernhollow.camp":
         "FERNHOLLOW\nUn camp à l'orée de la jungle. Des fossiles dorment sous chaque fougère.",
       "fernhollow.elder":

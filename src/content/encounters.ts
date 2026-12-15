@@ -289,6 +289,42 @@ export const ENCOUNTER_TABLES = {
       ],
     },
   },
+  // The bracken and ferns between the slopes; each nesting slope, the red ferns and the tarn have their own.
+  "fernwall-highlands": {
+    rate: 0.12,
+    slots: [
+      { speciesId: "mussaurus", minLevel: 57, maxLevel: 59, weight: 22 },
+      { speciesId: "sharovipteryx", minLevel: 57, maxLevel: 59, weight: 18 },
+      { speciesId: "plateosaurus", minLevel: 57, maxLevel: 59, weight: 16 },
+      { speciesId: "preondactylus", minLevel: 57, maxLevel: 59, weight: 14 },
+      { speciesId: "riojasaurus", minLevel: 58, maxLevel: 60, weight: 12 },
+      { speciesId: "erythrosuchus", minLevel: 58, maxLevel: 60, weight: 10 },
+      { speciesId: "herrerasaurus", minLevel: 57, maxLevel: 59, weight: 8 },
+    ],
+    habitats: {
+      "Oldest Slope": [
+        { speciesId: "riojasaurus", minLevel: 58, maxLevel: 60, weight: 45 },
+        { speciesId: "plateosaurus", minLevel: 57, maxLevel: 59, weight: 25 },
+        { speciesId: "sharovipteryx", minLevel: 57, maxLevel: 59, weight: 15 },
+        { speciesId: "erythrosuchus", minLevel: 59, maxLevel: 60, weight: 15 },
+      ],
+      "Hatchling Slope": [
+        { speciesId: "mussaurus", minLevel: 57, maxLevel: 59, weight: 60 },
+        { speciesId: "sharovipteryx", minLevel: 57, maxLevel: 58, weight: 25 },
+        { speciesId: "erythrosuchus", minLevel: 58, maxLevel: 60, weight: 15 },
+      ],
+      "Red Ferns": [
+        { speciesId: "erythrosuchus", minLevel: 58, maxLevel: 60, weight: 50 },
+        { speciesId: "mussaurus", minLevel: 57, maxLevel: 59, weight: 25 },
+        { speciesId: "sharovipteryx", minLevel: 57, maxLevel: 59, weight: 25 },
+      ],
+      "Tarn Ledges": [
+        { speciesId: "preondactylus", minLevel: 57, maxLevel: 59, weight: 55 },
+        { speciesId: "sharovipteryx", minLevel: 57, maxLevel: 59, weight: 25 },
+        { speciesId: "plateosaurus", minLevel: 57, maxLevel: 59, weight: 20 },
+      ],
+    },
+  },
 } as const satisfies Readonly<Record<string, ContentEncounterTable>>;
 
 export type EncounterTableId = keyof typeof ENCOUNTER_TABLES;
