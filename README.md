@@ -38,15 +38,16 @@ Arrows/WASD move · Z or Space = A · X or Esc = B (hold to run) · Enter = Star
 
 ## Scripts
 
-| Command            | Purpose                                 |
-| ------------------ | --------------------------------------- |
-| `pnpm dev`         | Start the dev server                    |
-| `pnpm build`       | Production build                        |
-| `pnpm build:demo`  | Static demo without accounts, in `out/` |
-| `pnpm test`        | Run unit tests                          |
-| `pnpm check`       | Typecheck, lint, format check and tests |
-| `pnpm format`      | Format the codebase                     |
-| `pnpm audio`       | Download and re-encode the music        |
-| `pnpm eval`        | Print a balance and game length report  |
-| `pnpm db:generate` | Create a migration from schema changes  |
-| `pnpm db:migrate`  | Apply pending migrations                |
+| Command               | Purpose                                   |
+| --------------------- | ----------------------------------------- |
+| `pnpm dev`            | Start the dev server                      |
+| `pnpm build`          | Production build                          |
+| `pnpm build:demo`     | Static demo without accounts, in `out/`   |
+| `pnpm test`           | Run unit tests                            |
+| `pnpm check`          | Typecheck, lint, format check and tests   |
+| `pnpm format`         | Format the codebase                       |
+| `pnpm audio`          | Download and re-encode the music          |
+| `pnpm eval`           | Print a balance and game length report    |
+| `pnpm db:generate`    | Create a migration from schema changes    |
+| `pnpm db:migrate`     | Apply pending migrations                  |
+| `pnpm build:migrator` | Bundle the migration runner for the image |

@@ -6,6 +6,7 @@ const shared: NextConfig = {
 
 const server: NextConfig = {
   ...shared,
+  output: "standalone",
   cacheComponents: true,
   partialPrefetching: true,
 };

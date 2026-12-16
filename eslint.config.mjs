@@ -72,7 +72,15 @@ const eslintConfig = defineConfig([
   ),
   restrict(["src/infrastructure/**"], ["presentation", "composition", "app"]),
   restrict(["src/presentation/**"], ["infrastructure", "composition", "app"]),
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", "public/**", "drizzle/**"]),
+  globalIgnores([
+    ".next/**",
+    "out/**",
+    "build/**",
+    "dist/**",
+    "next-env.d.ts",
+    "public/**",
+    "drizzle/**",
+  ]),
 ]);
 
 export default eslintConfig;
