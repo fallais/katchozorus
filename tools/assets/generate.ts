@@ -6,6 +6,7 @@ import { WORLD } from "../../src/content/world";
 import { drawBattleBackdrop, drawLure } from "./battle";
 import { CHARACTER_OUTFITS } from "./characters";
 import { drawCreatureSheets } from "./creatures/sheets";
+import { drawFavicon, icoOf, scaled } from "./favicon";
 import { drawFont } from "./font";
 import { drawGatherSpots } from "./gatherSpots";
 import { writeMaps } from "./maps";
@@ -18,7 +19,14 @@ import { WORLD_SVG_DIRECTORY, worldSvgPath } from "./worldMapPaths";
 import { drawWorldMapSvg } from "./worldMapSvg";
 
 const root = resolve(process.cwd(), "public/assets");
+// Next serves these app-directory files as the site's icons and links them in every page.
+const app = resolve(process.cwd(), "src/app");
 const overwriteMaps = process.argv.includes("--overwrite-maps");
+
+const favicon = drawFavicon();
+writeFileSync(join(app, "favicon.ico"), icoOf([1, 2, 3].map((factor) => scaled(favicon, factor))));
+scaled(favicon, 12).save(join(app, "icon.png"));
+scaled(favicon, 11, 180).save(join(app, "apple-icon.png"));
 
 drawTileset().save(join(root, "tilesets/overworld.png"));
 drawFont().save(join(root, "fonts/pixel.png"));
