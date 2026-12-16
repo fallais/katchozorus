@@ -115,7 +115,10 @@ function work(
       obtain(bot, world, objective.itemId);
       return;
     case "show": {
-      const loan = tameFor(bot, world, objective.speciesId);
+      const shown = new Set(
+        quest.objectives.flatMap((each) => (each.kind === "show" ? [each.speciesId] : [])),
+      );
+      const loan = tameFor(bot, world, objective.speciesId, shown);
       if (loan !== null) loans.push(loan);
       return;
     }
@@ -203,7 +206,12 @@ function approachesAround(
  * Tames a creature of the species from wherever it is met most often. With a full team it goes to
  * storage, and the bot brings it into the team at a shelter in place of its lowest member.
  */
-function tameFor(bot: Bot, world: EvalWorld, speciesId: string): Loan | null {
+function tameFor(
+  bot: Bot,
+  world: EvalWorld,
+  speciesId: string,
+  keep: ReadonlySet<string>,
+): Loan | null {
   let best: { mapId: string; area: string | null; share: number } | null = null;
   for (const mapId of world.maps.keys()) {
     const table = world.tableOf(mapId);
@@ -227,22 +235,23 @@ function tameFor(bot: Bot, world: EvalWorld, speciesId: string): Loan | null {
   const { party, storage } = bot.session.data;
   if (party.length < MAX_PARTY_SIZE) throw new Stuck(`A tamed ${speciesId} went to storage`);
   const storageIndex = storage.findIndex(isWanted);
-  const partyIndex = lowestMember(party);
+  const partyIndex = lowestMember(party, keep);
   const shown = storage[storageIndex];
   const stored = party[partyIndex];
   if (shown === undefined || stored === undefined) {
-    throw new Stuck(`No ${speciesId} in storage to bring into the team`);
+    throw new Stuck(`No room in the team for a ${speciesId} from storage`);
   }
   bot.swapAtShelter(partyIndex, storageIndex);
   return { shownUid: shown.uid, storedUid: stored.uid };
 }
 
-/** The team's lowest-level member other than the lead. */
-function lowestMember(party: readonly Creature[]): number {
-  let lowest = 1;
-  for (let index = 2; index < party.length; index += 1) {
-    if ((party[index]?.level ?? Infinity) < (party[lowest]?.level ?? Infinity)) lowest = index;
-  }
+/** The team's lowest-level member other than the lead and the creatures the quest wants shown; -1 if none. */
+function lowestMember(party: readonly Creature[], keep: ReadonlySet<string>): number {
+  let lowest = -1;
+  party.forEach((creature, index) => {
+    if (index === 0 || keep.has(creature.speciesId)) return;
+    if (lowest < 0 || creature.level < (party[lowest]?.level ?? Infinity)) lowest = index;
+  });
   return lowest;
 }
 
