@@ -88,22 +88,6 @@ function sketched(sketch: Sketch): ZoneBlueprint {
 
 const SKETCHES: readonly Sketch[] = [
   {
-    id: "flaming-cliffs",
-    name: "Flaming Cliffs",
-    seed: 65,
-    ground: "dune",
-    border: "sandstone",
-    trail: "dune-trail",
-    hub: [44, 22],
-    cairn: { at: [47, 19], tile: "sandstone-boulder" },
-    patches: [
-      { at: [22, 14], radius: [9, 5], tile: "desert-scrub" },
-      { at: [66, 30], radius: [9, 5], tile: "desert-scrub" },
-      { at: [64, 10], radius: [6, 3], tile: "sandstone" },
-    ],
-    scatter: [{ tile: "sandstone-boulder", on: ["dune"], density: 0.01 }],
-  },
-  {
     id: "greatriver",
     name: "Greatriver",
     seed: 66,

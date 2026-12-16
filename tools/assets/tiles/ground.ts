@@ -560,3 +560,61 @@ export function clutch(tile: PixelImage): void {
     p.ellipse([x, y], 3.5, 1.5, PALETTE.blackSand);
   }
 }
+
+/** A ring of long eggs laid in pairs, points inward round an empty middle where the parent sat. */
+export function duneClutch(tile: PixelImage): void {
+  dune(tile);
+  const p = new Painter(tile);
+  p.ellipse([16, 17], 13, 10, PALETTE.duneLight);
+  p.ellipse([16, 18], 11, 8, PALETTE.duneDark);
+  p.ellipse([16, 18], 4, 3, mix(PALETTE.duneDark, INK, 0.15));
+  const eggs = new PixelImage(S, S);
+  const e = new Painter(eggs);
+  for (let i = 0; i < 8; i += 1) {
+    const angle = (i / 8) * 2 * Math.PI + 0.2;
+    const x = 16 + Math.cos(angle) * 8;
+    const y = 18 + Math.sin(angle) * 5.5;
+    e.ellipse([x, y], 1.8, 2.6, mix(PALETTE.bone, PALETTE.sandstoneDark, 0.35));
+    e.ellipse([x - 0.5, y - 1], 0.8, 1, mix(PALETTE.bone, WHITE, 0.4));
+  }
+  outline(eggs, mix(PALETTE.duneDark, INK, 0.5));
+  tile.blit(eggs, 0, 0);
+}
+
+/** Round eggs as big as a head, half sunk in the dune, their shells pitted and cracked. */
+export function giantEggs(tile: PixelImage): void {
+  dune(tile);
+  const eggs = new PixelImage(S, S);
+  const e = new Painter(eggs);
+  const shell = mix(PALETTE.bone, PALETTE.duneDark, 0.3);
+  for (const [x, y, r] of [
+    [10, 15, 6],
+    [22, 13, 5.5],
+    [17, 24, 6],
+  ] as const) {
+    e.ellipse([x, y], r, r, shell);
+    e.ellipse([x - r * 0.3, y - r * 0.35], r * 0.35, r * 0.3, mix(shell, WHITE, 0.45));
+    e.ellipse([x + r * 0.25, y + r * 0.3], r * 0.5, r * 0.35, mix(shell, PALETTE.duneDark, 0.5));
+  }
+  outline(eggs, mix(PALETTE.duneDark, INK, 0.55));
+  tile.blit(eggs, 0, 0);
+  const crack = mix(PALETTE.boneDark, INK, 0.45);
+  for (const [x, y] of [
+    [9, 12],
+    [10, 13],
+    [10, 14],
+    [11, 15],
+    [22, 11],
+    [21, 12],
+  ] as const) {
+    tile.set(x, y, crack);
+  }
+  for (const [x, y, w] of [
+    [4, 20, 13],
+    [17, 18, 10],
+    [11, 29, 13],
+  ] as const) {
+    tile.fillRect(x, y, w, 1, PALETTE.duneDark);
+    tile.fillRect(x + 1, y + 1, w - 2, 1, PALETTE.dune);
+  }
+}

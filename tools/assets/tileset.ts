@@ -33,6 +33,8 @@ import {
   blackSand,
   cinder,
   clutch,
+  duneClutch,
+  giantEggs,
   clay,
   dune,
   duneTrail,
@@ -373,6 +375,12 @@ export const TILES = [
   { name: "needle-sign", collides: true, draw: sign(needles, PALETTE.needles) },
   { name: "needle-heap", collides: true, draw: stoneHeap(needles, PALETTE.needles) },
   { name: "grass-heap", collides: true, draw: stoneHeap(grass, PALETTE.grass) },
+  { name: "dune-palisade", collides: true, draw: palisade(dune, PALETTE.dune) },
+  { name: "dune-heap", collides: true, draw: stoneHeap(dune, PALETTE.dune) },
+  { name: "dune-skull", collides: true, draw: skull(dune, PALETTE.dune) },
+  { name: "dune-ribs", collides: true, draw: ribs(dune, PALETTE.dune) },
+  { name: "dune-clutch", collides: true, draw: duneClutch },
+  { name: "giant-eggs", collides: true, draw: giantEggs },
 ] as const satisfies readonly TileDefinition[];
 
 export type TileName = (typeof TILES)[number]["name"];

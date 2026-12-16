@@ -24,6 +24,7 @@ import { CHALK_COAST_QUESTS } from "./chalkCoastQuests";
 import { WEALDWOOD_QUESTS } from "./wealdwoodQuests";
 import { LONGNIGHT_QUESTS } from "./longnightQuests";
 import { HORNFIELD_QUESTS } from "./hornfieldQuests";
+import { FLAMING_CLIFFS_QUESTS } from "./flamingCliffsQuests";
 
 export type { QuestContent, QuestText } from "./questContent";
 
@@ -1092,6 +1093,7 @@ export const QUEST_CHAINS: readonly QuestChain[] = [
   { id: "wealdwood", kind: "side", quests: WEALDWOOD_QUESTS },
   { id: "longnight-forest", kind: "side", quests: LONGNIGHT_QUESTS },
   { id: "hornfield", kind: "side", quests: HORNFIELD_QUESTS },
+  { id: "flaming-cliffs", kind: "side", quests: FLAMING_CLIFFS_QUESTS },
 ];
 
 /** Every quest, each chain in story order; a quest only ever requires quests listed before it. */

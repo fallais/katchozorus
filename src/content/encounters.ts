@@ -569,6 +569,34 @@ export const ENCOUNTER_TABLES = {
       ],
     },
   },
+  // The scrub on the dunes; the cliff foot, the nesting dunes and the oasis each have their own.
+  "flaming-cliffs": {
+    rate: 0.12,
+    slots: [
+      { speciesId: "protoceratops", minLevel: 72, maxLevel: 74, weight: 35 },
+      { speciesId: "velociraptor", minLevel: 72, maxLevel: 74, weight: 30 },
+      { speciesId: "oviraptor", minLevel: 72, maxLevel: 74, weight: 25 },
+      { speciesId: "deinocheirus", minLevel: 73, maxLevel: 75, weight: 10 },
+    ],
+    habitats: {
+      "Red Cliffs": [
+        { speciesId: "velociraptor", minLevel: 72, maxLevel: 74, weight: 50 },
+        { speciesId: "protoceratops", minLevel: 72, maxLevel: 74, weight: 35 },
+        { speciesId: "oviraptor", minLevel: 72, maxLevel: 74, weight: 15 },
+      ],
+      "Egg Dunes": [
+        { speciesId: "oviraptor", minLevel: 72, maxLevel: 74, weight: 55 },
+        { speciesId: "protoceratops", minLevel: 72, maxLevel: 74, weight: 30 },
+        { speciesId: "velociraptor", minLevel: 72, maxLevel: 74, weight: 15 },
+      ],
+      "The Oasis": [
+        { speciesId: "deinocheirus", minLevel: 73, maxLevel: 75, weight: 40 },
+        { speciesId: "protoceratops", minLevel: 72, maxLevel: 74, weight: 25 },
+        { speciesId: "oviraptor", minLevel: 72, maxLevel: 74, weight: 20 },
+        { speciesId: "therizinosaurus", minLevel: 73, maxLevel: 75, weight: 15 },
+      ],
+    },
+  },
 } as const satisfies Readonly<Record<string, ContentEncounterTable>>;
 
 export type EncounterTableId = keyof typeof ENCOUNTER_TABLES;

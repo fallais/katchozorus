@@ -102,6 +102,22 @@ export const fr: Messages = {
       knownFossil: (species) => `Encore un ${species}, gardé dans la pierre.`,
     },
     signs: {
+      "duneholm.camp":
+        "DUNEHOLM\nUne barrière de bois flotté et d'os autour de trois huttes. Les liseurs d'œufs vivent ici.",
+      "duneholm.fire":
+        "Un feu bas de broussailles séchées. Des coquilles d'œufs sont alignées tout autour, triées par épaisseur.",
+      "duneholm.hut":
+        "Une hutte des gens des dunes, aux murs bourrés de sable rouge contre la chaleur.",
+      "duneholm.shelter":
+        "La hutte de Yara. Il y fait frais, et des étagères de fragments de coquilles couvrent les murs. Tu te reposes un moment.",
+      "flaming-cliffs.fighters":
+        "Deux squelettes dans le grès, pris l'un dans l'autre : la griffe du pied d'un petit chasseur dans la gorge d'un brouteur à collerette, le bec du brouteur serré sur le bras du chasseur.",
+      "flaming-cliffs.clutch":
+        "Un cercle d'œufs allongés pondus par paires, pointes vers l'intérieur, autour d'un centre vide où quelque chose s'est jadis assis.",
+      "flaming-cliffs.eggs":
+        "Des œufs ronds gros comme une tête, à moitié enfoncés dans le sable. Leur coquille est épaisse et rugueuse comme du grès.",
+      "flaming-cliffs.heap":
+        "Un tas de pierres rondes et lisses à côté des œufs géants. Le tas suivant est loin, vers l'est.",
       "hornwatch.camp":
         "HORNWATCH\nUne palissade sur une butte au-dessus de la plaine. D'ici, on peut compter chaque troupeau.",
       "hornwatch.fire":
@@ -160,7 +176,6 @@ export const fr: Messages = {
         "Un tas de pierres rondes et lisses sur un récif en pleine mer, comme celles de la plaine de Redbed. Quelque chose de très grand s'est reposé ici.",
       "stepping-isles.last-heap":
         "Le dernier tas. À l'ouest, le récif se perd dans le sable mouillé et ferme, et des falaises blanches brillent, basses, de l'autre côté de l'eau.",
-      "flaming-cliffs.cairn": "Un pilier de grès rouge, gravé d'un nid d'œufs ronds.",
       "greatriver.cairn": "Un crâne énorme au long museau étroit, à moitié enfoncé dans la boue.",
       "titan-plains.cairn":
         "Un tas de pierres rondes et lisses, chacune plus grosse que ton poing.",

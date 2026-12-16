@@ -33,10 +33,13 @@ The route runs west from the Chalk Coast up the great river to Firstbloom, north
    - The Tyrant: an old Tyrannosaurus lies in the mud by the lake and the herd is afraid to drink (set battle). A bite that goes through bone, and arms too short to scratch its chin.
    - The Stones Go South: the three heaps at the south end of the plain point south, to the red sands and Duneholm's egg-readers.
    - Side quests: A Crown of Spikes (Styracosaurus's six frill spikes are too thin to fight with, made for showing), The Club Tail (Ankylosaurus has bone plates even on its eyelids, and a club of fused bone on a stiffened tail).
-5. **Flaming Cliffs (Lv 70–74).** Red dunes and cliffs that glow at sunset. Duneholm's egg-readers dig old nests.
-   - The Egg Thief: the Oviraptor the dune-folk call an egg thief is sitting on its own eggs, as a real fossil showed.
-   - Locked in Stone: a Velociraptor and a Protoceratops locked in a fight, buried together by a falling dune.
+5. **Flaming Cliffs (Lv 72–75), built.** Red dunes and cliffs that glow at sunset. Duneholm is a village of egg-readers behind a fence of driftwood and bone: Yara reads eggs, Zeki digs, Nuri carries water from the oasis and Ilo names things.
+   - Into the Red Sands: Brisa sends the player south to Yara.
+   - The Scythe Claws: claws as long as an arm, once taken for a giant sea turtle's as the first Therizinosaurus claws were, belong to a feathered, pot-bellied leaf-eater that has taken the oasis (set battle).
+   - The Egg Thief: the Oviraptor the dune-folk call an egg thief broods its own eggs, as the real fossils showed; a tamed one sits on a clutch.
+   - Locked in Stone: a Velociraptor and a Protoceratops locked in a fight, buried together by a falling dune, as in the real Fighting Dinosaurs; a tamed Velociraptor is dog-sized and feathered.
    - Eggs Like Boulders: round eggs as big as a head, not from any creature here: the giants' eggs. The stones go east, to the river.
+   - Side quests: A Beak and Four Legs (traders' tales of a beaked gold guardian come from Protoceratops skulls in the sand), Only the Arms (Deinocheirus was known for decades only by its arms; the whole beast has a hump, a duck's bill and a belly of stones).
 6. **Greatriver (Lv 72–76).** A river country with more hunters than grazers. Reedraft's ferry is the only way across.
    - River of Hunters: Sarcosuchus, Spinosaurus and Carcharodontosaurus share one river, as they did in Africa's Kem Kem beds.
    - The Sail in the Water: a tamed Spinosaurus swims with a paddle of a tail.

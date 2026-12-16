@@ -365,6 +365,28 @@ export const SET_BATTLES = [
       },
     },
   },
+  {
+    id: "oasis-therizinosaurus",
+    speciesId: "therizinosaurus",
+    level: 72,
+    questId: "the-scythe-claws",
+    text: {
+      en: {
+        challenge: [
+          "At the oasis's edge something tall and pot-bellied is stripping a fern to its stem, covered in shaggy feathers like a moulting bird.",
+          "It hears you and turns, and lifts its arms. Each hand holds three claws as long as your arm, curved like reaping hooks.",
+          "It hisses, and comes toward you on its broad flat feet.",
+        ],
+      },
+      fr: {
+        challenge: [
+          "Au bord de l'oasis, quelque chose de grand et ventru dépouille une fougère jusqu'à la tige, couvert de plumes hirsutes comme un oiseau en mue.",
+          "Il t'entend, se retourne et lève les bras. Chaque main porte trois griffes aussi longues que ton bras, recourbées comme des faucilles.",
+          "Il siffle, et s'avance vers toi sur ses larges pieds plats.",
+        ],
+      },
+    },
+  },
 ] as const satisfies readonly SetBattleContent[];
 
 export type SetBattleId = (typeof SET_BATTLES)[number]["id"];

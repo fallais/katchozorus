@@ -7,7 +7,8 @@ import type { QuestContent } from "./questContent";
  * seen a giant, and sends the player up the great river to Firstbloom, round the first tree to
  * flower, where the songs say the giants went north before any flower opened. At Longhearth, which keeps
  * its fire through the polar winter's weeks of dark, their stones lie under the moss and lead west,
- * to Hornfield's horned herds and their old tyrant, and then south.
+ * to Hornfield's horned herds and their old tyrant, and then south, where Duneholm's egg-readers
+ * know the giants' round eggs from the egg thief's long ones.
  */
 export const SECOND_LINE_QUESTS: readonly QuestContent[] = [
   {
@@ -899,6 +900,243 @@ export const SECOND_LINE_QUESTS: readonly QuestContent[] = [
           "Vers le sud. Bien sûr qu'ils vont vers le sud. Tout ce qui sort de cette plaine finit par aller au sud, dans les sables rouges. Le vent qui en revient sent le feu.",
           "Les gens des dunes, à Duneholm, creusent le sable pour trouver de vieux œufs, à ce qu'on dit, et les lisent comme Onni lit ses cordelettes. Si tes géants ont pondu en chemin, les liseurs d'œufs le sauront.",
           "Méfie-toi du soleil, là-bas. Et du sable : il bouge quand on ne regarde pas.",
+        ],
+      },
+    },
+  },
+  {
+    id: "into-the-red-sands",
+    giverId: "brisa",
+    turnInId: "yara",
+    requires: ["the-stones-go-south"],
+    level: 72,
+    objectives: [],
+    reward: { xp: 15200, money: 3300, items: {} },
+    text: {
+      en: {
+        title: "Into the Red Sands",
+        offer: [
+          "South of the heaps the grass gives out and the sand begins: red dunes under red cliffs, all the way to the river country. The dune-folk live at Duneholm, behind a fence of driftwood and bone.",
+          "Yara reads eggs there. If your giants laid any on the way, she'll have dug them up, read them and put them back. Tell her Brisa sends her a horn.",
+        ],
+        accepted: "South down the path, out of the grass. Carry water. Then carry more.",
+        summary:
+          "Brisa says the giants' road goes south into the red sands. Go to Yara the egg-reader at Duneholm, in the Flaming Cliffs.",
+        reminder: "South into the red sands, to Duneholm. Yara reads eggs.",
+        complete: [
+          "A horn from Brisa? She still owes me two. Sit down out of the sun before you fall down.",
+          "Giants, walking south from the grass? Yes. They came this way. The eggs say so, and the eggs don't lie, whatever the people who dig them up say about each other.",
+          "But you'll read them better when you've learned to read the small ones first. Start with the egg thief.",
+        ],
+      },
+      fr: {
+        title: "Dans les sables rouges",
+        offer: [
+          "Au sud des tas, l'herbe s'arrête et le sable commence : des dunes rouges sous des falaises rouges, jusqu'au pays du fleuve. Les gens des dunes vivent à Duneholm, derrière une barrière de bois flotté et d'os.",
+          "Yara y lit les œufs. Si tes géants en ont pondu en chemin, elle les aura déterrés, lus, puis remis en place. Dis-lui que Brisa lui envoie une corne.",
+        ],
+        accepted:
+          "Au sud par le chemin, hors de l'herbe. Emporte de l'eau. Puis emportes-en encore.",
+        summary:
+          "Brisa dit que la route des géants part vers le sud, dans les sables rouges. Va trouver Yara la liseuse d'œufs à Duneholm, dans les Flaming Cliffs.",
+        reminder: "Au sud dans les sables rouges, jusqu'à Duneholm. Yara lit les œufs.",
+        complete: [
+          "Une corne de Brisa ? Elle m'en doit encore deux. Assieds-toi à l'ombre avant de tomber.",
+          "Des géants, venus de l'herbe vers le sud ? Oui. Ils sont passés par ici. Les œufs le disent, et les œufs ne mentent pas, quoi que disent les uns des autres ceux qui les déterrent.",
+          "Mais tu liras mieux les gros quand tu auras appris à lire les petits. Commence par le voleur d'œufs.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-scythe-claws",
+    giverId: "nuri",
+    turnInId: "nuri",
+    requires: ["into-the-red-sands"],
+    level: 72,
+    objectives: [{ kind: "setBattle", setBattleId: "oasis-therizinosaurus", count: 1 }],
+    reward: { xp: 16800, money: 3700, items: { "forkfern-wrap": 3 } },
+    text: {
+      en: {
+        title: "The Scythe Claws",
+        offer: [
+          "There's only one oasis this side of the river, south-east of the village, and something has moved into it. Something tall, with a belly like a water jar, and claws...",
+          "Zeki's grandfather dug up three claws once, each as long as his arm. He said they came from a giant turtle that swam in the old sea and cut weed with them. Well, the claws are at the oasis now, and there's no turtle on the end of them.",
+          "It hisses at anyone who comes down for water. We need that water. Go and see it off.",
+        ],
+        accepted: "South-east, down to the oasis. It stands on the mud on the west side.",
+        summary:
+          "A huge Therizinosaurus has taken the only oasis near Duneholm, and Nuri can't fetch water. Face it on the mud at the Oasis, then go back to Nuri.",
+        reminder: "The beast with the scythe claws, at the oasis south-east.",
+        complete: [
+          "It's gone? And the water's still there? Then I'm going down with every jar we have.",
+          "Did you see what it was doing with those claws? Pulling down ferns to eat. Zeki's sea turtle is a feathered thing with a pot belly that eats leaves.",
+          "I'll never let Zeki forget it.",
+        ],
+        completeIfTamed: [
+          "It's following you? The beast with the scythe claws, following you like a lost calf.",
+          "Did you see what it was doing with those claws? Pulling down ferns to eat. Zeki's sea turtle is a feathered thing with a pot belly that eats leaves.",
+          "Keep it away from the palm thatch. I'm going down to the oasis with every jar we have.",
+        ],
+      },
+      fr: {
+        title: "Les griffes-faucilles",
+        offer: [
+          "Il n'y a qu'une seule oasis de ce côté du fleuve, au sud-est du village, et quelque chose s'y est installé. Quelque chose de grand, avec un ventre comme une jarre, et des griffes...",
+          "Le grand-père de Zeki a déterré trois griffes, un jour, chacune aussi longue que son bras. Il a dit qu'elles venaient d'une tortue géante qui nageait dans l'ancienne mer et coupait les algues avec. Eh bien, les griffes sont à l'oasis maintenant, et il n'y a pas de tortue au bout.",
+          "Il siffle sur tous ceux qui descendent chercher de l'eau. On a besoin de cette eau. Va le chasser.",
+        ],
+        accepted: "Au sud-est, jusqu'à l'oasis. Il se tient sur la boue, du côté ouest.",
+        summary:
+          "Un énorme Therizinosaurus a pris la seule oasis près de Duneholm, et Nuri ne peut plus aller chercher d'eau. Affronte-le sur la boue de l'oasis (The Oasis), puis retourne voir Nuri.",
+        reminder: "La bête aux griffes-faucilles, à l'oasis du sud-est.",
+        complete: [
+          "Il est parti ? Et l'eau est toujours là ? Alors je descends avec toutes les jarres qu'on a.",
+          "Tu as vu ce qu'il faisait de ces griffes ? Il tirait les fougères à lui pour les manger. La tortue de mer de Zeki est une bête à plumes et à gros ventre qui mange des feuilles.",
+          "Je ne laisserai jamais Zeki l'oublier.",
+        ],
+        completeIfTamed: [
+          "Il te suit ? La bête aux griffes-faucilles, qui te suit comme un petit perdu.",
+          "Tu as vu ce qu'il faisait de ces griffes ? Il tirait les fougères à lui pour les manger. La tortue de mer de Zeki est une bête à plumes et à gros ventre qui mange des feuilles.",
+          "Garde-le loin du chaume. Je descends à l'oasis avec toutes les jarres qu'on a.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-egg-thief",
+    giverId: "yara",
+    turnInId: "yara",
+    requires: ["the-scythe-claws"],
+    level: 73,
+    objectives: [{ kind: "show", speciesId: "oviraptor", count: 1 }],
+    reward: { xp: 15600, money: 3400, items: { "emberroot-tonic": 3 } },
+    text: {
+      en: {
+        title: "The Egg Thief",
+        offer: [
+          "In the dunes west of here there's a beast we call the egg thief. Toothless beak, crest on its head, feathered arms. Every time a digger finds a clutch of eggs, there's one of them lying beside it.",
+          "So for as long as anyone remembers, we've said it steals eggs. Then my mother dug up one lying right on top of a clutch, arms spread over the ring, like a hen.",
+          "Tame one and bring it here. I want to see what it does with an egg.",
+        ],
+        accepted:
+          "West, in the dune scrub where the nests are. Don't take their eggs: that's how they got their name.",
+        summary:
+          "The dune-folk call the Oviraptor an egg thief, but Yara's mother dug one up sitting on a clutch. Tame an Oviraptor in the Egg Dunes and show it to Yara at Duneholm.",
+        reminder: "An egg thief from the dunes west. Bring it to the fire.",
+        complete: [
+          "Watch. I'll put this egg down... there. It walks round it. It noses it into the shade. It sits.",
+          "It isn't stealing anything. It's brooding. Every one of those beasts we found by a clutch was guarding its own eggs when the dune fell on it.",
+          "So we've had the name wrong for longer than anyone can count. Names stick. Eggs don't care what you call them.",
+        ],
+      },
+      fr: {
+        title: "Le voleur d'œufs",
+        offer: [
+          "Dans les dunes à l'ouest d'ici, il y a une bête qu'on appelle le voleur d'œufs. Bec sans dents, crête sur la tête, bras couverts de plumes. Chaque fois qu'un creuseur trouve une couvée, il y en a un couché à côté.",
+          "Alors, de mémoire d'homme, on dit qu'il vole les œufs. Puis ma mère en a déterré un couché juste sur une couvée, les bras étendus sur le cercle, comme une poule.",
+          "Apprivoises-en un et amène-le ici. Je veux voir ce qu'il fait d'un œuf.",
+        ],
+        accepted:
+          "À l'ouest, dans les broussailles des dunes où sont les nids. Ne leur prends pas leurs œufs : c'est comme ça qu'ils ont eu leur nom.",
+        summary:
+          "Les gens des dunes appellent l'Oviraptor voleur d'œufs, mais la mère de Yara en a déterré un assis sur une couvée. Apprivoise un Oviraptor dans les Egg Dunes et montre-le à Yara, à Duneholm.",
+        reminder: "Un voleur d'œufs des dunes de l'ouest. Amène-le au feu.",
+        complete: [
+          "Regarde. Je pose cet œuf... là. Il en fait le tour. Il le pousse du bec à l'ombre. Il s'assoit dessus.",
+          "Il ne vole rien du tout. Il couve. Chacune de ces bêtes qu'on a trouvées près d'une couvée gardait ses propres œufs quand la dune lui est tombée dessus.",
+          "Alors on se trompe de nom depuis plus longtemps qu'on ne sait compter. Les noms restent. Les œufs se moquent de comment on les appelle.",
+        ],
+      },
+    },
+  },
+  {
+    id: "locked-in-stone",
+    giverId: "zeki",
+    turnInId: "zeki",
+    requires: ["the-egg-thief"],
+    level: 74,
+    objectives: [{ kind: "catch", speciesId: "velociraptor", mapId: "flaming-cliffs", count: 1 }],
+    reward: { xp: 16000, money: 3500, items: { "black-glass-lure": 2 } },
+    text: {
+      en: {
+        title: "Locked in Stone",
+        offer: [
+          "Come and look at what I found under the cliff. Two beasts in the sandstone, still fighting. A frilled grazer and a little hunter.",
+          "The hunter's foot claw is stuck in the grazer's throat. The grazer's beak has the hunter's arm. Neither let go, and then the dune came down on both of them.",
+          "I know the grazer: they're all over the scrub. The hunter, I've only seen running away. Tame one, so I can see what it's like when it isn't dead or leaving.",
+        ],
+        accepted:
+          "They hunt along the cliff foot, west of the village. Quick, and they come in pairs.",
+        summary:
+          "Zeki found a Velociraptor and a Protoceratops locked in a fight in the sandstone, buried by a falling dune. Tame a Velociraptor in the Red Cliffs and bring it to Zeki at the dig.",
+        reminder: "One of the little hunters, from the cliff foot.",
+        complete: [
+          "Is that it? It's no bigger than a dog. And look at its arms: feathers, all along, like a bird's wing, though it couldn't fly to save its life.",
+          "And there's the claw, held up off the ground, sharp as a knife. That's what's stuck in the grazer's throat.",
+          "Brave little thing, to take on something four times its weight. Brave, or hungry. Out here it's the same thing.",
+        ],
+      },
+      fr: {
+        title: "Pris dans la pierre",
+        offer: [
+          "Viens voir ce que j'ai trouvé sous la falaise. Deux bêtes dans le grès, encore en train de se battre. Un brouteur à collerette et un petit chasseur.",
+          "La griffe du pied du chasseur est plantée dans la gorge du brouteur. Le bec du brouteur tient le bras du chasseur. Aucun n'a lâché, et puis la dune leur est tombée dessus à tous les deux.",
+          "Le brouteur, je le connais : il y en a partout dans les broussailles. Le chasseur, je ne l'ai jamais vu que de dos, en train de filer. Apprivoises-en un, que je voie à quoi il ressemble quand il n'est ni mort ni en fuite.",
+        ],
+        accepted:
+          "Ils chassent au pied des falaises, à l'ouest du village. Rapides, et ils vont par deux.",
+        summary:
+          "Zeki a trouvé un Velociraptor et un Protoceratops pris dans un combat au cœur du grès, ensevelis par une dune effondrée. Apprivoise un Velociraptor dans les Red Cliffs et rapporte-le à Zeki, au chantier de fouille.",
+        reminder: "Un des petits chasseurs, du pied des falaises.",
+        complete: [
+          "C'est ça ? Il n'est pas plus gros qu'un chien. Et regarde ses bras : des plumes, tout du long, comme une aile d'oiseau, alors qu'il serait bien incapable de voler.",
+          "Et voilà la griffe, tenue levée au-dessus du sol, aiguisée comme un couteau. C'est elle qui est plantée dans la gorge du brouteur.",
+          "Courageuse, la petite bête, de s'attaquer à quelque chose qui pèse quatre fois son poids. Courageuse, ou affamée. Par ici, c'est la même chose.",
+        ],
+      },
+    },
+  },
+  {
+    id: "eggs-like-boulders",
+    giverId: "yara",
+    turnInId: "yara",
+    requires: ["locked-in-stone"],
+    level: 75,
+    objectives: [{ kind: "visit", mapId: "flaming-cliffs", area: "Giants' Nest", count: 1 }],
+    reward: { xp: 17000, money: 3700, items: {} },
+    text: {
+      en: {
+        title: "Eggs Like Boulders",
+        offer: [
+          "Now you can read an egg, go and read the big ones. South-west of the village, where the dunes flatten out, there are eggs as round as a ball and as big as your head.",
+          "Nothing that lives in these sands lays eggs like that. Not the egg thief, not the frill-faces, not even the clawed one at the oasis. Go and look, and tell me whose they are.",
+        ],
+        accepted: "South through the gate, then west. You can't miss them. Nobody can.",
+        summary:
+          "Yara says there are round eggs as big as a head south-west of Duneholm, laid by nothing that lives in the sands. Visit the Giants' Nest, then go back to Yara.",
+        reminder: "The great round eggs, south-west of the village.",
+        complete: [
+          "Round, thick-shelled, rough as sandstone, laid in a scrape and left. No parent sitting on them. And a heap of stones beside them, pointing east.",
+          "They're your giants' eggs. The long-necks came south from the grass, laid them here in the warm sand, and walked on east, to the river.",
+          "East is Greatriver. More hunters than grazers there, and only one way across: Reedraft's ferry. Tell the ferryman Yara says the eggs are still there.",
+        ],
+      },
+      fr: {
+        title: "Des œufs comme des rochers",
+        offer: [
+          "Maintenant que tu sais lire un œuf, va lire les gros. Au sud-ouest du village, là où les dunes s'aplatissent, il y a des œufs ronds comme une balle et gros comme ta tête.",
+          "Rien de ce qui vit dans ces sables ne pond d'œufs pareils. Ni le voleur d'œufs, ni les faces-à-collerette, ni même le griffu de l'oasis. Va voir, et dis-moi à qui ils sont.",
+        ],
+        accepted:
+          "Au sud par la porte, puis à l'ouest. Tu ne peux pas les manquer. Personne ne peut.",
+        summary:
+          "Yara dit qu'il y a des œufs ronds gros comme une tête au sud-ouest de Duneholm, pondus par rien de ce qui vit dans les sables. Va voir le Giants' Nest, puis retourne voir Yara.",
+        reminder: "Les grands œufs ronds, au sud-ouest du village.",
+        complete: [
+          "Ronds, à coquille épaisse, rugueux comme du grès, pondus dans un creux et laissés là. Aucun parent dessus. Et un tas de pierres à côté, qui pointe vers l'est.",
+          "Ce sont les œufs de tes géants. Les longs-cous sont descendus de l'herbe vers le sud, les ont pondus ici dans le sable chaud, et ont continué vers l'est, jusqu'au fleuve.",
+          "À l'est, c'est Greatriver. Plus de chasseurs que de brouteurs là-bas, et une seule façon de traverser : le bac de Reedraft. Dis au passeur que Yara dit que les œufs sont toujours là.",
         ],
       },
     },

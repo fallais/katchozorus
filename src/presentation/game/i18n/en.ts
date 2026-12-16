@@ -109,6 +109,21 @@ export const en = {
       knownFossil: (species: string): string => `Another ${species}, kept in stone.`,
     },
     signs: {
+      "duneholm.camp":
+        "DUNEHOLM\nA fence of driftwood and bone round three huts. The egg-readers live here.",
+      "duneholm.fire":
+        "A low fire of dried scrub. Eggshells are laid out round it in rows, sorted by thickness.",
+      "duneholm.hut": "A dune-folk hut, its walls packed with red sand against the heat.",
+      "duneholm.shelter":
+        "Yara's hut. It is cool inside, and shelves of shell fragments line the walls. You rest a while.",
+      "flaming-cliffs.fighters":
+        "Two skeletons in the sandstone, locked together: a little hunter's foot claw in a frilled grazer's throat, the grazer's beak clamped on the hunter's arm.",
+      "flaming-cliffs.clutch":
+        "A ring of long eggs laid in pairs, points inward, round an empty middle where something once sat.",
+      "flaming-cliffs.eggs":
+        "Round eggs as big as a head, half sunk in the sand. Their shells are thick and rough as sandstone.",
+      "flaming-cliffs.heap":
+        "A heap of smooth round stones beside the giant eggs. The next heap is a long way off, to the east.",
       "hornwatch.camp":
         "HORNWATCH\nA palisade on a rise above the plain. From here you can count every herd.",
       "hornwatch.fire":
@@ -162,7 +177,6 @@ export const en = {
         "A heap of smooth round stones on a reef in the open sea, like the ones on the Redbed flats. Something very big rested here.",
       "stepping-isles.last-heap":
         "The last heap. West of it the reef runs out into firm wet sand, and white cliffs shine low across the water.",
-      "flaming-cliffs.cairn": "A red sandstone pillar, carved with a nest of round eggs.",
       "greatriver.cairn": "A huge skull with a long, narrow snout lies half sunk in the mud.",
       "titan-plains.cairn": "A heap of smooth round stones, each one bigger than your fist.",
       "highnest.camp":

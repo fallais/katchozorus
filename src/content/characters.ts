@@ -774,6 +774,62 @@ export const CHARACTERS = [
     },
   },
   {
+    id: "yara",
+    look: "stonereader",
+    text: {
+      en: {
+        name: "Yara the egg-reader",
+        idle: "An egg tells you who laid it, if you know how to read the shell. Thick or thin, round or long, rough or smooth. I've read them all my life.",
+      },
+      fr: {
+        name: "Yara la liseuse d'œufs",
+        idle: "Un œuf te dit qui l'a pondu, si tu sais lire la coquille. Épaisse ou fine, ronde ou longue, rugueuse ou lisse. Je les lis depuis toujours.",
+      },
+    },
+  },
+  {
+    id: "zeki",
+    look: "welldigger",
+    text: {
+      en: {
+        name: "Zeki",
+        idle: "Dig a well out here and you find more bones than water. I've stopped complaining. The bones are more interesting.",
+      },
+      fr: {
+        name: "Zeki",
+        idle: "Creuse un puits par ici et tu trouves plus d'os que d'eau. J'ai arrêté de me plaindre. Les os sont plus intéressants.",
+      },
+    },
+  },
+  {
+    id: "nuri",
+    look: "springkeeper",
+    text: {
+      en: {
+        name: "Nuri",
+        idle: "I carry the water up from the oasis. Or I did, until the big one with the hands moved in.",
+      },
+      fr: {
+        name: "Nuri",
+        idle: "Je monte l'eau de l'oasis. Enfin, je la montais, avant que le gros aux mains ne s'y installe.",
+      },
+    },
+  },
+  {
+    id: "ilo",
+    look: "apprentice",
+    text: {
+      en: {
+        name: "Ilo",
+        idle: "When the sun goes down the cliffs turn red, then orange, then red again, like a fire. That's why it's called the Flaming Cliffs. I named it. Well, my grandmother did.",
+      },
+      fr: {
+        name: "Ilo",
+        idle: "Quand le soleil se couche, les falaises deviennent rouges, puis orange, puis rouges encore, comme un feu. C'est pour ça qu'on dit les Flaming Cliffs. C'est moi qui les ai nommées. Enfin, ma grand-mère.",
+      },
+    },
+  },
+  {
     id: "imke",
     look: "beachcomber",
     text: {
