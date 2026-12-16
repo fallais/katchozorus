@@ -102,14 +102,24 @@ export const fr: Messages = {
       knownFossil: (species) => `Encore un ${species}, gardé dans la pierre.`,
     },
     signs: {
+      "chalkmouth.camp":
+        "CHALKMOUTH\nDeux huttes au-dessus de l'embouchure, sous les falaises blanches. Des filets sèchent sur chaque poteau.",
+      "chalkmouth.fire":
+        "Un feu de bois flotté. Une lame de silex à moitié taillée est posée à côté.",
+      "chalkmouth.hut":
+        "La hutte d'Ama. Des os trop grands pour aucun poisson que tu connaisses sont empilés sous le plancher.",
+      "chalkmouth.shelter":
+        "La hutte de Haru. Elle sent la fumée et le poisson, et la mer gronde toute la nuit. Tu te reposes un moment.",
+      "chalk-coast.cliffs":
+        "Des falaises blanches, tendres comme de l'os ancien, rayées de rangées noires de silex. Tes doigts en ressortent blancs.",
+      "chalk-coast.nest":
+        "Un grand creux dans le sable, avec un sillon venu de la mer de chaque côté, large comme une charrette.",
       "spraycliff.reef":
         "Un poteau planté dans la roche au bout de la plage, entaillé à chaque hauteur où la mer s'est retirée. L'entaille la plus basse est toute fraîche.",
       "stepping-isles.first-heap":
         "Un tas de pierres rondes et lisses sur un récif en pleine mer, comme celles de la plaine de Redbed. Quelque chose de très grand s'est reposé ici.",
       "stepping-isles.last-heap":
         "Le dernier tas. À l'ouest, le récif se perd dans le sable mouillé et ferme, et des falaises blanches brillent, basses, de l'autre côté de l'eau.",
-      "chalk-coast.cairn":
-        "Un bloc de craie blanche. Il s'effrite sous le pouce, tendre comme du pain sec.",
       "wealdwood.cairn":
         "Une pierre moussue sous les arbres. Des pétales pâles se sont amassés contre elle.",
       "longnight-forest.cairn":

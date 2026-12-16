@@ -434,6 +434,38 @@ export const ENCOUNTER_TABLES = {
       ],
     },
   },
+  // The downs' grass; the cliff-top fliers, the shallows under the cliffs, the river mouth and the
+  // turtles' beach each have their own.
+  "chalk-coast": {
+    rate: 0.12,
+    slots: [
+      { speciesId: "pteranodon", minLevel: 60, maxLevel: 62, weight: 60 },
+      { speciesId: "xiphactinus", minLevel: 60, maxLevel: 62, weight: 25 },
+      { speciesId: "archelon", minLevel: 60, maxLevel: 62, weight: 15 },
+    ],
+    habitats: {
+      "Cliff Downs": [
+        { speciesId: "pteranodon", minLevel: 60, maxLevel: 62, weight: 70 },
+        { speciesId: "hatzegopteryx", minLevel: 61, maxLevel: 63, weight: 30 },
+      ],
+      "Shell Shallows": [
+        { speciesId: "xiphactinus", minLevel: 60, maxLevel: 62, weight: 40 },
+        { speciesId: "elasmosaurus", minLevel: 61, maxLevel: 63, weight: 30 },
+        { speciesId: "archelon", minLevel: 60, maxLevel: 62, weight: 20 },
+        { speciesId: "pteranodon", minLevel: 60, maxLevel: 62, weight: 10 },
+      ],
+      "River Mouth": [
+        { speciesId: "xiphactinus", minLevel: 60, maxLevel: 62, weight: 45 },
+        { speciesId: "elasmosaurus", minLevel: 61, maxLevel: 63, weight: 25 },
+        { speciesId: "pteranodon", minLevel: 60, maxLevel: 62, weight: 25 },
+        { speciesId: "mosasaurus", minLevel: 62, maxLevel: 63, weight: 5 },
+      ],
+      "Turtle Beach": [
+        { speciesId: "archelon", minLevel: 60, maxLevel: 62, weight: 55 },
+        { speciesId: "pteranodon", minLevel: 60, maxLevel: 62, weight: 45 },
+      ],
+    },
+  },
 } as const satisfies Readonly<Record<string, ContentEncounterTable>>;
 
 export type EncounterTableId = keyof typeof ENCOUNTER_TABLES;

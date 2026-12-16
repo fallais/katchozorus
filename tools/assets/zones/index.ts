@@ -7,6 +7,7 @@ import { longneckPlains } from "./longneckPlains";
 import { mirefen } from "./mirefen";
 import { laramidiaSketches } from "./laramidia";
 import { redcragBadlands } from "./redcragBadlands";
+import { chalkCoast } from "./chalkCoast";
 import { cinderGate } from "./cinderGate";
 import { redbedFlats } from "./redbedFlats";
 import { monsoonFens } from "./monsoonFens";
@@ -38,6 +39,7 @@ export const ZONES: readonly ZoneBlueprint[] = [
   tethysShallows(),
   panthalassaReach(),
   steppingIsles(),
+  chalkCoast(),
   dryHeart(),
   fernwallHighlands(),
   firstWall(),

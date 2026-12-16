@@ -299,6 +299,28 @@ export const SET_BATTLES = [
       },
     },
   },
+  {
+    id: "river-mouth-mosasaurus",
+    speciesId: "mosasaurus",
+    level: 64,
+    questId: "the-shadow-at-the-river-mouth",
+    text: {
+      en: {
+        challenge: [
+          "At the end of the mud flats the river runs out to sea through a channel no wider than a hut. Something is lying right across it, dark against the pale sand under the water.",
+          "It lifts its head: long jaws like a lizard's, as long as you are tall. The fish in the channel scatter.",
+          "The sea lizard turns and opens its mouth at you. There are teeth in the roof of it too.",
+        ],
+      },
+      fr: {
+        challenge: [
+          "Au bout des vasières, la rivière file vers la mer par un chenal pas plus large qu'une hutte. Quelque chose est couché en travers, sombre sur le sable clair sous l'eau.",
+          "Ça lève la tête : de longues mâchoires de lézard, aussi longues que tu es grand. Les poissons du chenal s'éparpillent.",
+          "Le lézard de mer se tourne et ouvre la gueule vers toi. Il a des dents jusque sur le palais.",
+        ],
+      },
+    },
+  },
 ] as const satisfies readonly SetBattleContent[];
 
 export type SetBattleId = (typeof SET_BATTLES)[number]["id"];

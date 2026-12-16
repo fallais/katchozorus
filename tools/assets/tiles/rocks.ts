@@ -121,6 +121,36 @@ export function seaCliff(tile: PixelImage): void {
   layeredCliff(tile, SEA_CLIFF_STRATA);
 }
 
+/** Chalk sea cliffs: soft white rock in thick beds, each parted by a row of black flint nodules. */
+export function chalkCliff(tile: PixelImage): void {
+  const turn = (value: number) => (2 * Math.PI * value) / S;
+  const BED = 11;
+  for (let y = 0; y < S; y += 1) {
+    for (let x = 0; x < S; x += 1) {
+      const shifted = y + Math.round(Math.sin(turn(x)));
+      const inBed = ((shifted % BED) + BED) % BED;
+      const bed = Math.floor(shifted / BED);
+      const grain = noise(x, y, 251);
+      const nodule = (inBed === 5 || inBed === 6) && noise(Math.floor(x / 3), bed, 263) > 0.5;
+      const color = nodule
+        ? inBed === 5
+          ? mix(PALETTE.flint, PALETTE.chalkLight, 0.35)
+          : PALETTE.flint
+        : inBed === 0
+          ? PALETTE.chalkLight
+          : inBed === BED - 1
+            ? PALETTE.chalkDark
+            : grain < 0.06
+              ? PALETTE.chalkDark
+              : PALETTE.chalk;
+      tile.set(x, y, color);
+    }
+  }
+  const cracks = new Painter(tile);
+  cracks.line([12, 0], [13, 9], 1, PALETTE.chalkDark);
+  cracks.line([26, 14], [25, 27], 1, PALETTE.chalkDark);
+}
+
 /** Highland granite peeling off in curved sheets, each lit on its upper lip. */
 export function granite(tile: PixelImage): void {
   const turn = (value: number) => (2 * Math.PI * value) / S;

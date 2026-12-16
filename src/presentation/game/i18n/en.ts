@@ -109,14 +109,23 @@ export const en = {
       knownFossil: (species: string): string => `Another ${species}, kept in stone.`,
     },
     signs: {
+      "chalkmouth.camp":
+        "CHALKMOUTH\nTwo huts above the river mouth, under the white cliffs. Nets dry on every post.",
+      "chalkmouth.fire": "A driftwood fire. A flint blade lies by it, half knapped.",
+      "chalkmouth.hut":
+        "Ama's hut. Bones too big for any fish you know are stacked under the floor.",
+      "chalkmouth.shelter":
+        "Haru's hut. It smells of smoke and fish, and the sea is loud all night. You rest a while.",
+      "chalk-coast.cliffs":
+        "White cliffs, soft as old bone, banded with black rows of flint. Your fingers come away white.",
+      "chalk-coast.nest":
+        "A great hollow scooped in the sand, with a furrow from the sea on either side, wide as a cart.",
       "spraycliff.reef":
         "A post driven into the rock at the end of the beach, notched at every height the sea has gone out to. The lowest notch is fresh.",
       "stepping-isles.first-heap":
         "A heap of smooth round stones on a reef in the open sea, like the ones on the Redbed flats. Something very big rested here.",
       "stepping-isles.last-heap":
         "The last heap. West of it the reef runs out into firm wet sand, and white cliffs shine low across the water.",
-      "chalk-coast.cairn":
-        "A white boulder of chalk. It crumbles under your thumb, soft as dry bread.",
       "wealdwood.cairn": "A mossy stone under the trees. Pale petals have drifted against it.",
       "longnight-forest.cairn": "A granite stone with a fire-blackened hollow at its foot.",
       "hornfield.cairn": "A horned skull, set facing the open plain.",

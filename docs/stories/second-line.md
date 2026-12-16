@@ -4,14 +4,15 @@ The First Wall shows the first giants leaving their nests in two lines: one thro
 
 The route runs west from the Chalk Coast up the great river to Firstbloom, north into the Longnight Forest, west over Hornfield, south through the Flaming Cliffs, back east down the Greatriver, and south to the Titan Plains. Every place stays open; the levels only point the way.
 
-0. **Panthalassa Reach (Lv 60).** The way in opens once the First Wall's song is finished.
+0. **Panthalassa Reach (Lv 60), built.** The way in opens once the First Wall's song is finished.
    - The Other Line: Ysa sends the player to whoever reads the sea in the old land: Wenna. Tuo, her brother, who walks the reef at low water, has kept everyone off it until now; he goes ahead.
    - The Lowest Tide: the year's lowest tide uncovers the Stepping Isles, a line of reefs west from the bay mouth, the dots under the second line on the wall. Follow Tuo across to the Chalk Coast.
-1. **Chalk Coast (Lv 60–63).** White cliffs over a warm, shallow seaway. Chalkmouth, a hamlet at the mouth of the great river, fishes the seaway.
-   - Cliffs of Small Shells: the cliffs are made of shells too small to see, the plates of floating sea life piled up on the sea floor, as real chalk is.
-   - Stones in the Belly: a long-necked swimmer, an Elasmosaurus, swallows stones; the shore-folk find them on the beach polished smooth, like the giants' heaps.
-   - The Shadow at the River Mouth: a Mosasaurus has come into the river mouth and no boat can go out (set battle).
-   - Up the River: Haru sends the player upriver to the Speaker at Firstbloom.
+1. **Chalk Coast (Lv 60–63), built.** White cliffs over a warm, shallow seaway. Chalkmouth, a hamlet at the mouth of the great river, fishes the seaway; Haru is its old fisher and Ama its beachcomber.
+   - Cliffs of Small Shells: Haru has the player gather flint from the cliff foot; the white rock rubbed off it is plates too small to see, the shells of floating sea life piled up on the sea floor, as real chalk is, and the flint grows in rows inside it, from sponges.
+   - Stones in the Belly: Ama finds heaps of polished stones on the beach; a tamed Elasmosaurus has a bag of them under its ribs. The giants' heaps were stones like these, but no giant has walked this coast in living memory.
+   - The Shadow at the River Mouth: a Mosasaurus lies across the river mouth and no boat can go out (set battle). It has a second row of teeth on the roof of its mouth.
+   - Up the River: Haru sends the player upriver to the Speaker at Firstbloom (built with the Wealdwood).
+   - Side quests: A Fish in a Fish (a Xiphactinus in the chalk with a whole fish inside it), The Missing Flipper (the old Archelon lost a flipper to something below; its shell is a frame of ribs under hide), The Hunter on Foot (Hatzegopteryx stalks the downs on foot, with a neck short and thick for biting).
 2. **Wealdwood (Lv 62–66).** A wet forest on the river, round Firstbloom, the capital, built round the first flowering tree.
    - Where the Flowers Begin: the first flowers are new to the world, and beetles, not bees, crawl in them.
    - A Spike on the Thumb: Firstbloom's oldest carving puts the Iguanodon's spike on its nose; a tamed one shows it is on its thumb, as early scientists also got wrong.

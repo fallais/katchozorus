@@ -202,6 +202,12 @@ export function dune(tile: PixelImage): void {
   }
 }
 
+/** A track worn white through the turf of the chalk downs, with flints turned up in it. */
+export function chalkTrail(tile: PixelImage): void {
+  speckledGround(tile, 241, PALETTE.chalk, PALETTE.chalkDark, PALETTE.chalkLight);
+  pebbles(tile, TRAIL_PEBBLES, PALETTE.flint, PALETTE.chalkLight);
+}
+
 /** A pale trail of packed sand across the dunes. */
 export function duneTrail(tile: PixelImage): void {
   speckledGround(tile, 223, PALETTE.sandstonePale, PALETTE.duneLight, PALETTE.saltCrustLight);

@@ -553,6 +553,34 @@ export const CHARACTERS = [
     },
   },
   {
+    id: "haru",
+    look: "fisher",
+    text: {
+      en: {
+        name: "Haru",
+        idle: "Two huts, one fire, and the best fish on the whole coast. Nobody's ever come to Chalkmouth from the sea side before. Mind you, nobody's ever come much at all.",
+      },
+      fr: {
+        name: "Haru",
+        idle: "Deux huttes, un feu, et le meilleur poisson de toute la côte. Personne n'était jamais venu à Chalkmouth par la mer. Remarque, il ne vient pas grand monde par ailleurs non plus.",
+      },
+    },
+  },
+  {
+    id: "ama",
+    look: "beachcomber",
+    text: {
+      en: {
+        name: "Ama",
+        idle: "Every storm, the cliff lets go of something. Last winter it was a fish as long as a boat. I keep the bones under Haru's hut. He pretends not to know.",
+      },
+      fr: {
+        name: "Ama",
+        idle: "À chaque tempête, la falaise lâche quelque chose. L'hiver dernier, c'était un poisson aussi long qu'une barque. Je garde les os sous la hutte de Haru. Il fait semblant de ne pas savoir.",
+      },
+    },
+  },
+  {
     id: "imke",
     look: "beachcomber",
     text: {

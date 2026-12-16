@@ -2,8 +2,8 @@ import { WORLD } from "../../../src/content/world";
 import { crossingsOf } from "../../../src/domain/world/continent";
 import type { TileName } from "../tileset";
 import type { WildBlueprint } from "./wilds";
-import { canvasOf, crossing, crossTo, link, type ZoneBlueprint } from "./zone";
-import { ZoneBuilder, type Edge, type Point } from "./ZoneBuilder";
+import { canvasOf, crossing, crossTo, type ZoneBlueprint } from "./zone";
+import { ZoneBuilder, type Point } from "./ZoneBuilder";
 
 /**
  * How a Laramidia region is drawn until it is built in full: its kind of land, a ragged border, a
@@ -31,8 +31,6 @@ interface Sketch {
   }[];
   /** Where the great river is drawn from, for a region it runs through. */
   readonly spring?: Point;
-  /** A road off the continent, to a map that is not a neighbour on the grid. */
-  readonly journey?: { readonly mapId: string; readonly edge: Edge; readonly at: number };
 }
 
 const LARAMIDIA = WORLD.continents.find((continent) => continent.id === "laramidia");
@@ -74,22 +72,6 @@ function sketched(sketch: Sketch): ZoneBlueprint {
   if (under !== sketch.ground) throw new Error(`${id}: the cairn would stand on ${under}`);
   zone.put(tile, at);
   const links = ways.map((neighbour) => crossTo(zone, id, neighbour, sketch.trail));
-  if (sketch.journey !== undefined) {
-    const { mapId, edge, at: along } = sketch.journey;
-    const vertical = edge === "west" || edge === "east";
-    const { left, top, right, bottom } = zone.bounds;
-    const fixed = { north: top, south: bottom, west: left, east: right }[edge];
-    const toward = { north: 1, south: -1, west: 1, east: -1 }[edge];
-    const spot = (depth: number): Point =>
-      vertical ? [fixed + toward * depth, along] : [along, fixed + toward * depth];
-    zone.trail([hub, spot(8), spot(1), spot(-2)], { tile: sketch.trail, radius: 1 });
-    links.push(
-      link(zone.exit(edge, sketch.trail, along), `from-${mapId}`, {
-        map: mapId,
-        spawn: `from-${id}`,
-      }),
-    );
-  }
   return {
     id,
     name: sketch.name,
@@ -105,25 +87,6 @@ function sketched(sketch: Sketch): ZoneBlueprint {
 }
 
 const SKETCHES: readonly Sketch[] = [
-  {
-    id: "chalk-coast",
-    name: "Chalk Coast",
-    seed: 61,
-    ground: "sand",
-    border: "limestone",
-    trail: "path",
-    hub: [40, 22],
-    spring: [44, 26],
-    journey: { mapId: "stepping-isles", edge: "east", at: 22 },
-    cairn: { at: [43, 19], tile: "sand-boulder" },
-    patches: [
-      { at: [74, 12], radius: [10, 8], tile: "shallows" },
-      { at: [76, 32], radius: [9, 7], tile: "shallows" },
-      { at: [20, 14], radius: [8, 5], tile: "dune-grass" },
-      { at: [26, 32], radius: [9, 5], tile: "dune-grass" },
-    ],
-    scatter: [{ tile: "palm-base", on: ["sand"], density: 0.02 }],
-  },
   {
     id: "wealdwood",
     name: "Wealdwood",
