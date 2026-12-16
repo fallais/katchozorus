@@ -133,6 +133,20 @@ export const CHARACTERS = [
     },
   },
   {
+    id: "brann",
+    look: "resintapper",
+    text: {
+      en: {
+        name: "Brann",
+        idle: "Amber's easy to find up here. You just have to climb higher than anyone sensible.",
+      },
+      fr: {
+        name: "Brann",
+        idle: "L'ambre, c'est facile à trouver ici. Il suffit de grimper plus haut que n'importe qui de raisonnable.",
+      },
+    },
+  },
+  {
     id: "ren",
     look: "reedcutter",
     text: {
@@ -217,6 +231,20 @@ export const CHARACTERS = [
     },
   },
   {
+    id: "suli",
+    look: "weaver",
+    text: {
+      en: {
+        name: "Suli the trap-weaver",
+        idle: "Every trap on Shellmound is mine. I weave the spikes to point inward, so what swims in can't swim out.",
+      },
+      fr: {
+        name: "Suli, tresseuse de nasses",
+        idle: "Toutes les nasses de Shellmound sont à moi. Je tresse les pointes vers l'intérieur : ce qui entre à la nage ne ressort pas.",
+      },
+    },
+  },
+  {
     id: "oru",
     look: "welldigger",
     text: {
@@ -227,6 +255,20 @@ export const CHARACTERS = [
       fr: {
         name: "Oru, le puisatier",
         idle: "Creuse là où les roseaux restent verts le plus longtemps. La rivière n'est pas partie, elle est seulement descendue.",
+      },
+    },
+  },
+  {
+    id: "dess",
+    look: "apprentice",
+    text: {
+      en: {
+        name: "Dess",
+        idle: "Oru finds the water. I dig down to it. The sand is cool at the bottom of a well, and it's the only cool place in the basin.",
+      },
+      fr: {
+        name: "Dess",
+        idle: "Oru trouve l'eau. Moi, je creuse jusqu'à elle. Au fond d'un puits, le sable est frais, et c'est le seul endroit frais du bassin.",
       },
     },
   },

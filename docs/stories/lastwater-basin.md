@@ -11,3 +11,5 @@ South of the Longneck Plains, the plains' river has stopped running. The young l
 - A Herd of Their Own: tell Pell the young herd found its own water and will remember the way.
 - A Hole in the Bone (side): a hunter's tail bone in the pit has a healed hole through it. Beat two Stegosaurus, then take it to Old Kell, whose uncle met a plated one's tail.
 - Taller Than the Painting (side): Ysa sends you to face a Brachiosaurus, the giant of her grandmother's cave painting, with its head above the trees.
+- Someone Else Digging (side): Dess, who digs Sandwell's wells, finds small holes in their walls and the grubs gone. A tamed Fruitafossor has digging arms and plain peg teeth with no enamel, for soft food dug out of the ground.
+- Pegs in the Mud (side): the pool's mud is full of worn peg-shaped teeth. Two Diplodocus show a comb of teeth at the front of the mouth with new ones waiting behind each: they lose one about every month, as real Diplodocus did.

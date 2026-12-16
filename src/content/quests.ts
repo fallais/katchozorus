@@ -16,6 +16,9 @@ import { TIDEWALK_QUESTS } from "./tidewalkQuests";
 import { STONE_QUESTS } from "./stoneQuests";
 import { CINDER_GATE_QUESTS } from "./cinderGateQuests";
 import { DRY_HEART_QUESTS } from "./dryHeartQuests";
+import { SHELLMOUND_QUESTS } from "./shellmoundQuests";
+import { COLDSPRING_QUESTS } from "./coldspringQuests";
+import { SANDWELL_QUESTS } from "./sandwellQuests";
 
 export type { QuestContent, QuestText } from "./questContent";
 
@@ -1076,6 +1079,9 @@ export const QUEST_CHAINS: readonly QuestChain[] = [
   { id: "kept-in-stone", kind: "side", quests: STONE_QUESTS },
   { id: "cinder-gate", kind: "side", quests: CINDER_GATE_QUESTS },
   { id: "dry-heart", kind: "side", quests: DRY_HEART_QUESTS },
+  { id: "shellmound", kind: "side", quests: SHELLMOUND_QUESTS },
+  { id: "coldspring", kind: "side", quests: COLDSPRING_QUESTS },
+  { id: "sandwell", kind: "side", quests: SANDWELL_QUESTS },
 ];
 
 /** Every quest, each chain in story order; a quest only ever requires quests listed before it. */

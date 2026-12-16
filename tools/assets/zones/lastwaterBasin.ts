@@ -34,6 +34,8 @@ const HUT_WEST: Point = [6, 15];
 const HUT_EAST: Point = [12, 15];
 const FIRE: Point = [11, 21];
 const ORU: Point = [13, 21];
+/** Dess digs the wells on the bank, nearest the old channel. */
+const DESS: Point = [18, 17];
 const CAMP_WELL: Point = [7, 21];
 const BANK_WELLS: readonly Point[] = [
   [18, 15],
@@ -191,7 +193,10 @@ export function lastwaterBasin(): ZoneBlueprint {
         { x: GREEN_CYCAD[0], y: GREEN_CYCAD[1], textKey: "lastwater.greenline" },
       ],
       rests: [{ x: HUT_EAST[0] + 2, y: HUT_EAST[1] + 2, textKey: "sandwell.shelter" }],
-      characters: [{ character: "oru", x: ORU[0], y: ORU[1], facing: "left" }],
+      characters: [
+        { character: "oru", x: ORU[0], y: ORU[1], facing: "left" },
+        { character: "dess", x: DESS[0], y: DESS[1], facing: "up" },
+      ],
       setBattles: [
         {
           setBattle: "lastwater-torvosaurus",

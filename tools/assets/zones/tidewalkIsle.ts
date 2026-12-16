@@ -22,6 +22,7 @@ const HUT_WEST: Point = [9, 24];
 const HUT_EAST: Point = [16, 24];
 const FIRE: Point = [15, 30];
 const ONDI: Point = [13, 30];
+const SULI: Point = [17, 30];
 
 /** Where the tidewalk comes ashore, with the tide post above the waterline. */
 const LANDING: Point = [19, 14];
@@ -137,7 +138,10 @@ export function tidewalkIsle(): ZoneBlueprint {
         { x: HUT_WEST[0] + 1, y: HUT_WEST[1] + 2, textKey: "shellmound.hut" },
       ],
       rests: [{ x: HUT_EAST[0] + 2, y: HUT_EAST[1] + 2, textKey: "shellmound.shelter" }],
-      characters: [{ character: "ondi", x: ONDI[0], y: ONDI[1], facing: "right" }],
+      characters: [
+        { character: "ondi", x: ONDI[0], y: ONDI[1], facing: "right" },
+        { character: "suli", x: SULI[0], y: SULI[1], facing: "left" },
+      ],
       setBattles: [
         {
           setBattle: "tidewalk-megalosaurus",

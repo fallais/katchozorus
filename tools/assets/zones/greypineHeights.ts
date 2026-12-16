@@ -135,7 +135,10 @@ export function greypineHeights(): ZoneBlueprint {
         { x: SIGNAL[0], y: SIGNAL[1], textKey: "greypine.signal" },
       ],
       rests: [{ x: at(3, 3)[0], y: at(3, 3)[1], textKey: "coldspring.lodge" }],
-      characters: [{ character: "ilka", x: at(6, 6)[0], y: at(6, 6)[1], facing: "down" }],
+      characters: [
+        { character: "ilka", x: at(6, 6)[0], y: at(6, 6)[1], facing: "down" },
+        { character: "brann", x: at(3, 6)[0], y: at(3, 6)[1], facing: "right" },
+      ],
       gatherSpots: gather,
       areas: [
         { name: "Coldspring", x: CAMP[0] - 1, y: CAMP[1] - 1, width: 15, height: 11 },

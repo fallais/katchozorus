@@ -20,6 +20,7 @@ An Allosaurus has come down from the red cliffs of Redcrag and is pushing creatu
 3. **Saltreef Coast (Lv 8–12).** A side road: something big has been eating stranded fish on the shore at night.
    - Night Thieves, built: Ketu the fisher asks you to find out what. Not the Allosaurus: a starving pack of Rhamphorhynchus that lost their cliff nests to it.
    - Eye of the Deep, built: the Ichthyosaurus come close to shore because they follow fish driven in by warming deep water. The sea is waking too.
+   - Born at Sea, built as a side road: Ketu's net brings up a stone with an Ichthyosaurus and a little one whole in its belly. A living one in the team shows it breathes air, so it can neither lay eggs in the water nor climb a beach: it gives birth in the sea, tail first. Real ichthyosaurs are found with unborn young inside them, and some caught giving birth.
    - The spiral shells in the rocks (ammonites) lead to the first fossil dig, as a lead-in to fossils (roadmap step 5).
 4. **Redcrag Badlands (Lv 11–15).** The hunters want to kill the beast; the player's tribe wants to understand it.
    - A Share of the Fire, built: prove yourself to the hunters by beating a Gorgonops.
@@ -33,6 +34,7 @@ An Allosaurus has come down from the red cliffs of Redcrag and is pushing creatu
    - Signal Fire: from Signal Ridge, the beast and the old bull are seen walking west side by side, heading home to the burning cliffs.
    - Crested Raiders: Guanlong came down from the peaks while the beast was there; beat four.
    - Painted Wings: tame an Anchiornis so Ilka can paint it.
+   - Skin Wings and Up the Trunk, Down the Air, built as a side road: Brann climbs Coldspring's pines for sap and sees something sail past with light shining through its wings. A tamed Yi has skin wings held out by a rod of bone from its wrist, like no other dinosaur's, and it never flaps: from Signal Ridge it climbs one trunk and glides down to the next. Real Yi had this wrist rod, and was most likely a glider.
 7. **Back to Redcrag (Lv 23–26), built.** Ilka's last words point back to Varga.
    - Home Is Burning: Ilka sends you to warn Varga, whose hunters go up to the rift at dawn.
    - Before the Spears: face the Allosaurus at the Smoking Rift first, in a set battle (Lv 26). Beating it or taming it are both endings, and Varga tells a different one: beaten, it limps into the smoke with the old bull behind it; tamed, it follows you and the bull goes on alone. Either way the bull knows a road through the smoke.
