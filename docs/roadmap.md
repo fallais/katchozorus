@@ -9,7 +9,7 @@ Built in this order:
 5. **Species by period.** Each continent hosts the species of its period. Fossil dig sites, dex filters per period. Started: Verdant Hollow, Longneck Plains, Greypine Heights, Stillwater Lagoon, Tidewalk Isle, Lastwater Basin, Ashmere Woods and Emberstrand host only Jurassic species. Fossil dig sites started in Verdant Hollow.
 6. **Scale-egg catching.** An egg made of scales replaces the Amber Lure.
 7. **Professions and crafting.** Started: herbalism and mining, gathering spots, the Crafts screen, the teachers' quests and masters who teach past level 10.
-8. **More continents.** Pangaea (Permian and Triassic, Lv 40–60) is built, every region in full, with the Smoke Road from Redcrag's rift to the giants' first nests at Fernwall. A Cretaceous finale (Lv 60–80) comes next; the First Wall's second line of giants, across the sea to a younger land, leads there. See [World](world.md#continents-in-order).
+8. **More continents.** Pangaea (Permian and Triassic, Lv 40–60) is built, every region in full, with the Smoke Road from Redcrag's rift to the giants' first nests at Fernwall. Laramidia, the Cretaceous finale (Lv 60–80), is being built: the First Wall's second line of giants leads there across the Stepping Isles. See [World](world.md#continents-in-order) and [the Second Line](stories/second-line.md).
 9. **Multiplayer.**
 
 Music comes later, as audio files made outside the code: one track per theme, played in every region of that theme.

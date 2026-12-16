@@ -27,7 +27,7 @@ Decided:
 
 1. **Laurasia** (Jurassic, Lv 2–40), the home continent. Built. Mirefen, Saltreef and Redcrag keep their Permian, Triassic and older wildlife for now, to be revisited once Pangaea is playable.
 2. **Pangaea** (Permian and Triassic, Lv 40–60), next. The way in is the Smoke Road from the Smoking Rift in Redcrag, opened by a quest once Emberstrand is done (see [the Smoke Road](stories/smoke-road.md)).
-3. **A Cretaceous continent** (Lv 60–80), the finale, with the most famous animals.
+3. **Laramidia** (Cretaceous, Lv 60–80), the finale, with the most famous animals. The way in is the Stepping Isles, a chain of reefs west of Panthalassa Reach that the year's lowest tide uncovers, along the First Wall's second line of giants (see [the Second Line](stories/second-line.md)).
 
 Pangaea is a grid of 8 × 3 cells with seven regions and three wilds (column, row, width × height):
 
@@ -49,6 +49,24 @@ Pangaea is a grid of 8 × 3 cells with seven regions and three wilds (column, ro
 - Expected length: about 2.5–3 h of bot time for the story (Laurasia's is about 4 h). The finished game aims for a 12–15 h story and 25–30 h for everything.
 
 Built: the desert theme's tiles and battle background (its music is still to choose), Pangaea on its grid, the Smoke Road from Redcrag's Smoking Rift, Cinder Gate in full round its capital, Stonefire, Redbed Flats round Ebba's village, Redfold, Monsoon Fens round Kiri's village, Rainmark, Tethys Shallows round Pesa's stilt village, Stilthaven, Panthalassa Reach round Wenna's clifftop hamlet, Spraycliff, The Dry Heart round Sabu's warm spring, Warmwell, and Fernwall Highlands round Teru's village, Highnest, with the giants' two nesting slopes and the First Wall, the cave of the oldest painting. Pangaea is built in full.
+
+Laramidia is a grid of 8 × 3 cells with seven regions and three wilds (column, row, width × height). The real Laramidia was the western island of Cretaceous North America; like Laurasia, which gathers Jurassic species from three of today's continents, it also hosts the period's famous animals from Asia, Europe and the southern lands.
+
+| Region           | Cells     | Theme    | Lv    | Settlement                                                             |
+| ---------------- | --------- | -------- | ----- | ---------------------------------------------------------------------- |
+| Chalk Coast      | (6,1) 2×1 | shore    | 60–63 | Hamlet at the river mouth under white cliffs (Chalkmouth)              |
+| Wealdwood        | (4,0) 2×2 | jungle   | 62–66 | Capital round the first flowering tree (Firstbloom)                    |
+| Longnight Forest | (2,0) 2×1 | highland | 65–69 | Hamlet that keeps its fires through the long winter night (Longhearth) |
+| Hornfield        | (0,0) 2×1 | plains   | 68–72 | Village of horn-watchers (Hornwatch)                                   |
+| Flaming Cliffs   | (0,1) 2×1 | desert   | 70–74 | Village of egg-readers (Duneholm)                                      |
+| Greatriver       | (2,1) 2×1 | marsh    | 72–76 | Hamlet of ferry rafts (Reedraft)                                       |
+| Titan Plains     | (2,2) 2×1 | plains   | 76–80 | Village where the giants walk (Stonestep)                              |
+
+- Wilds: the Northern Seaway (6,0) 2×1, the Southern Seaway (4,2) 4×1, the Sand Sea (0,2) 2×1.
+- Trails: Chalk Coast to Wealdwood; Wealdwood to Longnight Forest and Greatriver; Longnight Forest to Hornfield; Hornfield to Flaming Cliffs; Flaming Cliffs to Greatriver; Greatriver to Titan Plains.
+- Rivers: one great river runs from Greatriver through Wealdwood to the sea at Chalkmouth.
+- Its 35 species are the Cretaceous ones already in the dex. The later species (Paleocene to Pleistocene) wait for an Ice Age continent.
+- The giants of the second line are gone from the north, as sauropods really vanished from Late Cretaceous North America for millions of years; only their stone heaps are left, and the living giants are found at the end of the road, on the Titan Plains (Argentinosaurus).
 
 ## Settlements
 

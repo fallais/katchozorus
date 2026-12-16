@@ -1,0 +1,43 @@
+# Main story: the Second Line (Laramidia)
+
+The First Wall shows the first giants leaving their nests in two lines: one through the smoke to Laurasia, one west across a sea to a land where the world is younger. Nobody has walked the second line. Nilo swore he would; the player walks it first, following the giants' stone heaps (the smooth stones long-necks swallow and drop where they rest, as at Redbed) across a land of flowers, horned herds and tyrants, to the place where the giants still walk.
+
+The route runs west from the Chalk Coast up the great river to Firstbloom, north into the Longnight Forest, west over Hornfield, south through the Flaming Cliffs, back east down the Greatriver, and south to the Titan Plains. Every place stays open; the levels only point the way.
+
+0. **Panthalassa Reach (Lv 60).** The way in opens once the First Wall's song is finished.
+   - The Other Line: Ysa sends the player to whoever reads the sea in the old land: Wenna. Tuo, her brother, who walks the reef at low water, has kept everyone off it until now; he goes ahead.
+   - The Lowest Tide: the year's lowest tide uncovers the Stepping Isles, a line of reefs west from the bay mouth, the dots under the second line on the wall. Follow Tuo across to the Chalk Coast.
+1. **Chalk Coast (Lv 60–63).** White cliffs over a warm, shallow seaway. Chalkmouth, a hamlet at the mouth of the great river, fishes the seaway.
+   - Cliffs of Small Shells: the cliffs are made of shells too small to see, the plates of floating sea life piled up on the sea floor, as real chalk is.
+   - Stones in the Belly: a long-necked swimmer, an Elasmosaurus, swallows stones; the shore-folk find them on the beach polished smooth, like the giants' heaps.
+   - The Shadow at the River Mouth: a Mosasaurus has come into the river mouth and no boat can go out (set battle).
+   - Up the River: Haru sends the player upriver to the Speaker at Firstbloom.
+2. **Wealdwood (Lv 62–66).** A wet forest on the river, round Firstbloom, the capital, built round the first flowering tree.
+   - Where the Flowers Begin: the first flowers are new to the world, and beetles, not bees, crawl in them.
+   - A Spike on the Thumb: Firstbloom's oldest carving puts the Iguanodon's spike on its nose; a tamed one shows it is on its thumb, as early scientists also got wrong.
+   - Sickle Claws: Deinonychus hunt the Iguanodon calves; beat three.
+   - The Old Songs: the songs say the giants passed north long ago, before the flowers, where the night lasts all winter.
+3. **Longnight Forest (Lv 65–69).** A polar forest of conifers where the sun does not rise for weeks. Longhearth keeps its fires all night.
+   - The Long Night: the duck-billed herds stay through the dark instead of leaving, as real polar Edmontosaurus did.
+   - Eyes in the Dark: a tamed Troodon has eyes big enough to hunt through the long night.
+   - The Drowned Ford: a whole Pachyrhinosaurus herd drowned crossing a flooded river, as at the real bonebed of Pipestone Creek.
+   - Stones Under the Snow: the giants' stone heaps lie under the moss, from when the north was warm; they lead west.
+4. **Hornfield (Lv 68–72).** Open floodplain of horned and dome-headed herds, and the tyrant.
+   - Bitten Horns: a Triceratops horn healed over a tyrant's bite: they fought and lived.
+   - Domes at the Gate: Pachycephalosaurus butt the palisade; beat three.
+   - The Tyrant: an old Tyrannosaurus follows the horned herd to the river (set battle).
+   - The Stones Go South: the heaps turn south, toward the red dunes.
+5. **Flaming Cliffs (Lv 70–74).** Red dunes and cliffs that glow at sunset. Duneholm's egg-readers dig old nests.
+   - The Egg Thief: the Oviraptor the dune-folk call an egg thief is sitting on its own eggs, as a real fossil showed.
+   - Locked in Stone: a Velociraptor and a Protoceratops locked in a fight, buried together by a falling dune.
+   - Eggs Like Boulders: round eggs as big as a head, not from any creature here: the giants' eggs. The stones go east, to the river.
+6. **Greatriver (Lv 72–76).** A river country with more hunters than grazers. Reedraft's ferry is the only way across.
+   - River of Hunters: Sarcosuchus, Spinosaurus and Carcharodontosaurus share one river, as they did in Africa's Kem Kem beds.
+   - The Sail in the Water: a tamed Spinosaurus swims with a paddle of a tail.
+   - The Crossing: a huge Sarcosuchus lies across the ferry's landing (set battle).
+7. **Titan Plains (Lv 76–80).** The end of the second line. Stonestep's people walk beside the giants.
+   - The Giants Walk: Argentinosaurus, the biggest that ever walked.
+   - Nests in the Dust: the giants nest together in a field of eggs, as at the real Auca Mahuevo.
+   - Short Arms, Long Legs: Carnotaurus hunt the hatchlings; beat three.
+   - The Last Hunter: a Carcharodontosaurus has followed the giants out of the river country to the nests (set battle).
+   - The End of the Second Line: carry word to Nilo that the second line has been walked to its end.

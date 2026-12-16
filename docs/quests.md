@@ -15,6 +15,7 @@ Decided:
 - [Ashmere Woods (Lv 32–36), built](stories/ashmere-woods.md)
 - [Emberstrand (Lv 36–40), built](stories/emberstrand.md)
 - [Main story: the Smoke Road (Pangaea, Lv 40–60), built](stories/smoke-road.md)
+- [Main story: the Second Line (Laramidia, Lv 60–80)](stories/second-line.md)
 
 ## Side quests by region
 
