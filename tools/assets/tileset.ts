@@ -37,6 +37,7 @@ import {
   dune,
   duneTrail,
   chalkTrail,
+  flowers,
   fray,
   grass,
   greyfall,
@@ -105,6 +106,8 @@ import {
   CONIFER,
   DEAD_TREE,
   GREAT_TREE_SIZE,
+  BLOOM_TREE_SIZE,
+  bloomTree,
   greatTree,
   JUNGLE_TREE,
   PALM,
@@ -127,6 +130,7 @@ interface TileDefinition {
 }
 
 type GreatTreeTile = `great-tree-${0 | 1 | 2 | 3 | 4 | 5}-${0 | 1 | 2 | 3 | 4}`;
+type BloomTreeTile = `bloom-tree-${0 | 1 | 2 | 3 | 4}-${0 | 1 | 2 | 3 | 4}`;
 
 /** Only the middle of its bottom row, roots and trunk, stands in the way; the rest is overhead. */
 const GREAT_TREE_TILES = greatTree().flatMap((cells, row) =>
@@ -134,6 +138,16 @@ const GREAT_TREE_TILES = greatTree().flatMap((cells, row) =>
     const name = `great-tree-${row}-${column}` as GreatTreeTile;
     const blocks =
       row === GREAT_TREE_SIZE.rows - 1 && column > 0 && column < GREAT_TREE_SIZE.columns - 1;
+    return blocks ? { name, collides: true as const, draw } : { name, draw };
+  }),
+);
+
+/** Like the great tree: only its trunk, in the middle of the bottom row, stands in the way. */
+const BLOOM_TREE_TILES = bloomTree().flatMap((cells, row) =>
+  cells.map((draw, column) => {
+    const name = `bloom-tree-${row}-${column}` as BloomTreeTile;
+    const blocks =
+      row === BLOOM_TREE_SIZE.rows - 1 && column > 0 && column < BLOOM_TREE_SIZE.columns - 1;
     return blocks ? { name, collides: true as const, draw } : { name, draw };
   }),
 );
@@ -354,12 +368,21 @@ export const TILES = [
   { name: "clay-heap", collides: true, draw: stoneHeap(clay, PALETTE.clay) },
   { name: "chalk-trail", draw: chalkTrail },
   { name: "chalk-cliff", collides: true, draw: chalkCliff },
+  ...BLOOM_TREE_TILES,
+  { name: "flowers", draw: flowers },
 ] as const satisfies readonly TileDefinition[];
 
 export type TileName = (typeof TILES)[number]["name"];
 
 export function isTileName(name: string): name is TileName {
   return TILES.some((tile) => tile.name === name);
+}
+
+/** The tile of the flowering tree at `row` and `column`, counted from its top-left corner. */
+export function bloomTreeTile(row: number, column: number): TileName {
+  const name = `bloom-tree-${row}-${column}`;
+  if (!isTileName(name)) throw new Error(`The flowering tree has no tile at ${row},${column}`);
+  return name;
 }
 
 /** The tile of the great tree at `row` and `column`, counted from its top-left corner. */

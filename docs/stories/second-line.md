@@ -13,11 +13,12 @@ The route runs west from the Chalk Coast up the great river to Firstbloom, north
    - The Shadow at the River Mouth: a Mosasaurus lies across the river mouth and no boat can go out (set battle). It has a second row of teeth on the roof of its mouth.
    - Up the River: Haru sends the player upriver to the Speaker at Firstbloom (built with the Wealdwood).
    - Side quests: A Fish in a Fish (a Xiphactinus in the chalk with a whole fish inside it), The Missing Flipper (the old Archelon lost a flipper to something below; its shell is a frame of ribs under hide), The Hunter on Foot (Hatzegopteryx stalks the downs on foot, with a neck short and thick for biting).
-2. **Wealdwood (Lv 62–66).** A wet forest on the river, round Firstbloom, the capital, built round the first flowering tree.
-   - Where the Flowers Begin: the first flowers are new to the world, and beetles, not bees, crawl in them.
+2. **Wealdwood (Lv 62–66), built.** A wet forest on the river, round Firstbloom, the capital, built round the first flowering tree. Speaker Onni keeps the songs; Sela trades, Tama carves, Rena hunts, Kobi poles the raft to Chalkmouth, Mabe walks with the glade's grazers and Pip climbs the canopy.
+   - Up the River: Haru sends the player to Onni, under a tree that flowered before anything else did.
+   - Where the Flowers Begin: small flowers spread into the meadow north of the palisade, and beetles, not bees, crawl from cup to cup carrying the dust, as they did for the first flowers.
    - A Spike on the Thumb: Firstbloom's oldest carving puts the Iguanodon's spike on its nose; a tamed one shows it is on its thumb, as early scientists also got wrong.
-   - Sickle Claws: Deinonychus hunt the Iguanodon calves; beat three.
-   - The Old Songs: the songs say the giants passed north long ago, before the flowers, where the night lasts all winter.
+   - Sickle Claws: Deinonychus hunt the Iguanodon calves; beat three. Rena has never seen a giant, but the songs say they went north before the first flower opened, to where the winter night never ends.
+   - Side quests: Fish in the Claws (Baryonyx, with set-back nostrils and a thumb claw like a gaff, which eats fish and a grazer calf now and then), Four Wings (Microraptor's feathered legs, and its blue-black shine), The Nest of Thirty-Four (one older Psittacosaurus curled round thirty-four young).
 3. **Longnight Forest (Lv 65–69).** A polar forest of conifers where the sun does not rise for weeks. Longhearth keeps its fires all night.
    - The Long Night: the duck-billed herds stay through the dark instead of leaving, as real polar Edmontosaurus did.
    - Eyes in the Dark: a tamed Troodon has eyes big enough to hunt through the long night.

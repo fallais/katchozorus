@@ -102,6 +102,22 @@ export const fr: Messages = {
       knownFossil: (species) => `Encore un ${species}, gardé dans la pierre.`,
     },
     signs: {
+      "firstbloom.camp":
+        "FIRSTBLOOM\nLa capitale de la forêt, autour du premier arbre à fleurir. Ses pétales volent par-dessus la palissade.",
+      "firstbloom.tree":
+        "Un grand arbre gris, aux branches lourdes de grandes coupes de fleurs blanches. Des scarabées grouillent dans chacune.",
+      "firstbloom.fire":
+        "Un feu de cuisine en bois de cônes. Des pétales sont tombés dans la cendre.",
+      "firstbloom.speaker":
+        "La hutte d'Onni. Des cordelettes nouées pendent des chevrons, une pour chaque chant.",
+      "firstbloom.trader":
+        "La hutte de Sela. Des paniers de cônes, de sel et d'ambre s'empilent jusqu'au toit.",
+      "firstbloom.carver":
+        "La hutte de Tama. Au-dessus de la porte, une vieille sculpture d'un brouteur avec une pointe sur le nez.",
+      "firstbloom.hut":
+        "Une maison de la forêt, couverte de larges feuilles. Une coupe d'eau avec une fleur dedans est posée près de la porte.",
+      "firstbloom.longhouse":
+        "La maison longue de Firstbloom. Les voyageurs dorment sous des herbes qui sèchent, et l'odeur des fleurs entre toute la nuit. Tu te reposes un moment.",
       "chalkmouth.camp":
         "CHALKMOUTH\nDeux huttes au-dessus de l'embouchure, sous les falaises blanches. Des filets sèchent sur chaque poteau.",
       "chalkmouth.fire":
@@ -120,8 +136,6 @@ export const fr: Messages = {
         "Un tas de pierres rondes et lisses sur un récif en pleine mer, comme celles de la plaine de Redbed. Quelque chose de très grand s'est reposé ici.",
       "stepping-isles.last-heap":
         "Le dernier tas. À l'ouest, le récif se perd dans le sable mouillé et ferme, et des falaises blanches brillent, basses, de l'autre côté de l'eau.",
-      "wealdwood.cairn":
-        "Une pierre moussue sous les arbres. Des pétales pâles se sont amassés contre elle.",
       "longnight-forest.cairn":
         "Une pierre de granite, avec un creux noirci par le feu à son pied.",
       "hornfield.cairn": "Un crâne à cornes, posé face à la plaine.",

@@ -4,7 +4,8 @@ import type { QuestContent } from "./questContent";
  * The First Wall shows a second line of giants going west into the waves. Ysa sends the player to
  * the tide-reader, who knows the line's dots for the islets the year's lowest tide uncovers, and
  * her brother leads the way across to a younger land. Chalkmouth, the first place there, has never
- * seen a giant, and sends the player up the great river after them.
+ * seen a giant, and sends the player up the great river to Firstbloom, round the first tree to
+ * flower, where the songs say the giants went north before any flower opened.
  */
 export const SECOND_LINE_QUESTS: readonly QuestContent[] = [
   {
@@ -257,6 +258,183 @@ export const SECOND_LINE_QUESTS: readonly QuestContent[] = [
           "Tu l'as ramené avec toi. Dans ma rivière. Derrière mes bateaux.",
           "Bon, il te suit, toi, et pas les poissons, alors je m'en contenterai. Tu as vu l'intérieur de sa gueule ? Des dents sur les mâchoires, et une autre rangée sur le palais, toutes tournées vers le fond.",
           "Garde-le au large quand les bateaux passent. Et toi, tu vas remonter la rivière après tes géants, j'imagine. Les gens de la forêt, en amont, gardent des chants plus vieux que les nôtres.",
+        ],
+      },
+    },
+  },
+  {
+    id: "up-the-river",
+    giverId: "haru",
+    turnInId: "onni",
+    requires: ["the-shadow-at-the-river-mouth"],
+    level: 63,
+    objectives: [],
+    reward: { xp: 9600, money: 2000, items: {} },
+    text: {
+      en: {
+        title: "Up the River",
+        offer: [
+          "Kobi's raft came down this morning with cones to trade, and he's poling back up tomorrow. You'll walk faster than he poles.",
+          "Up the river, in the forest, is Firstbloom: a palisade round a tree like no other tree. Their Speaker keeps the songs. Tell Onni that Haru sent you, and that the shadow's gone from the mouth.",
+        ],
+        accepted:
+          "West along the clifftop track, then into the trees. Keep the river on your left and you can't miss it.",
+        summary:
+          "Haru sends you up the great river to Firstbloom, the forest's capital, where Speaker Onni keeps the oldest songs. Go to Onni in the Wealdwood.",
+        reminder: "Upriver, to Firstbloom. Onni sits under the tree.",
+        complete: [
+          "Haru sent you? Then the shadow's gone from the mouth, and we'll have fish again. Sit, traveller. You're under the oldest tree in the world that flowers.",
+          "Look up. Those white cups. When my grandmothers' grandmothers were young nothing flowered at all: there were cones, and ferns, and dust on the wind. Then this tree.",
+          "And you've come over the sea after heaps of stones. I know a song with stones in it. But let me see first what kind of traveller you are.",
+        ],
+      },
+      fr: {
+        title: "En remontant la rivière",
+        offer: [
+          "Le radeau de Kobi est descendu ce matin avec des cônes à échanger, et il remonte demain à la perche. Tu marcheras plus vite qu'il ne pousse.",
+          "En amont, dans la forêt, il y a Firstbloom : une palissade autour d'un arbre pas comme les autres. Leur Parole garde les chants. Dis à Onni que c'est Haru qui t'envoie, et que l'ombre a quitté l'embouchure.",
+        ],
+        accepted:
+          "À l'ouest par le chemin des falaises, puis sous les arbres. Garde la rivière sur ta gauche et tu ne peux pas te tromper.",
+        summary:
+          "Haru t'envoie remonter la grande rivière jusqu'à Firstbloom, la capitale de la forêt, où Onni, la Parole, garde les plus vieux chants. Va trouver Onni dans le Wealdwood.",
+        reminder: "En amont, jusqu'à Firstbloom. Onni est assise sous l'arbre.",
+        complete: [
+          "Haru t'envoie ? Alors l'ombre a quitté l'embouchure, et on aura du poisson. Assieds-toi, voyageur. Tu es sous le plus vieil arbre du monde qui fleurisse.",
+          "Lève les yeux. Ces coupes blanches. Quand les grands-mères de mes grands-mères étaient jeunes, rien ne fleurissait : il y avait des cônes, des fougères, et de la poussière dans le vent. Puis cet arbre.",
+          "Et toi, tu as traversé la mer derrière des tas de pierres. Je connais un chant où il y a des pierres. Mais laisse-moi d'abord voir quel genre de voyageur tu es.",
+        ],
+      },
+    },
+  },
+  {
+    id: "where-the-flowers-begin",
+    giverId: "onni",
+    turnInId: "onni",
+    requires: ["up-the-river"],
+    level: 64,
+    objectives: [{ kind: "visit", mapId: "wealdwood", area: "Flower Meadow", count: 1 }],
+    reward: { xp: 9800, money: 2000, items: { "forkfern-tea": 2 } },
+    text: {
+      en: {
+        title: "Where the Flowers Begin",
+        offer: [
+          "North of the palisade, by the stream, the flowers have got out of the tree's shade and into the grass. Little ones, no bigger than your thumbnail. Every year there are more.",
+          "Go and kneel in the meadow at midday, and watch what comes to them. Then tell me what you saw.",
+        ],
+        accepted: "Out of the north gate. Mind where you kneel.",
+        summary:
+          "Speaker Onni wants you to watch the small flowers spreading through the Flower Meadow, north of Firstbloom, and see what visits them. Visit the Flower Meadow, then go back to Onni.",
+        reminder: "The meadow north of the gate. Watch what comes to the flowers.",
+        complete: [
+          "Beetles. Yes. Fat little beetles crawling from cup to cup, dusted yellow, eating as they go.",
+          "My grandmother said the tree feeds them so that they carry its dust from flower to flower, and that it can't make seed without them.",
+          "No humming bees yet, no butterflies. There will be, the song says, when the flowers have covered the world.",
+        ],
+      },
+      fr: {
+        title: "Là où commencent les fleurs",
+        offer: [
+          "Au nord de la palissade, près du ruisseau, les fleurs sont sorties de l'ombre de l'arbre et sont parties dans l'herbe. Des petites, pas plus grandes que ton ongle. Chaque année, il y en a plus.",
+          "Va t'agenouiller dans le pré à midi, et regarde ce qui vient à elles. Puis raconte-moi ce que tu as vu.",
+        ],
+        accepted: "Sors par la porte nord. Fais attention où tu t'agenouilles.",
+        summary:
+          "Onni, la Parole, veut que tu observes les petites fleurs qui gagnent le Flower Meadow, au nord de Firstbloom, et ce qui vient les visiter. Va dans le Flower Meadow, puis retourne voir Onni.",
+        reminder: "Le pré au nord de la porte. Regarde ce qui vient aux fleurs.",
+        complete: [
+          "Des scarabées. Oui. De gros petits scarabées qui vont de coupe en coupe, poudrés de jaune, et qui mangent en chemin.",
+          "Ma grand-mère disait que l'arbre les nourrit pour qu'ils portent sa poussière de fleur en fleur, et qu'il ne peut pas faire de graines sans eux.",
+          "Pas encore d'abeilles qui bourdonnent, pas de papillons. Il y en aura, dit le chant, quand les fleurs auront couvert le monde.",
+        ],
+      },
+    },
+  },
+  {
+    id: "a-spike-on-the-thumb",
+    giverId: "tama",
+    turnInId: "tama",
+    requires: ["where-the-flowers-begin"],
+    level: 65,
+    objectives: [{ kind: "show", speciesId: "iguanodon", count: 1 }],
+    reward: { xp: 10200, money: 2100, items: { "stonewood-lure": 2 } },
+    text: {
+      en: {
+        title: "A Spike on the Thumb",
+        offer: [
+          "The carving over my door is the oldest in Firstbloom: the big grazer of the glade, cut by my grandfather's grandfather. Look at its nose. A spike, like a horn.",
+          "My son says the living ones have no horn on their nose. My son says a lot of things. Tame one from the glade and bring it here, and we'll settle it.",
+        ],
+        accepted: "West of the palisade, in the ferns. They come out to graze at dusk.",
+        summary:
+          "Tama the carver's oldest carving shows an Iguanodon with a spike on its nose. Tame an Iguanodon in the Iguanodon Glade and show it to Tama in Firstbloom.",
+        reminder: "A grazer from the glade, west of the palisade. Let's see its nose.",
+        complete: [
+          "Well. Its nose is as smooth as a river stone. And there's the spike: on its thumb, standing out from its hand like a stake.",
+          "Grandfather's grandfather must have found a spike on its own, in the ground, and put it where it looked right to him. I'd have done the same.",
+          "It walks on its hands to graze, see, and rears up to reach. And the spike's for fighting, or for cracking cones, or both. I'll cut it again. Properly, this time.",
+        ],
+      },
+      fr: {
+        title: "Une pointe sur le pouce",
+        offer: [
+          "La sculpture au-dessus de ma porte est la plus vieille de Firstbloom : le grand brouteur de la clairière, taillé par le grand-père de mon grand-père. Regarde son nez. Une pointe, comme une corne.",
+          "Mon fils dit que les vrais n'ont pas de corne sur le nez. Mon fils dit beaucoup de choses. Apprivoise-en un dans la clairière et amène-le ici, qu'on règle ça.",
+        ],
+        accepted:
+          "À l'ouest de la palissade, dans les fougères. Ils sortent brouter au crépuscule.",
+        summary:
+          "La plus vieille sculpture de Tama montre un Iguanodon avec une pointe sur le nez. Apprivoise un Iguanodon dans l'Iguanodon Glade et montre-le à Tama, à Firstbloom.",
+        reminder: "Un brouteur de la clairière, à l'ouest de la palissade. Qu'on voie son nez.",
+        complete: [
+          "Eh bien. Son nez est lisse comme un galet. Et la pointe est là : sur son pouce, plantée hors de sa main comme un piquet.",
+          "Le grand-père de mon grand-père a dû trouver une pointe toute seule, dans la terre, et la mettre là où elle lui semblait aller. J'aurais fait pareil.",
+          "Il marche sur les mains pour brouter, tu vois, et il se dresse pour attraper les branches. Et la pointe, c'est pour se battre, ou pour casser les cônes, ou les deux. Je vais la retailler. Correctement, cette fois.",
+        ],
+      },
+    },
+  },
+  {
+    id: "sickle-claws",
+    giverId: "rena",
+    turnInId: "rena",
+    requires: ["a-spike-on-the-thumb"],
+    level: 66,
+    objectives: [{ kind: "defeat", speciesId: "deinonychus", mapId: "wealdwood", count: 3 }],
+    reward: { xp: 10800, money: 2300, items: { "forkfern-wrap": 2 } },
+    text: {
+      en: {
+        title: "Sickle Claws",
+        offer: [
+          "The grazers in the glade are calving, and every year the sickle-claws come for the calves. They hunt in threes and fours, out of the wood east of the gate.",
+          "Each one has a claw on each foot as long as my hand, held up off the ground so it stays sharp. They jump on a calf and hang on. Thin them out for me: three of them.",
+        ],
+        accepted:
+          "Out of the east gate and into the wood. Don't go in with fewer beasts than they have.",
+        summary:
+          "Deinonychus come out of the Sickle Wood to hunt the Iguanodon calves. Beat 3 Deinonychus in the Wealdwood, then go back to Rena at Firstbloom's east gate.",
+        reminder: "Three sickle-claws, in the wood east of the gate.",
+        complete: [
+          "Three? The calves will have a quiet season, then.",
+          "Onni says you're asking after giants. I've hunted every valley from here to the white cliffs and never seen one.",
+          "But the songs say the giants passed this way before the first flower opened, going north, to where the winter night never ends. Ask Onni for that song, when she's ready to sing it.",
+        ],
+      },
+      fr: {
+        title: "Griffes en faucille",
+        offer: [
+          "Les brouteurs de la clairière mettent bas, et chaque année les griffes-en-faucille viennent pour les petits. Ils chassent par trois ou quatre, depuis le bois à l'est de la porte.",
+          "Chacun a sur chaque pied une griffe aussi longue que ma main, tenue levée pour qu'elle reste aiguisée. Ils sautent sur un petit et ne lâchent plus. Éclaircis-les-moi : trois.",
+        ],
+        accepted:
+          "Sors par la porte est, et entre dans le bois. N'y va pas avec moins de bêtes qu'eux.",
+        summary:
+          "Des Deinonychus sortent du Sickle Wood pour chasser les petits des Iguanodon. Bats 3 Deinonychus dans le Wealdwood, puis retourne voir Rena à la porte est de Firstbloom.",
+        reminder: "Trois griffes-en-faucille, dans le bois à l'est de la porte.",
+        complete: [
+          "Trois ? Les petits auront une saison tranquille, alors.",
+          "Onni dit que tu cherches des géants. J'ai chassé dans chaque vallée d'ici aux falaises blanches, et je n'en ai jamais vu un.",
+          "Mais les chants disent que les géants sont passés par ici avant que s'ouvre la première fleur, vers le nord, là où la nuit d'hiver ne finit jamais. Demande ce chant à Onni, quand elle voudra bien le chanter.",
         ],
       },
     },

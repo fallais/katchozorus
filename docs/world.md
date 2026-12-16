@@ -68,7 +68,7 @@ Laramidia is a grid of 8 × 3 cells with seven regions and three wilds (column, 
 - Its 35 species are the Cretaceous ones already in the dex. The later species (Paleocene to Pleistocene) wait for an Ice Age continent.
 - The giants of the second line are gone from the north, as sauropods really vanished from Late Cretaceous North America for millions of years; only their stone heaps are left, and the living giants are found at the end of the road, on the Titan Plains (Argentinosaurus).
 
-Built: Laramidia on its grid, every region sketched until it is built (its land, a cairn, trails from each crossing, the great river), and the way in: the Stepping Isles, an interior of Panthalassa Reach, with The Other Line and The Lowest Tide. The Chalk Coast is built: Chalkmouth on the river mouth's bank, white cliffs banded with flint over the shallows, the downs above them, Turtle Beach on the dunes, and habitats for each.
+Built: Laramidia on its grid, every region sketched until it is built (its land, a cairn, trails from each crossing, the great river), and the way in: the Stepping Isles, an interior of Panthalassa Reach, with The Other Line and The Lowest Tide. The Chalk Coast is built: Chalkmouth on the river mouth's bank, white cliffs banded with flint over the shallows, the downs above them, Turtle Beach on the dunes, and habitats for each. So is the Wealdwood: Firstbloom, Laramidia's capital, round its flowering tree, with a trader and a longhouse, the flower meadow, the grazers' glade, the canopy, the hunters' wood and the river's far bank over a ford.
 
 ## Settlements
 

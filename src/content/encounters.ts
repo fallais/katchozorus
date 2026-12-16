@@ -466,6 +466,41 @@ export const ENCOUNTER_TABLES = {
       ],
     },
   },
+  // The forest floor; the grazers' glade, the canopy, the hunters' wood and the river's far bank
+  // each have their own.
+  wealdwood: {
+    rate: 0.12,
+    slots: [
+      { speciesId: "psittacosaurus", minLevel: 62, maxLevel: 64, weight: 40 },
+      { speciesId: "iguanodon", minLevel: 63, maxLevel: 65, weight: 25 },
+      { speciesId: "microraptor", minLevel: 62, maxLevel: 64, weight: 20 },
+      { speciesId: "deinonychus", minLevel: 63, maxLevel: 65, weight: 15 },
+    ],
+    habitats: {
+      "Iguanodon Glade": [
+        { speciesId: "iguanodon", minLevel: 63, maxLevel: 65, weight: 55 },
+        { speciesId: "psittacosaurus", minLevel: 62, maxLevel: 64, weight: 30 },
+        { speciesId: "deinonychus", minLevel: 63, maxLevel: 65, weight: 15 },
+      ],
+      "Feather Canopy": [
+        { speciesId: "microraptor", minLevel: 62, maxLevel: 64, weight: 60 },
+        { speciesId: "psittacosaurus", minLevel: 62, maxLevel: 64, weight: 25 },
+        { speciesId: "deinonychus", minLevel: 63, maxLevel: 65, weight: 15 },
+      ],
+      "Sickle Wood": [
+        { speciesId: "deinonychus", minLevel: 63, maxLevel: 65, weight: 50 },
+        { speciesId: "psittacosaurus", minLevel: 62, maxLevel: 64, weight: 25 },
+        { speciesId: "microraptor", minLevel: 62, maxLevel: 64, weight: 15 },
+        { speciesId: "iguanodon", minLevel: 63, maxLevel: 65, weight: 10 },
+      ],
+      "Fishing Banks": [
+        { speciesId: "baryonyx", minLevel: 64, maxLevel: 66, weight: 45 },
+        { speciesId: "iguanodon", minLevel: 63, maxLevel: 65, weight: 20 },
+        { speciesId: "psittacosaurus", minLevel: 62, maxLevel: 64, weight: 20 },
+        { speciesId: "microraptor", minLevel: 62, maxLevel: 64, weight: 15 },
+      ],
+    },
+  },
 } as const satisfies Readonly<Record<string, ContentEncounterTable>>;
 
 export type EncounterTableId = keyof typeof ENCOUNTER_TABLES;

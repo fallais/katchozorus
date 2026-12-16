@@ -10,7 +10,7 @@ import {
   tileIndex,
   type TileName,
 } from "./tileset";
-import { GREAT_TREE_SIZE } from "./tiles/trees";
+import { BLOOM_TREE_SIZE, GREAT_TREE_SIZE } from "./tiles/trees";
 import { ZONES } from "./zones";
 import type { ZoneBlueprint } from "./zones/zone";
 
@@ -18,11 +18,14 @@ const EMPTY_GID = 0;
 
 const ROOF_TILES: ReadonlySet<TileName> = new Set(["thatch-left", "thatch", "thatch-right"]);
 
-/** Drawn whole on the overhead layer, over the zone's ground: the great tree above its roots. */
+/** Drawn whole on the overhead layer, over the zone's ground: the great trees above their roots. */
 const OVERHEAD_TILES: ReadonlySet<TileName> = new Set(
   TILES.map((tile): TileName => tile.name).filter(
     (name) =>
-      name.startsWith("great-tree-") && !name.startsWith(`great-tree-${GREAT_TREE_SIZE.rows - 1}-`),
+      (name.startsWith("great-tree-") &&
+        !name.startsWith(`great-tree-${GREAT_TREE_SIZE.rows - 1}-`)) ||
+      (name.startsWith("bloom-tree-") &&
+        !name.startsWith(`bloom-tree-${BLOOM_TREE_SIZE.rows - 1}-`)),
   ),
 );
 
@@ -164,13 +167,10 @@ export function buildTileset() {
         ...("collides" in tile ? [property("collides", true)] : []),
         ...("encounter" in tile ? [property("encounter", true)] : []),
       ];
+      const frames = "animation" in tile ? tile.animation : undefined;
       const animation =
-        "animation" in tile
-          ? tile.animation.map((frame) => ({
-              tileid: tileIndex(frame),
-              duration: ANIMATION_FRAME_MS,
-            }))
-          : null;
+        frames?.map((frame) => ({ tileid: tileIndex(frame), duration: ANIMATION_FRAME_MS })) ??
+        null;
       if (properties.length === 0 && !animation) return [];
       return [
         {

@@ -21,6 +21,7 @@ import { COLDSPRING_QUESTS } from "./coldspringQuests";
 import { SANDWELL_QUESTS } from "./sandwellQuests";
 import { SECOND_LINE_QUESTS } from "./secondLineQuests";
 import { CHALK_COAST_QUESTS } from "./chalkCoastQuests";
+import { WEALDWOOD_QUESTS } from "./wealdwoodQuests";
 
 export type { QuestContent, QuestText } from "./questContent";
 
@@ -1086,6 +1087,7 @@ export const QUEST_CHAINS: readonly QuestChain[] = [
   { id: "sandwell", kind: "side", quests: SANDWELL_QUESTS },
   { id: "second-line", kind: "story", quests: SECOND_LINE_QUESTS },
   { id: "chalk-coast", kind: "side", quests: CHALK_COAST_QUESTS },
+  { id: "wealdwood", kind: "side", quests: WEALDWOOD_QUESTS },
 ];
 
 /** Every quest, each chain in story order; a quest only ever requires quests listed before it. */

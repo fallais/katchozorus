@@ -581,6 +581,104 @@ export const CHARACTERS = [
     },
   },
   {
+    id: "onni",
+    look: "speaker",
+    text: {
+      en: {
+        name: "Speaker Onni",
+        idle: "The tree was flowering when my grandmother's grandmother was a girl, and it will be flowering when your grandchildren are old. Sit with it a while.",
+      },
+      fr: {
+        name: "Onni, la Parole",
+        idle: "L'arbre fleurissait quand la grand-mère de ma grand-mère était petite, et il fleurira encore quand tes petits-enfants seront vieux. Assieds-toi un moment avec lui.",
+      },
+    },
+  },
+  {
+    id: "sela",
+    look: "trader",
+    text: {
+      en: {
+        name: "Sela the trader",
+        idle: "Cones from the forest, salt from the coast, amber from the wood. Everything that goes up or down the river stops at Firstbloom.",
+      },
+      fr: {
+        name: "Sela, la marchande",
+        idle: "Des cônes de la forêt, du sel de la côte, de l'ambre du bois. Tout ce qui monte ou descend la rivière s'arrête à Firstbloom.",
+      },
+    },
+  },
+  {
+    id: "tama",
+    look: "knapper",
+    text: {
+      en: {
+        name: "Tama the carver",
+        idle: "Wood remembers how you cut it. So does stone. People, less so.",
+      },
+      fr: {
+        name: "Tama, le sculpteur",
+        idle: "Le bois se souvient de la façon dont on l'a taillé. La pierre aussi. Les gens, beaucoup moins.",
+      },
+    },
+  },
+  {
+    id: "rena",
+    look: "huntress",
+    text: {
+      en: {
+        name: "Rena",
+        idle: "East of the gate the wood gets thick, and what hunts in it hunts in threes.",
+      },
+      fr: {
+        name: "Rena",
+        idle: "À l'est de la porte, le bois s'épaissit, et ce qui y chasse chasse par trois.",
+      },
+    },
+  },
+  {
+    id: "kobi",
+    look: "reedcutter",
+    text: {
+      en: {
+        name: "Kobi",
+        idle: "I pole the raft down to Chalkmouth with cones and back up with fish. The river does half the work, one way.",
+      },
+      fr: {
+        name: "Kobi",
+        idle: "Je descends le radeau jusqu'à Chalkmouth avec des cônes et je remonte avec du poisson. La rivière fait la moitié du travail, dans un sens.",
+      },
+    },
+  },
+  {
+    id: "mabe",
+    look: "herder",
+    text: {
+      en: {
+        name: "Mabe",
+        idle: "The grazers in the glade know me. They let me walk among them, as long as I keep away from the calves.",
+      },
+      fr: {
+        name: "Mabe",
+        idle: "Les brouteurs de la clairière me connaissent. Ils me laissent marcher parmi eux, tant que je ne m'approche pas des petits.",
+      },
+    },
+  },
+  {
+    id: "pip",
+    look: "scout",
+    text: {
+      en: {
+        name: "Pip",
+        idle: "I climb the tallest trees in the canopy. You see things up there that nobody believes.",
+      },
+      fr: {
+        name: "Pip",
+        idle: "Je grimpe aux plus grands arbres de la canopée. On voit des choses, là-haut, que personne ne croit.",
+      },
+    },
+  },
+  {
     id: "imke",
     look: "beachcomber",
     text: {

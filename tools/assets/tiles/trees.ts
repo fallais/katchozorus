@@ -1,4 +1,4 @@
-import { crop, outline, Painter, speckle, type Point } from "../painter";
+import { crop, noise, outline, Painter, speckle, type Point } from "../painter";
 import { INK, PALETTE, WHITE } from "../palette";
 import { hex, mix, PixelImage, type Rgba } from "../pixelImage";
 import { S, twoTiles, type Draw } from "./common";
@@ -355,6 +355,83 @@ export function greatTree(): readonly (readonly Draw[])[] {
     }
   }
   speckle(crown, 73, 0.08, 0.25);
+  outline(crown);
+  canvas.blit(crown, 0, 0);
+
+  return Array.from({ length: rows }, (_, row) =>
+    Array.from({ length: columns }, (_, column): Draw => {
+      const piece = crop(canvas, column * S, row * S, S, S);
+      if (row < rows - 1) return (tile) => tile.blit(piece, 0, 0);
+      return (tile) => {
+        grass(tile);
+        tile.blit(piece, 0, 0);
+      };
+    }),
+  );
+}
+
+export const BLOOM_TREE_SIZE = { columns: 5, rows: 5 } as const;
+
+const BLOOM_BARK = hex("#948e86");
+const BLOOM_BARK_DARK = hex("#625c56");
+const PETAL = hex("#f8eef2");
+const PETAL_SHADE = hex("#e2b4c8");
+const PETAL_HEART = hex("#c76a92");
+
+/**
+ * The first tree to flower, spread over Firstbloom: smooth grey limbs under a broad crown of glossy
+ * leaves, dotted with big cupped blooms like a magnolia's, the oldest kind of flower there is.
+ */
+export function bloomTree(): readonly (readonly Draw[])[] {
+  const { columns, rows } = BLOOM_TREE_SIZE;
+  const width = columns * S;
+  const height = rows * S;
+  const middle = width / 2;
+  const canvas = new PixelImage(width, height);
+  new Painter(canvas).ellipse([middle, height - 9], 58, 7, mix(PALETTE.grass, INK, 0.35));
+
+  const limbs = new PixelImage(width, height);
+  const l = new Painter(limbs);
+  l.line([middle, height - 2], [middle, height - 58], 12, BLOOM_BARK);
+  l.line([middle - 9, height - 2], [middle - 3, height - 14], 4, BLOOM_BARK);
+  l.line([middle + 9, height - 2], [middle + 3, height - 14], 4, BLOOM_BARK);
+  l.line([middle, height - 54], [middle - 34, 62], 7, BLOOM_BARK);
+  l.line([middle, height - 56], [middle + 32, 58], 7, BLOOM_BARK);
+  l.line([middle, height - 58], [middle + 2, 44], 6, BLOOM_BARK);
+  l.line([middle + 4, height - 6], [middle + 4, height - 56], 3, BLOOM_BARK_DARK);
+  outline(limbs);
+  canvas.blit(limbs, 0, 0);
+
+  const clusters = [
+    [middle, 58, 52, 26],
+    [middle - 42, 74, 26, 18],
+    [middle + 40, 72, 28, 18],
+    [middle - 24, 38, 30, 20],
+    [middle + 22, 36, 30, 20],
+    [middle, 24, 26, 16],
+  ] as const;
+  const crown = new PixelImage(width, height);
+  const c = new Painter(crown);
+  for (const [x, y, rx, ry] of clusters) c.ellipse([x + 2, y + 3], rx, ry, PALETTE.treeDark);
+  for (const [x, y, rx, ry] of clusters) c.ellipse([x, y], rx - 2, ry - 2, PALETTE.tree);
+  for (const [x, y, rx, ry] of clusters) {
+    c.ellipse([x - rx * 0.3, y - ry * 0.35], rx * 0.45, ry * 0.35, PALETTE.treeLight);
+  }
+  speckle(crown, 79, 0.1, 0.22);
+  const inCrown = (x: number, y: number): boolean =>
+    clusters.some(([cx, cy, rx, ry]) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 < 0.8);
+  for (let y = 12; y < 96; y += 7) {
+    for (let x = 16; x < width - 16; x += 9) {
+      const at: Point = [
+        x + Math.round(noise(x, y, 401) * 6) - 3,
+        y + Math.round(noise(x, y, 409) * 4),
+      ];
+      if (!inCrown(...at) || noise(x, y, 419) < 0.45) continue;
+      c.ellipse([at[0], at[1] + 1], 3.5, 2.5, PETAL_SHADE);
+      c.ellipse([at[0], at[1]], 3, 2, PETAL);
+      c.rect(at[0], at[1], 1, 1, PETAL_HEART);
+    }
+  }
   outline(crown);
   canvas.blit(crown, 0, 0);
 

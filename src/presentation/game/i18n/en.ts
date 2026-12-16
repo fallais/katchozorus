@@ -109,6 +109,19 @@ export const en = {
       knownFossil: (species: string): string => `Another ${species}, kept in stone.`,
     },
     signs: {
+      "firstbloom.camp":
+        "FIRSTBLOOM\nThe forest's capital, round the first tree to flower. Its petals drift over the palisade.",
+      "firstbloom.tree":
+        "A broad grey tree, its branches heavy with big white cups of flowers. Beetles crawl in every one.",
+      "firstbloom.fire": "A cookfire of cone-wood. Petals have fallen in the ash.",
+      "firstbloom.speaker": "Onni's hut. Knotted cords hang from the rafters, one for every song.",
+      "firstbloom.trader": "Sela's hut. Baskets of cones, salt and amber are stacked to the roof.",
+      "firstbloom.carver":
+        "Tama's hut. Over the door, an old carving of a grazer with a spike on its nose.",
+      "firstbloom.hut":
+        "A forest home, thatched with broad leaves. A cup of water with a flower in it stands by the door.",
+      "firstbloom.longhouse":
+        "Firstbloom's longhouse. Travellers sleep under drying herbs, and the smell of blossom comes in all night. You rest a while.",
       "chalkmouth.camp":
         "CHALKMOUTH\nTwo huts above the river mouth, under the white cliffs. Nets dry on every post.",
       "chalkmouth.fire": "A driftwood fire. A flint blade lies by it, half knapped.",
@@ -126,7 +139,6 @@ export const en = {
         "A heap of smooth round stones on a reef in the open sea, like the ones on the Redbed flats. Something very big rested here.",
       "stepping-isles.last-heap":
         "The last heap. West of it the reef runs out into firm wet sand, and white cliffs shine low across the water.",
-      "wealdwood.cairn": "A mossy stone under the trees. Pale petals have drifted against it.",
       "longnight-forest.cairn": "A granite stone with a fire-blackened hollow at its foot.",
       "hornfield.cairn": "A horned skull, set facing the open plain.",
       "flaming-cliffs.cairn": "A red sandstone pillar, carved with a nest of round eggs.",

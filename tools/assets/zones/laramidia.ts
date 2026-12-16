@@ -88,27 +88,6 @@ function sketched(sketch: Sketch): ZoneBlueprint {
 
 const SKETCHES: readonly Sketch[] = [
   {
-    id: "wealdwood",
-    name: "Wealdwood",
-    seed: 62,
-    ground: "grass",
-    border: "tree-base",
-    trail: "path",
-    hub: [44, 40],
-    spring: [44, 60],
-    cairn: { at: [47, 37], tile: "boulder" },
-    patches: [
-      { at: [22, 20], radius: [10, 7], tile: "fern-thicket" },
-      { at: [66, 22], radius: [10, 7], tile: "fern-thicket" },
-      { at: [24, 66], radius: [9, 6], tile: "fern-thicket" },
-      { at: [64, 70], radius: [9, 6], tile: "horsetails" },
-    ],
-    scatter: [
-      { tile: "tree-fern-base", on: ["grass"], density: 0.02 },
-      { tile: "conifer-base", on: ["grass"], density: 0.015 },
-    ],
-  },
-  {
     id: "longnight-forest",
     name: "Longnight Forest",
     seed: 63,

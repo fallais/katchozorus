@@ -23,6 +23,7 @@ import { steppingIsles } from "./steppingIsles";
 import { stillwaterLagoon } from "./stillwaterLagoon";
 import { tidewalkIsle } from "./tidewalkIsle";
 import { verdantHollow } from "./verdantHollow";
+import { wealdwood } from "./wealdwood";
 import type { ZoneBlueprint } from "./zone";
 
 export const ZONES: readonly ZoneBlueprint[] = [
@@ -40,6 +41,7 @@ export const ZONES: readonly ZoneBlueprint[] = [
   panthalassaReach(),
   steppingIsles(),
   chalkCoast(),
+  wealdwood(),
   dryHeart(),
   fernwallHighlands(),
   firstWall(),

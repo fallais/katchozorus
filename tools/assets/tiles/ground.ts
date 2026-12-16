@@ -202,6 +202,25 @@ export function dune(tile: PixelImage): void {
   }
 }
 
+/** Grass with the first flowers in it: small, pale and cupped, low among the blades. */
+export function flowers(tile: PixelImage): void {
+  grass(tile);
+  const p = new Painter(tile);
+  const petal = mix(WHITE, PALETTE.sandLight, 0.35);
+  for (const [x, y] of [
+    [6, 8],
+    [19, 5],
+    [27, 16],
+    [12, 20],
+    [23, 27],
+    [4, 27],
+  ] as const) {
+    p.ellipse([x, y + 1], 2, 1.5, PALETTE.grassDark);
+    p.ellipse([x, y], 2, 1.5, petal);
+    tile.set(x, y, PALETTE.sand);
+  }
+}
+
 /** A track worn white through the turf of the chalk downs, with flints turned up in it. */
 export function chalkTrail(tile: PixelImage): void {
   speckledGround(tile, 241, PALETTE.chalk, PALETTE.chalkDark, PALETTE.chalkLight);
