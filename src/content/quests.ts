@@ -229,13 +229,13 @@ const RED_CLIFFS: readonly QuestContent[] = [
       en: {
         title: "Empty Reeds",
         offer: [
-          "Three nights ago the reed beds were full of Lystrosaurus, grunting and wallowing. Now listen. Nothing.",
+          "Three nights ago the reed beds were full of Camptosaurus, lowing and wading. Now listen. Nothing.",
           "Herds that size don't vanish. Their trail runs east, past the camp, towards the far lake.",
           "Follow it and see where they went. Don't chase them. Just look, and come back.",
         ],
         accepted: "Take the east trail out of Mossbank, then cut south through the reeds.",
         summary:
-          "The Lystrosaurus herds have left Mossbank's reed beds. Follow their trail to the Far Lake in Mirefen, then tell Warden Ossa what you saw.",
+          "The Camptosaurus herds have left Mossbank's reed beds. Follow their trail to the Far Lake in Mirefen, then tell Warden Ossa what you saw.",
         reminder: "The far lake lies south-east of the camp. Follow the trampled reeds.",
         complete: [
           "Huddled together on the far shore, all of them? Facing west, away from the cliffs?",
@@ -245,14 +245,14 @@ const RED_CLIFFS: readonly QuestContent[] = [
       fr: {
         title: "Roseaux déserts",
         offer: [
-          "Il y a trois nuits, les roselières grouillaient de Lystrosaurus qui grognaient et se vautraient. Écoute maintenant. Rien.",
+          "Il y a trois nuits, les roselières grouillaient de Camptosaurus qui mugissaient en pataugeant. Écoute maintenant. Rien.",
           "Des troupeaux pareils ne disparaissent pas. Leur piste part vers l'est, après le camp, vers le lac lointain.",
           "Suis-la et vois où ils sont allés. Ne les poursuis pas. Regarde, et reviens.",
         ],
         accepted:
           "Prends le sentier est de Mossbank, puis coupe vers le sud à travers les roseaux.",
         summary:
-          "Les troupeaux de Lystrosaurus ont quitté les roselières de Mossbank. Suis leur piste jusqu'au Far Lake, à Mirefen, puis raconte à la gardienne Ossa ce que tu as vu.",
+          "Les troupeaux de Camptosaurus ont quitté les roselières de Mossbank. Suis leur piste jusqu'au Far Lake, à Mirefen, puis raconte à la gardienne Ossa ce que tu as vu.",
         reminder: "Le lac lointain est au sud-est du camp. Suis les roseaux piétinés.",
         complete: [
           "Serrés les uns contre les autres sur l'autre rive, tous ? Tournés vers l'ouest, loin des falaises ?",
@@ -267,22 +267,22 @@ const RED_CLIFFS: readonly QuestContent[] = [
     turnInId: "ossa",
     requires: ["empty-reeds"],
     level: 7,
-    objectives: [{ kind: "catch", speciesId: "diplocaulus", mapId: "mirefen", count: 1 }],
+    objectives: [{ kind: "catch", speciesId: "limusaurus", mapId: "mirefen", count: 1 }],
     reward: { xp: 220, money: 0, items: { "amber-lure": 3 } },
     text: {
       en: {
         title: "Stuck in the Mud",
         offer: [
           "The stampede churned the shallows into deep, sucking mud. Young ones got caught in it.",
-          "I can hear a Diplocaulus calling out there since dawn. Every time someone wades close, it snaps at them in fright.",
+          "I can hear a young Limusaurus calling out there since dawn. Every time someone wades close, it snaps at them in fright.",
           "Win its trust, the way you would any wild creature, and bring it out with you. Then it can heal by our fire.",
         ],
         accepted: "Gently. A frightened creature bites first and thinks later.",
         summary:
-          "Young creatures are stuck in the mud the stampede churned up. Tame a Diplocaulus in Mirefen to bring it out safely, then show it to Warden Ossa.",
+          "Young creatures are stuck in the mud the stampede churned up. Tame a Limusaurus in Mirefen to bring it out safely, then show it to Warden Ossa.",
         reminder: "Listen for the calls in the reeds. Weaken it gently, then tame it.",
         complete: [
-          "Look at that head, like a boomerang. And not a scratch on it.",
+          "Mud up to its knees, and not a scratch on it. Their kind steps light, but a hole that deep takes anything.",
           "Thank you. The fen will remember this, even if the beast that caused it does not.",
         ],
       },
@@ -290,15 +290,15 @@ const RED_CLIFFS: readonly QuestContent[] = [
         title: "Pris dans la boue",
         offer: [
           "La débandade a changé les hauts-fonds en une boue profonde qui aspire tout. Des petits y sont restés pris.",
-          "J'entends un Diplocaulus appeler là-bas depuis l'aube. Dès qu'on s'approche, il mord de peur.",
+          "J'entends un jeune Limusaurus appeler là-bas depuis l'aube. Dès qu'on s'approche, il mord de peur.",
           "Gagne sa confiance, comme avec n'importe quelle créature sauvage, et ramène-le avec toi. Il pourra guérir près de notre feu.",
         ],
         accepted: "Doucement. Une créature effrayée mord d'abord et réfléchit ensuite.",
         summary:
-          "De jeunes créatures sont prisonnières de la boue remuée par la débandade. Apprivoise un Diplocaulus à Mirefen pour le sortir de là, puis montre-le à la gardienne Ossa.",
+          "De jeunes créatures sont prisonnières de la boue remuée par la débandade. Apprivoise un Limusaurus à Mirefen pour le sortir de là, puis montre-le à la gardienne Ossa.",
         reminder: "Écoute les appels dans les roseaux. Affaiblis-le doucement, puis apprivoise-le.",
         complete: [
-          "Regarde-moi cette tête, en forme de boomerang. Et pas une égratignure.",
+          "De la boue jusqu'aux genoux, et pas une égratignure. Ils ont le pied léger, mais un trou aussi profond avale n'importe qui.",
           "Merci. Le marais s'en souviendra, même si la bête qui a causé tout ça l'oublie.",
         ],
       },
@@ -492,20 +492,23 @@ const RED_CLIFFS: readonly QuestContent[] = [
     turnInId: "varga",
     requires: ["smoke-from-the-east"],
     level: 13,
-    objectives: [{ kind: "defeat", speciesId: "gorgonops", mapId: "redcrag-badlands", count: 1 }],
+    objectives: [
+      { kind: "defeat", speciesId: "monolophosaurus", mapId: "redcrag-badlands", count: 1 },
+    ],
     reward: { xp: 520, money: 200, items: {} },
     text: {
       en: {
         title: "A Share of the Fire",
         offer: [
           "My hunters don't take orders from strangers, and they don't share meat with them either.",
-          "Out in the canyons there's a Gorgonops with teeth like knives. It has torn up two of our nets this moon.",
+          "Out in the canyons there's a Monolophosaurus that booms from the mesa tops. It has torn up two of our nets this moon.",
           "Beat it. Then you'll have a seat at our fire, and my hunters will listen when you speak.",
         ],
-        accepted: "Gorgonops lurk in the dry brush between the mesas. Don't let it get behind you.",
+        accepted:
+          "Monolophosaurus bask on the warm rock above the brush. Don't let one get behind you.",
         summary:
-          "Chieftain Varga wants you to prove yourself to her hunters. Beat a Gorgonops in the Redcrag Badlands, then return to her.",
-        reminder: "Find a Gorgonops in the canyons and beat it. Then we'll talk.",
+          "Chieftain Varga wants you to prove yourself to her hunters. Beat a Monolophosaurus in the Redcrag Badlands, then return to her.",
+        reminder: "Find a Monolophosaurus in the canyons and beat it. Then we'll talk.",
         complete: [
           "Ha! They saw you come back on your own feet. That's enough for them.",
           "Sit, eat. You've earned your share of the fire.",
@@ -515,14 +518,14 @@ const RED_CLIFFS: readonly QuestContent[] = [
         title: "Une part du feu",
         offer: [
           "Mes chasseurs n'obéissent pas aux étrangers, et ils ne partagent pas leur viande avec eux non plus.",
-          "Dans les canyons rôde un Gorgonops aux dents comme des couteaux. Il a déchiré deux de nos filets cette lune.",
+          "Dans les canyons, un Monolophosaurus gronde du haut des mesas. Il a déchiré deux de nos filets cette lune.",
           "Bats-le. Alors tu auras une place à notre feu, et mes chasseurs t'écouteront.",
         ],
         accepted:
-          "Les Gorgonops guettent dans les broussailles entre les mesas. Ne le laisse pas passer derrière toi.",
+          "Les Monolophosaurus se chauffent sur la roche, au-dessus des broussailles. Ne le laisse pas passer derrière toi.",
         summary:
-          "La cheffe Varga veut que tu fasses tes preuves auprès de ses chasseurs. Bats un Gorgonops dans les Redcrag Badlands, puis retourne la voir.",
-        reminder: "Trouve un Gorgonops dans les canyons et bats-le. Ensuite on parlera.",
+          "La cheffe Varga veut que tu fasses tes preuves auprès de ses chasseurs. Bats un Monolophosaurus dans les Redcrag Badlands, puis retourne la voir.",
+        reminder: "Trouve un Monolophosaurus dans les canyons et bats-le. Ensuite on parlera.",
         complete: [
           "Ha ! Ils t'ont vu revenir sur tes deux jambes. Ça leur suffit.",
           "Assieds-toi, mange. Tu as gagné ta part du feu.",

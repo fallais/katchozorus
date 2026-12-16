@@ -59,7 +59,7 @@ export const SET_BATTLES = [
   },
   {
     id: "old-scar",
-    speciesId: "postosuchus",
+    speciesId: "torvosaurus",
     level: 17,
     questId: "the-last-trophy",
     text: {

@@ -13,8 +13,8 @@ An Allosaurus has come down from the red cliffs of Redcrag and is pushing creatu
    - Word Comes Back: after the main story, Tamu gathers the Hollow in the longhouse to hear it told once, truly. Duna sells Emberroot Tonic from then on.
    - The Giants Walk Through: a Brachiosaurus herd comes down to the Broadwater, as in Ysa's grandmother's day; a Cryolophosaurus waits in the north shore reeds for the calves (set battle, Lv 30).
 2. **Mirefen (Lv 5–9), built.** Warden Ossa says the herds left the fen three nights ago.
-   - Empty Reeds: follow the herds' trail to the Far Lake, where the Lystrosaurus huddle facing away from the cliffs.
-   - Stuck in the Mud: a young Diplocaulus is caught in the deep mud the stampede churned up; tame it to bring it out.
+   - Empty Reeds: follow the herds' trail to the Far Lake, where the Camptosaurus huddle facing away from the cliffs.
+   - Stuck in the Mud: a young Limusaurus is caught in the deep mud the stampede churned up; tame it to bring it out. Real Limusaurus were found stuck together in ancient mud pits.
    - The Rockslide: Ossa thinks the beast's passing brought down the rocks over the north trail. Its tracks in the rubble turn east.
    - Smoke from the East: Ossa sends you to Chieftain Varga of the Redcrag hunters, who know the cliffs.
 3. **Saltreef Coast (Lv 8–12).** A side road: something big has been eating stranded fish on the shore at night.
@@ -23,10 +23,10 @@ An Allosaurus has come down from the red cliffs of Redcrag and is pushing creatu
    - Born at Sea, built as a side road: Ketu's net brings up a stone with an Ichthyosaurus and a little one whole in its belly. A living one in the team shows it breathes air, so it can neither lay eggs in the water nor climb a beach: it gives birth in the sea, tail first. Real ichthyosaurs are found with unborn young inside them, and some caught giving birth.
    - The spiral shells in the rocks (ammonites) lead to the first fossil dig, as a lead-in to fossils (roadmap step 5).
 4. **Redcrag Badlands (Lv 11–15).** The hunters want to kill the beast; the player's tribe wants to understand it.
-   - A Share of the Fire, built: prove yourself to the hunters by beating a Gorgonops.
+   - A Share of the Fire, built: prove yourself to the hunters by beating a Monolophosaurus.
    - The Smoking Rift, built: the earth is waking up in the canyon, and the heat drove the Allosaurus out. The beast is not the real threat.
    - Where the Giants Went, built: the long-necks fled south and the beast followed; Varga sends you to the herd-keepers.
-   - Wings Without Arms, built as a side road: once Old Scar is beaten, Kell has nothing left to hunt and watches the mesas instead. A tamed Coelurosauravus glides on wings held out by a row of rods growing from its sides, not its arms, and folds them like a fan to land running. Real Coelurosauravus, one of the first gliding reptiles, had just such rods.
+   - Three Kinds of Teeth, built as a side road: once Old Scar is beaten, Kell has nothing left to hunt and watches the rocks instead. The little runners there dig up roots but bare tusks at hunters; a tamed Heterodontosaurus shows nipping front teeth, a pair of tusks and chewing cheek teeth, a grazer that bluffs. Real Heterodontosaurus had these three kinds of teeth, rare in a reptile.
 5. **Longneck Plains (Lv 15–19), built.** Herd-keeper Hadu at Drumstone follows the long-neck herds.
    - Night Raiders: Ornitholestes packs panic the herd at night; beat five.
    - Counting Heads: count the stragglers at Bonewater Ford and the Cycad Grove. The herd's old bull is missing, and the beast's tracks follow him east.

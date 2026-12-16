@@ -58,25 +58,26 @@ export const SIDE_QUESTS: readonly QuestContent[] = [
     },
   },
   {
-    id: "stings-in-the-reeds",
+    id: "bites-in-the-reeds",
     giverId: "ren",
     turnInId: "ren",
     requires: ["the-unfinished-flute"],
     level: 7,
-    objectives: [{ kind: "defeat", speciesId: "pulmonoscorpius", mapId: "mirefen", count: 3 }],
+    objectives: [{ kind: "defeat", speciesId: "castorocauda", mapId: "mirefen", count: 3 }],
     reward: { xp: 260, money: 0, items: { "fern-salve": 2 } },
     text: {
       en: {
-        title: "Stings in the Reeds",
+        title: "Bites in the Reeds",
         offer: [
-          "Truth is, I'd have gone home long ago, but I can't make myself walk past the reed beds. Not since the sting.",
-          "The scorpions nest all along the trails, each one as long as my arm. Every time I try, my legs just stop.",
+          "Truth is, I'd have gone home long ago, but I can't make myself walk past the reed beds. Not since the bite.",
+          "The Castorocauda dig their dens all along the trail banks, and they think the trail is theirs. Teeth like fish-hooks. Every time I try, my legs just stop.",
           "If you drove a few of them off, three or so, I think I could walk it. And I'd finish that flute while I wait.",
         ],
-        accepted: "They hide in the reeds and wait. Look before you step. I didn't.",
+        accepted:
+          "Their dens are under the bank, right where you put your feet. Look before you step. I didn't.",
         summary:
-          "Since one stung him, Ren can't face the Pulmonoscorpius that nest along the fen's trails. Beat three of them in Mirefen, then return to Ren at Mossbank.",
-        reminder: "Three scorpions, in the reeds. I'll be here. Awake. Probably.",
+          "Since one bit him, Ren can't face the Castorocauda that dig their dens along the fen's trails. Beat three of them in Mirefen, then return to Ren at Mossbank.",
+        reminder: "Three diggers, on the banks. I'll be here. Awake. Probably.",
         complete: [
           "Three? You're braver than I am. Thank you.",
           "I couldn't sleep anyway while you were out there, so I finished it. Listen.",
@@ -84,17 +85,17 @@ export const SIDE_QUESTS: readonly QuestContent[] = [
         ],
       },
       fr: {
-        title: "Piqûres dans les roseaux",
+        title: "Morsures dans les roseaux",
         offer: [
-          "À vrai dire, je serais rentré depuis longtemps, mais je n'arrive pas à passer près des roselières. Plus depuis la piqûre.",
-          "Les scorpions nichent tout le long des sentiers, chacun aussi long que mon bras. Chaque fois que j'essaie, mes jambes s'arrêtent toutes seules.",
+          "À vrai dire, je serais rentré depuis longtemps, mais je n'arrive pas à passer près des roselières. Plus depuis la morsure.",
+          "Les Castorocauda creusent leurs terriers tout le long des berges du sentier, et ils croient que le sentier est à eux. Des dents comme des hameçons. Chaque fois que j'essaie, mes jambes s'arrêtent toutes seules.",
           "Si tu en chassais quelques-uns, trois environ, je crois que je pourrais y aller. Et je finirais la flûte en attendant.",
         ],
         accepted:
-          "Ils se cachent dans les roseaux et ils attendent. Regarde où tu mets les pieds. Moi, je ne l'ai pas fait.",
+          "Leurs terriers sont sous la berge, juste là où tu poses les pieds. Regarde où tu mets les pieds. Moi, je ne l'ai pas fait.",
         summary:
-          "Depuis que l'un d'eux l'a piqué, Ren n'ose plus affronter les Pulmonoscorpius qui nichent le long des sentiers du marais. Bats-en trois dans le Mirefen, puis retourne voir Ren à Mossbank.",
-        reminder: "Trois scorpions, dans les roseaux. Je serai là. Réveillé. Sans doute.",
+          "Depuis que l'un d'eux l'a mordu, Ren n'ose plus affronter les Castorocauda qui creusent leurs terriers le long des sentiers du marais. Bats-en trois dans le Mirefen, puis retourne voir Ren à Mossbank.",
+        reminder: "Trois creuseurs, sur les berges. Je serai là. Réveillé. Sans doute.",
         complete: [
           "Trois ? Tu as plus de courage que moi. Merci.",
           "De toute façon, je ne pouvais pas dormir pendant que tu étais là-bas, alors je l'ai finie. Écoute.",
@@ -107,7 +108,7 @@ export const SIDE_QUESTS: readonly QuestContent[] = [
     id: "a-finished-song",
     giverId: "ren",
     turnInId: "tavo",
-    requires: ["stings-in-the-reeds"],
+    requires: ["bites-in-the-reeds"],
     level: 7,
     objectives: [],
     reward: { xp: 200, money: 150, items: { "cycad-nut": 2 } },
@@ -124,7 +125,7 @@ export const SIDE_QUESTS: readonly QuestContent[] = [
         reminder: "Tavo is at Fernhollow's gate. Give him the flute, and my words.",
         complete: [
           "He finished it? Two summers late, but he finished it.",
-          "A scorpion sting, a job with the warden... and not one word sent home. That's my brother.",
+          "A bitten ankle, a job with the warden... and not one word sent home. That's my brother.",
           "...Ha! It sounds like a goose with a cold. It sounds exactly like him.",
           "Thank you. Tonight, when the camp is quiet, I'll play it. Maybe he'll hear it from the fen.",
         ],
@@ -141,7 +142,7 @@ export const SIDE_QUESTS: readonly QuestContent[] = [
         reminder: "Tavo est à l'entrée de Fernhollow. Donne-lui la flûte, et mon message.",
         complete: [
           "Il l'a finie ? Avec deux étés de retard, mais il l'a finie.",
-          "Une piqûre de scorpion, un travail pour la gardienne... et pas un mot envoyé à la maison. C'est bien mon frère.",
+          "Une cheville mordue, un travail pour la gardienne... et pas un mot envoyé à la maison. C'est bien mon frère.",
           "... Ha ! On dirait une oie enrhumée. On dirait exactement lui.",
           "Merci. Ce soir, quand le camp sera calme, j'en jouerai. Il l'entendra peut-être depuis le marais.",
         ],
@@ -154,7 +155,7 @@ export const SIDE_QUESTS: readonly QuestContent[] = [
     turnInId: "ren",
     requires: ["a-finished-song"],
     level: 8,
-    objectives: [{ kind: "catch", speciesId: "meganeura", mapId: "mirefen", count: 1 }],
+    objectives: [{ kind: "catch", speciesId: "dimorphodon", mapId: "mirefen", count: 1 }],
     reward: { xp: 320, money: 150, items: {} },
     text: {
       en: {
@@ -162,15 +163,15 @@ export const SIDE_QUESTS: readonly QuestContent[] = [
         offer: [
           "You again! Did Tavo laugh at the flute? Don't answer that. I have a favour to ask, and it's a selfish one.",
           "The biting flies. Every night there's a cloud of them around my hut. Reed smoke doesn't stop them, nets don't stop them, and I haven't slept a whole night in two summers.",
-          "Meganeura eat flies by the hundred, but the wild ones stay out over the open water. Tame one and let it hunt around Mossbank for a night. A tamed creature always comes back to you by morning.",
+          "Dimorphodon snap flies out of the air by the hundred, but the wild ones stay out over the open water. Tame one and let it hunt around Mossbank for a night. A tamed creature always comes back to you by morning.",
         ],
         accepted:
-          "They hunt low over the reeds at dusk. Big wings, bigger eyes. You can't miss them.",
+          "They hunt low over the reeds at dusk. Big heads, bigger teeth. You can't miss them.",
         summary:
-          "The biting flies keep Ren awake every night. Tame a Meganeura in Mirefen so it can hunt around Mossbank for a night, then return to Ren.",
-        reminder: "A Meganeura, tamed. They hunt low over the reeds.",
+          "The biting flies keep Ren awake every night. Tame a Dimorphodon in Mirefen so it can hunt around Mossbank for a night, then return to Ren.",
+        reminder: "A Dimorphodon, tamed. They hunt low over the reeds.",
         complete: [
-          "Last night it circled my hut until dawn, snatching flies out of the air. I heard every crunch. Then I heard nothing at all, because I was asleep.",
+          "Last night it circled my hut until dawn, snapping flies out of the air. I heard every snap. Then I heard nothing at all, because I was asleep.",
           "And look up. Its wild cousins followed it in. They've been hunting over the camp since sunrise.",
           "A whole night's sleep. I feel like a new man. A new man who is going to take a nap.",
         ],
@@ -180,16 +181,16 @@ export const SIDE_QUESTS: readonly QuestContent[] = [
         offer: [
           "Encore toi ! Tavo a ri de la flûte ? Ne réponds pas. J'ai un service à te demander, et il est égoïste.",
           "Les mouches qui piquent. Toutes les nuits, il y en a un nuage autour de ma hutte. La fumée des roseaux ne les arrête pas, les filets non plus, et je n'ai pas dormi une nuit entière depuis deux étés.",
-          "Les Meganeura mangent les mouches par centaines, mais les sauvages restent au-dessus de l'eau libre. Apprivoises-en une et laisse-la chasser une nuit autour de Mossbank. Une créature apprivoisée revient toujours vers toi au matin.",
+          "Les Dimorphodon happent les mouches au vol par centaines, mais les sauvages restent au-dessus de l'eau libre. Apprivoises-en un et laisse-le chasser une nuit autour de Mossbank. Une créature apprivoisée revient toujours vers toi au matin.",
         ],
         accepted:
-          "Elles chassent au ras des roseaux au crépuscule. De grandes ailes, des yeux encore plus grands. Impossible de les manquer.",
+          "Ils chassent au ras des roseaux au crépuscule. Une grosse tête, des dents encore plus grosses. Impossible de les manquer.",
         summary:
-          "Les mouches qui piquent empêchent Ren de dormir toutes les nuits. Apprivoise une Meganeura dans le Mirefen pour qu'elle chasse une nuit autour de Mossbank, puis retourne voir Ren.",
-        reminder: "Une Meganeura, apprivoisée. Elles chassent au ras des roseaux.",
+          "Les mouches qui piquent empêchent Ren de dormir toutes les nuits. Apprivoise un Dimorphodon dans le Mirefen pour qu'il chasse une nuit autour de Mossbank, puis retourne voir Ren.",
+        reminder: "Un Dimorphodon, apprivoisé. Ils chassent au ras des roseaux.",
         complete: [
-          "Cette nuit, elle a tourné autour de ma hutte jusqu'à l'aube en attrapant les mouches au vol. J'ai entendu chaque craquement. Puis plus rien du tout, parce que je dormais.",
-          "Et regarde là-haut. Ses cousines sauvages l'ont suivie. Elles chassent au-dessus du camp depuis le lever du soleil.",
+          "Cette nuit, il a tourné autour de ma hutte jusqu'à l'aube en happant les mouches au vol. J'ai entendu chaque claquement de mâchoires. Puis plus rien du tout, parce que je dormais.",
+          "Et regarde là-haut. Ses cousins sauvages l'ont suivi. Ils chassent au-dessus du camp depuis le lever du soleil.",
           "Une nuit entière de sommeil. Je me sens un autre homme. Un autre homme qui va faire une sieste.",
         ],
       },
@@ -361,13 +362,13 @@ export const SIDE_QUESTS: readonly QuestContent[] = [
         title: "The Last Trophy",
         offer: [
           "See that gully to the west, at the end of its own little trail? Something sleeps there that I've hunted for thirty summers.",
-          "A Postosuchus. My spear opened its face from jaw to shoulder the year Sefa was born, and it took the strength from my leg in return. The hunters call it Old Scar.",
+          "A Torvosaurus. My spear opened its face from jaw to shoulder the year Sefa was born, and it took the strength from my leg in return. The hunters call it Old Scar.",
           "I can't hunt it any more. But I'd like to see it beaten once before I go. Not killed. Beaten. So it knows the old man on the ledge was a match for it. Will you hunt it for me? I'll watch from here.",
         ],
         accepted:
           "Scar Gully is west of the main trail. Don't let it get behind you. That's how it got me.",
         summary:
-          "Old Kell wants to see Old Scar, the Postosuchus he has hunted for thirty summers, beaten at last. Face it in Scar Gully, in the west of the Redcrag Badlands, then return to Kell.",
+          "Old Kell wants to see Old Scar, the Torvosaurus he has hunted for thirty summers, beaten at last. Face it in Scar Gully, in the west of the Redcrag Badlands, then return to Kell.",
         reminder: "Old Scar sleeps in the gully to the west. I'll be watching.",
         complete: [
           "I saw it all from up here. It went down. Old Scar went down!",
@@ -386,13 +387,13 @@ export const SIDE_QUESTS: readonly QuestContent[] = [
         title: "Le dernier trophée",
         offer: [
           "Tu vois ce ravin à l'ouest, au bout de son petit sentier ? Il y dort une bête que je chasse depuis trente étés.",
-          "Un Postosuchus. Ma lance lui a ouvert la face de la mâchoire à l'épaule l'année de la naissance de Sefa, et en échange, il a pris la force de ma jambe. Les chasseurs l'appellent Vieille-Balafre.",
+          "Un Torvosaurus. Ma lance lui a ouvert la face de la mâchoire à l'épaule l'année de la naissance de Sefa, et en échange, il a pris la force de ma jambe. Les chasseurs l'appellent Vieille-Balafre.",
           "Je ne peux plus la chasser. Mais j'aimerais la voir battue une fois avant de partir. Pas tuée. Battue. Qu'elle sache que le vieux du rebord était de taille. Tu veux bien la chasser pour moi ? Je regarderai d'ici.",
         ],
         accepted:
           "Le Scar Gully est à l'ouest du sentier principal. Ne la laisse pas passer derrière toi. C'est comme ça qu'elle m'a eu.",
         summary:
-          "Le vieux Kell veut voir enfin battue Vieille-Balafre, le Postosuchus qu'il chasse depuis trente étés. Affronte-la dans le Scar Gully, à l'ouest des Redcrag Badlands, puis retourne voir Kell.",
+          "Le vieux Kell veut voir enfin battue Vieille-Balafre, le Torvosaurus qu'il chasse depuis trente étés. Affronte-la dans le Scar Gully, à l'ouest des Redcrag Badlands, puis retourne voir Kell.",
         reminder: "Vieille-Balafre dort dans le ravin à l'ouest. Je regarderai.",
         complete: [
           "J'ai tout vu d'ici. Elle est tombée. Vieille-Balafre est tombée !",
@@ -410,48 +411,48 @@ export const SIDE_QUESTS: readonly QuestContent[] = [
     },
   },
   {
-    id: "wings-without-arms",
+    id: "three-kinds-of-teeth",
     giverId: "kell",
     turnInId: "kell",
     requires: ["the-last-trophy"],
     level: 16,
     objectives: [
-      { kind: "catch", speciesId: "coelurosauravus", mapId: "redcrag-badlands", count: 1 },
+      { kind: "catch", speciesId: "heterodontosaurus", mapId: "redcrag-badlands", count: 1 },
     ],
     reward: { xp: 900, money: 300, items: { "cycad-nut": 3 } },
     text: {
       en: {
-        title: "Wings Without Arms",
+        title: "Three Kinds of Teeth",
         offer: [
           "Since you beat Old Scar, I've nothing left to hunt. So I sit on my ledge and watch. You see things sitting still that you never see with a spear in your hand.",
-          "Every morning, when the sun warms the rock, the little lizards on that mesa top jump off. They don't fall. They open out like a leaf, sail clear across the gully and land running. On all four legs! So what are they flying with?",
-          "My knees won't take me up a mesa any more. Tame one and bring it to my ledge.",
+          "Every morning, the little runners come out among the rocks below me and dig. Roots, beetles, whatever they turn up. And when a hunter comes too close, they bare a pair of tusks at it like a hunter's own. So which are they, hunter or grazer?",
+          "Thirty summers I never asked. My knees won't take me down to the rocks any more. Tame one and bring it to my ledge.",
         ],
-        accepted: "They sun on the mesa tops in the morning. Look for the ones that jump.",
+        accepted: "They dig among the rocks in the morning. Look for the ones that hiss back.",
         summary:
-          "Old Kell watches small lizards glide from mesa to mesa every morning and land running on all four legs. Tame a Coelurosauravus in the Redcrag Badlands and bring it to Kell's ledge.",
-        reminder: "A lizard that jumps off the mesas. Bring it to my ledge.",
+          "Old Kell watches small runners dig up roots among the rocks and bare tusks at any hunter. Tame a Heterodontosaurus in the Redcrag Badlands and bring it to Kell's ledge.",
+        reminder: "A little runner with tusks. Bring it to my ledge.",
         complete: [
-          "Let me see. Its legs are only legs, and its arms only arms. The wing grows out of its sides.",
-          "Look: thin rods of bone, a whole row of them, coming out from under its skin, with the wing stretched between. When it lands it folds them along its body like a fan, and runs.",
-          "Thirty summers I hunted these canyons, and I never once looked up. Sefa will laugh at me. Let her.",
+          "Let me see its mouth. Hold it still... There. Little nipping teeth at the front, like a rabbit's.",
+          "Then the tusks, one on each side, long enough to make Old Scar think twice. And at the back, flat teeth with edges, for chewing. A hunter's mouth has only the one kind.",
+          "Three kinds of teeth in one jaw: one to nip, one to warn, one to chew. It's a grazer that learned to bluff. Thirty summers, and I took it for a hunter every time. Sefa will laugh at me. Let her.",
         ],
       },
       fr: {
-        title: "Des ailes sans bras",
+        title: "Trois sortes de dents",
         offer: [
-          "Depuis que tu as battu Old Scar, je n'ai plus rien à chasser. Alors je m'assieds sur mon rebord et je regarde. On voit des choses, assis sans bouger, qu'on ne voit jamais une lance à la main.",
-          "Chaque matin, quand le soleil chauffe la roche, les petits lézards au sommet de cette mesa sautent dans le vide. Ils ne tombent pas. Ils s'ouvrent comme une feuille, planent par-dessus le ravin et se posent en courant. Sur leurs quatre pattes ! Alors avec quoi est-ce qu'ils volent ?",
-          "Mes genoux ne me portent plus en haut d'une mesa. Apprivoise-en un et amène-le sur mon rebord.",
+          "Depuis que tu as battu Vieille-Balafre, je n'ai plus rien à chasser. Alors je m'assieds sur mon rebord et je regarde. On voit des choses, assis sans bouger, qu'on ne voit jamais une lance à la main.",
+          "Chaque matin, les petits coureurs sortent entre les rochers sous mon rebord et creusent. Des racines, des scarabées, tout ce qu'ils déterrent. Et quand un chasseur s'approche trop, ils lui montrent une paire de crocs, comme ceux d'un chasseur. Alors, qu'est-ce qu'ils sont : chasseurs ou brouteurs ?",
+          "Trente étés que je ne me suis pas posé la question. Mes genoux ne me portent plus jusqu'aux rochers. Apprivoise-en un et amène-le sur mon rebord.",
         ],
-        accepted: "Ils prennent le soleil au sommet des mesas, le matin. Cherche ceux qui sautent.",
+        accepted: "Ils creusent entre les rochers, le matin. Cherche ceux qui sifflent en retour.",
         summary:
-          "Le vieux Kell voit chaque matin de petits lézards planer d'une mesa à l'autre et se poser en courant sur leurs quatre pattes. Apprivoise un Coelurosauravus dans les Redcrag Badlands et amène-le sur le rebord de Kell.",
-        reminder: "Un lézard qui saute des mesas. Amène-le sur mon rebord.",
+          "Le vieux Kell voit de petits coureurs déterrer des racines entre les rochers et montrer les crocs à tout chasseur. Apprivoise un Heterodontosaurus dans les Redcrag Badlands et amène-le sur le rebord de Kell.",
+        reminder: "Un petit coureur avec des crocs. Amène-le sur mon rebord.",
         complete: [
-          "Fais voir. Ses pattes ne sont que des pattes, et ses bras que des bras. L'aile lui pousse sur les flancs.",
-          "Regarde : de fines tiges d'os, toute une rangée, qui sortent de sous sa peau, avec l'aile tendue entre elles. Quand il se pose, il les replie le long du corps comme un éventail, et il court.",
-          "Trente étés que j'ai chassé dans ces canyons, et je n'ai jamais levé les yeux. Sefa va se moquer de moi. Qu'elle se moque.",
+          "Fais voir sa gueule. Tiens-le... Là. De petites dents pour pincer, devant, comme celles d'un lapin.",
+          "Puis les crocs, un de chaque côté, assez longs pour faire réfléchir Vieille-Balafre. Et au fond, des dents plates à arêtes, pour mâcher. La gueule d'un chasseur n'en a qu'une sorte.",
+          "Trois sortes de dents dans une seule mâchoire : une pour pincer, une pour menacer, une pour mâcher. C'est un brouteur qui a appris à bluffer. Trente étés, et je l'ai pris pour un chasseur à chaque fois. Sefa va se moquer de moi. Qu'elle se moque.",
         ],
       },
     },
@@ -791,96 +792,96 @@ export const SIDE_QUESTS: readonly QuestContent[] = [
     },
   },
   {
-    id: "the-fish-that-looked-up",
+    id: "two-crests",
     giverId: "ossa",
     turnInId: "ossa",
     requires: ["empty-reeds"],
-    level: 7,
-    objectives: [{ kind: "catch", speciesId: "tiktaalik", mapId: "mirefen", count: 1 }],
+    level: 8,
+    objectives: [{ kind: "catch", speciesId: "dilophosaurus", mapId: "mirefen", count: 1 }],
     reward: { xp: 260, money: 100, items: {} },
     text: {
       en: {
-        title: "The Fish That Looked Up",
+        title: "Two Crests",
         offer: [
-          "The reed-cutters came back early today, white as bone. They swear a fish crawled up the bank, propped itself on its fins and looked at them over the reeds. Then it slid back in.",
-          "Fish don't look at people. A fish can't even lift its head without lifting its whole body: its head is stuck fast to its shoulders.",
-          "I want to see this one for myself. Tame it, if you can find it, and bring it to me. Gently. If it's real, it's the strangest thing in my fen.",
+          "The reed-cutters came back early today, white as bone. A hunter stood up out of the lake reeds in front of them, with two great crests on its head, side by side like a pair of shells. It swung them at the cutters and they ran.",
+          "Crests like that are for fighting, they say. Butting, like the bulls do. They want me to fence the cutting beds.",
+          "I want to see one up close before I fence anything. Tame one, if you can, and bring it to me. Carefully. It's a hunter, whatever its crests are for.",
         ],
         accepted:
-          "Try the shallows round the reed beds. Look for a flat head above the water, watching you.",
+          "Try the lake shore, where the reeds stand tallest. Look for the crests above them.",
         summary:
-          "Mossbank's reed-cutters say a fish crawled up the bank and looked at them. Tame a Tiktaalik in Mirefen and show it to Warden Ossa at Mossbank.",
-        reminder: "A fish that looks at you over the reeds. Tame it, gently, and bring it here.",
+          "Mossbank's reed-cutters fled from a hunter with two tall crests on its head. Tame a Dilophosaurus in Mirefen and show it to Warden Ossa at Mossbank.",
+        reminder: "A hunter with two crests, by the lake. Tame it, carefully, and bring it here.",
         complete: [
-          "So it's real. Look at it, propped up on its front fins like an old man on his elbows.",
-          "And look: it lifts its head, and its shoulders stay where they are. There's a neck in there. I've gutted a thousand fish, and not one of them had a neck.",
-          "A fish with a neck, and fins it leans on like legs. It isn't quite a fish any more, and it isn't anything else yet.",
+          "So that's what scared them. Hold its head still... Look at the crests against the light. You can see the sun through them.",
+          "Thin as a fingernail. One butt and they'd snap like dry reed. Nobody fights with something that breaks.",
+          "It swung them at the cutters to be seen, not to hit them. I won't fence the beds. I'll tell the cutters to stand tall and wave back.",
         ],
       },
       fr: {
-        title: "Le poisson qui levait la tête",
+        title: "Deux crêtes",
         offer: [
-          "Les coupeurs de roseaux sont rentrés tôt aujourd'hui, blancs comme des os. Ils jurent qu'un poisson a rampé sur la berge, s'est dressé sur ses nageoires et les a regardés par-dessus les roseaux. Puis il est retourné dans l'eau.",
-          "Les poissons ne regardent pas les gens. Un poisson ne peut même pas lever la tête sans lever tout son corps : sa tête est soudée à ses épaules.",
-          "Je veux voir celui-là de mes yeux. Apprivoise-le, si tu le trouves, et amène-le-moi. Doucement. S'il existe, c'est la chose la plus étrange de mon marais.",
+          "Les coupeurs de roseaux sont rentrés tôt aujourd'hui, blancs comme des os. Un chasseur s'est dressé devant eux dans les roseaux du lac, avec deux grandes crêtes sur la tête, côte à côte comme deux coquillages. Il les a agitées vers eux et ils ont couru.",
+          "Des crêtes pareilles, c'est pour se battre, disent-ils. Pour cogner, comme les mâles. Ils veulent que je clôture les roselières.",
+          "Je veux en voir un de près avant de clôturer quoi que ce soit. Apprivoise-en un, si tu peux, et amène-le-moi. Prudemment. C'est un chasseur, quoi que servent ses crêtes.",
         ],
         accepted:
-          "Essaie les hauts-fonds autour des roselières. Cherche une tête plate au ras de l'eau, qui te regarde.",
+          "Essaie la rive du lac, là où les roseaux sont les plus hauts. Cherche les crêtes qui dépassent.",
         summary:
-          "Les coupeurs de roseaux de Mossbank disent qu'un poisson a rampé sur la berge pour les regarder. Apprivoise un Tiktaalik dans Mirefen et montre-le à la gardienne Ossa, à Mossbank.",
+          "Les coupeurs de roseaux de Mossbank ont fui un chasseur à deux hautes crêtes. Apprivoise un Dilophosaurus dans Mirefen et montre-le à la gardienne Ossa, à Mossbank.",
         reminder:
-          "Un poisson qui te regarde par-dessus les roseaux. Apprivoise-le, doucement, et amène-le ici.",
+          "Un chasseur à deux crêtes, près du lac. Apprivoise-le, prudemment, et amène-le ici.",
         complete: [
-          "Il existe donc. Regarde-le, appuyé sur ses nageoires de devant comme un vieillard sur ses coudes.",
-          "Et regarde : il lève la tête, et ses épaules ne bougent pas. Il y a un cou, là-dedans. J'ai vidé mille poissons, et pas un n'avait de cou.",
-          "Un poisson avec un cou, et des nageoires sur lesquelles il s'appuie comme sur des pattes. Ce n'est plus tout à fait un poisson, et ce n'est pas encore autre chose.",
+          "Voilà donc ce qui leur a fait peur. Tiens-lui la tête... Regarde les crêtes à contre-jour. On voit le soleil au travers.",
+          "Fines comme un ongle. Un seul coup et elles casseraient comme un roseau sec. Personne ne se bat avec quelque chose qui casse.",
+          "Il les agitait pour être vu, pas pour frapper. Je ne clôturerai pas les roselières. Je dirai aux coupeurs de se tenir droits et de lui répondre d'un geste.",
         ],
       },
     },
   },
   {
-    id: "halfway-out-of-the-water",
+    id: "too-thin-to-fight",
     giverId: "ossa",
     turnInId: "ysa",
-    requires: ["the-fish-that-looked-up"],
+    requires: ["two-crests"],
     level: 8,
     objectives: [],
     reward: { xp: 220, money: 150, items: { "fern-salve": 2 } },
     text: {
       en: {
-        title: "Halfway Out of the Water",
+        title: "Too Thin to Fight",
         offer: [
           "Take it to your elder. Ysa has been reading the ground longer than I've been reading the fen.",
-          "I know what a fish is, and I know what a lizard is. I want to know what she thinks this is.",
+          "I know why a bull grows horns. I want to know what she thinks a hunter grows these for.",
         ],
         accepted:
-          "Back south to Fernhollow. Keep it wet, and don't let it wander off. It will try.",
+          "Back south to Fernhollow. Keep its head away from the brambles. Those crests won't take a knock.",
         summary:
-          "Warden Ossa wants Elder Ysa to see the fish with a neck. Bring your Tiktaalik south to Ysa in Verdant Hollow.",
-        reminder: "Ysa is in Verdant Hollow, south of the fen. Keep the fish wet.",
+          "Warden Ossa wants Elder Ysa to see the Dilophosaurus's crests, too thin to fight with. Bring your Dilophosaurus south to Ysa in Verdant Hollow.",
+        reminder: "Ysa is in Verdant Hollow, south of the fen. Mind its crests.",
         complete: [
-          "A fish that holds its head up to look at you. Let me see... yes. And it leans on its fins the way a baby leans on its hands, before it knows how to stand.",
-          "Every child has to learn to walk, little one. Nobody is born knowing how. I've often wondered whether it was the same for the creatures. Whether something, once, long ago, had to be the first to try.",
-          "Maybe this is what trying looks like. Halfway out of the water, and looking up.",
-          "Tell Ossa her fen is older than she thinks.",
+          "Two crests, thin as leaves. Let me see... yes. Hollow bone, and nothing behind it to take a blow.",
+          "Some things grow for the fight: horns, claws, teeth. Some grow only to be looked at. A bright cloak at an assembly, a feather in the hair.",
+          "This hunter wears its cloak on its head. It says who it is from across the lake, so nobody has to come close enough to find out.",
+          "Tell Ossa her cutters were right to run, and right to come back.",
         ],
       },
       fr: {
-        title: "À moitié sorti de l'eau",
+        title: "Trop fines pour se battre",
         offer: [
           "Emmène-le à ton ancienne. Ysa lit le sol depuis plus longtemps que je ne lis le marais.",
-          "Je sais ce qu'est un poisson, et je sais ce qu'est un lézard. Je veux savoir ce qu'elle pense que c'est, ça.",
+          "Je sais pourquoi un mâle se fait pousser des cornes. Je veux savoir pourquoi elle pense qu'un chasseur se fait pousser ça.",
         ],
         accepted:
-          "Redescends au sud jusqu'à Fernhollow. Garde-le mouillé, et ne le laisse pas filer. Il va essayer.",
+          "Redescends au sud jusqu'à Fernhollow. Éloigne sa tête des ronces. Ces crêtes ne supporteraient pas un choc.",
         summary:
-          "La gardienne Ossa veut que l'ancienne Ysa voie le poisson qui a un cou. Emmène ton Tiktaalik au sud, jusqu'à Ysa, à Verdant Hollow.",
-        reminder: "Ysa est à Verdant Hollow, au sud du marais. Garde le poisson mouillé.",
+          "La gardienne Ossa veut que l'ancienne Ysa voie les crêtes du Dilophosaurus, trop fines pour se battre. Emmène ton Dilophosaurus au sud, jusqu'à Ysa, à Verdant Hollow.",
+        reminder: "Ysa est à Verdant Hollow, au sud du marais. Fais attention à ses crêtes.",
         complete: [
-          "Un poisson qui lève la tête pour te regarder. Fais voir... oui. Et il s'appuie sur ses nageoires comme un bébé s'appuie sur ses mains, avant de savoir se tenir debout.",
-          "Tout enfant doit apprendre à marcher, petit. Personne ne naît en sachant. Je me suis souvent demandé s'il en allait de même pour les créatures. Si quelque chose, une fois, il y a très longtemps, a dû être le premier à essayer.",
-          "C'est peut-être à ça que ressemble un essai. À moitié sorti de l'eau, et la tête levée.",
-          "Dis à Ossa que son marais est plus vieux qu'elle ne le croit.",
+          "Deux crêtes, fines comme des feuilles. Fais voir... oui. De l'os creux, et rien derrière pour encaisser un coup.",
+          "Certaines choses poussent pour le combat : les cornes, les griffes, les dents. D'autres poussent seulement pour être regardées. Une cape vive à l'assemblée, une plume dans les cheveux.",
+          "Ce chasseur porte sa cape sur la tête. Il dit qui il est depuis l'autre rive du lac, pour que personne n'ait à s'approcher assez pour le découvrir.",
+          "Dis à Ossa que ses coupeurs ont eu raison de fuir, et raison de revenir.",
         ],
       },
     },

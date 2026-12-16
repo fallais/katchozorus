@@ -32,26 +32,25 @@ export const ENCOUNTER_TABLES = {
       ],
     },
   },
-  // The fen everywhere else; the Lystrosaurus herds that left Mossbank's reeds crowd the Far Lake.
+  // The fen everywhere else; the Camptosaurus herds that left Mossbank's reeds crowd the Far Lake.
   mirefen: {
     rate: 0.12,
     slots: [
-      { speciesId: "lystrosaurus", minLevel: 5, maxLevel: 7, weight: 28 },
-      { speciesId: "diplocaulus", minLevel: 5, maxLevel: 7, weight: 20 },
-      { speciesId: "acanthostega", minLevel: 5, maxLevel: 8, weight: 16 },
-      { speciesId: "pulmonoscorpius", minLevel: 6, maxLevel: 8, weight: 13 },
-      { speciesId: "tiktaalik", minLevel: 6, maxLevel: 8, weight: 10 },
-      { speciesId: "meganeura", minLevel: 7, maxLevel: 9, weight: 8 },
-      { speciesId: "eryops", minLevel: 8, maxLevel: 9, weight: 5 },
+      { speciesId: "camptosaurus", minLevel: 5, maxLevel: 7, weight: 26 },
+      { speciesId: "limusaurus", minLevel: 5, maxLevel: 7, weight: 20 },
+      { speciesId: "castorocauda", minLevel: 5, maxLevel: 8, weight: 17 },
+      { speciesId: "ceratodus", minLevel: 6, maxLevel: 8, weight: 14 },
+      { speciesId: "dimorphodon", minLevel: 6, maxLevel: 8, weight: 13 },
+      { speciesId: "dilophosaurus", minLevel: 7, maxLevel: 9, weight: 10 },
     ],
     habitats: {
       "Far Lake": [
-        { speciesId: "lystrosaurus", minLevel: 5, maxLevel: 7, weight: 40 },
-        { speciesId: "diplocaulus", minLevel: 5, maxLevel: 7, weight: 20 },
-        { speciesId: "tiktaalik", minLevel: 6, maxLevel: 8, weight: 15 },
-        { speciesId: "acanthostega", minLevel: 5, maxLevel: 8, weight: 10 },
-        { speciesId: "meganeura", minLevel: 7, maxLevel: 9, weight: 10 },
-        { speciesId: "eryops", minLevel: 8, maxLevel: 9, weight: 5 },
+        { speciesId: "camptosaurus", minLevel: 5, maxLevel: 7, weight: 40 },
+        { speciesId: "ceratodus", minLevel: 6, maxLevel: 8, weight: 20 },
+        { speciesId: "castorocauda", minLevel: 5, maxLevel: 8, weight: 15 },
+        { speciesId: "limusaurus", minLevel: 5, maxLevel: 7, weight: 10 },
+        { speciesId: "dimorphodon", minLevel: 6, maxLevel: 8, weight: 5 },
+        { speciesId: "dilophosaurus", minLevel: 7, maxLevel: 9, weight: 10 },
       ],
     },
   },
@@ -59,20 +58,20 @@ export const ENCOUNTER_TABLES = {
   "saltreef-coast": {
     rate: 0.12,
     slots: [
-      { speciesId: "pikaia", minLevel: 8, maxLevel: 10, weight: 24 },
-      { speciesId: "paradoxides", minLevel: 8, maxLevel: 10, weight: 20 },
-      { speciesId: "eudimorphodon", minLevel: 8, maxLevel: 11, weight: 18 },
-      { speciesId: "rhamphorhynchus", minLevel: 9, maxLevel: 11, weight: 15 },
+      { speciesId: "rhamphorhynchus", minLevel: 8, maxLevel: 11, weight: 24 },
+      { speciesId: "plesiochelys", minLevel: 8, maxLevel: 11, weight: 20 },
+      { speciesId: "belemnotheutis", minLevel: 8, maxLevel: 10, weight: 18 },
+      { speciesId: "dimorphodon", minLevel: 9, maxLevel: 11, weight: 15 },
       { speciesId: "ichthyosaurus", minLevel: 9, maxLevel: 12, weight: 11 },
-      { speciesId: "placodus", minLevel: 10, maxLevel: 12, weight: 7 },
-      { speciesId: "nothosaurus", minLevel: 11, maxLevel: 12, weight: 5 },
+      { speciesId: "machimosaurus", minLevel: 10, maxLevel: 12, weight: 7 },
+      { speciesId: "plesiosaurus", minLevel: 11, maxLevel: 12, weight: 5 },
     ],
     habitats: {
       "Spiral Rocks": [
-        { speciesId: "placodus", minLevel: 10, maxLevel: 12, weight: 30 },
-        { speciesId: "eudimorphodon", minLevel: 8, maxLevel: 11, weight: 30 },
-        { speciesId: "paradoxides", minLevel: 8, maxLevel: 10, weight: 20 },
-        { speciesId: "nothosaurus", minLevel: 11, maxLevel: 12, weight: 10 },
+        { speciesId: "machimosaurus", minLevel: 10, maxLevel: 12, weight: 30 },
+        { speciesId: "dimorphodon", minLevel: 9, maxLevel: 11, weight: 30 },
+        { speciesId: "plesiochelys", minLevel: 8, maxLevel: 11, weight: 20 },
+        { speciesId: "belemnotheutis", minLevel: 8, maxLevel: 10, weight: 10 },
         { speciesId: "ichthyosaurus", minLevel: 9, maxLevel: 12, weight: 10 },
       ],
     },
@@ -106,13 +105,13 @@ export const ENCOUNTER_TABLES = {
   "redcrag-badlands": {
     rate: 0.12,
     slots: [
-      { speciesId: "coelurosauravus", minLevel: 11, maxLevel: 13, weight: 24 },
-      { speciesId: "eoraptor", minLevel: 11, maxLevel: 13, weight: 22 },
-      { speciesId: "edaphosaurus", minLevel: 12, maxLevel: 14, weight: 15 },
-      { speciesId: "moschops", minLevel: 12, maxLevel: 14, weight: 13 },
-      { speciesId: "scutosaurus", minLevel: 13, maxLevel: 15, weight: 11 },
-      { speciesId: "herrerasaurus", minLevel: 13, maxLevel: 15, weight: 8 },
-      { speciesId: "gorgonops", minLevel: 14, maxLevel: 15, weight: 7 },
+      { speciesId: "heterodontosaurus", minLevel: 11, maxLevel: 13, weight: 24 },
+      { speciesId: "pterodactylus", minLevel: 11, maxLevel: 13, weight: 22 },
+      { speciesId: "gargoyleosaurus", minLevel: 12, maxLevel: 14, weight: 15 },
+      { speciesId: "kentrosaurus", minLevel: 12, maxLevel: 14, weight: 13 },
+      { speciesId: "ornitholestes", minLevel: 13, maxLevel: 15, weight: 11 },
+      { speciesId: "monolophosaurus", minLevel: 13, maxLevel: 15, weight: 10 },
+      { speciesId: "guanlong", minLevel: 14, maxLevel: 15, weight: 5 },
     ],
   },
   // The open plains everywhere else; at the Warm Sands, where the long-necks bury their eggs, the
@@ -271,6 +270,7 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "desmatosuchus", minLevel: 40, maxLevel: 43, weight: 14 },
       { speciesId: "postosuchus", minLevel: 41, maxLevel: 44, weight: 14 },
       { speciesId: "herrerasaurus", minLevel: 41, maxLevel: 43, weight: 12 },
+      { speciesId: "eoraptor", minLevel: 40, maxLevel: 42, weight: 10 },
     ],
   },
   // The open brush everywhere else; the tusked Placerias hold what water is left in the riverbed, and
@@ -286,6 +286,7 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "placerias", minLevel: 44, maxLevel: 46, weight: 8 },
       { speciesId: "postosuchus", minLevel: 45, maxLevel: 47, weight: 4 },
       { speciesId: "kannemeyeria", minLevel: 44, maxLevel: 46, weight: 4 },
+      { speciesId: "lystrosaurus", minLevel: 43, maxLevel: 45, weight: 10 },
     ],
     habitats: {
       "Forkfern Slope": [
@@ -314,6 +315,8 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "plateosaurus", minLevel: 46, maxLevel: 48, weight: 12 },
       { speciesId: "coelophysis", minLevel: 47, maxLevel: 49, weight: 10 },
       { speciesId: "postosuchus", minLevel: 48, maxLevel: 50, weight: 10 },
+      { speciesId: "diplocaulus", minLevel: 46, maxLevel: 48, weight: 10 },
+      { speciesId: "eryops", minLevel: 47, maxLevel: 49, weight: 6 },
     ],
     habitats: {
       "Packed Pool": [
@@ -384,6 +387,7 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "scutosaurus", minLevel: 54, maxLevel: 57, weight: 14 },
       { speciesId: "edaphosaurus", minLevel: 55, maxLevel: 57, weight: 14 },
       { speciesId: "gorgonops", minLevel: 56, maxLevel: 58, weight: 12 },
+      { speciesId: "coelurosauravus", minLevel: 54, maxLevel: 56, weight: 12 },
     ],
     habitats: {
       "Sail Rocks": [

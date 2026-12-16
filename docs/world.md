@@ -25,7 +25,7 @@ Open:
 
 Decided:
 
-1. **Laurasia** (Jurassic, Lv 2–40), the home continent. Built. Mirefen, Saltreef and Redcrag keep their Permian, Triassic and older wildlife for now, to be revisited once Pangaea is playable.
+1. **Laurasia** (Jurassic, Lv 2–40), the home continent. Built, with only Jurassic wildlife. The older animals that once lived in Mirefen, Saltreef and Redcrag moved to Pangaea (Lystrosaurus, Diplocaulus, Eryops, Eoraptor, Coelurosauravus) or are only dug up in stone (Tiktaalik, Acanthostega, Meganeura, Pulmonoscorpius) until a continent for the older eras.
 2. **Pangaea** (Permian and Triassic, Lv 40–60), next. The way in is the Smoke Road from the Smoking Rift in Redcrag, opened by a quest once Emberstrand is done (see [the Smoke Road](stories/smoke-road.md)).
 3. **Laramidia** (Cretaceous, Lv 60–80), the finale, with the most famous animals. The way in is the Stepping Isles, a chain of reefs west of Panthalassa Reach that the year's lowest tide uncovers, along the First Wall's second line of giants (see [the Second Line](stories/second-line.md)).
 
@@ -93,7 +93,7 @@ Built: a minimap with the nearby exits, a key and a touch button for the world m
 
 Built: a named area of a region can have wildlife of its own, so the land reads as more than one patch of grass. In Verdant Hollow, Dimorphodon and Ceratodus live on the Broadwater shore, and Scelidosaurus and Fruitafossor on the dry Cycad Terraces; the fern thickets elsewhere hold Compsognathus, Dryosaurus and Heterodontosaurus, with a rare Cryolophosaurus anywhere.
 
-Built across Laurasia too: the Lystrosaurus herds crowd Mirefen's Far Lake; shell-crushers and fliers keep to Saltreef's Spiral Rocks; Europasaurus feed in Tidewalk's Cropwood, with spiral-shells and fish-catchers on its North Beach; Ornitholestes wait at the Longneck Plains' Warm Sands; swimmers come in at Stillwater's Reef Gate, and only stone-birds, dart-squid and Juravenator go near the Bitter Shallows; Lastwater's herds drink at the last pool and graze the Greenline; Castorocauda swim the Ashmere; and at Emberstrand, the striped hunters keep to the Great Nest, turtle mothers to Moonwash Beach, and the turtle-crushing Machimosaurus to the Rivermouth. Every Pangaea region but Cinder Gate has habitats of its own.
+Built across Laurasia too: the Camptosaurus herds crowd Mirefen's Far Lake; shell-crushers and fliers keep to Saltreef's Spiral Rocks; Europasaurus feed in Tidewalk's Cropwood, with spiral-shells and fish-catchers on its North Beach; Ornitholestes wait at the Longneck Plains' Warm Sands; swimmers come in at Stillwater's Reef Gate, and only stone-birds, dart-squid and Juravenator go near the Bitter Shallows; Lastwater's herds drink at the last pool and graze the Greenline; Castorocauda swim the Ashmere; and at Emberstrand, the striped hunters keep to the Great Nest, turtle mothers to Moonwash Beach, and the turtle-crushing Machimosaurus to the Rivermouth. Every Pangaea region but Cinder Gate has habitats of its own.
 
 ## Species: period
 

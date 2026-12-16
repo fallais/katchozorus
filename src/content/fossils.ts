@@ -67,6 +67,22 @@ const FOSSIL_READINGS: Readonly<Partial<Record<SpeciesId, Localized<string>>>> =
     en: "An Arthropleura. Plates and legs, plates and legs, longer than you are tall. It wandered the old swamp forests eating what had fallen. Nothing that crawls today comes close.",
     fr: "Un Arthropleura. Des plaques et des pattes, des plaques et des pattes, plus long que tu n'es grand. Il errait dans les vieilles forêts des marais en mangeant ce qui tombait. Rien de ce qui rampe aujourd'hui n'en approche.",
   },
+  tiktaalik: {
+    en: "A Tiktaalik. A flat head like a crocodile's, and it could turn it without turning its body: a neck, on a fish. Inside its front fins are the bones of an arm, down to the wrist.",
+    fr: "Un Tiktaalik. Une tête plate comme celle d'un crocodile, et il pouvait la tourner sans tourner le corps : un cou, sur un poisson. Dans ses nageoires de devant, il y a les os d'un bras, jusqu'au poignet.",
+  },
+  acanthostega: {
+    en: "An Acanthostega. Legs, and eight fingers on each hand. But its legs were too weak to carry it on land, and it still had gills. Legs with fingers were for water first.",
+    fr: "Un Acanthostega. Des pattes, et huit doigts à chaque main. Mais ses pattes étaient trop faibles pour le porter sur la terre, et il avait encore des branchies. Les pattes à doigts ont d'abord servi dans l'eau.",
+  },
+  meganeura: {
+    en: "A Meganeura. Wings like a dragonfly's, but each one as long as your forearm. It hunted the other insects over the old swamp forests, where the air was richer than ours.",
+    fr: "Une Meganeura. Des ailes de libellule, mais chacune aussi longue que ton avant-bras. Elle chassait les autres insectes au-dessus des vieilles forêts des marais, où l'air était plus riche que le nôtre.",
+  },
+  pulmonoscorpius: {
+    en: "A Pulmonoscorpius. A scorpion as long as your arm, pincers and sting and all. It breathed through little leaves of lung under its belly, so it could live on land, among the first.",
+    fr: "Un Pulmonoscorpius. Un scorpion aussi long que ton bras, pinces, dard et tout. Il respirait par de petits feuillets de poumon sous le ventre, alors il pouvait vivre sur la terre, parmi les premiers.",
+  },
   dunkleosteus: {
     en: "A Dunkleosteus. Only the armoured head is left; the rest was soft, and the stone lost it. No teeth: its jaws were blades of bone that sharpened each other with every bite.",
     fr: "Un Dunkleosteus. Seule la tête cuirassée est restée ; le reste était mou, et la pierre l'a perdu. Pas de dents : ses mâchoires étaient des lames d'os qui s'aiguisaient l'une l'autre à chaque morsure.",
