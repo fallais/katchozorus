@@ -1,0 +1,12 @@
+Katchozorus is deployed as {{ include "katchozorus.fullname" . }} in {{ .Release.Namespace }}.
+
+Public address: {{ .Values.app.url }}
+Database: {{ if .Values.database.cnpg.enabled }}CloudNativePG cluster {{ include "katchozorus.cnpgCluster" . }} ({{ .Values.database.cnpg.instances }} instance(s)){{ else }}external{{ end }}
+
+Watch the rollout:
+  kubectl -n {{ .Release.Namespace }} rollout status deployment/{{ include "katchozorus.fullname" . }}
+{{- if .Values.migrations.enabled }}
+
+Migration logs:
+  kubectl -n {{ .Release.Namespace }} logs deployment/{{ include "katchozorus.fullname" . }} -c migrate
+{{- end }}

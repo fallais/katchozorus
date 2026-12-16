@@ -1,0 +1,9 @@
+apiVersion: v2
+name: perso-katchozorus
+description: Katchozorus, a browser creature-collecting RPG with prehistoric animals.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+home: https://katchozorus.com
+sources:
+  - https://github.com/fallais/katchozorus

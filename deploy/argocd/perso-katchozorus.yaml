@@ -1,0 +1,35 @@
+# Secrets are not kept in git: before the first sync, create the Secret named in
+# secrets.existingSecret, in the perso-katchozorus namespace, with BETTER_AUTH_SECRET and SMTP_URL:
+#   kubectl -n perso-katchozorus create secret generic perso-katchozorus-secrets \
+#     --from-literal=BETTER_AUTH_SECRET="$(openssl rand -base64 32)" \
+#     --from-literal=SMTP_URL='smtps://user:password@smtp.example.com:465'
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: perso-katchozorus
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/fallais/katchozorus.git
+    targetRevision: main
+    path: charts/perso-katchozorus
+    helm:
+      releaseName: perso-katchozorus
+      valuesObject:
+        secrets:
+          existingSecret: perso-katchozorus-secrets
+        ingress:
+          annotations:
+            cert-manager.io/cluster-issuer: letsencrypt-prod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: perso-katchozorus
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

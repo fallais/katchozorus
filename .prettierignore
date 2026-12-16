@@ -4,3 +4,6 @@ pnpm-lock.yaml
 public/assets
 drizzle
 coverage
+dist
+# Go templates, not YAML
+charts/*/templates
