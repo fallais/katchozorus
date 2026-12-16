@@ -581,40 +581,42 @@ export function duneClutch(tile: PixelImage): void {
   tile.blit(eggs, 0, 0);
 }
 
-/** Round eggs as big as a head, half sunk in the dune, their shells pitted and cracked. */
-export function giantEggs(tile: PixelImage): void {
-  dune(tile);
-  const eggs = new PixelImage(S, S);
-  const e = new Painter(eggs);
-  const shell = mix(PALETTE.bone, PALETTE.duneDark, 0.3);
-  for (const [x, y, r] of [
-    [10, 15, 6],
-    [22, 13, 5.5],
-    [17, 24, 6],
-  ] as const) {
-    e.ellipse([x, y], r, r, shell);
-    e.ellipse([x - r * 0.3, y - r * 0.35], r * 0.35, r * 0.3, mix(shell, WHITE, 0.45));
-    e.ellipse([x + r * 0.25, y + r * 0.3], r * 0.5, r * 0.35, mix(shell, PALETTE.duneDark, 0.5));
-  }
-  outline(eggs, mix(PALETTE.duneDark, INK, 0.55));
-  tile.blit(eggs, 0, 0);
-  const crack = mix(PALETTE.boneDark, INK, 0.45);
-  for (const [x, y] of [
-    [9, 12],
-    [10, 13],
-    [10, 14],
-    [11, 15],
-    [22, 11],
-    [21, 12],
-  ] as const) {
-    tile.set(x, y, crack);
-  }
-  for (const [x, y, w] of [
-    [4, 20, 13],
-    [17, 18, 10],
-    [11, 29, 13],
-  ] as const) {
-    tile.fillRect(x, y, w, 1, PALETTE.duneDark);
-    tile.fillRect(x + 1, y + 1, w - 2, 1, PALETTE.dune);
-  }
+/** Round eggs as big as a head, half sunk in the ground, their shells pitted and cracked. */
+export function giantEggs(ground: Draw, base: Rgba, dark: Rgba): Draw {
+  return (tile) => {
+    ground(tile);
+    const eggs = new PixelImage(S, S);
+    const e = new Painter(eggs);
+    const shell = mix(PALETTE.bone, dark, 0.3);
+    for (const [x, y, r] of [
+      [10, 15, 6],
+      [22, 13, 5.5],
+      [17, 24, 6],
+    ] as const) {
+      e.ellipse([x, y], r, r, shell);
+      e.ellipse([x - r * 0.3, y - r * 0.35], r * 0.35, r * 0.3, mix(shell, WHITE, 0.45));
+      e.ellipse([x + r * 0.25, y + r * 0.3], r * 0.5, r * 0.35, mix(shell, dark, 0.5));
+    }
+    outline(eggs, mix(dark, INK, 0.55));
+    tile.blit(eggs, 0, 0);
+    const crack = mix(PALETTE.boneDark, INK, 0.45);
+    for (const [x, y] of [
+      [9, 12],
+      [10, 13],
+      [10, 14],
+      [11, 15],
+      [22, 11],
+      [21, 12],
+    ] as const) {
+      tile.set(x, y, crack);
+    }
+    for (const [x, y, w] of [
+      [4, 20, 13],
+      [17, 18, 10],
+      [11, 29, 13],
+    ] as const) {
+      tile.fillRect(x, y, w, 1, dark);
+      tile.fillRect(x + 1, y + 1, w - 2, 1, base);
+    }
+  };
 }

@@ -886,6 +886,62 @@ export const CHARACTERS = [
     },
   },
   {
+    id: "aska",
+    look: "elder",
+    text: {
+      en: {
+        name: "Aska of Stonestep",
+        idle: "We don't herd them and we don't hunt them. We walk beside them, a little way off, and pick up what they leave. Stones, mostly.",
+      },
+      fr: {
+        name: "Aska de Stonestep",
+        idle: "On ne les mène pas et on ne les chasse pas. On marche à côté d'eux, à bonne distance, et on ramasse ce qu'ils laissent. Des pierres, surtout.",
+      },
+    },
+  },
+  {
+    id: "kai",
+    look: "hunter",
+    text: {
+      en: {
+        name: "Kai",
+        idle: "Out here you learn to tell a hunter by its walk. The horned ones out on the flats run like they mean it.",
+      },
+      fr: {
+        name: "Kai",
+        idle: "Ici, on apprend à reconnaître un chasseur à sa démarche. Les cornus des plaines courent comme s'ils le pensaient vraiment.",
+      },
+    },
+  },
+  {
+    id: "ume",
+    look: "nestwarden",
+    text: {
+      en: {
+        name: "Ume",
+        idle: "Every year they come back to the same flats and lay in the same rows. Thousands of eggs. I count the ones that hatch.",
+      },
+      fr: {
+        name: "Ume",
+        idle: "Chaque année, ils reviennent sur les mêmes plaines et pondent dans les mêmes rangées. Des milliers d'œufs. Je compte ceux qui éclosent.",
+      },
+    },
+  },
+  {
+    id: "olu",
+    look: "scout",
+    text: {
+      en: {
+        name: "Olu",
+        idle: "I climbed the mesa to see the end of the plains. There isn't one. It just goes red, then blue, then sky.",
+      },
+      fr: {
+        name: "Olu",
+        idle: "J'ai grimpé sur la mesa pour voir le bout des plaines. Il n'y en a pas. Ça devient rouge, puis bleu, puis ciel.",
+      },
+    },
+  },
+  {
     id: "imke",
     look: "beachcomber",
     text: {

@@ -8,7 +8,9 @@ import type { QuestContent } from "./questContent";
  * flower, where the songs say the giants went north before any flower opened. At Longhearth, which keeps
  * its fire through the polar winter's weeks of dark, their stones lie under the moss and lead west,
  * to Hornfield's horned herds and their old tyrant, and then south, where Duneholm's egg-readers
- * know the giants' round eggs from the egg thief's long ones, and east over Greatriver's raft bridge.
+ * know the giants' round eggs from the egg thief's long ones, and east over Greatriver's raft bridge
+ * to the Titan Plains, where the giants still walk and nest. The last heap ends the line, and the
+ * news goes home to Nilo, who swore to walk it.
  */
 export const SECOND_LINE_QUESTS: readonly QuestContent[] = [
   {
@@ -1331,6 +1333,288 @@ export const SECOND_LINE_QUESTS: readonly QuestContent[] = [
           "Il te suit ? Hors de la boue, sur la berge, derrière toi comme un chien. Je ne m'habituerai jamais à ce que tu fais.",
           "Il ne tiendra pas sur les radeaux, alors dis-lui de nager. Allez, viens : mets les pieds où je mets les miens.",
           "La rive d'en face, c'est le pays des géants. Au-delà, la terre s'ouvre et s'étend à l'infini, rouge et plate. Les gens de Stonestep vivent là-bas, à marcher avec les géants. Ils sauront où finit ta ligne.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-giants-country",
+    giverId: "oren",
+    turnInId: "aska",
+    requires: ["the-crossing"],
+    level: 78,
+    objectives: [],
+    reward: { xp: 19800, money: 4400, items: {} },
+    text: {
+      en: {
+        title: "The Giants' Country",
+        offer: [
+          "South from the far bank the land goes flat and red, and the giants walk there. Real ones, alive, as long as this bridge.",
+          "Stonestep's people live on the first rise. Aska leads them. If anyone knows where your stone line ends, it's Aska.",
+        ],
+        accepted: "Off the rafts and south up the path. When the ground shakes, you're close.",
+        summary:
+          "Over the raft bridge lies the giants' country. Go to Aska at Stonestep, on the Titan Plains.",
+        reminder: "South from the far bank, to Stonestep. Aska leads them.",
+        complete: [
+          "You've followed the heaps from the sea? All of them? Then you've come further than anyone from here has ever gone the other way.",
+          "Yes. This is where they lead. The giants came here and stayed. They still walk here, every day, past our fence.",
+          "Come up to the palisade and look. Then I'll tell you what we know.",
+        ],
+      },
+      fr: {
+        title: "Le pays des géants",
+        offer: [
+          "Au sud de la rive d'en face, la terre devient plate et rouge, et les géants y marchent. Des vrais, vivants, aussi longs que ce pont.",
+          "Les gens de Stonestep vivent sur la première butte. C'est Aska qui les mène. Si quelqu'un sait où finit ta ligne de pierres, c'est Aska.",
+        ],
+        accepted:
+          "Descends des radeaux et va vers le sud par le chemin. Quand le sol tremble, tu es tout près.",
+        summary:
+          "Au-delà du pont de radeaux s'étend le pays des géants. Va trouver Aska à Stonestep, dans les Titan Plains.",
+        reminder: "Au sud de la rive d'en face, jusqu'à Stonestep. C'est Aska qui les mène.",
+        complete: [
+          "Tu as suivi les tas depuis la mer ? Tous ? Alors tu es venu de plus loin que quiconque d'ici n'est jamais allé dans l'autre sens.",
+          "Oui. C'est ici qu'ils mènent. Les géants sont venus ici et y sont restés. Ils y marchent encore, chaque jour, devant notre palissade.",
+          "Monte à la palissade et regarde. Ensuite je te dirai ce qu'on sait.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-giants-walk",
+    giverId: "aska",
+    turnInId: "aska",
+    requires: ["the-giants-country"],
+    level: 79,
+    objectives: [{ kind: "visit", mapId: "titan-plains", area: "Giants' Walk", count: 1 }],
+    reward: { xp: 20400, money: 4500, items: { "emberroot-tonic": 3 } },
+    text: {
+      en: {
+        title: "The Giants Walk",
+        offer: [
+          "There. West of the village, across the flats. That line of hills that moves: that's them. The biggest beasts that ever walked, bigger than the ones on the First Wall, bigger than anything.",
+          "You've walked all this way after their stones. Now walk among them. Go out on the flats where they graze, and stand where they stand.",
+        ],
+        accepted:
+          "West, out on the open flats. You can't miss them. Don't stand where they put their feet.",
+        summary:
+          "The giants still walk on the Titan Plains. Go out among the Argentinosaurus on the Giants' Walk, west of Stonestep, then go back to Aska.",
+        reminder: "Out on the flats west of the village, among the giants.",
+        complete: [
+          "You stood under one? Then you know. Its head's higher than the palisade, and its tail's still swinging after its head has gone past.",
+          "Each of its back bones is as big as you are. And they never stop growing, the giants: they just grow slower.",
+          "Every one of those stones you followed came out of a belly like that one. You've walked the whole road of a beast like that, from the sea to here.",
+        ],
+      },
+      fr: {
+        title: "Les géants marchent",
+        offer: [
+          "Là. À l'ouest du village, au-delà des plaines. Cette ligne de collines qui bouge : ce sont eux. Les plus grosses bêtes qui aient jamais marché, plus grosses que celles du First Wall, plus grosses que tout.",
+          "Tu as fait tout ce chemin derrière leurs pierres. Maintenant, marche parmi eux. Va dans les plaines où ils broutent, et tiens-toi là où ils se tiennent.",
+        ],
+        accepted:
+          "À l'ouest, dans les plaines ouvertes. Tu ne peux pas les manquer. Ne te mets pas là où ils posent les pieds.",
+        summary:
+          "Les géants marchent encore dans les Titan Plains. Va parmi les Argentinosaurus sur le Giants' Walk, à l'ouest de Stonestep, puis retourne voir Aska.",
+        reminder: "Dans les plaines à l'ouest du village, parmi les géants.",
+        complete: [
+          "Tu t'es tenu sous l'un d'eux ? Alors tu sais. Sa tête est plus haute que la palissade, et sa queue se balance encore quand sa tête est déjà passée.",
+          "Chaque os de son dos est aussi gros que toi. Et ils ne s'arrêtent jamais de grandir, les géants : ils grandissent juste plus lentement.",
+          "Chacune de ces pierres que tu as suivies est sortie d'un ventre comme celui-là. Tu as parcouru toute la route d'une bête comme celle-là, de la mer jusqu'ici.",
+        ],
+      },
+    },
+  },
+  {
+    id: "nests-in-the-dust",
+    giverId: "ume",
+    turnInId: "ume",
+    requires: ["the-giants-walk"],
+    level: 79,
+    objectives: [{ kind: "visit", mapId: "titan-plains", area: "Nesting Grounds", count: 1 }],
+    reward: { xp: 20800, money: 4600, items: {} },
+    text: {
+      en: {
+        title: "Nests in the Dust",
+        offer: [
+          "You've seen the giants' eggs in the dunes: round, thick, as big as a head. Here they lay them in their thousands, all together, in rows across the flats south of the village, the same ground every year.",
+          "Come and see the nests. Tread carefully. Some have hatched, and the young ones are no bigger than a lizard.",
+        ],
+        accepted: "South from the gate, out to the flats. Follow the eggshell.",
+        summary:
+          "The giants nest together in their thousands on the flats south of Stonestep. Visit the Nesting Grounds, then go back to Ume.",
+        reminder: "The nests, out on the flats south of the gate.",
+        complete: [
+          "Thousands of them. Every scrape a nest, every nest a dozen eggs or more, and no parent sitting on any of them. The giants lay, and walk away.",
+          "Inside the ones that never hatched you can see the little ones curled up, with the skin still on them, pebbled like a lizard's.",
+          "And something else has seen them too. Ask Kai.",
+        ],
+      },
+      fr: {
+        title: "Des nids dans la poussière",
+        offer: [
+          "Tu as vu les œufs des géants dans les dunes : ronds, épais, gros comme une tête. Ici, ils les pondent par milliers, tous ensemble, en rangées dans les plaines au sud du village, sur le même sol chaque année.",
+          "Viens voir les nids. Marche doucement. Certains ont éclos, et les petits ne sont pas plus gros qu'un lézard.",
+        ],
+        accepted: "Au sud depuis la porte, jusqu'aux plaines. Suis les coquilles.",
+        summary:
+          "Les géants nichent ensemble par milliers dans les plaines au sud de Stonestep. Va voir les Nesting Grounds, puis retourne voir Ume.",
+        reminder: "Les nids, dans les plaines au sud de la porte.",
+        complete: [
+          "Des milliers. Chaque creux est un nid, chaque nid une douzaine d'œufs ou plus, et aucun parent dessus. Les géants pondent, et s'en vont.",
+          "Dans ceux qui n'ont jamais éclos, on voit les petits enroulés, avec la peau encore dessus, granuleuse comme celle d'un lézard.",
+          "Et quelque chose d'autre les a vus aussi. Demande à Kai.",
+        ],
+      },
+    },
+  },
+  {
+    id: "short-arms-long-legs",
+    giverId: "kai",
+    turnInId: "kai",
+    requires: ["nests-in-the-dust"],
+    level: 80,
+    objectives: [{ kind: "defeat", speciesId: "carnotaurus", mapId: "titan-plains", count: 3 }],
+    reward: { xp: 21400, money: 4800, items: { "black-glass-lure": 3 } },
+    text: {
+      en: {
+        title: "Short Arms, Long Legs",
+        offer: [
+          "The horned hunters are at the nests. Two short horns over the eyes like a bull's, and arms so small they're barely there: stubs, with fingers that don't even bend.",
+          "They don't need arms. They need legs, and they've got them: they're the fastest things on the plains. They run down the hatchlings before they can reach the grass.",
+          "Beat three of them back off the nests. You'll have to be quick.",
+        ],
+        accepted: "Out at the nests south of the gate. They hunt the edges.",
+        summary:
+          "Carnotaurus are running down the giants' hatchlings at the nests. Beat 3 Carnotaurus on the Titan Plains, then go back to Kai at Stonestep.",
+        reminder: "Three horned hunters, chased off the nests south of the gate.",
+        complete: [
+          "Three? They'll stay off the nests a while.",
+          "Did you see them turn? They can't, not well. All that speed goes in a straight line, from a tail thick as a tree trunk. That's how the hatchlings get away: they zigzag.",
+          "Aska wants you. Something bigger came out of the river country last night.",
+        ],
+      },
+      fr: {
+        title: "Bras courts, longues jambes",
+        offer: [
+          "Les chasseurs à cornes sont aux nids. Deux cornes courtes au-dessus des yeux comme celles d'un taureau, et des bras si petits qu'on les voit à peine : des moignons, avec des doigts qui ne plient même pas.",
+          "Ils n'ont pas besoin de bras. Ils ont besoin de jambes, et ils les ont : ce sont les plus rapides des plaines. Ils rattrapent les petits avant qu'ils atteignent l'herbe.",
+          "Chasses-en trois loin des nids. Il faudra être rapide.",
+        ],
+        accepted: "Aux nids, au sud de la porte. Ils chassent sur les bords.",
+        summary:
+          "Des Carnotaurus rattrapent les petits des géants aux nids. Bats 3 Carnotaurus dans les Titan Plains, puis retourne voir Kai, à Stonestep.",
+        reminder: "Trois chasseurs à cornes, chassés des nids au sud de la porte.",
+        complete: [
+          "Trois ? Ils resteront loin des nids un moment.",
+          "Tu les as vus tourner ? Ils ne savent pas, pas bien. Toute cette vitesse va en ligne droite, depuis une queue épaisse comme un tronc. C'est comme ça que les petits leur échappent : ils zigzaguent.",
+          "Aska te demande. Quelque chose de plus gros est arrivé du pays du fleuve, cette nuit.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-last-hunter",
+    giverId: "aska",
+    turnInId: "aska",
+    requires: ["short-arms-long-legs"],
+    level: 80,
+    objectives: [{ kind: "setBattle", setBattleId: "nest-carcharodontosaurus", count: 1 }],
+    reward: { xp: 22400, money: 5000, items: { "forkfern-wrap": 3 } },
+    text: {
+      en: {
+        title: "The Last Hunter",
+        offer: [
+          "One of the shark-tooths from the river has followed the giants here. All the way from the wood, over the river, across the plain. It must have smelt the nests.",
+          "The horned hunters take hatchlings. This one could take a grown giant, or a child from Stonestep. It's at the east end of the nests now, and it isn't leaving.",
+          "You've come all this way. This is the last of it. Face it.",
+        ],
+        accepted:
+          "The east end of the nests, south of the gate. Watch the hatchlings: where they freeze, it's close.",
+        summary:
+          "A Carcharodontosaurus has followed the giants from the river country to their nests. Face it at the east end of the Nesting Grounds, then go back to Aska.",
+        reminder: "The shark-tooth at the east end of the nests.",
+        complete: [
+          "It's gone back toward the river. It won't come this far again in a hurry.",
+          "Every year something follows them here. The giants never even notice: they're too big to be afraid. It's the little ones that need us.",
+          "Now. There's one more thing. The last heap.",
+        ],
+        completeIfTamed: [
+          "It walked all the way from the river after the giants, and now it walks after you.",
+          "Keep it away from the nests. Every year something follows the giants here, and the giants never even notice. It's the little ones that need us.",
+          "Now. There's one more thing. The last heap.",
+        ],
+      },
+      fr: {
+        title: "Le dernier chasseur",
+        offer: [
+          "Un des dents-de-requin du fleuve a suivi les géants jusqu'ici. Depuis le bois, par-dessus le fleuve, à travers la plaine. Il a dû sentir les nids.",
+          "Les chasseurs à cornes prennent les petits. Celui-ci pourrait prendre un géant adulte, ou un enfant de Stonestep. Il est au bout est des nids maintenant, et il ne s'en va pas.",
+          "Tu es venu de si loin. C'est la dernière étape. Affronte-le.",
+        ],
+        accepted:
+          "Le bout est des nids, au sud de la porte. Regarde les petits : là où ils se figent, il est tout près.",
+        summary:
+          "Un Carcharodontosaurus a suivi les géants depuis le pays du fleuve jusqu'à leurs nids. Affronte-le au bout est des Nesting Grounds, puis retourne voir Aska.",
+        reminder: "Le dent-de-requin au bout est des nids.",
+        complete: [
+          "Il est reparti vers le fleuve. Il ne reviendra pas si loin de sitôt.",
+          "Chaque année, quelque chose les suit jusqu'ici. Les géants ne le remarquent même pas : ils sont trop gros pour avoir peur. Ce sont les petits qui ont besoin de nous.",
+          "Bon. Il reste une chose. Le dernier tas.",
+        ],
+        completeIfTamed: [
+          "Il a marché depuis le fleuve derrière les géants, et maintenant il marche derrière toi.",
+          "Garde-le loin des nids. Chaque année, quelque chose suit les géants jusqu'ici, et les géants ne le remarquent même pas. Ce sont les petits qui ont besoin de nous.",
+          "Bon. Il reste une chose. Le dernier tas.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-end-of-the-second-line",
+    giverId: "aska",
+    turnInId: "nilo",
+    requires: ["the-last-hunter"],
+    level: 80,
+    objectives: [{ kind: "visit", mapId: "titan-plains", area: "Line's End", count: 1 }],
+    reward: { xp: 25000, money: 6000, items: {} },
+    text: {
+      en: {
+        title: "The End of the Second Line",
+        offer: [
+          "South-east, where the trail runs out under the mesa, there's one last heap. Past it there are no more. The giants don't leave stones there, because they don't go anywhere else. That's where they stopped.",
+          "Go and stand by it. Then go home, and tell whoever sent you that the second line has been walked to its end.",
+        ],
+        accepted: "South-east along the trail, to the foot of the mesa. Then all the way back.",
+        summary:
+          "Aska says the last of the giants' heaps lies at the foot of the mesa, where the second line ends. Visit Line's End, then carry word back to Nilo at Highnest, who swore to walk the second line.",
+        reminder:
+          "Stand by the last heap at Line's End, then take the news home to Nilo at Highnest.",
+        complete: [
+          "You walked it? The second line, the one on the wall? All of it?",
+          "Over the sea on the reefs, and up the river, and through the dark forest, and over the plains and the sand and the river, to where the giants still walk?",
+          "Then it's real. It was always real. Teru will have to let me sit up with the nests now.",
+          "One day I'll walk it too. You can tell me where to put my feet.",
+        ],
+      },
+      fr: {
+        title: "La fin de la seconde ligne",
+        offer: [
+          "Au sud-est, là où le sentier s'arrête au pied de la mesa, il y a un dernier tas. Au-delà, il n'y en a plus. Les géants n'y laissent pas de pierres, parce qu'ils ne vont nulle part ailleurs. C'est là qu'ils se sont arrêtés.",
+          "Va te tenir à côté. Puis rentre chez toi, et dis à celui qui t'a envoyé que la seconde ligne a été parcourue jusqu'au bout.",
+        ],
+        accepted:
+          "Au sud-est par le sentier, jusqu'au pied de la mesa. Puis tout le chemin du retour.",
+        summary:
+          "Aska dit que le dernier tas des géants se trouve au pied de la mesa, là où finit la seconde ligne. Va voir Line's End, puis rapporte la nouvelle à Nilo, à Highnest, qui avait juré de parcourir la seconde ligne.",
+        reminder:
+          "Tiens-toi près du dernier tas à Line's End, puis rapporte la nouvelle à Nilo, à Highnest.",
+        complete: [
+          "Tu l'as parcourue ? La seconde ligne, celle du mur ? En entier ?",
+          "Par-dessus la mer sur les récifs, et en remontant le fleuve, et à travers la forêt noire, et par les plaines, le sable et le fleuve, jusqu'où les géants marchent encore ?",
+          "Alors c'est vrai. Ça a toujours été vrai. Teru va bien devoir me laisser veiller sur les nids, maintenant.",
+          "Un jour, je la parcourrai aussi. Tu me diras où poser les pieds.",
         ],
       },
     },

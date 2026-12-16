@@ -5,11 +5,11 @@ import { greypineHeights } from "./greypineHeights";
 import { hornfield } from "./hornfield";
 import { flamingCliffs } from "./flamingCliffs";
 import { greatriver } from "./greatriver";
+import { titanPlains } from "./titanPlains";
 import { lastwaterBasin } from "./lastwaterBasin";
 import { longneckPlains } from "./longneckPlains";
 import { longnightForest } from "./longnightForest";
 import { mirefen } from "./mirefen";
-import { laramidiaSketches } from "./laramidia";
 import { redcragBadlands } from "./redcragBadlands";
 import { chalkCoast } from "./chalkCoast";
 import { cinderGate } from "./cinderGate";
@@ -50,6 +50,7 @@ export const ZONES: readonly ZoneBlueprint[] = [
   hornfield(),
   flamingCliffs(),
   greatriver(),
+  titanPlains(),
   dryHeart(),
   fernwallHighlands(),
   firstWall(),
@@ -60,5 +61,4 @@ export const ZONES: readonly ZoneBlueprint[] = [
   lastwaterBasin(),
   ashmereWoods(),
   emberstrand(),
-  ...laramidiaSketches(),
 ];

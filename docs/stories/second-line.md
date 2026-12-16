@@ -46,9 +46,11 @@ The route runs west from the Chalk Coast up the great river to Firstbloom, north
    - The Sail in the Water: a tamed Spinosaurus has a paddle of a tail, dense bones and nostrils set back, so it swims as well as wades.
    - The Crossing: a huge Sarcosuchus lies by the raft bridge, and Oren won't cross while it does (set battle). Then he takes the player over, toward the giants' country.
    - Side quests: The Hollow Crest (a Corythosaurus crest is hollow, its air passages looping like a horn's), Bitten Bones (round holes in duckbill and tyrant bones were punched by Deinosuchus's blunt teeth).
-7. **Titan Plains (Lv 76–80).** The end of the second line. Stonestep's people walk beside the giants.
-   - The Giants Walk: Argentinosaurus, the biggest that ever walked.
-   - Nests in the Dust: the giants nest together in a field of eggs, as at the real Auca Mahuevo.
-   - Short Arms, Long Legs: Carnotaurus hunt the hatchlings; beat three.
+7. **Titan Plains (Lv 78–81), built.** The end of the second line: red plains where the giants still walk and nest. Stonestep's people walk beside them: Aska leads, Kai hunts, Ume counts the nests and Olu climbs the mesa.
+   - The Giants' Country: Oren takes the player over the river to Aska.
+   - The Giants Walk: walk out among the Argentinosaurus, the biggest that ever walked, whose stones the player has followed from the sea.
+   - Nests in the Dust: the giants nest together in a field of eggs and leave them, as at the real Auca Mahuevo, where unhatched eggs keep the young ones' pebbled skin.
+   - Short Arms, Long Legs: Carnotaurus, with bull's horns and stubs for arms, run down the hatchlings in straight lines; beat three.
    - The Last Hunter: a Carcharodontosaurus has followed the giants out of the river country to the nests (set battle).
-   - The End of the Second Line: carry word to Nilo that the second line has been walked to its end.
+   - The End of the Second Line: stand by the last heap at the foot of the mesa, then carry word to Nilo at Highnest that the second line has been walked to its end.
+   - Side quests: The Leap (Quetzalcoatlus vaults into the air on its arms), The Nose in the Armour (Euoplocephalus's looping nasal passages, for smelling and for cooling).

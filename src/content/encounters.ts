@@ -637,6 +637,40 @@ export const ENCOUNTER_TABLES = {
       ],
     },
   },
+  // The dry grass of the red plains; the giants' walk, their nests, the mesa rim and the line's end
+  // each have their own.
+  "titan-plains": {
+    rate: 0.12,
+    slots: [
+      { speciesId: "argentinosaurus", minLevel: 78, maxLevel: 80, weight: 25 },
+      { speciesId: "carnotaurus", minLevel: 78, maxLevel: 80, weight: 25 },
+      { speciesId: "euoplocephalus", minLevel: 78, maxLevel: 80, weight: 25 },
+      { speciesId: "quetzalcoatlus", minLevel: 78, maxLevel: 80, weight: 20 },
+      { speciesId: "carcharodontosaurus", minLevel: 79, maxLevel: 80, weight: 5 },
+    ],
+    habitats: {
+      "Giants' Walk": [
+        { speciesId: "argentinosaurus", minLevel: 78, maxLevel: 80, weight: 60 },
+        { speciesId: "carnotaurus", minLevel: 78, maxLevel: 80, weight: 25 },
+        { speciesId: "euoplocephalus", minLevel: 78, maxLevel: 80, weight: 15 },
+      ],
+      "Nesting Grounds": [
+        { speciesId: "carnotaurus", minLevel: 78, maxLevel: 80, weight: 55 },
+        { speciesId: "argentinosaurus", minLevel: 78, maxLevel: 80, weight: 30 },
+        { speciesId: "carcharodontosaurus", minLevel: 79, maxLevel: 80, weight: 15 },
+      ],
+      "Mesa Rim": [
+        { speciesId: "quetzalcoatlus", minLevel: 78, maxLevel: 80, weight: 55 },
+        { speciesId: "euoplocephalus", minLevel: 78, maxLevel: 80, weight: 35 },
+        { speciesId: "carnotaurus", minLevel: 78, maxLevel: 80, weight: 10 },
+      ],
+      "Line's End": [
+        { speciesId: "argentinosaurus", minLevel: 78, maxLevel: 80, weight: 40 },
+        { speciesId: "quetzalcoatlus", minLevel: 78, maxLevel: 80, weight: 30 },
+        { speciesId: "euoplocephalus", minLevel: 78, maxLevel: 80, weight: 30 },
+      ],
+    },
+  },
 } as const satisfies Readonly<Record<string, ContentEncounterTable>>;
 
 export type EncounterTableId = keyof typeof ENCOUNTER_TABLES;

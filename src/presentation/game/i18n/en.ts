@@ -109,6 +109,18 @@ export const en = {
       knownFossil: (species: string): string => `Another ${species}, kept in stone.`,
     },
     signs: {
+      "stonestep.camp":
+        "STONESTEP\nA palisade on the first rise past the river. The giants walk past it every day.",
+      "stonestep.fire":
+        "A fire ringed with smooth round stones, picked up from where the giants rested.",
+      "stonestep.hut":
+        "A plains hut, its walls made of dried red clay. The ground trembles faintly underfoot.",
+      "stonestep.shelter":
+        "Aska's hut. Smooth stones are stacked along every wall, each from a different heap. You rest a while.",
+      "titan-plains.nest":
+        "A shallow scrape in the dust, full of round eggs as big as a head. Rows of scrapes like it stretch away across the flats.",
+      "titan-plains.last-heap":
+        "The last heap of smooth round stones, at the foot of the mesa. Past it there are no more, only the giants walking on the red plain.",
       "reedraft.camp":
         "REEDRAFT\nTwo huts on the north bank. Bundles of reeds lie drying everywhere, waiting to become rafts.",
       "reedraft.fire": "A smoky fire of reed stalks, with fish split and drying on racks above it.",
@@ -186,7 +198,6 @@ export const en = {
         "A heap of smooth round stones on a reef in the open sea, like the ones on the Redbed flats. Something very big rested here.",
       "stepping-isles.last-heap":
         "The last heap. West of it the reef runs out into firm wet sand, and white cliffs shine low across the water.",
-      "titan-plains.cairn": "A heap of smooth round stones, each one bigger than your fist.",
       "highnest.camp":
         "Highnest. The nest-wardens' village, at the end of the long-necks' road. The post is carved with rows of tiny eggs, more than anyone could count.",
       "highnest.fire":

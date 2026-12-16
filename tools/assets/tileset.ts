@@ -380,7 +380,8 @@ export const TILES = [
   { name: "dune-skull", collides: true, draw: skull(dune, PALETTE.dune) },
   { name: "dune-ribs", collides: true, draw: ribs(dune, PALETTE.dune) },
   { name: "dune-clutch", collides: true, draw: duneClutch },
-  { name: "giant-eggs", collides: true, draw: giantEggs },
+  { name: "giant-eggs", collides: true, draw: giantEggs(dune, PALETTE.dune, PALETTE.duneDark) },
+  { name: "clay-eggs", collides: true, draw: giantEggs(clay, PALETTE.clay, PALETTE.clayDark) },
 ] as const satisfies readonly TileDefinition[];
 
 export type TileName = (typeof TILES)[number]["name"];

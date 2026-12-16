@@ -409,6 +409,28 @@ export const SET_BATTLES = [
       },
     },
   },
+  {
+    id: "nest-carcharodontosaurus",
+    speciesId: "carcharodontosaurus",
+    level: 81,
+    questId: "the-last-hunter",
+    text: {
+      en: {
+        challenge: [
+          "At the edge of the nests the hatchlings have gone still and flat in the dust. Something has come out of the east, from the river.",
+          "It is as big as the tyrant of Hornfield, but longer in the skull, and when it opens its mouth its teeth are flat blades with edges like a saw.",
+          "It has walked a long way to get here. It lowers its head over the nests, and then it sees you.",
+        ],
+      },
+      fr: {
+        challenge: [
+          "Au bord des nids, les petits se sont figés, aplatis dans la poussière. Quelque chose est arrivé de l'est, du fleuve.",
+          "Il est aussi gros que le tyran de Hornfield, mais le crâne plus long, et quand il ouvre la gueule ses dents sont des lames plates aux bords dentelés comme une scie.",
+          "Il a marché longtemps pour venir ici. Il baisse la tête au-dessus des nids, puis il te voit.",
+        ],
+      },
+    },
+  },
 ] as const satisfies readonly SetBattleContent[];
 
 export type SetBattleId = (typeof SET_BATTLES)[number]["id"];

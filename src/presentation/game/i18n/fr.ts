@@ -102,6 +102,18 @@ export const fr: Messages = {
       knownFossil: (species) => `Encore un ${species}, gardé dans la pierre.`,
     },
     signs: {
+      "stonestep.camp":
+        "STONESTEP\nUne palissade sur la première butte après le fleuve. Les géants passent devant chaque jour.",
+      "stonestep.fire":
+        "Un feu entouré de pierres rondes et lisses, ramassées là où les géants se sont reposés.",
+      "stonestep.hut":
+        "Une hutte des plaines, aux murs d'argile rouge séchée. Le sol tremble légèrement sous les pieds.",
+      "stonestep.shelter":
+        "La hutte d'Aska. Des pierres lisses sont empilées le long de chaque mur, chacune venue d'un tas différent. Tu te reposes un moment.",
+      "titan-plains.nest":
+        "Un creux peu profond dans la poussière, plein d'œufs ronds gros comme une tête. Des rangées de creux pareils s'étendent à travers les plaines.",
+      "titan-plains.last-heap":
+        "Le dernier tas de pierres rondes et lisses, au pied de la mesa. Au-delà, il n'y en a plus, seulement les géants qui marchent sur la plaine rouge.",
       "reedraft.camp":
         "REEDRAFT\nDeux huttes sur la rive nord. Des bottes de roseaux sèchent partout, en attendant de devenir des radeaux.",
       "reedraft.fire":
@@ -186,8 +198,6 @@ export const fr: Messages = {
         "Un tas de pierres rondes et lisses sur un récif en pleine mer, comme celles de la plaine de Redbed. Quelque chose de très grand s'est reposé ici.",
       "stepping-isles.last-heap":
         "Le dernier tas. À l'ouest, le récif se perd dans le sable mouillé et ferme, et des falaises blanches brillent, basses, de l'autre côté de l'eau.",
-      "titan-plains.cairn":
-        "Un tas de pierres rondes et lisses, chacune plus grosse que ton poing.",
       "highnest.camp":
         "Highnest. Le village des gardiens de nids, au bout de la route des longs-cous. Le poteau est gravé de rangées de tout petits œufs, plus que personne ne pourrait en compter.",
       "highnest.fire":

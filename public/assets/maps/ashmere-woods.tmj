@@ -8262,7 +8262,7 @@
       "imageheight": 864,
       "tilewidth": 32,
       "tileheight": 32,
-      "tilecount": 214,
+      "tilecount": 215,
       "columns": 8,
       "margin": 0,
       "spacing": 0,
@@ -9471,6 +9471,16 @@
         },
         {
           "id": 213,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 214,
           "properties": [
             {
               "name": "collides",
