@@ -4,6 +4,11 @@
   box-sizing: border-box;
 }
 
+html:not([data-language="fr"]) [data-copy="fr"],
+html[data-language="fr"] [data-copy="en"] {
+  display: none;
+}
+
 html,
 body {
   height: 100%;

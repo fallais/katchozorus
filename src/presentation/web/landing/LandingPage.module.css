@@ -172,10 +172,18 @@
   margin: 0 0 1.5rem;
 }
 
+.copy {
+  flex: 1 0 auto;
+}
+
 .footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem 2rem;
   margin-top: auto;
   padding: 1.5rem;
-  text-align: center;
   font-size: 0.8rem;
   color: #5f7353;
   border-top: 2px solid #121a10;

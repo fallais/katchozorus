@@ -1,0 +1,27 @@
+.switch {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.option {
+  padding: 0.3rem 0.7rem;
+  font: inherit;
+  color: #8fa680;
+  background: transparent;
+  border: 2px solid #26361f;
+  cursor: pointer;
+}
+
+.option:hover,
+.option:focus-visible {
+  color: #e0f8d0;
+  border-color: #9bd36a;
+}
+
+/* Styled from the attribute set before the first paint, so it is right before React runs. */
+:global(html[data-language="en"]) .option[data-option="en"],
+:global(html[data-language="fr"]) .option[data-option="fr"] {
+  color: #0b0f0b;
+  background: #9bd36a;
+  border-color: #9bd36a;
+}

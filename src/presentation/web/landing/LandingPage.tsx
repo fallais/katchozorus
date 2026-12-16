@@ -1,108 +1,108 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
+import { LANGUAGES, type Language } from "@/domain/shared/language";
 import battle from "./battle.png";
 import cave from "./cave.png";
+import { LANDING_TEXT, type LandingFacts, type LandingText } from "./landingText";
 import overworld from "./overworld.png";
 import styles from "./LandingPage.module.css";
 
-export interface SiteFacts {
-  readonly continents: number;
-  readonly regions: number;
-  /** Species the player can meet: wild, in a set battle, or dug out of the stone. */
-  readonly species: number;
+export interface SiteFacts extends LandingFacts {
   /** Whether this edition has a server behind it for online accounts. */
   readonly accounts: boolean;
 }
 
-interface Feature {
-  readonly title: string;
-  readonly body: string;
+export interface LandingPageProps {
+  readonly facts: SiteFacts;
+  /** The footer's language picker; the page itself stays static. */
+  readonly languageSwitch: ReactNode;
 }
 
-const features = ({ species, continents, regions }: SiteFacts): readonly Feature[] => [
-  {
-    title: "Real animals",
-    body: `${species} real species to tame or dig out of the stone, from the Cambrian seas to the last dinosaurs, each with its true period, size and a fact from the fossils.`,
-  },
-  {
-    title: "Lost worlds",
-    body: `${continents} continents and ${regions} regions: the Jurassic of Laurasia, the Permian and Triassic of Pangaea, the Cretaceous of Laramidia.`,
-  },
-  {
-    title: "A story to follow",
-    body: "An Allosaurus has come down from the red cliffs. Follow it from village to village, and learn why the land is waking.",
-  },
-  {
-    title: "Trades",
-    body: "Gather herbs, mine flint and amber, dig up creatures kept in stone, and find the masters who teach past the first ranks.",
-  },
-];
-
-interface Shot {
+const SHOTS: readonly {
+  readonly key: keyof LandingText["shots"];
   readonly image: StaticImageData;
-  readonly alt: string;
-}
-
-const SHOTS: readonly Shot[] = [
-  { image: overworld, alt: "The player outside their cave, next to Fernhollow camp" },
-  { image: cave, alt: "The torchlit cave where the journey starts" },
-  { image: battle, alt: "A battle against a wild Pteranodon" },
+}[] = [
+  { key: "overworld", image: overworld },
+  { key: "cave", image: cave },
+  { key: "battle", image: battle },
 ];
 
-export function LandingPage({ facts }: { readonly facts: SiteFacts }) {
+/**
+ * Every language's copy is in the page, and the one matching `<html data-language>` shows (see
+ * globals.css). The page stays one static file that reads right before any script has run.
+ */
+export function LandingPage({ facts, languageSwitch }: LandingPageProps) {
   return (
     <div className={styles.page}>
+      {LANGUAGES.map((language) => (
+        <LandingCopy key={language} language={language} facts={facts} />
+      ))}
+      <footer className={styles.footer}>
+        <span>Katchozorus · katchozorus.com</span>
+        {languageSwitch}
+      </footer>
+    </div>
+  );
+}
+
+function LandingCopy({
+  language,
+  facts,
+}: {
+  readonly language: Language;
+  readonly facts: SiteFacts;
+}) {
+  const text = LANDING_TEXT[language];
+  return (
+    <div lang={language} data-copy={language} className={styles.copy}>
       <header className={styles.header}>
         <span className={styles.brand}>KATCHOZORUS</span>
         <nav className={styles.nav}>
-          {facts.accounts ? <Link href="/login">Sign in</Link> : null}
+          {facts.accounts ? <Link href="/login">{text.signIn}</Link> : null}
           <Link href="/play" className={styles.navPlay}>
-            Play
+            {text.play}
           </Link>
         </nav>
       </header>
 
       <main>
         <section className={styles.hero}>
-          <h1 className={styles.title}>Walk among the animals the stone remembers.</h1>
-          <p className={styles.lead}>
-            A handheld-style creature-collecting RPG in your browser, where every creature is a real
-            prehistoric animal.
-          </p>
+          <h1 className={styles.title}>{text.title}</h1>
+          <p className={styles.lead}>{text.lead}</p>
           <div className={styles.actions}>
             <Link href="/play" className={styles.primary}>
-              Play now
+              {text.playNow}
             </Link>
             {facts.accounts ? (
               <Link href="/login" className={styles.secondary}>
-                Back up your game
+                {text.backUp}
               </Link>
             ) : null}
           </div>
           <p className={styles.note}>
-            No account needed: your game is saved in this browser.
-            {facts.accounts ? " Sign in with your email to keep a copy online." : ""}
+            {text.guestNote}
+            {facts.accounts ? ` ${text.accountNote}` : ""}
           </p>
         </section>
 
-        <section className={styles.shots} aria-label="Screenshots">
+        <section className={styles.shots} aria-label={text.screenshots}>
           {SHOTS.map((shot, index) => (
             <Image
-              key={shot.alt}
+              key={shot.key}
               src={shot.image}
-              alt={shot.alt}
+              alt={text.shots[shot.key]}
               className={index === 0 ? styles.shotWide : styles.shot}
               sizes={
                 index === 0 ? "(max-width: 900px) 100vw, 900px" : "(max-width: 900px) 100vw, 450px"
               }
-              priority={index === 0}
               unoptimized
             />
           ))}
         </section>
 
         <section className={styles.features}>
-          {features(facts).map((feature) => (
+          {text.features(facts).map((feature) => (
             <article key={feature.title} className={styles.feature}>
               <h2>{feature.title}</h2>
               <p>{feature.body}</p>
@@ -111,16 +111,12 @@ export function LandingPage({ facts }: { readonly facts: SiteFacts }) {
         </section>
 
         <section className={styles.closing}>
-          <p>
-            Plays with a keyboard or on-screen touch controls, on a phone, a tablet or a computer.
-          </p>
+          <p>{text.controls}</p>
           <Link href="/play" className={styles.primary}>
-            Start in the cave
+            {text.start}
           </Link>
         </section>
       </main>
-
-      <footer className={styles.footer}>Katchozorus · katchozorus.com</footer>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { LanguageBoot } from "@/composition/web/LanguageBoot";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -15,7 +16,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
+    // The boot script sets lang and data-language before hydration, hence the warning opt-out.
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <LanguageBoot />
+      </head>
       <body>{children}</body>
     </html>
   );
