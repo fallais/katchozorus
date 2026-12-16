@@ -314,10 +314,15 @@ export class Bot {
   }
 
   /** Goes to the nearest shelter, where storage is offered after resting, and trades a team member for a stored creature. */
-  swapAtShelter(partyIndex: number, storageIndex: number): void {
+  /** Takes creatures by uid, since battles on the way to the shelter can reorder the team. */
+  swapAtShelter(partyUid: string, storageUid: string): void {
     this.goTo(this.restSpots, "swap at a shelter", { resting: true });
     this.session.restParty();
     this.spend("resting", REST_MS);
+    const { party, storage } = this.session.data;
+    const partyIndex = party.findIndex((creature) => creature.uid === partyUid);
+    const storageIndex = storage.findIndex((creature) => creature.uid === storageUid);
+    if (partyIndex < 0 || storageIndex < 0) throw new Stuck("A creature to swap went missing");
     const swapped = this.session.swapWithStorage(partyIndex, storageIndex);
     if (!swapped.ok) throw new Stuck(`Could not swap with storage: ${swapped.error}`);
   }

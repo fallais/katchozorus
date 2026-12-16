@@ -241,7 +241,7 @@ function tameFor(
   if (shown === undefined || stored === undefined) {
     throw new Stuck(`No room in the team for a ${speciesId} from storage`);
   }
-  bot.swapAtShelter(partyIndex, storageIndex);
+  bot.swapAtShelter(stored.uid, shown.uid);
   return { shownUid: shown.uid, storedUid: stored.uid };
 }
 
@@ -257,9 +257,5 @@ function lowestMember(party: readonly Creature[], keep: ReadonlySet<string>): nu
 
 /** Puts back the team member a shown creature replaced, at the next shelter. */
 function giveBack(bot: Bot, loan: Loan): void {
-  const { party, storage } = bot.session.data;
-  const partyIndex = party.findIndex((creature) => creature.uid === loan.shownUid);
-  const storageIndex = storage.findIndex((creature) => creature.uid === loan.storedUid);
-  if (partyIndex < 0 || storageIndex < 0) throw new Stuck("A lent team member went missing");
-  bot.swapAtShelter(partyIndex, storageIndex);
+  bot.swapAtShelter(loan.shownUid, loan.storedUid);
 }
