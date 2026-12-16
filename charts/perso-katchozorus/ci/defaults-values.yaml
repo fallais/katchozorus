@@ -1,0 +1,4 @@
+# The chart's defaults: its own Postgres cluster, secrets given as values.
+secrets:
+  betterAuthSecret: a-ci-secret-that-is-long-enough-to-pass
+  smtpUrl: smtp://ci:ci@smtp.example.com:587

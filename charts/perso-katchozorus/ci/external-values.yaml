@@ -1,0 +1,15 @@
+# An existing database and a Secret managed elsewhere, behind a Gateway.
+secrets:
+  existingSecret: katchozorus
+database:
+  cnpg:
+    enabled: false
+  external:
+    existingSecret: katchozorus-database
+ingress:
+  enabled: false
+httpRoute:
+  enabled: true
+  parentRefs:
+    - name: public
+      namespace: gateway

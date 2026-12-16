@@ -1,0 +1,28 @@
+# Everything from the cluster's stores: External Secrets, backups, cert-manager, Traefik redirects.
+secrets:
+  externalSecret:
+    enabled: true
+    remoteKey: app-secrets
+externalSecrets:
+  store:
+    name: vault
+database:
+  cnpg:
+    backup:
+      enabled: true
+      destinationPath: s3://backups/katchozorus/
+      endpointURL: https://s3.example.com
+      externalSecret:
+        enabled: true
+        remoteKey: backup-keys
+ingress:
+  className: traefik
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+  redirectHosts:
+    - www.katchozorus.com
+tls:
+  certificate:
+    enabled: true
+    http01Issuer:
+      enabled: true
