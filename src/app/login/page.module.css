@@ -1,0 +1,9 @@
+.screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  padding: 1.5rem;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  background: radial-gradient(ellipse at top, #1d2b18 0%, transparent 60%), #0b0f0b;
+}

@@ -9,7 +9,7 @@ import { err, ok, type Result } from "@/domain/shared/result";
 import { signInRefusalOf } from "./signInRefusals";
 
 /** Where the sign-in link leads back to; failures are flagged so the page can explain them. */
-export const SIGN_IN_RETURN_PATH = "/";
+export const SIGN_IN_RETURN_PATH = "/play";
 export const SIGN_IN_FAILED_PARAM = "signIn";
 export const SIGN_IN_FAILED_VALUE = "failed";
 

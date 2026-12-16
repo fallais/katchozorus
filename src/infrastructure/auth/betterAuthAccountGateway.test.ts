@@ -46,8 +46,8 @@ describe("Better Auth account gateway", () => {
       method: "POST",
       body: {
         email: "ada@example.test",
-        callbackURL: "/",
-        errorCallbackURL: "/?signIn=failed",
+        callbackURL: "/play",
+        errorCallbackURL: "/play?signIn=failed",
         metadata: { language: "fr" },
       },
     });
