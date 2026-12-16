@@ -57,6 +57,14 @@ export const RECIPES = [
     output: { itemId: "forkfern-tea", count: 1 },
   },
   {
+    id: "forkfern-wrap",
+    profession: "herbalism",
+    level: 20,
+    xp: 40,
+    ingredients: { "forkfern-leaf": 3, emberroot: 1, "horsetail-stem": 2 },
+    output: { itemId: "forkfern-wrap", count: 1 },
+  },
+  {
     id: "amber-lure",
     profession: "mining",
     level: 3,
@@ -79,6 +87,14 @@ export const RECIPES = [
     xp: 34,
     ingredients: { stonewood: 2, obsidian: 1 },
     output: { itemId: "stonewood-lure", count: 1 },
+  },
+  {
+    id: "black-glass-lure",
+    profession: "mining",
+    level: 20,
+    xp: 40,
+    ingredients: { obsidian: 2, stonewood: 1, "raw-amber": 2 },
+    output: { itemId: "black-glass-lure", count: 1 },
   },
   {
     id: "bone-lure",
@@ -127,6 +143,14 @@ export const RECIPES = [
     xp: 36,
     ingredients: { "swimmer-disc": 2, emberroot: 1, "shale-flake": 1 },
     output: { itemId: "hearth-disc", count: 1 },
+  },
+  {
+    id: "old-sea-salt",
+    profession: "digging",
+    level: 20,
+    xp: 40,
+    ingredients: { "shell-grit": 3, "stone-page": 1, "swimmer-disc": 1 },
+    output: { itemId: "old-sea-salt", count: 1 },
   },
 ] as const satisfies readonly RecipeContent[];
 

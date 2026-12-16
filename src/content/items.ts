@@ -270,6 +270,57 @@ export const ITEMS = [
     },
   },
   {
+    id: "forkfern-wrap",
+    price: 2000,
+    effect: { kind: "restoreHp", amount: 250 },
+    text: {
+      en: {
+        name: "Forkfern Wrap",
+        description:
+          "Whole forkfern fronds wound round a hurt over a paste of emberroot and horsetail. Restores 250 HP.",
+      },
+      fr: {
+        name: "Enveloppe de fourchefougère",
+        description:
+          "Des frondes entières de fourchefougère enroulées autour d'une blessure, sur une pâte de braiseracine et de prêle. Rend 250 PV.",
+      },
+    },
+  },
+  {
+    id: "black-glass-lure",
+    price: 1400,
+    effect: { kind: "lure", bonus: 2.4 },
+    text: {
+      en: {
+        name: "Black Glass Lure",
+        description:
+          "Two drops of amber set in a ring of black glass, on a bead of stonewood. Even the wariest creatures stop to look at it.",
+      },
+      fr: {
+        name: "Leurre de verre noir",
+        description:
+          "Deux gouttes d'ambre serties dans un anneau de verre noir, sur une perle de bois-pierre. Même les créatures les plus méfiantes s'arrêtent pour le regarder.",
+      },
+    },
+  },
+  {
+    id: "old-sea-salt",
+    price: 1300,
+    effect: { kind: "restoreStamina", amount: 90 },
+    text: {
+      en: {
+        name: "Old Sea Salt",
+        description:
+          "Grit from the oldest seas, ground fine with page stone and pressed in a swimmer's disc. A worn-out creature licks it and gets most of its wind back.",
+      },
+      fr: {
+        name: "Sel de la vieille mer",
+        description:
+          "Du gravier des mers les plus anciennes, moulu fin avec de la pierre-page et pressé dans un disque de nageur. Une créature épuisée le lèche et retrouve presque tout son souffle.",
+      },
+    },
+  },
+  {
     id: "fern-frond",
     price: 20,
     effect: { kind: "material" },

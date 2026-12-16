@@ -17,6 +17,8 @@ Built: digging, the third gathering profession. Bone beds at the Old Bones (leve
 
 Built: practice alone takes a profession to level 10. Masters teach the next ranks through a quest: Orra, Greatroot's root-healer, opens herbalism to 20 (The Root-Healer's Trial), and Oskel opens mining to 20 (Sap Turned to Stone) until Redcrag has a capital with its own master. Ranks up to 30 come with the masters of later capitals.
 
+Built: each profession's last recipe waits at level 20, the top of what the masters teach so far, and needs Pangaea's materials: the Forkfern Wrap (herbalism, restores 250 HP), the Black Glass Lure (mining, the strongest lure) and Old Sea Salt (digging, from three dig sites, restores 90 stamina).
+
 Ideas still open:
 
 - More gathering: fishing.
