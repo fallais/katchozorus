@@ -236,6 +236,23 @@ export const ITEMS = [
     },
   },
   {
+    id: "salt-lick",
+    price: 850,
+    effect: { kind: "restoreStamina", amount: 40 },
+    text: {
+      en: {
+        name: "Salt Lick",
+        description:
+          "Shell grit pressed into a cake with crushed cycad nuts. A tired creature licks it and gets its wind back.",
+      },
+      fr: {
+        name: "Pierre à lécher",
+        description:
+          "Du gravier coquillier pressé en galette avec des graines de cycas broyées. Une créature fatiguée la lèche et reprend son souffle.",
+      },
+    },
+  },
+  {
     id: "fern-frond",
     price: 20,
     effect: { kind: "material" },
@@ -379,6 +396,23 @@ export const ITEMS = [
         name: "Disque de nageur",
         description:
           "Un os rond du dos d'un grand nageur, changé en pierre. Plat sur les deux faces, et large comme une paume.",
+      },
+    },
+  },
+  {
+    id: "shell-grit",
+    price: 50,
+    effect: { kind: "material" },
+    text: {
+      en: {
+        name: "Shell Grit",
+        description:
+          "Dark stone and old shell crushed together, grey and gritty. It tastes of salt, and creatures will lick it off your palm.",
+      },
+      fr: {
+        name: "Gravier coquillier",
+        description:
+          "De la pierre sombre et de la vieille coquille broyées ensemble, grises et râpeuses. Ça a un goût de sel, et les créatures viennent le lécher dans ta paume.",
       },
     },
   },

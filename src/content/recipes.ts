@@ -97,6 +97,14 @@ export const RECIPES = [
     output: { itemId: "warming-stone", count: 1 },
   },
   {
+    id: "salt-lick",
+    profession: "digging",
+    level: 10,
+    xp: 26,
+    ingredients: { "shell-grit": 2, "cycad-nut": 1 },
+    output: { itemId: "salt-lick", count: 1 },
+  },
+  {
     id: "disc-lure",
     profession: "digging",
     level: 13,

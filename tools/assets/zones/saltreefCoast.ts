@@ -113,6 +113,9 @@ export function saltreefCoast(): ZoneBlueprint {
       { node: "flint-nodule", near: [30, 8], on: ["grass", "sand"], beside: ["limestone"] },
       { node: "flint-nodule", near: [40, 30], on: ["grass", "sand"] },
       { node: "fern-patch", near: [38, 18], on: ["grass", "ferns"] },
+      { node: "dark-reef-stone", near: [15, 5], on: ["sand"], beside: ["limestone"] },
+      { node: "dark-reef-stone", near: [21, 6], on: ["sand"], beside: ["limestone"] },
+      { node: "dark-reef-stone", near: [28, 5], on: ["sand"], beside: ["limestone"] },
     ],
   );
   return placeBlueprint(

@@ -71,6 +71,26 @@ const FOSSIL_READINGS: Readonly<Partial<Record<SpeciesId, Localized<string>>>> =
     en: "A Dunkleosteus. Only the armoured head is left; the rest was soft, and the stone lost it. No teeth: its jaws were blades of bone that sharpened each other with every bite.",
     fr: "Un Dunkleosteus. Seule la tête cuirassée est restée ; le reste était mou, et la pierre l'a perdu. Pas de dents : ses mâchoires étaient des lames d'os qui s'aiguisaient l'une l'autre à chaque morsure.",
   },
+  cameroceras: {
+    en: "A Cameroceras. A shell as straight as a spear, and longer than a canoe. Inside, it is walled off into rooms one behind the other, like Asi's spirals, with the animal living in the last. Its kind came first; the coiled ones came after.",
+    fr: "Un Cameroceras. Une coquille droite comme une lance, plus longue qu'une pirogue, cloisonnée en chambres comme les spirales d'Asi, la bête vivant dans la dernière. Sa lignée est venue d'abord ; les enroulées, après.",
+  },
+  pterygotus: {
+    en: "A Pterygotus. A sea scorpion, longer than you are tall, with two claws held out in front like tongs and its eyes at the front of its head, to watch what it chased. No sting: its tail was a flat paddle to swim with.",
+    fr: "Un Pterygotus. Un scorpion de mer, plus long que tu n'es grand, avec deux pinces tendues devant lui comme des tenailles et les yeux à l'avant de la tête, pour voir ce qu'il chassait. Pas de dard : sa queue était une palette plate pour nager.",
+  },
+  jaekelopterus: {
+    en: "A Jaekelopterus. Only a claw, and it is as long as your forearm. The whole animal was longer than a raft: the biggest creature with jointed legs there has ever been. It hunted where rivers met the sea.",
+    fr: "Un Jaekelopterus. Rien qu'une pince, et elle est longue comme ton avant-bras. L'animal entier était plus long qu'un radeau : la plus grande bête à pattes articulées qui ait jamais vécu. Il chassait là où les rivières rejoignent la mer.",
+  },
+  cladoselache: {
+    en: "A Cladoselache. A shark, but an old kind, with its mouth at the very tip of its snout and hardly a scale on it. The stone kept even its last meal: a fish in its belly, swallowed tail first, as if it caught them from behind.",
+    fr: "Un Cladoselache. Un requin, mais d'une vieille sorte, la bouche tout au bout du museau et presque sans écailles. La pierre a même gardé son dernier repas : un poisson dans son ventre, avalé par la queue, comme s'il les attrapait par-derrière.",
+  },
+  helicoprion: {
+    en: "A Helicoprion. Not a shell: count the ridges, they are teeth. It never shed one. The old small teeth rolled into the middle and new ones grew at the edge, a wheel of them in its lower jaw.",
+    fr: "Un Helicoprion. Pas une coquille : compte les arêtes, ce sont des dents. Il n'en perdait aucune. Les vieilles, petites, s'enroulaient au centre et les neuves poussaient au bord : une roue de dents dans sa mâchoire du bas.",
+  },
   mixosaurus: {
     en: "A Mixosaurus. A fish-lizard no longer than your arm, with a fin on its back. Its name means mixed lizard: half like the old crawlers, half like the swimmers after it.",
     fr: "Un Mixosaurus. Un poisson-lézard pas plus long que ton bras, avec une nageoire sur le dos. Son nom veut dire lézard mélangé : mi-vieux rampant, mi-nageur.",

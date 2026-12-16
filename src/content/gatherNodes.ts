@@ -174,6 +174,26 @@ export const GATHER_NODES = [
     name: { en: "a cliff of layered ash", fr: "une falaise de cendres en couches" },
   },
   {
+    id: "dark-reef-stone",
+    profession: "digging",
+    level: 9,
+    xp: 22,
+    regrowMs: 8 * MINUTE_MS,
+    yield: { itemId: "shell-grit", min: 1, max: 2 },
+    bonus: null,
+    finds: [
+      { speciesId: "cameroceras", weight: 35 },
+      { speciesId: "pterygotus", weight: 25 },
+      { speciesId: "jaekelopterus", weight: 15 },
+      { speciesId: "cladoselache", weight: 15 },
+      { speciesId: "helicoprion", weight: 10 },
+    ],
+    name: {
+      en: "a block of the dark stone under the spirals",
+      fr: "un bloc de la pierre sombre sous les spirales",
+    },
+  },
+  {
     id: "swimmer-bones",
     profession: "digging",
     level: 12,

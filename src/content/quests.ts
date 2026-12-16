@@ -13,6 +13,7 @@ import { TRADE_QUESTS } from "./tradeQuests";
 import { LASTWATER_QUESTS } from "./lastwaterQuests";
 import { STILLWATER_QUESTS } from "./stillwaterQuests";
 import { TIDEWALK_QUESTS } from "./tidewalkQuests";
+import { STONE_QUESTS } from "./stoneQuests";
 
 export type { QuestContent, QuestText } from "./questContent";
 
@@ -1070,6 +1071,7 @@ export const QUEST_CHAINS: readonly QuestChain[] = [
   { id: "panthalassa-reach", kind: "side", quests: PANTHALASSA_QUESTS },
   { id: "fernwall-highlands", kind: "side", quests: FERNWALL_QUESTS },
   { id: "verdant-hollow", kind: "side", quests: HOLLOW_QUESTS },
+  { id: "kept-in-stone", kind: "side", quests: STONE_QUESTS },
 ];
 
 /** Every quest, each chain in story order; a quest only ever requires quests listed before it. */

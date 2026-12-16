@@ -446,6 +446,42 @@ function swimmerBones(image: PixelImage, ready: boolean): void {
 const swimmerBonesReady: Draw = (image) => swimmerBones(image, true);
 const swimmerBonesSpent: Draw = (image) => swimmerBones(image, false);
 
+const DARK_REEF = hex("#4e545e");
+const DARK_REEF_LIGHT = hex("#727a84");
+const DARK_REEF_DARK = hex("#30343c");
+
+/** A block of the dark stone under Saltreef's spiral band, with a straight shell lying in its face. */
+function darkReefStone(image: PixelImage, ready: boolean): void {
+  const p = new Painter(image);
+  const height = ready ? 11 : 6;
+  p.rect(6, BASE - height, 20, height, DARK_REEF);
+  p.line([6, BASE - height], [25, BASE - height], 1, DARK_REEF_LIGHT);
+  p.line([6, BASE - 1], [25, BASE - 1], 1, DARK_REEF_DARK);
+  speckle(image, 523, 0.08, 0.12);
+  finish(image, DARK_REEF_DARK);
+  if (!ready) {
+    image.set(12, BASE - 3, PALETTE.shell);
+    image.set(13, BASE - 3, PALETTE.shell);
+    image.set(14, BASE - 3, PALETTE.limestoneDark);
+    return;
+  }
+  // A cone narrowing to its tip, walled into rooms, open at the wide end where the animal lived.
+  for (let x = 9; x <= 23; x += 1) {
+    const mid = BASE - 5 - Math.round((x - 9) * 0.2);
+    const half = Math.floor((x - 9) / 6);
+    const room = x < 22 && (x - 9) % 3 === 2;
+    for (let y = mid - half; y <= mid + half + 1; y += 1) {
+      image.set(x, y, room ? PALETTE.limestoneDark : PALETTE.limestoneLight);
+    }
+    image.set(x, mid + half + 1, room ? PALETTE.limestoneDark : PALETTE.limestone);
+  }
+  image.set(23, BASE - 9, PALETTE.shell);
+  image.set(23, BASE - 6, PALETTE.shell);
+}
+
+const darkReefStoneReady: Draw = (image) => darkReefStone(image, true);
+const darkReefStoneSpent: Draw = (image) => darkReefStone(image, false);
+
 const SPOTS: Readonly<Record<GatherNodeId, readonly [ready: Draw, spent: Draw]>> = {
   "fern-patch": [fernReady, fernSpent],
   "cycad-cone": [cycadReady, cycadSpent],
@@ -460,6 +496,7 @@ const SPOTS: Readonly<Record<GatherNodeId, readonly [ready: Draw, spent: Draw]>>
   "bone-bed": [boneBedReady, boneBedSpent],
   "shale-bank": [shaleBankReady, shaleBankSpent],
   "ash-bed": [ashBedReady, ashBedSpent],
+  "dark-reef-stone": [darkReefStoneReady, darkReefStoneSpent],
   "swimmer-bones": [swimmerBonesReady, swimmerBonesSpent],
 };
 
