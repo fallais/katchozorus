@@ -830,6 +830,62 @@ export const CHARACTERS = [
     },
   },
   {
+    id: "oren",
+    look: "reedcutter",
+    text: {
+      en: {
+        name: "Oren the ferryman",
+        idle: "Every raft in this bridge is reeds, bound and dried and bound again. The river takes one a month. I make one a month. That's the job.",
+      },
+      fr: {
+        name: "Oren le passeur",
+        idle: "Chaque radeau de ce pont est fait de roseaux, liés, séchés et liés encore. Le fleuve en emporte un par mois. J'en fais un par mois. C'est ça, le métier.",
+      },
+    },
+  },
+  {
+    id: "mira",
+    look: "huntress",
+    text: {
+      en: {
+        name: "Mira",
+        idle: "Too many hunters on this river, and not enough to hunt. Nobody can work out how they all eat.",
+      },
+      fr: {
+        name: "Mira",
+        idle: "Trop de chasseurs sur ce fleuve, et pas assez de gibier. Personne ne comprend comment ils mangent tous.",
+      },
+    },
+  },
+  {
+    id: "sula",
+    look: "fisher",
+    text: {
+      en: {
+        name: "Sula",
+        idle: "I fish from the rafts. So does something else, with a sail on its back. It's better at it than me.",
+      },
+      fr: {
+        name: "Sula",
+        idle: "Je pêche depuis les radeaux. Quelque chose d'autre aussi, avec une voile sur le dos. Il est meilleur que moi.",
+      },
+    },
+  },
+  {
+    id: "pim",
+    look: "apprentice",
+    text: {
+      en: {
+        name: "Pim",
+        idle: "If you put your ear to the water in the morning you can hear the crested ones honking all the way from the reed beds.",
+      },
+      fr: {
+        name: "Pim",
+        idle: "Si tu colles l'oreille à l'eau le matin, tu entends les crêtes cancaner depuis les roselières.",
+      },
+    },
+  },
+  {
     id: "imke",
     look: "beachcomber",
     text: {

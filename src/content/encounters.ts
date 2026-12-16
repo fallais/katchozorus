@@ -597,6 +597,46 @@ export const ENCOUNTER_TABLES = {
       ],
     },
   },
+  // The river country's grass; the reed beds, the crocodiles' bend, the hunters' wood, the sail-backs'
+  // shallows and the far bank each have their own.
+  greatriver: {
+    rate: 0.12,
+    slots: [
+      { speciesId: "corythosaurus", minLevel: 76, maxLevel: 78, weight: 30 },
+      { speciesId: "parasaurolophus", minLevel: 76, maxLevel: 78, weight: 20 },
+      { speciesId: "deinosuchus", minLevel: 76, maxLevel: 78, weight: 20 },
+      { speciesId: "spinosaurus", minLevel: 76, maxLevel: 78, weight: 15 },
+      { speciesId: "carcharodontosaurus", minLevel: 77, maxLevel: 79, weight: 10 },
+      { speciesId: "sarcosuchus", minLevel: 77, maxLevel: 79, weight: 5 },
+    ],
+    habitats: {
+      "Reed Beds": [
+        { speciesId: "corythosaurus", minLevel: 76, maxLevel: 78, weight: 50 },
+        { speciesId: "parasaurolophus", minLevel: 76, maxLevel: 78, weight: 40 },
+        { speciesId: "deinosuchus", minLevel: 76, maxLevel: 78, weight: 10 },
+      ],
+      "Croc Bend": [
+        { speciesId: "deinosuchus", minLevel: 76, maxLevel: 78, weight: 55 },
+        { speciesId: "sarcosuchus", minLevel: 77, maxLevel: 79, weight: 25 },
+        { speciesId: "corythosaurus", minLevel: 76, maxLevel: 78, weight: 20 },
+      ],
+      "Hunters' Wood": [
+        { speciesId: "carcharodontosaurus", minLevel: 77, maxLevel: 79, weight: 50 },
+        { speciesId: "corythosaurus", minLevel: 76, maxLevel: 78, weight: 30 },
+        { speciesId: "parasaurolophus", minLevel: 76, maxLevel: 78, weight: 20 },
+      ],
+      "Sail Shallows": [
+        { speciesId: "spinosaurus", minLevel: 76, maxLevel: 78, weight: 55 },
+        { speciesId: "deinosuchus", minLevel: 76, maxLevel: 78, weight: 25 },
+        { speciesId: "parasaurolophus", minLevel: 76, maxLevel: 78, weight: 20 },
+      ],
+      "Far Bank": [
+        { speciesId: "sarcosuchus", minLevel: 77, maxLevel: 79, weight: 40 },
+        { speciesId: "carcharodontosaurus", minLevel: 77, maxLevel: 79, weight: 30 },
+        { speciesId: "corythosaurus", minLevel: 76, maxLevel: 78, weight: 30 },
+      ],
+    },
+  },
 } as const satisfies Readonly<Record<string, ContentEncounterTable>>;
 
 export type EncounterTableId = keyof typeof ENCOUNTER_TABLES;

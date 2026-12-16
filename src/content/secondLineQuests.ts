@@ -8,7 +8,7 @@ import type { QuestContent } from "./questContent";
  * flower, where the songs say the giants went north before any flower opened. At Longhearth, which keeps
  * its fire through the polar winter's weeks of dark, their stones lie under the moss and lead west,
  * to Hornfield's horned herds and their old tyrant, and then south, where Duneholm's egg-readers
- * know the giants' round eggs from the egg thief's long ones.
+ * know the giants' round eggs from the egg thief's long ones, and east over Greatriver's raft bridge.
  */
 export const SECOND_LINE_QUESTS: readonly QuestContent[] = [
   {
@@ -1137,6 +1137,200 @@ export const SECOND_LINE_QUESTS: readonly QuestContent[] = [
           "Ronds, à coquille épaisse, rugueux comme du grès, pondus dans un creux et laissés là. Aucun parent dessus. Et un tas de pierres à côté, qui pointe vers l'est.",
           "Ce sont les œufs de tes géants. Les longs-cous sont descendus de l'herbe vers le sud, les ont pondus ici dans le sable chaud, et ont continué vers l'est, jusqu'au fleuve.",
           "À l'est, c'est Greatriver. Plus de chasseurs que de brouteurs là-bas, et une seule façon de traverser : le bac de Reedraft. Dis au passeur que Yara dit que les œufs sont toujours là.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-ferry-at-reedraft",
+    giverId: "yara",
+    turnInId: "oren",
+    requires: ["eggs-like-boulders"],
+    level: 76,
+    objectives: [],
+    reward: { xp: 17400, money: 3800, items: {} },
+    text: {
+      en: {
+        title: "The Ferry at Reedraft",
+        offer: [
+          "East of the dunes the sand turns to mud and the mud turns to reeds, and then there's the great river, too deep to wade and too wide to swim. Reedraft's people have tied their rafts into a bridge across it.",
+          "Oren keeps the bridge. Nobody crosses without him. Tell him Yara says the eggs are still there. He'll know what it means.",
+        ],
+        accepted:
+          "East along the road from the gate, out of the sand. Mind the crocodiles at the ford.",
+        summary:
+          "The giants' road goes east to the great river, and only Reedraft's raft bridge crosses it. Go to Oren the ferryman at Reedraft, in Greatriver.",
+        reminder: "East to the great river and Reedraft. Oren keeps the raft bridge.",
+        complete: [
+          "The eggs are still there? Then the giants came back this way, and crossed. My grandfather's grandfather saw them do it, walking through the river with the water up to their chests.",
+          "I can take you across. Not today, though. Something's lying on the landing, and while it lies there I don't put a foot on the rafts.",
+          "And you'll want to know this river first. It's got more hunters than it should have.",
+        ],
+      },
+      fr: {
+        title: "Le bac de Reedraft",
+        offer: [
+          "À l'est des dunes, le sable devient boue, la boue devient roseaux, et puis il y a le grand fleuve, trop profond pour le passer à gué et trop large pour le traverser à la nage. Les gens de Reedraft ont attaché leurs radeaux en pont d'une rive à l'autre.",
+          "C'est Oren qui garde le pont. Personne ne traverse sans lui. Dis-lui que Yara dit que les œufs sont toujours là. Il comprendra.",
+        ],
+        accepted:
+          "À l'est par la route depuis la porte, hors du sable. Attention aux crocodiles au gué.",
+        summary:
+          "La route des géants part vers l'est jusqu'au grand fleuve, et seul le pont de radeaux de Reedraft le traverse. Va trouver Oren le passeur à Reedraft, dans Greatriver.",
+        reminder: "À l'est jusqu'au grand fleuve et Reedraft. Oren garde le pont de radeaux.",
+        complete: [
+          "Les œufs sont toujours là ? Alors les géants sont revenus par ici, et ont traversé. Le grand-père de mon grand-père les a vus faire, marcher dans le fleuve avec l'eau jusqu'à la poitrine.",
+          "Je peux te faire traverser. Pas aujourd'hui, par contre. Il y a quelque chose couché sur l'embarcadère, et tant qu'il y est, je ne mets pas un pied sur les radeaux.",
+          "Et tu voudras d'abord connaître ce fleuve. Il a plus de chasseurs qu'il ne devrait.",
+        ],
+      },
+    },
+  },
+  {
+    id: "river-of-hunters",
+    giverId: "mira",
+    turnInId: "mira",
+    requires: ["the-ferry-at-reedraft"],
+    level: 77,
+    objectives: [
+      { kind: "defeat", speciesId: "carcharodontosaurus", mapId: "greatriver", count: 3 },
+    ],
+    reward: { xp: 17800, money: 3900, items: { "emberroot-tonic": 3 } },
+    text: {
+      en: {
+        title: "River of Hunters",
+        offer: [
+          "Count the hunters on this river. The great crocodile on the landing. The sail-backs in the shallows. And in the wood to the east, the shark-tooths: as big as the tyrant in Hornfield, with teeth edged like a shark's.",
+          "That's three kinds of giant hunter on one river, and hardly anything for them to eat. It shouldn't work. But they don't fight each other, so they must be eating different things.",
+          "The shark-tooths have started coming out of the wood after my reed-cutters. Drive three of them back, and while you're at it, watch what they're hunting.",
+        ],
+        accepted:
+          "The wood east of the village, past the ferns. They hunt in the open, so you'll see them coming.",
+        summary:
+          "Three kinds of giant hunter share Greatriver, and the Carcharodontosaurus have been stalking Mira's reed-cutters. Beat 3 Carcharodontosaurus in Greatriver, then go back to Mira at Reedraft.",
+        reminder: "Three shark-tooths, back into the wood east of the village.",
+        complete: [
+          "Three of them? That'll keep them in the trees for a while.",
+          "And you saw it too: they don't go near the water. They hunt on land, the long-necks and the grazers. The sail-backs take the fish, and the crocodile takes whatever comes down to drink.",
+          "Three hunters, three larders. That's how one river feeds them all. Just about.",
+        ],
+      },
+      fr: {
+        title: "Le fleuve des chasseurs",
+        offer: [
+          "Compte les chasseurs sur ce fleuve. Le grand crocodile de l'embarcadère. Les dos-à-voile dans les hauts-fonds. Et dans le bois à l'est, les dents-de-requin : aussi gros que le tyran de Hornfield, avec des dents dentelées comme celles d'un requin.",
+          "Ça fait trois sortes de chasseurs géants sur un seul fleuve, et presque rien à manger pour eux. Ça ne devrait pas marcher. Mais ils ne se battent pas entre eux, alors ils doivent manger des choses différentes.",
+          "Les dents-de-requin ont commencé à sortir du bois pour traquer mes coupeurs de roseaux. Repousses-en trois, et tant que tu y es, regarde ce qu'ils chassent.",
+        ],
+        accepted:
+          "Le bois à l'est du village, après les fougères. Ils chassent à découvert, tu les verras venir.",
+        summary:
+          "Trois sortes de chasseurs géants se partagent Greatriver, et les Carcharodontosaurus traquent les coupeurs de roseaux de Mira. Bats 3 Carcharodontosaurus à Greatriver, puis retourne voir Mira à Reedraft.",
+        reminder: "Trois dents-de-requin, renvoyés dans le bois à l'est du village.",
+        complete: [
+          "Trois ? Ça les gardera sous les arbres un moment.",
+          "Et tu l'as vu aussi : ils ne s'approchent pas de l'eau. Ils chassent sur la terre, les longs-cous et les brouteurs. Les dos-à-voile prennent les poissons, et le crocodile prend tout ce qui descend boire.",
+          "Trois chasseurs, trois garde-manger. C'est comme ça qu'un seul fleuve les nourrit tous. À peu près.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-sail-in-the-water",
+    giverId: "sula",
+    turnInId: "sula",
+    requires: ["river-of-hunters"],
+    level: 77,
+    objectives: [{ kind: "catch", speciesId: "spinosaurus", mapId: "greatriver", count: 1 }],
+    reward: { xp: 18200, money: 4000, items: { "black-glass-lure": 2 } },
+    text: {
+      en: {
+        title: "The Sail in the Water",
+        offer: [
+          "The sail-backs fish off the east bank, where the water's shallow. Long snouts like a crocodile's, teeth like fish spears, and a sail on the back as tall as me.",
+          "My mother said they walk on the bottom like herons. I've seen one swim, though, really swim, out in the deep, with only the sail showing. Catch one for me and we'll settle it.",
+        ],
+        accepted: "In the shallows east of the rafts. Look for a sail moving through the reeds.",
+        summary:
+          "Sula wants to know whether a Spinosaurus wades like a heron or swims. Tame a Spinosaurus in the Sail Shallows and bring it to Sula at Reedraft.",
+        reminder: "A sail-back, from the shallows east of the rafts.",
+        complete: [
+          "Look at its tail: tall and flat, like a paddle, like a newt's. Nothing that only wades has a tail like that.",
+          "And its bones are heavy. Feel its leg: solid all the way through, like a stone, so it can sink instead of bobbing. Its nostrils are halfway up its snout, so it can breathe with its head under.",
+          "It swims. My mother was half right: it wades in the shallows and swims in the deep. I'll tell her she was half right. She'll like that better than wrong.",
+        ],
+      },
+      fr: {
+        title: "La voile sur l'eau",
+        offer: [
+          "Les dos-à-voile pêchent au large de la rive est, là où l'eau est peu profonde. Un long museau comme celui d'un crocodile, des dents comme des harpons, et une voile sur le dos aussi haute que moi.",
+          "Ma mère disait qu'ils marchent au fond comme des hérons. Mais moi j'en ai vu un nager, vraiment nager, au large dans le profond, avec seulement la voile qui dépassait. Attrapes-en un pour moi et on tranchera.",
+        ],
+        accepted:
+          "Dans les hauts-fonds à l'est des radeaux. Cherche une voile qui avance dans les roseaux.",
+        summary:
+          "Sula veut savoir si le Spinosaurus marche comme un héron ou s'il nage. Apprivoise un Spinosaurus dans les Sail Shallows et rapporte-le à Sula, à Reedraft.",
+        reminder: "Un dos-à-voile, des hauts-fonds à l'est des radeaux.",
+        complete: [
+          "Regarde sa queue : haute et plate, comme une pagaie, comme celle d'un triton. Rien de ce qui ne fait que patauger n'a une queue pareille.",
+          "Et ses os sont lourds. Tâte sa patte : pleine d'un bout à l'autre, comme une pierre, pour qu'il coule au lieu de flotter. Et ses narines sont à mi-hauteur du museau, pour qu'il respire la tête sous l'eau.",
+          "Il nage. Ma mère avait à moitié raison : il patauge dans les hauts-fonds et nage dans le profond. Je lui dirai qu'elle avait à moitié raison. Elle préférera ça à tort.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-crossing",
+    giverId: "oren",
+    turnInId: "oren",
+    requires: ["the-sail-in-the-water"],
+    level: 78,
+    objectives: [{ kind: "setBattle", setBattleId: "landing-sarcosuchus", count: 1 }],
+    reward: { xp: 19000, money: 4200, items: { "forkfern-wrap": 3 } },
+    text: {
+      en: {
+        title: "The Crossing",
+        offer: [
+          "Now you know the river, look at the landing. That's no log on the mud beside the rafts. It's the great crocodile, the oldest on the river, as long as three rafts.",
+          "Its snout has a lump on the end like a pot, and its bite could take a long-neck's leg off. When it lies there, nobody crosses. It has been lying there for nine days.",
+          "Move it, and I'll take you over myself.",
+        ],
+        accepted: "Beside the raft bridge, on the mud. Don't stand on the rafts while it's awake.",
+        summary:
+          "A huge Sarcosuchus lies beside Reedraft's raft bridge and Oren won't let anyone cross. Face it on the mud by the rafts, then go back to Oren.",
+        reminder: "The great crocodile on the mud beside the raft bridge.",
+        complete: [
+          "It's slid off into the deep. It'll be back in a month, but a month is long enough.",
+          "Come on, then. Step where I step. The rafts dip in the middle, but they hold.",
+          "The far bank is the giants' country. Past it the land opens out and goes on forever, red and flat. Stonestep's people live out there, walking with the giants. They'll know where your line ends.",
+        ],
+        completeIfTamed: [
+          "It's following you? Off the mud, onto the bank, behind you like a dog. I'll never get used to what you do.",
+          "It won't fit on the rafts, so tell it to swim. Come on, then: step where I step.",
+          "The far bank is the giants' country. Past it the land opens out and goes on forever, red and flat. Stonestep's people live out there, walking with the giants. They'll know where your line ends.",
+        ],
+      },
+      fr: {
+        title: "La traversée",
+        offer: [
+          "Maintenant que tu connais le fleuve, regarde l'embarcadère. Ce n'est pas un tronc, sur la boue à côté des radeaux. C'est le grand crocodile, le plus vieux du fleuve, aussi long que trois radeaux.",
+          "Son museau a une bosse au bout, comme une jarre, et sa mâchoire pourrait arracher la patte d'un long-cou. Quand il est couché là, personne ne traverse. Ça fait neuf jours qu'il y est couché.",
+          "Déloge-le, et je te ferai traverser moi-même.",
+        ],
+        accepted:
+          "À côté du pont de radeaux, sur la boue. Ne monte pas sur les radeaux tant qu'il est réveillé.",
+        summary:
+          "Un énorme Sarcosuchus est couché près du pont de radeaux de Reedraft, et Oren ne laisse personne traverser. Affronte-le sur la boue près des radeaux, puis retourne voir Oren.",
+        reminder: "Le grand crocodile, sur la boue près du pont de radeaux.",
+        complete: [
+          "Il a glissé dans le profond. Il reviendra dans un mois, mais un mois, c'est assez.",
+          "Allez, viens. Mets les pieds où je mets les miens. Les radeaux s'enfoncent au milieu, mais ils tiennent.",
+          "La rive d'en face, c'est le pays des géants. Au-delà, la terre s'ouvre et s'étend à l'infini, rouge et plate. Les gens de Stonestep vivent là-bas, à marcher avec les géants. Ils sauront où finit ta ligne.",
+        ],
+        completeIfTamed: [
+          "Il te suit ? Hors de la boue, sur la berge, derrière toi comme un chien. Je ne m'habituerai jamais à ce que tu fais.",
+          "Il ne tiendra pas sur les radeaux, alors dis-lui de nager. Allez, viens : mets les pieds où je mets les miens.",
+          "La rive d'en face, c'est le pays des géants. Au-delà, la terre s'ouvre et s'étend à l'infini, rouge et plate. Les gens de Stonestep vivent là-bas, à marcher avec les géants. Ils sauront où finit ta ligne.",
         ],
       },
     },

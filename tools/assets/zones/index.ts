@@ -4,6 +4,7 @@ import { fernhollowCave } from "./fernhollowCave";
 import { greypineHeights } from "./greypineHeights";
 import { hornfield } from "./hornfield";
 import { flamingCliffs } from "./flamingCliffs";
+import { greatriver } from "./greatriver";
 import { lastwaterBasin } from "./lastwaterBasin";
 import { longneckPlains } from "./longneckPlains";
 import { longnightForest } from "./longnightForest";
@@ -48,6 +49,7 @@ export const ZONES: readonly ZoneBlueprint[] = [
   longnightForest(),
   hornfield(),
   flamingCliffs(),
+  greatriver(),
   dryHeart(),
   fernwallHighlands(),
   firstWall(),

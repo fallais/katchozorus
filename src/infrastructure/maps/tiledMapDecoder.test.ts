@@ -356,6 +356,7 @@ const STORY_POINTS = [
 const STORY_GATES = [
   { mapId: "redcrag-badlands", to: "smoke-road", opensAfter: "the-song-for-the-road" },
   { mapId: "stepping-isles", to: "chalk-coast", opensAfter: "the-other-line" },
+  { mapId: "greatriver", to: "titan-plains", opensAfter: "the-crossing" },
 ] as const;
 
 const isGated = (mapId: string, warp: Warp, quests: QuestLog): boolean =>

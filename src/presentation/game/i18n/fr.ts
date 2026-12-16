@@ -102,6 +102,16 @@ export const fr: Messages = {
       knownFossil: (species) => `Encore un ${species}, gardé dans la pierre.`,
     },
     signs: {
+      "reedraft.camp":
+        "REEDRAFT\nDeux huttes sur la rive nord. Des bottes de roseaux sèchent partout, en attendant de devenir des radeaux.",
+      "reedraft.fire":
+        "Un feu enfumé de tiges de roseaux, avec des poissons fendus qui sèchent sur des claies au-dessus.",
+      "reedraft.hut":
+        "La hutte de Sula, aux murs de roseaux tressés. Des harpons sont plantés dans le chaume.",
+      "reedraft.shelter":
+        "La hutte de Mira. Le fleuve murmure sous le plancher toute la nuit. Tu te reposes un moment.",
+      "greatriver.heap":
+        "Un tas de pierres rondes et lisses sur la rive d'en face. Au-delà, la terre s'ouvre, rouge et plate, à perte de vue.",
       "duneholm.camp":
         "DUNEHOLM\nUne barrière de bois flotté et d'os autour de trois huttes. Les liseurs d'œufs vivent ici.",
       "duneholm.fire":
@@ -176,7 +186,6 @@ export const fr: Messages = {
         "Un tas de pierres rondes et lisses sur un récif en pleine mer, comme celles de la plaine de Redbed. Quelque chose de très grand s'est reposé ici.",
       "stepping-isles.last-heap":
         "Le dernier tas. À l'ouest, le récif se perd dans le sable mouillé et ferme, et des falaises blanches brillent, basses, de l'autre côté de l'eau.",
-      "greatriver.cairn": "Un crâne énorme au long museau étroit, à moitié enfoncé dans la boue.",
       "titan-plains.cairn":
         "Un tas de pierres rondes et lisses, chacune plus grosse que ton poing.",
       "highnest.camp":

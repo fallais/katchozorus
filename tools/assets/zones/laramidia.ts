@@ -88,23 +88,6 @@ function sketched(sketch: Sketch): ZoneBlueprint {
 
 const SKETCHES: readonly Sketch[] = [
   {
-    id: "greatriver",
-    name: "Greatriver",
-    seed: 66,
-    ground: "mud",
-    border: "tree-base",
-    trail: "path",
-    hub: [40, 18],
-    spring: [30, 24],
-    cairn: { at: [43, 15], tile: "mud-skull" },
-    patches: [
-      { at: [20, 12], radius: [10, 6], tile: "reeds" },
-      { at: [66, 32], radius: [10, 6], tile: "reeds" },
-      { at: [62, 12], radius: [5, 3], tile: "water" },
-    ],
-    scatter: [{ tile: "tree-fern-base", on: ["mud"], density: 0.02 }],
-  },
-  {
     id: "titan-plains",
     name: "Titan Plains",
     seed: 67,

@@ -387,6 +387,28 @@ export const SET_BATTLES = [
       },
     },
   },
+  {
+    id: "landing-sarcosuchus",
+    speciesId: "sarcosuchus",
+    level: 78,
+    questId: "the-crossing",
+    text: {
+      en: {
+        challenge: [
+          "What you took for a fallen log beside the raft bridge opens one eye. It is longer than three rafts end to end.",
+          "At the tip of its snout there's a great round swelling, like a pot. Its teeth stick out over its lips, top and bottom.",
+          "It lifts itself off the mud on its short legs, and the rafts rock as it turns toward you.",
+        ],
+      },
+      fr: {
+        challenge: [
+          "Ce que tu avais pris pour un tronc échoué près du pont de radeaux ouvre un œil. Il est plus long que trois radeaux bout à bout.",
+          "Au bout de son museau, il y a un grand renflement rond, comme une jarre. Ses dents dépassent de ses lèvres, en haut comme en bas.",
+          "Il se soulève de la boue sur ses pattes courtes, et les radeaux tanguent quand il se tourne vers toi.",
+        ],
+      },
+    },
+  },
 ] as const satisfies readonly SetBattleContent[];
 
 export type SetBattleId = (typeof SET_BATTLES)[number]["id"];

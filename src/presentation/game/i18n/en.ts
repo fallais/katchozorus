@@ -109,6 +109,15 @@ export const en = {
       knownFossil: (species: string): string => `Another ${species}, kept in stone.`,
     },
     signs: {
+      "reedraft.camp":
+        "REEDRAFT\nTwo huts on the north bank. Bundles of reeds lie drying everywhere, waiting to become rafts.",
+      "reedraft.fire": "A smoky fire of reed stalks, with fish split and drying on racks above it.",
+      "reedraft.hut":
+        "Sula's hut, walled with woven reeds. Fishing spears are stuck in the thatch.",
+      "reedraft.shelter":
+        "Mira's hut. The river murmurs under the floor all night. You rest a while.",
+      "greatriver.heap":
+        "A heap of smooth round stones on the far bank. Beyond it the land opens out, red and flat, as far as you can see.",
       "duneholm.camp":
         "DUNEHOLM\nA fence of driftwood and bone round three huts. The egg-readers live here.",
       "duneholm.fire":
@@ -177,7 +186,6 @@ export const en = {
         "A heap of smooth round stones on a reef in the open sea, like the ones on the Redbed flats. Something very big rested here.",
       "stepping-isles.last-heap":
         "The last heap. West of it the reef runs out into firm wet sand, and white cliffs shine low across the water.",
-      "greatriver.cairn": "A huge skull with a long, narrow snout lies half sunk in the mud.",
       "titan-plains.cairn": "A heap of smooth round stones, each one bigger than your fist.",
       "highnest.camp":
         "Highnest. The nest-wardens' village, at the end of the long-necks' road. The post is carved with rows of tiny eggs, more than anyone could count.",

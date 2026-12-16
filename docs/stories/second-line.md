@@ -40,10 +40,12 @@ The route runs west from the Chalk Coast up the great river to Firstbloom, north
    - Locked in Stone: a Velociraptor and a Protoceratops locked in a fight, buried together by a falling dune, as in the real Fighting Dinosaurs; a tamed Velociraptor is dog-sized and feathered.
    - Eggs Like Boulders: round eggs as big as a head, not from any creature here: the giants' eggs. The stones go east, to the river.
    - Side quests: A Beak and Four Legs (traders' tales of a beaked gold guardian come from Protoceratops skulls in the sand), Only the Arms (Deinocheirus was known for decades only by its arms; the whole beast has a hump, a duck's bill and a belly of stones).
-6. **Greatriver (Lv 72–76).** A river country with more hunters than grazers. Reedraft's ferry is the only way across.
-   - River of Hunters: Sarcosuchus, Spinosaurus and Carcharodontosaurus share one river, as they did in Africa's Kem Kem beds.
-   - The Sail in the Water: a tamed Spinosaurus swims with a paddle of a tail.
-   - The Crossing: a huge Sarcosuchus lies across the ferry's landing (set battle).
+6. **Greatriver (Lv 76–79), built.** A river country with more hunters than grazers, where the cold river from the Longnight Forest joins the great one. Reedraft's rafts, lashed into a bridge, are the only way across, and Oren keeps them; Mira cuts reeds, Sula fishes and Pim listens to the duckbills.
+   - The Ferry at Reedraft: Yara sends the player east to Oren, whose ancestors saw the giants wade the river.
+   - River of Hunters: Sarcosuchus, Spinosaurus and Carcharodontosaurus share one river, as they did in Africa's Kem Kem beds, by hunting different prey; beat three Carcharodontosaurus that stalk the reed-cutters.
+   - The Sail in the Water: a tamed Spinosaurus has a paddle of a tail, dense bones and nostrils set back, so it swims as well as wades.
+   - The Crossing: a huge Sarcosuchus lies by the raft bridge, and Oren won't cross while it does (set battle). Then he takes the player over, toward the giants' country.
+   - Side quests: The Hollow Crest (a Corythosaurus crest is hollow, its air passages looping like a horn's), Bitten Bones (round holes in duckbill and tyrant bones were punched by Deinosuchus's blunt teeth).
 7. **Titan Plains (Lv 76–80).** The end of the second line. Stonestep's people walk beside the giants.
    - The Giants Walk: Argentinosaurus, the biggest that ever walked.
    - Nests in the Dust: the giants nest together in a field of eggs, as at the real Auca Mahuevo.
