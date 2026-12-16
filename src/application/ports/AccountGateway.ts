@@ -8,7 +8,12 @@ export interface Account {
 export type AccountError = { readonly kind: "unreachable"; readonly detail: string };
 
 export type SignInLinkError =
-  { readonly kind: "invalidEmail" } | { readonly kind: "tooManyRequests" } | AccountError;
+  | { readonly kind: "invalidEmail" }
+  | { readonly kind: "disposableEmail" }
+  | { readonly kind: "noMailServer" }
+  | { readonly kind: "unverifiedEmail" }
+  | { readonly kind: "tooManyRequests" }
+  | AccountError;
 
 /** Passwordless accounts: the player signs in from a link sent by email. */
 export interface AccountGateway {

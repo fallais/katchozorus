@@ -59,6 +59,18 @@ describe("Better Auth account gateway", () => {
       ok: false,
       error: { kind: "invalidEmail" },
     });
+    const refusals = [
+      ["DISPOSABLE_EMAIL", 422, "disposableEmail"],
+      ["NO_MAIL_SERVER", 422, "noMailServer"],
+      ["UNVERIFIED_EMAIL", 503, "unverifiedEmail"],
+    ] as const;
+    for (const [code, status, kind] of refusals) {
+      const refused = serving(() => json({ code, message: "Refused" }, status));
+      expect(await refused.gateway.sendSignInLink("ada@example.test", "en"), code).toEqual({
+        ok: false,
+        error: { kind },
+      });
+    }
     const limited = serving(() => json({ message: "Too many requests" }, 429));
     expect(await limited.gateway.sendSignInLink("ada@example.test", "en")).toEqual({
       ok: false,

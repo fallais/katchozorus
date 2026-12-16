@@ -6,6 +6,7 @@ import type {
   SignInLinkError,
 } from "@/application/ports/AccountGateway";
 import { err, ok, type Result } from "@/domain/shared/result";
+import { signInRefusalOf } from "./signInRefusals";
 
 /** Where the sign-in link leads back to; failures are flagged so the page can explain them. */
 export const SIGN_IN_RETURN_PATH = "/";
@@ -15,6 +16,7 @@ export const SIGN_IN_FAILED_VALUE = "failed";
 interface ClientError {
   readonly status: number;
   readonly message?: string | undefined;
+  readonly code?: string | undefined;
 }
 
 const describe = (error: unknown): string =>
@@ -70,6 +72,8 @@ export function createBetterAuthAccountGateway(
       if (sent.ok) return ok(undefined);
       const error = sent.error;
       if (isAccountError(error)) return err(error);
+      const reason = signInRefusalOf(error.code);
+      if (reason !== null) return err({ kind: reason });
       const refused: SignInLinkError | null =
         error.status === 400
           ? { kind: "invalidEmail" }

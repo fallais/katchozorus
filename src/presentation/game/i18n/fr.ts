@@ -729,6 +729,11 @@ export const fr: Messages = {
     signedIn: (email) => `Sauvegardé en ligne : ${email}`,
     signOut: "Se déconnecter",
     invalidEmail: "Cette adresse e-mail ne semble pas valide.",
+    disposableEmail:
+      "Les adresses e-mail jetables ne peuvent pas garder de sauvegarde. Utilise une adresse que tu gardes.",
+    noMailServer: "Ce domaine ne reçoit pas d'e-mails. Vérifie l'adresse.",
+    unverifiedEmail:
+      "Impossible de vérifier cette adresse pour le moment. Réessaie dans un instant.",
     tooManyRequests: "Trop de tentatives. Attends une minute, puis réessaie.",
     unreachable: "Le serveur est injoignable pour le moment.",
     linkFailed: "Ce lien de connexion a expiré ou a déjà servi. Demandes-en un nouveau.",

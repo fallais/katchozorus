@@ -1,10 +1,12 @@
 import "server-only";
+import { screenSignInEmail } from "@/application/account/screenSignInEmail";
 import { createAccountSaves } from "@/application/save/accountSaves";
 import { accountIdOf, createServerAuth, type ServerAuth } from "@/infrastructure/auth/serverAuth";
 import { readServerEnv } from "@/infrastructure/config/serverEnv";
 import { connectDatabase } from "@/infrastructure/db/database";
 import { createDrizzleAccountSaveStore } from "@/infrastructure/db/drizzleAccountSaveStore";
 import { createSaveApi, type SaveApi } from "@/infrastructure/http/saveApi";
+import { createMailDomainDirectory } from "@/infrastructure/mail/mailDomainDirectory";
 import { createSmtpMailer } from "@/infrastructure/mail/smtpMailer";
 
 export interface ServerServices {
@@ -22,10 +24,12 @@ export function serverServices(): ServerServices {
   if (services !== null) return services;
   const env = readServerEnv(process.env);
   const db = connectDatabase(env.DATABASE_URL);
+  const mailDomains = createMailDomainDirectory();
   const auth = createServerAuth({
     db,
     env,
     mailer: createSmtpMailer(env.SMTP_URL, env.MAIL_FROM),
+    screenEmail: (email) => screenSignInEmail(email, mailDomains),
   });
   services = {
     auth,
