@@ -3,7 +3,8 @@ import type { QuestContent } from "./questContent";
 /**
  * Small stories beside the main road, each about the people of one camp: Tavo's brother, the
  * flute he never finished and the flies that keep him awake, a sea creature the storm left on
- * Ketu's beach and a mother his net brought up in stone, the old hunter Sefa feeds in secret and the beast he never caught, the creature
+ * Ketu's beach and a mother his net brought up in stone, the old hunter Sefa feeds in secret, the beast he never caught and the gliders he
+ * watches once it is beaten, the creature
  * Ilka painted twice, the herd-keepers' apprentice who finds out where long-neck calves come
  * from, a stone holding a creature's last walk, which Maren sends to Ysa to be read, a fish in
  * Ossa's fen that lifts its head to look about, and ink kept in a stone, which Ilka paints with.
@@ -404,6 +405,53 @@ export const SIDE_QUESTS: readonly QuestContent[] = [
           "Trente étés que je chasse cette bête, et tu en as fait une amie en un après-midi. Je ne sais pas si je dois rire ou te lancer ma lance.",
           "... Je vais rire. C'est un meilleur trophée qu'un crâne. Chaque fois que Sefa la verra, elle racontera l'histoire, et elle la racontera bien.",
           "Dis-lui de manger sa propre part ce soir. Je descendrai au feu moi-même. Lentement.",
+        ],
+      },
+    },
+  },
+  {
+    id: "wings-without-arms",
+    giverId: "kell",
+    turnInId: "kell",
+    requires: ["the-last-trophy"],
+    level: 16,
+    objectives: [
+      { kind: "catch", speciesId: "coelurosauravus", mapId: "redcrag-badlands", count: 1 },
+    ],
+    reward: { xp: 900, money: 300, items: { "cycad-nut": 3 } },
+    text: {
+      en: {
+        title: "Wings Without Arms",
+        offer: [
+          "Since you beat Old Scar, I've nothing left to hunt. So I sit on my ledge and watch. You see things sitting still that you never see with a spear in your hand.",
+          "Every morning, when the sun warms the rock, the little lizards on that mesa top jump off. They don't fall. They open out like a leaf, sail clear across the gully and land running. On all four legs! So what are they flying with?",
+          "My knees won't take me up a mesa any more. Tame one and bring it to my ledge.",
+        ],
+        accepted: "They sun on the mesa tops in the morning. Look for the ones that jump.",
+        summary:
+          "Old Kell watches small lizards glide from mesa to mesa every morning and land running on all four legs. Tame a Coelurosauravus in the Redcrag Badlands and bring it to Kell's ledge.",
+        reminder: "A lizard that jumps off the mesas. Bring it to my ledge.",
+        complete: [
+          "Let me see. Its legs are only legs, and its arms only arms. The wing grows out of its sides.",
+          "Look: thin rods of bone, a whole row of them, coming out from under its skin, with the wing stretched between. When it lands it folds them along its body like a fan, and runs.",
+          "Thirty summers I hunted these canyons, and I never once looked up. Sefa will laugh at me. Let her.",
+        ],
+      },
+      fr: {
+        title: "Des ailes sans bras",
+        offer: [
+          "Depuis que tu as battu Old Scar, je n'ai plus rien à chasser. Alors je m'assieds sur mon rebord et je regarde. On voit des choses, assis sans bouger, qu'on ne voit jamais une lance à la main.",
+          "Chaque matin, quand le soleil chauffe la roche, les petits lézards au sommet de cette mesa sautent dans le vide. Ils ne tombent pas. Ils s'ouvrent comme une feuille, planent par-dessus le ravin et se posent en courant. Sur leurs quatre pattes ! Alors avec quoi est-ce qu'ils volent ?",
+          "Mes genoux ne me portent plus en haut d'une mesa. Apprivoise-en un et amène-le sur mon rebord.",
+        ],
+        accepted: "Ils prennent le soleil au sommet des mesas, le matin. Cherche ceux qui sautent.",
+        summary:
+          "Le vieux Kell voit chaque matin de petits lézards planer d'une mesa à l'autre et se poser en courant sur leurs quatre pattes. Apprivoise un Coelurosauravus dans les Redcrag Badlands et amène-le sur le rebord de Kell.",
+        reminder: "Un lézard qui saute des mesas. Amène-le sur mon rebord.",
+        complete: [
+          "Fais voir. Ses pattes ne sont que des pattes, et ses bras que des bras. L'aile lui pousse sur les flancs.",
+          "Regarde : de fines tiges d'os, toute une rangée, qui sortent de sous sa peau, avec l'aile tendue entre elles. Quand il se pose, il les replie le long du corps comme un éventail, et il court.",
+          "Trente étés que j'ai chassé dans ces canyons, et je n'ai jamais levé les yeux. Sefa va se moquer de moi. Qu'elle se moque.",
         ],
       },
     },

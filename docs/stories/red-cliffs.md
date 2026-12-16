@@ -26,6 +26,7 @@ An Allosaurus has come down from the red cliffs of Redcrag and is pushing creatu
    - A Share of the Fire, built: prove yourself to the hunters by beating a Gorgonops.
    - The Smoking Rift, built: the earth is waking up in the canyon, and the heat drove the Allosaurus out. The beast is not the real threat.
    - Where the Giants Went, built: the long-necks fled south and the beast followed; Varga sends you to the herd-keepers.
+   - Wings Without Arms, built as a side road: once Old Scar is beaten, Kell has nothing left to hunt and watches the mesas instead. A tamed Coelurosauravus glides on wings held out by a row of rods growing from its sides, not its arms, and folds them like a fan to land running. Real Coelurosauravus, one of the first gliding reptiles, had just such rods.
 5. **Longneck Plains (Lv 15–19), built.** Herd-keeper Hadu at Drumstone follows the long-neck herds.
    - Night Raiders: Ornitholestes packs panic the herd at night; beat five.
    - Counting Heads: count the stragglers at Bonewater Ford and the Cycad Grove. The herd's old bull is missing, and the beast's tracks follow him east.

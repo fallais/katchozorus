@@ -2,7 +2,7 @@ import type { QuestContent } from "./questContent";
 
 /**
  * A side road in Highnest: Nilo, too young to sit up with the nests, wants to see how the small
- * creatures of the highlands get off the ground.
+ * creatures of the highlands get off the ground, and then every other way to fly the player has met.
  */
 export const FERNWALL_QUESTS: readonly QuestContent[] = [
   {
@@ -90,6 +90,55 @@ export const FERNWALL_QUESTS: readonly QuestContent[] = [
           "Un doigt ! Un seul long doigt, plus long que tout son corps, et l'aile pend dessus comme une peau sur un bâton.",
           "Alors ça fait deux façons de monter. Les jambes, ou un seul doigt. Et les géants ne volent pas du tout, et ce sont eux qui ont marché le plus loin.",
           "Quand je serai grand, je marcherai l'autre file du mur. Teru dit que personne ne l'a fait. Je serai le premier.",
+        ],
+      },
+    },
+  },
+  {
+    id: "every-way-up",
+    giverId: "nilo",
+    turnInId: "nilo",
+    requires: ["hands-for-wings"],
+    level: 60,
+    objectives: [
+      { kind: "show", speciesId: "yi", count: 1 },
+      { kind: "show", speciesId: "coelurosauravus", count: 1 },
+      { kind: "show", speciesId: "archaeopteryx", count: 1 },
+    ],
+    reward: { xp: 6400, money: 1400, items: { "clear-amber": 2 } },
+    text: {
+      en: {
+        title: "Every Way Up",
+        offer: [
+          "You came from the other side of the smoke, didn't you? Teru says there are fliers there too.",
+          "I've got two ways up now. Legs, and one finger. Are there more? If there are, bring them to me. All of them, so I can see them side by side.",
+        ],
+        accepted: "Bring them here. I'll wait. I'm very good at waiting. Teru says I'm not.",
+        summary:
+          "Nilo knows two ways to fly and wants to see the others side by side. Bring a Yi, a Coelurosauravus and an Archaeopteryx in your team to Nilo at Highnest.",
+        reminder: "All of them, side by side. Please.",
+        complete: [
+          "One, two, three... five! Five ways!",
+          "Legs. One long finger. A rod of bone out of the wrist. A row of rods out of the sides. And feathers, all along the arms.",
+          "None of them copied anybody. They each found their own way up.",
+          "So there must be a sixth, somewhere nobody's looked yet. I'm going to find it.",
+        ],
+      },
+      fr: {
+        title: "Toutes les façons de monter",
+        offer: [
+          "Tu viens de l'autre côté de la fumée, hein ? Teru dit qu'il y a des voleurs là-bas aussi.",
+          "Moi, j'ai deux façons de monter, maintenant. Les jambes, et un seul doigt. Il y en a d'autres ? S'il y en a, amène-les-moi. Toutes, que je les voie côte à côte.",
+        ],
+        accepted: "Amène-les ici. J'attendrai. Je suis très fort pour attendre. Teru dit que non.",
+        summary:
+          "Nilo connaît deux façons de voler et veut voir les autres côte à côte. Amène à Nilo, à Highnest, un Yi, un Coelurosauravus et un Archaeopteryx dans ton équipe.",
+        reminder: "Toutes, côte à côte. S'il te plaît.",
+        complete: [
+          "Un, deux, trois... cinq ! Cinq façons !",
+          "Les jambes. Un seul long doigt. Une tige d'os au poignet. Une rangée de tiges sur les flancs. Et des plumes, tout le long des bras.",
+          "Aucun n'a copié personne. Chacun a trouvé sa façon à lui de monter.",
+          "Alors il doit y en avoir une sixième, quelque part où personne n'a encore regardé. Je vais la trouver.",
         ],
       },
     },
