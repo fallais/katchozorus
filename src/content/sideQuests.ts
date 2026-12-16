@@ -3,7 +3,7 @@ import type { QuestContent } from "./questContent";
 /**
  * Small stories beside the main road, each about the people of one camp: Tavo's brother, the
  * flute he never finished and the flies that keep him awake, a sea creature the storm left on
- * Ketu's beach, the old hunter Sefa feeds in secret and the beast he never caught, the creature
+ * Ketu's beach and a mother his net brought up in stone, the old hunter Sefa feeds in secret and the beast he never caught, the creature
  * Ilka painted twice, the herd-keepers' apprentice who finds out where long-neck calves come
  * from, a stone holding a creature's last walk, which Maren sends to Ysa to be read, a fish in
  * Ossa's fen that lifts its head to look about, and ink kept in a stone, which Ilka paints with.
@@ -247,6 +247,53 @@ export const SIDE_QUESTS: readonly QuestContent[] = [
           "Il est dans les hauts-fonds derrière toi, à t'attendre comme un chien au bout d'une corde. J'ai vu beaucoup de choses sortir de la mer, mais jamais ça.",
           "Laisse-le nager en eau profonde quand tu peux. Il y sera plus heureux, et mes filets aussi.",
           "La mer nous envoie des choses plus étranges à chaque saison. D'abord les Ichthyosaurus, maintenant ça. Je me demande ce qui viendra après.",
+        ],
+      },
+    },
+  },
+  {
+    id: "born-at-sea",
+    giverId: "ketu",
+    turnInId: "ketu",
+    requires: ["washed-ashore"],
+    level: 13,
+    objectives: [{ kind: "show", speciesId: "ichthyosaurus", count: 1 }],
+    reward: { xp: 560, money: 250, items: { "amber-lure": 2 } },
+    text: {
+      en: {
+        title: "Born at Sea",
+        offer: [
+          "My net came up heavy this morning. Not fish: a slab of stone off the reef, split down the middle.",
+          "Inside it lies an Ichthyosaurus, a big one, turned to stone. And inside its belly lies a little one. Whole. Every bone in its place.",
+          "So they eat their own young? Is that why they come so close to shore, to hunt their calves in the shallows? I won't believe it until I've seen a living one up close. Bring one to me in your team.",
+        ],
+        accepted: "Tame one where the water turns pale by the reef, and bring it to my hut.",
+        summary:
+          "Ketu's net brought up a stone holding an Ichthyosaurus with a little one whole inside its belly, and he fears they eat their young. Tame an Ichthyosaurus on the Saltreef Coast and bring it to Ketu in your team.",
+        reminder: "A living one, in your team. I want to look at it properly.",
+        complete: [
+          "Let me look. See how round its belly is? And how it rolls up to breathe? It breathes air, like us. It's no fish at all.",
+          "A swimmer that breathes air can't lay eggs in the sea: they would drown. And it can't crawl up a beach to lay them either, not on those flippers.",
+          "So the little one in my stone was never eaten. It was waiting to be born. They give birth out in the water, tail first so the calf doesn't drown, and the mothers come into the warm shallows to do it.",
+          "Forty seasons I've cursed them for swimming into my nets. This year I'll set them further out.",
+        ],
+      },
+      fr: {
+        title: "Né en mer",
+        offer: [
+          "Mon filet est remonté lourd ce matin. Pas de poisson : une dalle de pierre arrachée au récif, fendue par le milieu.",
+          "Dedans est couché un Ichthyosaurus, un grand, changé en pierre. Et dans son ventre est couché un petit. Entier. Chaque os à sa place.",
+          "Alors ils mangent leurs petits ? C'est pour ça qu'ils viennent si près du rivage, pour chasser leurs jeunes dans les hauts-fonds ? Je ne le croirai pas avant d'en avoir vu un vivant de près. Amène-m'en un dans ton équipe.",
+        ],
+        accepted: "Apprivoise-en un là où l'eau pâlit près du récif, et amène-le à ma hutte.",
+        summary:
+          "Le filet de Ketu a remonté une pierre où un Ichthyosaurus garde un petit entier dans son ventre, et il craint qu'ils mangent leurs jeunes. Apprivoise un Ichthyosaurus sur la Saltreef Coast et amène-le à Ketu dans ton équipe.",
+        reminder: "Un vivant, dans ton équipe. Je veux le regarder comme il faut.",
+        complete: [
+          "Fais voir. Tu vois comme son ventre est rond ? Et comme il roule sur le côté pour respirer ? Il respire l'air, comme nous. Ce n'est pas un poisson du tout.",
+          "Une bête qui respire l'air ne peut pas pondre dans la mer : ses œufs se noieraient. Et elle ne peut pas ramper sur une plage pour pondre, pas avec ces nageoires.",
+          "Alors le petit de ma pierre n'a jamais été mangé. Il attendait de naître. Elles mettent bas en pleine eau, la queue d'abord pour que le petit ne se noie pas, et les mères viennent le faire dans les hauts-fonds tièdes.",
+          "Quarante saisons que je les maudis parce qu'elles nagent dans mes filets. Cette année, je les poserai plus loin.",
         ],
       },
     },
