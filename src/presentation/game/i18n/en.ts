@@ -109,6 +109,14 @@ export const en = {
       knownFossil: (species: string): string => `Another ${species}, kept in stone.`,
     },
     signs: {
+      "chalk-coast.cairn":
+        "A white boulder of chalk. It crumbles under your thumb, soft as dry bread.",
+      "wealdwood.cairn": "A mossy stone under the trees. Pale petals have drifted against it.",
+      "longnight-forest.cairn": "A granite stone with a fire-blackened hollow at its foot.",
+      "hornfield.cairn": "A horned skull, set facing the open plain.",
+      "flaming-cliffs.cairn": "A red sandstone pillar, carved with a nest of round eggs.",
+      "greatriver.cairn": "A huge skull with a long, narrow snout lies half sunk in the mud.",
+      "titan-plains.cairn": "A heap of smooth round stones, each one bigger than your fist.",
       "highnest.camp":
         "Highnest. The nest-wardens' village, at the end of the long-necks' road. The post is carved with rows of tiny eggs, more than anyone could count.",
       "highnest.fire":

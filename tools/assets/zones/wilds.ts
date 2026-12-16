@@ -1,6 +1,7 @@
 import type { TileName } from "../tileset";
 import { canvasOf, crossing } from "./zone";
 import { pangaeaWilds } from "./pangaea";
+import { laramidiaWilds } from "./laramidia";
 import { ZoneBuilder } from "./ZoneBuilder";
 
 /** Land the player never enters, drawn only so the continent's map is whole. */
@@ -64,4 +65,5 @@ export const WILDS: readonly WildBlueprint[] = [
   southernSea(),
   dryFlats(),
   ...pangaeaWilds(),
+  ...laramidiaWilds(),
 ];

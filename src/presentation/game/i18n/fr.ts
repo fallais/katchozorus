@@ -102,6 +102,17 @@ export const fr: Messages = {
       knownFossil: (species) => `Encore un ${species}, gardé dans la pierre.`,
     },
     signs: {
+      "chalk-coast.cairn":
+        "Un bloc de craie blanche. Il s'effrite sous le pouce, tendre comme du pain sec.",
+      "wealdwood.cairn":
+        "Une pierre moussue sous les arbres. Des pétales pâles se sont amassés contre elle.",
+      "longnight-forest.cairn":
+        "Une pierre de granite, avec un creux noirci par le feu à son pied.",
+      "hornfield.cairn": "Un crâne à cornes, posé face à la plaine.",
+      "flaming-cliffs.cairn": "Un pilier de grès rouge, gravé d'un nid d'œufs ronds.",
+      "greatriver.cairn": "Un crâne énorme au long museau étroit, à moitié enfoncé dans la boue.",
+      "titan-plains.cairn":
+        "Un tas de pierres rondes et lisses, chacune plus grosse que ton poing.",
       "highnest.camp":
         "Highnest. Le village des gardiens de nids, au bout de la route des longs-cous. Le poteau est gravé de rangées de tout petits œufs, plus que personne ne pourrait en compter.",
       "highnest.fire":

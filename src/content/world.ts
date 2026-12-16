@@ -208,7 +208,86 @@ const PANGAEA = createContinent({
   ],
 });
 
-export const WORLD = createWorld([LAURASIA, PANGAEA]);
+/**
+ * The younger land at the end of the First Wall's second line, eight cells by three: the way in
+ * comes over the Stepping Isles to the Chalk Coast, and one great river runs from the far west to
+ * the sea there.
+ */
+const LARAMIDIA = createContinent({
+  id: "laramidia",
+  name: "Laramidia",
+  periods: ["cretaceous"],
+  cellSize: CELL,
+  regions: [
+    region({
+      mapId: "hornfield",
+      name: "Hornfield",
+      theme: "plains",
+      interiors: [],
+      ...cells(0, 0, 2, 1),
+    }),
+    region({
+      mapId: "longnight-forest",
+      name: "Longnight Forest",
+      theme: "highland",
+      interiors: [],
+      ...cells(2, 0, 2, 1),
+    }),
+    region({
+      mapId: "wealdwood",
+      name: "Wealdwood",
+      theme: "jungle",
+      interiors: [],
+      ...cells(4, 0, 2, 2),
+    }),
+    region({
+      mapId: "flaming-cliffs",
+      name: "Flaming Cliffs",
+      theme: "desert",
+      interiors: [],
+      ...cells(0, 1, 2, 1),
+    }),
+    region({
+      mapId: "greatriver",
+      name: "Greatriver",
+      theme: "marsh",
+      interiors: [],
+      ...cells(2, 1, 2, 1),
+    }),
+    region({
+      mapId: "chalk-coast",
+      name: "Chalk Coast",
+      theme: "shore",
+      interiors: [],
+      ...cells(6, 1, 2, 1),
+    }),
+    region({
+      mapId: "titan-plains",
+      name: "Titan Plains",
+      theme: "plains",
+      interiors: [],
+      ...cells(2, 2, 2, 1),
+    }),
+  ],
+  wilds: [
+    { id: "northern-seaway", ...cells(6, 0, 2, 1) },
+    { id: "sand-sea", ...cells(0, 2, 2, 1) },
+    { id: "southern-seaway", ...cells(4, 2, 4, 1) },
+  ],
+  crossings: [
+    { kind: "trail", maps: ["chalk-coast", "wealdwood"], at: 62 },
+    { kind: "trail", maps: ["wealdwood", "longnight-forest"], at: 22 },
+    { kind: "trail", maps: ["wealdwood", "greatriver"], at: 66 },
+    { kind: "trail", maps: ["longnight-forest", "hornfield"], at: 26 },
+    { kind: "trail", maps: ["hornfield", "flaming-cliffs"], at: 40 },
+    { kind: "trail", maps: ["flaming-cliffs", "greatriver"], at: 66 },
+    { kind: "trail", maps: ["greatriver", "titan-plains"], at: 124 },
+    { kind: "river", maps: ["greatriver", "wealdwood"], at: 76 },
+    { kind: "river", maps: ["wealdwood", "chalk-coast"], at: 74 },
+  ],
+});
+
+export const WORLD = createWorld([LAURASIA, PANGAEA, LARAMIDIA]);
 
 export const REGIONS: readonly ContentRegion[] = WORLD.continents.flatMap(
   (continent) => continent.regions,
