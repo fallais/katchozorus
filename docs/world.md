@@ -80,7 +80,9 @@ Decided: three sizes, so a capital reads bigger than a village at a glance.
 
 Built: Verdant Hollow has one of each: Greatroot (capital, round a great monkey-puzzle tree), Fernhollow (village) and Sapwell (hamlet). The other regions were only fitted to the grid and keep their single camp.
 
-Open: grow the other regions one by one, starting with a capital for Redcrag and its mining master.
+Built: Redcrag is Laurasia's second capital, a large palisade round the Crag, the red spire the canyons are named after, with a seam of dark flint at its foot. Varga's hunters live there with Oskel the knapper, Vado the trader and Tova, the mining master who keeps the seam, and travellers sleep in the longhouse.
+
+Open: grow the other regions one by one.
 
 ## Maps and navigation UI
 

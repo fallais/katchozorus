@@ -4,7 +4,8 @@ import type { QuestContent } from "./questContent";
  * The trades of the camps: Nema, Fernhollow's healer, teaches herbalism from her empty drying
  * racks to the jointed reeds of the fen, before Orra, the Hollow's master healer, takes it further.
  * Oskel, Redcrag's flint-knapper, teaches mining from spearheads to sap turned to stone and glass
- * the rift spits out, and is master enough to take a miner past the first rank.
+ * the rift spits out, but it is Tova, who keeps the flint seam under the Crag, who takes a miner past
+ * the first rank.
  */
 export const TRADE_QUESTS: readonly QuestContent[] = [
   {
@@ -256,12 +257,7 @@ export const TRADE_QUESTS: readonly QuestContent[] = [
       { kind: "gather", itemId: "raw-amber", count: 4 },
       { kind: "craft", itemId: "amber-lure", count: 2 },
     ],
-    reward: {
-      xp: 700,
-      money: 150,
-      items: { "amber-lure": 2 },
-      mastery: { profession: "mining", upTo: 20 },
-    },
+    reward: { xp: 700, money: 150, items: { "amber-lure": 2 } },
     text: {
       en: {
         title: "Sap Turned to Stone",
@@ -278,7 +274,7 @@ export const TRADE_QUESTS: readonly QuestContent[] = [
           "Not bad. A little lopsided, this one, but it'll fly true.",
           "You know what I like about amber? It keeps things. A fly, a leaf, a hair. Nothing else in the world holds on like that.",
           "Keep these too. Better to have a spare when the creature you want shows itself.",
-          "And one more thing. You've learned all the rock will teach a lone pair of hands. From now on, watch how I strike, and your mining can go further.",
+          "And one more thing. You've learned all the rock will teach a lone pair of hands. Past this, you need Tova. She keeps the seam at the foot of the Crag, and she taught me.",
         ],
       },
       fr: {
@@ -297,7 +293,59 @@ export const TRADE_QUESTS: readonly QuestContent[] = [
           "Pas mal. Un peu de travers, celui-là, mais il volera droit.",
           "Tu sais ce que j'aime dans l'ambre ? Il garde les choses. Une mouche, une feuille, un poil. Rien d'autre au monde ne retient comme ça.",
           "Garde ceux-là aussi. Mieux vaut en avoir un de rechange quand la créature que tu veux se montre.",
-          "Encore une chose. Tu as appris tout ce que la roche enseigne à des mains seules. À partir de maintenant, regarde comment je frappe, et ton minage pourra aller plus loin.",
+          "Encore une chose. Tu as appris tout ce que la roche enseigne à des mains seules. Au-delà, il te faut Tova. Elle garde le filon au pied du Crag, et c'est elle qui m'a appris.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-oldest-seam",
+    giverId: "tova",
+    turnInId: "tova",
+    requires: ["sap-turned-to-stone"],
+    level: 14,
+    objectives: [{ kind: "gather", itemId: "flint", count: 10 }],
+    reward: {
+      xp: 1200,
+      money: 250,
+      items: { "amber-lure": 2 },
+      mastery: { profession: "mining", upTo: 20 },
+    },
+    text: {
+      en: {
+        title: "The Oldest Seam",
+        offer: [
+          "So Oskel sent you. He was the worst apprentice I ever had: he struck before he looked, every time. Now he's the best knapper in the canyons, and he still strikes before he looks.",
+          "A lone pair of hands learns the rock up to a point. After that, the rock has to be read. Every mesa's flint is different: the colour of its crust, its ring, the way it breaks.",
+          "Bring me ten pieces. From the mesas, or from the seam here at the foot of the Crag. Then I'll show you how to tell them apart.",
+        ],
+        accepted:
+          "The Crag's seam is right beside me. It's the oldest flint in the canyons. Be gentle with it.",
+        summary:
+          "Tova keeps the flint seam at the foot of the Crag, in the middle of Redcrag, and has taught every miner in the canyons. Gather ten pieces of flint, from the mesas or the Crag's seam, and bring them to Tova.",
+        reminder: "Ten pieces. The mesas or the Crag, as long as you look before you strike.",
+        complete: [
+          "Let's see. This grey one with the white crust: the mesa by the gully. This one's almost black and rings like a bell: the Crag. Hear it? You can tell where a stone comes from by its voice.",
+          "Once you can hear the stone, you stop fighting it. You strike where it wants to break.",
+          "Your mining can grow now, as far as I can take it. And tell Oskel to look before he strikes.",
+        ],
+      },
+      fr: {
+        title: "Le plus vieux filon",
+        offer: [
+          "Alors c'est Oskel qui t'envoie. C'était mon pire apprenti : il frappait avant de regarder, à chaque fois. Aujourd'hui, c'est le meilleur tailleur des canyons, et il frappe toujours avant de regarder.",
+          "Des mains seules apprennent la roche jusqu'à un certain point. Au-delà, la roche doit se lire. Le silex de chaque mesa est différent : la couleur de sa croûte, sa façon de sonner, sa façon de casser.",
+          "Rapporte-m'en dix morceaux. Des mesas, ou du filon ici, au pied du Crag. Ensuite, je te montrerai comment les reconnaître.",
+        ],
+        accepted:
+          "Le filon du Crag est juste à côté de moi. C'est le plus vieux silex des canyons. Vas-y doucement.",
+        summary:
+          "Tova garde le filon de silex au pied du Crag, au cœur de Redcrag, et a formé tous les mineurs des canyons. Récolte dix morceaux de silex, des mesas ou du filon du Crag, et rapporte-les à Tova.",
+        reminder: "Dix morceaux. Des mesas ou du Crag, du moment que tu regardes avant de frapper.",
+        complete: [
+          "Voyons. Celui-là, gris à croûte blanche : la mesa près du ravin. Celui-ci, presque noir, sonne comme une cloche : le Crag. Tu entends ? On sait d'où vient une pierre à sa voix.",
+          "Quand on entend la pierre, on arrête de se battre contre elle. On frappe là où elle veut casser.",
+          "Ton minage peut grandir, maintenant, aussi loin que je peux t'emmener. Et dis à Oskel de regarder avant de frapper.",
         ],
       },
     },
@@ -306,7 +354,7 @@ export const TRADE_QUESTS: readonly QuestContent[] = [
     id: "glass-from-the-rift",
     giverId: "oskel",
     turnInId: "oskel",
-    requires: ["sap-turned-to-stone", "the-smoking-rift"],
+    requires: ["the-oldest-seam", "the-smoking-rift"],
     level: 16,
     objectives: [{ kind: "gather", itemId: "obsidian", count: 2 }],
     reward: { xp: 1000, money: 300, items: { "clear-amber": 1 } },

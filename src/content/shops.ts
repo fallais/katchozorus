@@ -22,6 +22,16 @@ export const SHOPS: readonly ShopContent[] = [
     ],
   },
   {
+    keeperId: "vado",
+    stock: [
+      always("amber-lure"),
+      always("fern-salve"),
+      always("cycad-nut"),
+      always("horsetail-poultice"),
+      { itemId: "emberroot-tonic", afterQuest: "before-the-spears" },
+    ],
+  },
+  {
     keeperId: "pahi",
     stock: [
       always("amber-lure"),

@@ -1,8 +1,8 @@
-import { noise, outline, Painter, shadeVolume, speckle } from "../painter";
+import { crop, noise, outline, Painter, shadeVolume, speckle, type Point } from "../painter";
 import { INK, PALETTE } from "../palette";
 import { hex, mix, PixelImage, type Rgba } from "../pixelImage";
 import { cellsAt, S, type Draw } from "./common";
-import { blackSand, saltCrust } from "./ground";
+import { blackSand, redTrail, saltCrust } from "./ground";
 
 const ROCK_STONES: readonly (readonly [number, number])[] = [
   [5, 5],
@@ -534,4 +534,74 @@ export function stoneHeap(drawGround: Draw, groundColor: Rgba): Draw {
     outline(heap);
     tile.blit(heap, 0, 0);
   };
+}
+
+export const CRAG_SIZE = { columns: 5, rows: 6 } as const;
+
+const FLINT = hex("#3a3a44");
+const FLINT_FLECK = hex("#8a8a96");
+
+/**
+ * The red spire Redcrag is named after, five tiles wide and six tall, over a seam of dark flint at
+ * its foot, standing on the trail of the capital's yard.
+ */
+export function crag(): readonly (readonly Draw[])[] {
+  const { columns, rows } = CRAG_SIZE;
+  const width = columns * S;
+  const height = rows * S;
+  const canvas = new PixelImage(width, height);
+  new Painter(canvas).ellipse([width / 2, height - 6], 58, 7, mix(PALETTE.redEarth, INK, 0.35));
+
+  const rock = new PixelImage(width, height);
+  const p = new Painter(rock);
+  const body: readonly Point[] = [
+    [34, height - 4],
+    [38, 150],
+    [46, 112],
+    [52, 72],
+    [56, 40],
+    [62, 28],
+    [98, 28],
+    [104, 40],
+    [108, 72],
+    [114, 112],
+    [122, 150],
+    [126, height - 4],
+  ];
+  p.polygon(body, PALETTE.mesa);
+  p.ellipse([80, 24], 32, 13, PALETTE.mesa);
+  const seamTop = height - 34;
+  const seamBottom = height - 24;
+  for (let y = 0; y < height; y += 1) {
+    for (let x = 0; x < width; x += 1) {
+      if (!rock.get(x, y)) continue;
+      if (y >= seamTop && y < seamBottom) {
+        rock.set(x, y, noise(x, y, 619) < 0.12 ? FLINT_FLECK : FLINT);
+        continue;
+      }
+      const shifted = y + Math.round(1.5 * Math.sin(x / 9) + Math.sin(x / 4 + 1));
+      const bands = MESA_STRATA.bands;
+      const band = bands[Math.floor(shifted / 5) % bands.length] ?? MESA_STRATA.dark;
+      const grain = noise(x, y, 607);
+      rock.set(x, y, grain < 0.07 ? mix(band, INK, 0.2) : grain > 0.97 ? MESA_STRATA.pale : band);
+    }
+  }
+  const crack = mix(MESA_STRATA.dark, INK, 0.4);
+  p.line([66, 44], [62, 96], 1, crack);
+  p.line([62, 96], [66, 140], 1, crack);
+  p.line([96, 60], [100, 120], 1, crack);
+  p.line([84, 120], [82, seamTop], 1, crack);
+  shadeVolume(rock, { highlightDepth: 2, shadowDepth: 5 });
+  outline(rock);
+  canvas.blit(rock, 0, 0);
+
+  return Array.from({ length: rows }, (_, row) =>
+    Array.from({ length: columns }, (_, column): Draw => {
+      const piece = crop(canvas, column * S, row * S, S, S);
+      return (tile) => {
+        redTrail(tile);
+        tile.blit(piece, 0, 0);
+      };
+    }),
+  );
 }

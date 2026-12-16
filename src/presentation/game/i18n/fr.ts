@@ -266,11 +266,20 @@ export const fr: Messages = {
         "CÔTE DE SALTREEF\nPrudence dans les hauts-fonds : certaines choses qui y nagent sont plus vieilles que la mer.",
       "saltreef.rock":
         "De minuscules coquilles en spirale sont prises dans cette roche, comme un tourbillon figé.",
-      "redcrag.gate": "REDCRAG\nChasseurs des canyons rouges. Laisse tes querelles à l'entrée.",
-      "redcrag.lodge": "La loge des chasseurs. Ton équipe et toi dormez sur des pierres chaudes...",
+      "redcrag.gate":
+        "REDCRAG\nLe foyer des chasseurs sous le Crag, le premier des canyons rouges. Laisse tes querelles à l'entrée.",
+      "redcrag.longhouse":
+        "La longue maison des chasseurs. Les voyageurs dorment sur des pierres chaudes autour du foyer. Tu te reposes un moment...",
+      "redcrag.crag":
+        "LE CRAG\nUne flèche rouge qui a donné son nom aux canyons. Un filon de silex sombre court à son pied.",
+      "redcrag.trader":
+        "La hutte de Vado. Peaux, silex et colliers de coquillages pendent du toit, tout est à échanger.",
+      "redcrag.home":
+        "Une hutte de chasseur. Une lance est appuyée près de la porte, et une peau sèche sur le toit.",
       "redcrag.elder":
         "Cornes et crânes couvrent les murs. La cheffe te recevra quand tu le voudras.",
-      "redcrag.hut": "On aiguise des lances à l'intérieur. Personne ne lève les yeux.",
+      "redcrag.hut":
+        "La hutte d'Oskel. Des éclats de silex crissent sous les pieds, et des pointes à moitié taillées bordent l'appui.",
       "redcrag.fire": "De la viande grésille sur le feu. Une chasseuse t'écarte de sa part.",
       "redcrag.rift":
         "Une fumée brûlante s'échappe des fissures du sol. Impossible d'aller plus loin.",

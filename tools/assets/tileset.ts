@@ -83,6 +83,8 @@ import {
 import {
   ashBands,
   boulder,
+  crag,
+  CRAG_SIZE,
   fossilSlab,
   granite,
   GRANITE_STONE,
@@ -133,6 +135,7 @@ interface TileDefinition {
 
 type GreatTreeTile = `great-tree-${0 | 1 | 2 | 3 | 4 | 5}-${0 | 1 | 2 | 3 | 4}`;
 type BloomTreeTile = `bloom-tree-${0 | 1 | 2 | 3 | 4}-${0 | 1 | 2 | 3 | 4}`;
+type CragTile = `crag-${0 | 1 | 2 | 3 | 4 | 5}-${0 | 1 | 2 | 3 | 4}`;
 
 /** Only the middle of its bottom row, roots and trunk, stands in the way; the rest is overhead. */
 const GREAT_TREE_TILES = greatTree().flatMap((cells, row) =>
@@ -150,6 +153,15 @@ const BLOOM_TREE_TILES = bloomTree().flatMap((cells, row) =>
     const name = `bloom-tree-${row}-${column}` as BloomTreeTile;
     const blocks =
       row === BLOOM_TREE_SIZE.rows - 1 && column > 0 && column < BLOOM_TREE_SIZE.columns - 1;
+    return blocks ? { name, collides: true as const, draw } : { name, draw };
+  }),
+);
+
+/** Only the middle columns hold rock; the outer ones are the trail and the spire's shadow. */
+const CRAG_TILES = crag().flatMap((cells, row) =>
+  cells.map((draw, column) => {
+    const name = `crag-${row}-${column}` as CragTile;
+    const blocks = column > 0 && column < CRAG_SIZE.columns - 1;
     return blocks ? { name, collides: true as const, draw } : { name, draw };
   }),
 );
@@ -382,6 +394,7 @@ export const TILES = [
   { name: "dune-clutch", collides: true, draw: duneClutch },
   { name: "giant-eggs", collides: true, draw: giantEggs(dune, PALETTE.dune, PALETTE.duneDark) },
   { name: "clay-eggs", collides: true, draw: giantEggs(clay, PALETTE.clay, PALETTE.clayDark) },
+  ...CRAG_TILES,
 ] as const satisfies readonly TileDefinition[];
 
 export type TileName = (typeof TILES)[number]["name"];
@@ -394,6 +407,13 @@ export function isTileName(name: string): name is TileName {
 export function bloomTreeTile(row: number, column: number): TileName {
   const name = `bloom-tree-${row}-${column}`;
   if (!isTileName(name)) throw new Error(`The flowering tree has no tile at ${row},${column}`);
+  return name;
+}
+
+/** The tile of Redcrag's spire at `row` and `column`, counted from its top-left corner. */
+export function cragTile(row: number, column: number): TileName {
+  const name = `crag-${row}-${column}`;
+  if (!isTileName(name)) throw new Error(`The Crag has no tile at ${row},${column}`);
   return name;
 }
 

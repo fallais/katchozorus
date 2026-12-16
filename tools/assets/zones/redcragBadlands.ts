@@ -1,3 +1,5 @@
+import { cragTile } from "../tileset";
+import { CRAG_SIZE } from "../tiles/rocks";
 import { HUT, PREFAB_LEGEND } from "./prefabs";
 import { SMOKE_ROAD_ID } from "./smokeRoad";
 import {
@@ -15,9 +17,12 @@ const ID = "redcrag-badlands";
 /** Drawn for a 68×48 map: centred across, its top and bottom two rows left off. */
 const ORIGIN: Point = [10, -2];
 
-/** Top-left corner of the Redcrag stockade; its gate faces west. */
-const CAMP: Point = [50, 17];
-const at = (dx: number, dy: number): Point => [CAMP[0] + dx, CAMP[1] + dy];
+/** Top-left corner of Redcrag's palisade, the capital built round the Crag. */
+const REDCRAG_AT: Point = [46, 16];
+const town = (dx: number, dy: number): Point => [REDCRAG_AT[0] + dx, REDCRAG_AT[1] + dy];
+const REDCRAG_SIZE: Point = [27, 21];
+/** Where each gate opens, three tiles wide: west to the trail from Mirefen, north to the rift. */
+const REDCRAG_GATES = { west: 7, north: 17 } as const;
 
 /** Old Kell's ledge above the south trail, and the dead-end gully where Old Scar sleeps. */
 const KELL: Point = [31, 31];
@@ -31,21 +36,35 @@ const CLEFT: Point = [69, 2];
 const CLEFT_DEPTH = 5;
 const CLEFT_FOOT: Point = [CLEFT[0], CLEFT[1] + CLEFT_DEPTH];
 
-const REDCRAG = [
-  "%%%%%%%%%%%%%%%",
-  "%_____________%",
-  "%_____________%",
-  "%_____________%",
-  "%_____________%",
-  "%_____________%",
-  "______________%",
-  "______________%",
-  "______________%",
-  "%_____________%",
-  "%_____________%",
-  "%_____________%",
-  "%%%%%%%%%%%%%%%",
-];
+function redcragRows(): string[] {
+  const [width, height] = REDCRAG_SIZE;
+  const opens = (at: number, gate: number) => at >= gate && at < gate + 3;
+  return Array.from({ length: height }, (_, row) =>
+    Array.from({ length: width }, (_, column) => {
+      if (row === 0) return opens(column, REDCRAG_GATES.north) ? "_" : "%";
+      if (column === 0) return opens(row, REDCRAG_GATES.west) ? "_" : "%";
+      if (row === height - 1 || column === width - 1) return "%";
+      return "_";
+    }).join(""),
+  );
+}
+
+/** The red spire the hunters named their home after; its flint seam is the oldest they work. */
+const CRAG_AT = town(11, 2);
+/** The tile just below the middle of the spire, where its flint seam can be read. */
+const CRAG_FOOT: Point = [CRAG_AT[0] + 2, CRAG_AT[1] + CRAG_SIZE.rows];
+
+/** The long hut where travellers sleep; its door is four tiles in from the left. */
+const LONGHOUSE = ["<^^^^^^^>", "<^^^^^^^>", "WoWoDoWoW"] as const;
+const LONGHOUSE_AT = town(2, 15);
+
+const CHIEFS_HUT = town(2, 2);
+const KNAPPERS_HUT = town(20, 2);
+const TRADERS_HUT = town(20, 8);
+const HOMES: readonly Point[] = [town(2, 11), town(14, 15), town(20, 15)];
+const hutDoor = (hut: Point): Point => [hut[0] + 2, hut[1] + 2];
+const FIRE = town(13, 12);
+const GATE_SIGN: Point = [43, 22];
 
 /** Red canyons and mesas under a hard sun, with a smoking rift in the north-east. */
 export function redcragBadlands(): ZoneBlueprint {
@@ -76,11 +95,12 @@ export function redcragBadlands(): ZoneBlueprint {
         [16, 22],
         [26, 21],
         [34, 23],
-        [44, 22],
-        [50, 24],
+        [44, 23],
+        town(0, REDCRAG_GATES.west + 1),
       ],
       trail,
     )
+    .trail([town(REDCRAG_GATES.north + 1, 0), [64, 12], [63, 10]], { ...trail, radius: 0.8 })
     .trail(
       [
         [34, 22],
@@ -104,15 +124,21 @@ export function redcragBadlands(): ZoneBlueprint {
       radius: 0.8,
     });
 
+  zone.stamp(REDCRAG_AT, redcragRows(), PREFAB_LEGEND);
+  for (let row = 0; row < CRAG_SIZE.rows; row += 1) {
+    for (let column = 0; column < CRAG_SIZE.columns; column += 1) {
+      zone.put(cragTile(row, column), [CRAG_AT[0] + column, CRAG_AT[1] + row]);
+    }
+  }
+  for (const hut of [CHIEFS_HUT, KNAPPERS_HUT, TRADERS_HUT, ...HOMES]) {
+    zone.stamp(hut, HUT, PREFAB_LEGEND);
+  }
   zone
-    .stamp(CAMP, REDCRAG, PREFAB_LEGEND)
-    .stamp(at(2, 1), HUT, PREFAB_LEGEND)
-    .stamp(at(8, 1), HUT, PREFAB_LEGEND)
-    .stamp(at(8, 8), HUT, PREFAB_LEGEND)
-    .put("campfire", at(4, 10))
-    .put("skull", [48, 20], [48, 28])
-    .put("red-sign", [47, 21])
-    .reserve([46, 19], [3, 11])
+    .stamp(LONGHOUSE_AT, LONGHOUSE, PREFAB_LEGEND)
+    .put("campfire", FIRE)
+    .put("skull", [GATE_SIGN[0], GATE_SIGN[1] - 1], [GATE_SIGN[0], GATE_SIGN[1] + 5])
+    .put("red-sign", GATE_SIGN)
+    .reserve([GATE_SIGN[0] - 1, GATE_SIGN[1] - 2], [3, 9])
     .put("ash-boulder", [56, 6])
     .reserve([55, 5], [3, 3])
     .put("red-earth", KELL, [KELL[0] - 1, KELL[1]], [KELL[0], KELL[1] + 1])
@@ -150,6 +176,8 @@ export function redcragBadlands(): ZoneBlueprint {
       { node: "obsidian-flow", near: [30, 24], on: ["red-earth", "ash"], beside: ["lava"] },
     ],
   );
+  const sign = (point: Point, textKey: string) => ({ x: point[0], y: point[1], textKey });
+  const nextTo = (point: Point, dx: number, dy: number) => ({ x: point[0] + dx, y: point[1] + dy });
   return placeBlueprint(
     {
       id: ID,
@@ -160,17 +188,22 @@ export function redcragBadlands(): ZoneBlueprint {
       spawns: [west.spawn, south.spawn, smoke.spawn],
       warps: [west.warp, south.warp, smoke.warp],
       signs: [
-        { x: 47, y: 21, textKey: "redcrag.gate" },
+        sign(GATE_SIGN, "redcrag.gate"),
         { x: 56, y: 6, textKey: "redcrag.rift" },
-        { x: at(10, 3)[0], y: at(10, 3)[1], textKey: "redcrag.elder" },
-        { x: at(10, 10)[0], y: at(10, 10)[1], textKey: "redcrag.hut" },
-        { x: at(4, 10)[0], y: at(4, 10)[1], textKey: "redcrag.fire" },
+        sign([CRAG_FOOT[0], CRAG_FOOT[1] - 1], "redcrag.crag"),
+        sign(hutDoor(CHIEFS_HUT), "redcrag.elder"),
+        sign(hutDoor(KNAPPERS_HUT), "redcrag.hut"),
+        sign(hutDoor(TRADERS_HUT), "redcrag.trader"),
+        sign(FIRE, "redcrag.fire"),
+        ...HOMES.map((hut) => sign(hutDoor(hut), "redcrag.home")),
       ],
-      rests: [{ x: at(4, 3)[0], y: at(4, 3)[1], textKey: "redcrag.lodge" }],
+      rests: [sign([LONGHOUSE_AT[0] + 4, LONGHOUSE_AT[1] + 2], "redcrag.longhouse")],
       characters: [
-        { character: "varga", x: at(6, 6)[0], y: at(6, 6)[1], facing: "left" },
-        { character: "sefa", x: at(3, 10)[0], y: at(3, 10)[1], facing: "right" },
-        { character: "oskel", x: at(12, 7)[0], y: at(12, 7)[1], facing: "down" },
+        { character: "varga", ...nextTo(hutDoor(CHIEFS_HUT), 2, 1), facing: "left" },
+        { character: "sefa", ...nextTo(FIRE, -1, 0), facing: "right" },
+        { character: "oskel", ...nextTo(hutDoor(KNAPPERS_HUT), -2, 1), facing: "right" },
+        { character: "tova", ...nextTo(CRAG_FOOT, 2, 0), facing: "left" },
+        { character: "vado", ...nextTo(hutDoor(TRADERS_HUT), -2, 1), facing: "right" },
         { character: "kell", x: KELL[0], y: KELL[1], facing: "left" },
         {
           character: "tarn",
@@ -184,9 +217,18 @@ export function redcragBadlands(): ZoneBlueprint {
         { setBattle: "rift-allosaurus", x: 59, y: 8, width: 3, height: 1, facing: "left" },
         { setBattle: "old-scar", x: SCAR[0], y: SCAR[1], width: 2, height: 1, facing: "right" },
       ],
-      gatherSpots: gather,
+      gatherSpots: [
+        ...gather,
+        { id: "crag-seam", node: "flint-nodule", x: CRAG_FOOT[0] - 2, y: CRAG_FOOT[1] },
+      ],
       areas: [
-        { name: "Redcrag", x: CAMP[0] - 3, y: CAMP[1] - 1, width: 19, height: 15 },
+        {
+          name: "Redcrag",
+          x: REDCRAG_AT[0] - 4,
+          y: REDCRAG_AT[1] - 1,
+          width: REDCRAG_SIZE[0] + 4,
+          height: REDCRAG_SIZE[1] + 2,
+        },
         { name: "Smoking Rift", x: 48, y: 0, width: 20, height: 13 },
         { name: "Kell's Ledge", x: KELL[0] - 3, y: KELL[1] - 3, width: 7, height: 6 },
         { name: "Scar Gully", x: SCAR[0] - 5, y: SCAR[1] - 5, width: 11, height: 9 },

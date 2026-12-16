@@ -259,11 +259,20 @@ export const en = {
       "saltreef.shore":
         "SALTREEF COAST\nCareful in the shallows: some of what swims there is older than the sea.",
       "saltreef.rock": "Tiny spiral shells are pressed into this rock, like a frozen whirlpool.",
-      "redcrag.gate": "REDCRAG\nHunters of the red canyons. Leave your quarrels at the gate.",
-      "redcrag.lodge": "The hunters' lodge. You and your team sleep on warm stones...",
+      "redcrag.gate":
+        "REDCRAG\nThe hunters' home under the Crag, first among the red canyons. Leave your quarrels at the gate.",
+      "redcrag.longhouse":
+        "The hunters' longhouse. Travellers sleep on warm stones round the hearth. You rest a while...",
+      "redcrag.crag":
+        "THE CRAG\nA red spire the canyons were named after. A seam of dark flint runs along its foot.",
+      "redcrag.trader":
+        "Vado's hut. Hides, flint and strings of shells hang from the roof, all of it for trade.",
+      "redcrag.home":
+        "A hunter's hut. A spear leans by the door, and a hide is drying on the roof.",
       "redcrag.elder":
         "Horns and skulls line the walls. The chieftain will see you when you're ready.",
-      "redcrag.hut": "Spears are being sharpened inside. Nobody looks up.",
+      "redcrag.hut":
+        "Oskel's hut. Flint chips crunch underfoot, and half-made spearheads line the sill.",
       "redcrag.fire": "Meat sizzles on the fire. A hunter waves you away from her share.",
       "redcrag.rift": "Hot smoke pours from cracks in the earth. It's far too dangerous to go on.",
       "smoke-road.bones":

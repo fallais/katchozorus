@@ -442,7 +442,7 @@ export const HOLLOW_QUESTS: readonly QuestContent[] = [
     id: "black-glass",
     giverId: "vesa",
     turnInId: "vesa",
-    requires: ["ash-red", "sap-turned-to-stone"],
+    requires: ["ash-red", "the-oldest-seam"],
     level: 34,
     objectives: [{ kind: "deliver", itemId: "obsidian", count: 2 }],
     reward: { xp: 2200, money: 600, items: { "emberroot-tonic": 1 } },

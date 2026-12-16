@@ -100,7 +100,7 @@ export const PANTHALASSA_QUESTS: readonly QuestContent[] = [
     id: "trees-from-nowhere",
     giverId: "imke",
     turnInId: "imke",
-    requires: ["little-swimmers", "sap-turned-to-stone"],
+    requires: ["little-swimmers", "the-oldest-seam"],
     level: 55,
     objectives: [{ kind: "deliver", itemId: "stonewood", count: 2 }],
     reward: { xp: 5200, money: 1100, items: {} },

@@ -30,6 +30,7 @@ export const CHARACTER_LOOKS = [
   "springkeeper",
   "nestwarden",
   "leafcutter",
+  "minekeeper",
 ] as const;
 export type CharacterLook = (typeof CHARACTER_LOOKS)[number];
 
@@ -353,6 +354,34 @@ export const CHARACTERS = [
       fr: {
         name: "Oskel",
         idle: "Frappe trop fort et la pierre casse de travers. Trop doucement, et elle se moque de toi.",
+      },
+    },
+  },
+  {
+    id: "tova",
+    look: "minekeeper",
+    text: {
+      en: {
+        name: "Tova",
+        idle: "Every mesa's flint rings its own note. Listen first, then strike.",
+      },
+      fr: {
+        name: "Tova",
+        idle: "Le silex de chaque mesa sonne sa propre note. Écoute d'abord, frappe ensuite.",
+      },
+    },
+  },
+  {
+    id: "vado",
+    look: "trader",
+    text: {
+      en: {
+        name: "Vado",
+        idle: "Hunters pay in hides, miners in flint, travellers in shells. I take all three.",
+      },
+      fr: {
+        name: "Vado",
+        idle: "Les chasseurs paient en peaux, les mineurs en silex, les voyageurs en coquillages. Je prends les trois.",
       },
     },
   },

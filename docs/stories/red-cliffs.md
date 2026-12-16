@@ -23,6 +23,7 @@ An Allosaurus has come down from the red cliffs of Redcrag and is pushing creatu
    - Born at Sea, built as a side road: Ketu's net brings up a stone with an Ichthyosaurus and a little one whole in its belly. A living one in the team shows it breathes air, so it can neither lay eggs in the water nor climb a beach: it gives birth in the sea, tail first. Real ichthyosaurs are found with unborn young inside them, and some caught giving birth.
    - The spiral shells in the rocks (ammonites) lead to the first fossil dig, as a lead-in to fossils (roadmap step 5).
 4. **Redcrag Badlands (Lv 11–15).** The hunters want to kill the beast; the player's tribe wants to understand it.
+   - Redcrag, the capital: a large palisade round the Crag, a red spire with a seam of dark flint at its foot. Chieftain Varga, Sefa, Oskel the knapper, Vado the trader (lures, salves, nuts; Emberroot Tonic once the Allosaurus is faced) and Tova the mining master live there, and travellers sleep in the longhouse.
    - A Share of the Fire, built: prove yourself to the hunters by beating a Monolophosaurus.
    - The Smoking Rift, built: the earth is waking up in the canyon, and the heat drove the Allosaurus out. The beast is not the real threat.
    - Where the Giants Went, built: the long-necks fled south and the beast followed; Varga sends you to the herd-keepers.
