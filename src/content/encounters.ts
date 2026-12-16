@@ -262,6 +262,8 @@ export const ENCOUNTER_TABLES = {
       ],
     },
   },
+  // The ash fields everywhere else; the beaked and the shovel-snouted root in the soft ash beds, and
+  // the hunters lie up on the black flows, where the rock stays warm.
   "cinder-gate": {
     rate: 0.12,
     slots: [
@@ -272,6 +274,20 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "postosuchus", minLevel: 41, maxLevel: 44, weight: 14 },
       { speciesId: "herrerasaurus", minLevel: 41, maxLevel: 43, weight: 12 },
     ],
+    habitats: {
+      "Ash Beds": [
+        { speciesId: "hyperodapedon", minLevel: 40, maxLevel: 42, weight: 45 },
+        { speciesId: "desmatosuchus", minLevel: 40, maxLevel: 43, weight: 30 },
+        { speciesId: "coelophysis", minLevel: 40, maxLevel: 42, weight: 15 },
+        { speciesId: "herrerasaurus", minLevel: 41, maxLevel: 43, weight: 10 },
+      ],
+      "Black Flows": [
+        { speciesId: "saurosuchus", minLevel: 41, maxLevel: 44, weight: 35 },
+        { speciesId: "postosuchus", minLevel: 41, maxLevel: 44, weight: 30 },
+        { speciesId: "herrerasaurus", minLevel: 41, maxLevel: 43, weight: 20 },
+        { speciesId: "desmatosuchus", minLevel: 40, maxLevel: 43, weight: 15 },
+      ],
+    },
   },
   // The open brush everywhere else; the tusked Placerias hold what water is left in the riverbed, and
   // the beaked Kannemeyeria crop the forkfern by Redfold, where the plume-lizards live.
