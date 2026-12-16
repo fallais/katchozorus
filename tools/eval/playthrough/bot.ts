@@ -313,6 +313,15 @@ export class Bot {
     this.spend("resting", REST_MS);
   }
 
+  /** Goes to the nearest shelter, where storage is offered after resting, and trades a team member for a stored creature. */
+  swapAtShelter(partyIndex: number, storageIndex: number): void {
+    this.goTo(this.restSpots, "swap at a shelter", { resting: true });
+    this.session.restParty();
+    this.spend("resting", REST_MS);
+    const swapped = this.session.swapWithStorage(partyIndex, storageIndex);
+    if (!swapped.ok) throw new Stuck(`Could not swap with storage: ${swapped.error}`);
+  }
+
   lures(): number {
     const { catalog } = this.context.world;
     const { inventory } = this.session.data;

@@ -4,6 +4,7 @@ import {
   type Quest,
   type QuestObjective,
 } from "@/domain/quest/quest";
+import type { Creature } from "@/domain/creature/creature";
 import { MAX_PARTY_SIZE } from "@/domain/save/saveData";
 import { levelRange } from "@/domain/world/encounter";
 import { areaAt, type Area } from "@/domain/world/worldMap";
@@ -34,9 +35,16 @@ export interface QuestScript {
   readonly challenge: (setBattleId: string) => readonly string[];
 }
 
+/** A team member left in storage while a creature tamed to be shown takes its place. */
+interface Loan {
+  readonly shownUid: string;
+  readonly storedUid: string;
+}
+
 /** Plays a quest from accepting it to handing it in; throws `Stuck` if the bot cannot finish it. */
 export function playQuest(bot: Bot, world: EvalWorld, quest: Quest, script: QuestScript): void {
   const { session } = bot;
+  const loans: Loan[] = [];
   if (session.data.quests[quest.id] === undefined) {
     bot.talkTo(quest.giverId, script.offer(quest.id));
     session.acceptQuest(quest.id);
@@ -53,7 +61,7 @@ export function playQuest(bot: Bot, world: EvalWorld, quest: Quest, script: Ques
       (objectiveProgress(session.data.quests, quest, session.questHoldings()).find(
         (progress) => progress.objective === next.objective,
       )?.done ?? 0) >= next.objective.count;
-    work(bot, world, quest, next.objective, done, script);
+    work(bot, world, quest, next.objective, done, script, loans);
   }
   bot.talkTo(quest.turnInId, script.complete(quest.id));
   const granted = session.completeQuest(quest.id);
@@ -67,6 +75,7 @@ export function playQuest(bot: Bot, world: EvalWorld, quest: Quest, script: Ques
       ),
     );
   }
+  for (const loan of loans) giveBack(bot, loan);
 }
 
 function work(
@@ -76,6 +85,7 @@ function work(
   objective: QuestObjective,
   done: () => boolean,
   script: QuestScript,
+  loans: Loan[],
 ): void {
   switch (objective.kind) {
     case "visit":
@@ -104,9 +114,11 @@ function work(
     case "deliver":
       obtain(bot, world, objective.itemId);
       return;
-    case "show":
-      tameFor(bot, world, objective.speciesId);
+    case "show": {
+      const loan = tameFor(bot, world, objective.speciesId);
+      if (loan !== null) loans.push(loan);
       return;
+    }
     case "dig":
       digFor(bot, world, objective.speciesId);
       return;
@@ -187,8 +199,11 @@ function approachesAround(
   return tiles;
 }
 
-/** Tames a creature of the species into the team, from wherever it is met most often. */
-function tameFor(bot: Bot, world: EvalWorld, speciesId: string): void {
+/**
+ * Tames a creature of the species from wherever it is met most often. With a full team it goes to
+ * storage, and the bot brings it into the team at a shelter in place of its lowest member.
+ */
+function tameFor(bot: Bot, world: EvalWorld, speciesId: string): Loan | null {
   let best: { mapId: string; area: string | null; share: number } | null = null;
   for (const mapId of world.maps.keys()) {
     const table = world.tableOf(mapId);
@@ -198,15 +213,44 @@ function tameFor(bot: Bot, world: EvalWorld, speciesId: string): void {
     if (best === null || share > best.share) best = { mapId, area: ground.area, share };
   }
   if (best === null) throw new Stuck(`${speciesId} lives nowhere`);
-  const inTeam = () => bot.session.data.party.some((creature) => creature.speciesId === speciesId);
-  if (bot.session.data.party.length >= MAX_PARTY_SIZE && !inTeam()) {
-    throw new Stuck(`Team is full, so a tamed ${speciesId} would go to storage`);
-  }
+  const isWanted = (creature: Creature) => creature.speciesId === speciesId;
+  const inTeam = () => bot.session.data.party.some(isWanted);
+  const held = () => inTeam() || bot.session.data.storage.some(isWanted);
   bot.hunt(
     best,
     (id) => id === speciesId,
-    inTeam,
+    held,
     MAX_HUNT_STEPS,
     () => stockLures(bot, world),
   );
+  if (inTeam()) return null;
+  const { party, storage } = bot.session.data;
+  if (party.length < MAX_PARTY_SIZE) throw new Stuck(`A tamed ${speciesId} went to storage`);
+  const storageIndex = storage.findIndex(isWanted);
+  const partyIndex = lowestMember(party);
+  const shown = storage[storageIndex];
+  const stored = party[partyIndex];
+  if (shown === undefined || stored === undefined) {
+    throw new Stuck(`No ${speciesId} in storage to bring into the team`);
+  }
+  bot.swapAtShelter(partyIndex, storageIndex);
+  return { shownUid: shown.uid, storedUid: stored.uid };
+}
+
+/** The team's lowest-level member other than the lead. */
+function lowestMember(party: readonly Creature[]): number {
+  let lowest = 1;
+  for (let index = 2; index < party.length; index += 1) {
+    if ((party[index]?.level ?? Infinity) < (party[lowest]?.level ?? Infinity)) lowest = index;
+  }
+  return lowest;
+}
+
+/** Puts back the team member a shown creature replaced, at the next shelter. */
+function giveBack(bot: Bot, loan: Loan): void {
+  const { party, storage } = bot.session.data;
+  const partyIndex = party.findIndex((creature) => creature.uid === loan.shownUid);
+  const storageIndex = storage.findIndex((creature) => creature.uid === loan.storedUid);
+  if (partyIndex < 0 || storageIndex < 0) throw new Stuck("A lent team member went missing");
+  bot.swapAtShelter(partyIndex, storageIndex);
 }
