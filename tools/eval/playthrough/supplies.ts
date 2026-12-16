@@ -17,14 +17,29 @@ export function obtainByGathering(bot: Bot, world: EvalWorld, itemId: string): v
   bot.gatherFrom(new Set(nodes.filter((node) => node.level <= skill).map((node) => node.id)));
 }
 
-function gatherNodesFor(world: EvalWorld, itemId: string) {
-  const { catalog } = world;
+/** Digs once where the species can turn up in stone, or anywhere for `null`, practising first if needed. */
+export function digFor(bot: Bot, world: EvalWorld, speciesId: string | null): void {
+  const sites = placedNodes(world).filter(
+    (node) =>
+      node.profession === "digging" &&
+      (speciesId === null || node.finds.some((find) => find.speciesId === speciesId)),
+  );
+  const easiest = Math.min(...sites.map((node) => node.level));
+  if (!Number.isFinite(easiest)) throw new Stuck(`Nowhere to dig up ${speciesId ?? "anything"}`);
+  bot.trainProfession("digging", easiest);
+  const skill = bot.professionLevel("digging");
+  bot.gatherFrom(new Set(sites.filter((node) => node.level <= skill).map((node) => node.id)));
+}
+
+function placedNodes(world: EvalWorld) {
   const ids = new Set(
     [...world.maps.values()].flatMap((map) => map.gatherSpots.map((spot) => spot.nodeId)),
   );
-  return [...ids]
-    .map((id) => catalog.gatherNode(id))
-    .filter((node) => node.yield.itemId === itemId);
+  return [...ids].map((id) => world.catalog.gatherNode(id));
+}
+
+function gatherNodesFor(world: EvalWorld, itemId: string) {
+  return placedNodes(world).filter((node) => node.yield.itemId === itemId);
 }
 
 /** Makes the item once, gathering what it needs and practising the profession first if needed. */

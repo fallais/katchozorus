@@ -36,6 +36,13 @@ export interface WorkObjective {
   readonly count: number;
 }
 
+/** Dig up creatures kept in stone, from any dig site. `null` matches any find. */
+export interface DigObjective {
+  readonly kind: "dig";
+  readonly speciesId: string | null;
+  readonly count: number;
+}
+
 /** Hand items over to the turn-in character, who takes them when the quest is handed in. */
 export interface DeliverObjective {
   readonly kind: "deliver";
@@ -55,7 +62,12 @@ export type HandInObjective = DeliverObjective | ShowObjective;
 
 /** Something the player must do while a quest is active. */
 export type QuestObjective =
-  CreatureObjective | VisitObjective | SetBattleObjective | WorkObjective | HandInObjective;
+  | CreatureObjective
+  | VisitObjective
+  | SetBattleObjective
+  | WorkObjective
+  | DigObjective
+  | HandInObjective;
 
 /** What the player carries, against which hand-in objectives are checked. */
 export interface QuestHoldings {
@@ -102,7 +114,8 @@ export type QuestEvent =
   | { readonly kind: CreatureObjective["kind"]; readonly speciesId: string; readonly mapId: string }
   | { readonly kind: "visit"; readonly mapId: string; readonly area: string }
   | { readonly kind: "setBattle"; readonly setBattleId: string }
-  | { readonly kind: WorkObjective["kind"]; readonly itemId: string; readonly amount: number };
+  | { readonly kind: WorkObjective["kind"]; readonly itemId: string; readonly amount: number }
+  | { readonly kind: "dig"; readonly speciesId: string };
 
 export const isCompleted = (log: QuestLog, questId: string): boolean =>
   log[questId]?.state === "completed";
@@ -177,6 +190,11 @@ function advance(objective: QuestObjective, event: QuestEvent): number {
         objective.kind === event.kind &&
         objective.itemId === event.itemId
         ? event.amount
+        : 0;
+    case "dig":
+      return event.kind === "dig" &&
+        (objective.speciesId === null || objective.speciesId === event.speciesId)
+        ? 1
         : 0;
     case "defeat":
     case "catch":

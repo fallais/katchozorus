@@ -10,7 +10,7 @@ import { areaAt, type Area } from "@/domain/world/worldMap";
 import { huntingGround, trainingGround } from "../story";
 import { bestGroundFor, shareOf } from "../wildlife";
 import { Stuck, type Bot } from "./bot";
-import { craftOnce, obtain, obtainByGathering, stockLures } from "./supplies";
+import { craftOnce, digFor, obtain, obtainByGathering, stockLures } from "./supplies";
 import type { Approach } from "./navigation";
 import type { EvalWorld } from "../world";
 import { FIGHTER } from "../battlePolicy";
@@ -106,6 +106,9 @@ function work(
       return;
     case "show":
       tameFor(bot, world, objective.speciesId);
+      return;
+    case "dig":
+      digFor(bot, world, objective.speciesId);
       return;
   }
 }

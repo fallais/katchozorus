@@ -440,6 +440,7 @@ export class GameSession {
     for (const [itemId, amount] of Object.entries(items)) {
       this.recordQuestEvent({ kind: "gather", itemId, amount });
     }
+    if (fossil !== null) this.recordQuestEvent({ kind: "dig", speciesId: fossil.speciesId });
     return ok({
       items,
       xp,

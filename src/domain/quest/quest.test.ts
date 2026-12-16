@@ -169,6 +169,37 @@ describe("recordQuestEvent for gathering and crafting", () => {
   });
 });
 
+describe("recordQuestEvent for digs", () => {
+  const dig = quest({
+    objectives: [
+      { kind: "dig", speciesId: "spiral", count: 2 },
+      { kind: "dig", speciesId: null, count: 3 },
+    ],
+  });
+
+  it("counts every find of the species, again or new, and any find for an open objective", () => {
+    let log = acceptQuest({}, dig);
+    log = recordQuestEvent(log, [dig], { kind: "dig", speciesId: "spiral" });
+    log = recordQuestEvent(log, [dig], { kind: "dig", speciesId: "claw" });
+    log = recordQuestEvent(log, [dig], { kind: "dig", speciesId: "spiral" });
+    log = recordQuestEvent(log, [dig], { kind: "dig", speciesId: "spiral" });
+    expect(log.q).toEqual({ state: "active", progress: [2, 3] });
+  });
+
+  it("ignores gathering, battles and other quests' finds", () => {
+    const log = acceptQuest(
+      {},
+      quest({ objectives: [{ kind: "dig", speciesId: "spiral", count: 1 }] }),
+    );
+    const only = quest({ objectives: [{ kind: "dig", speciesId: "spiral", count: 1 }] });
+    expect(recordQuestEvent(log, [only], { kind: "gather", itemId: "spiral", amount: 1 })).toBe(
+      log,
+    );
+    expect(recordQuestEvent(log, [only], defeat("spiral"))).toBe(log);
+    expect(recordQuestEvent(log, [only], { kind: "dig", speciesId: "claw" })).toBe(log);
+  });
+});
+
 describe("hand-in objectives", () => {
   const gift = quest({
     turnInId: "weaver",

@@ -598,6 +598,8 @@ export const en = {
         `Bring ${item}: ${done}/${count}`,
       show: (species: string, done: number, count: number): string =>
         `Have a ${species} in your team: ${done}/${count}`,
+      dig: (species: string | null, done: number, count: number): string =>
+        `Dig ${species === null ? "creatures" : species} out of the stone: ${done}/${count}`,
       reportTo: (name: string): string => `Report to ${name}.`,
     },
   },

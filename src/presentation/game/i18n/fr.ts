@@ -588,6 +588,8 @@ export const fr: Messages = {
       craft: (item, done, count) => `Fabriquer : ${item} ${done}/${count}`,
       deliver: (item, done, count) => `Apporter : ${item} ${done}/${count}`,
       show: (species, done, count) => `Avoir un ${species} dans l'équipe : ${done}/${count}`,
+      dig: (species, done, count) =>
+        `Dégager ${species === null ? "des créatures" : `un ${species}`} de la pierre : ${done}/${count}`,
       reportTo: (name) => `Retourne voir ${name}.`,
     },
   },

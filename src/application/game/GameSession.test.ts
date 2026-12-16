@@ -103,6 +103,15 @@ const catalog = makeCatalog({
       reward: { xp: 0, money: 0, items: {} },
     },
     {
+      id: "unearth",
+      giverId: "digger",
+      turnInId: "digger",
+      requires: [],
+      level: 2,
+      objectives: [{ kind: "dig", speciesId: "wildling", count: 1 }],
+      reward: { xp: 0, money: 5, items: {} },
+    },
+    {
       id: "gift",
       giverId: "weaver",
       turnInId: "weaver",
@@ -558,6 +567,14 @@ describe("GameSession", () => {
     const crafted = game.craft("salve");
     expect(crafted.ok && crafted.value.questAdvanced).toBe(true);
     expect(game.data.quests.herbs).toEqual({ state: "active", progress: [3, 1] });
+  });
+
+  it("counts what a dig turns up in stone towards quests", () => {
+    const game = newGame();
+    game.acceptQuest("unearth");
+    const dug = game.gather({ id: "dig-1", nodeId: "bones" });
+    expect(dug.ok && dug.value.questAdvanced).toBe(true);
+    expect(game.data.quests.unearth).toEqual({ state: "active", progress: [1] });
   });
 
   it("buys from a character's shop, as much as the purse allows", () => {

@@ -279,6 +279,16 @@ describe("quests", () => {
     }
   });
 
+  it("only ask to dig up creatures a dig site turns up", () => {
+    const dug = new Set<string>(GATHER_NODES.flatMap((node) => node.finds.map((f) => f.speciesId)));
+    for (const quest of QUESTS) {
+      for (const objective of quest.objectives) {
+        if (objective.kind !== "dig" || objective.speciesId === null) continue;
+        expect(dug.has(objective.speciesId), quest.id).toBe(true);
+      }
+    }
+  });
+
   it("only ask to show creatures that live somewhere", () => {
     const living = new Set<string>(
       Object.values(ENCOUNTER_TABLES).flatMap((table) =>
@@ -327,6 +337,16 @@ describe("quests", () => {
     for (const quest of QUESTS) {
       const caps = capsBefore(quest.id);
       for (const objective of quest.objectives) {
+        if (objective.kind === "dig") {
+          const sites = GATHER_NODES.filter((node) =>
+            node.finds.some(
+              (find) => objective.speciesId === null || find.speciesId === objective.speciesId,
+            ),
+          );
+          const reachable = sites.some((site) => site.level <= caps.digging);
+          expect(reachable, `${quest.id} → ${objective.speciesId ?? "any find"}`).toBe(true);
+          continue;
+        }
         if (
           objective.kind !== "gather" &&
           objective.kind !== "craft" &&

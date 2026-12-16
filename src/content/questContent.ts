@@ -1,6 +1,7 @@
 import type {
   CreatureObjective,
   DeliverObjective,
+  DigObjective,
   Quest,
   SetBattleObjective,
   ShowObjective,
@@ -33,6 +34,7 @@ type ContentObjective =
   | VisitObjective
   | (SetBattleObjective & { readonly setBattleId: SetBattleId })
   | (WorkObjective & { readonly itemId: ItemId })
+  | (DigObjective & { readonly speciesId: SpeciesId | null })
   | (DeliverObjective & { readonly itemId: ItemId })
   | (ShowObjective & { readonly speciesId: SpeciesId });
 
