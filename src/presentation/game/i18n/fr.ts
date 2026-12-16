@@ -102,6 +102,18 @@ export const fr: Messages = {
       knownFossil: (species) => `Encore un ${species}, gardé dans la pierre.`,
     },
     signs: {
+      "hornwatch.camp":
+        "HORNWATCH\nUne palissade sur une butte au-dessus de la plaine. D'ici, on peut compter chaque troupeau.",
+      "hornwatch.fire":
+        "Un feu d'herbe sèche et de bouse, qui brûle bas. Des pointes de cornes sont alignées sur les pierres tout autour.",
+      "hornwatch.hut":
+        "Une hutte de la plaine, aux montants de porte sculptés de collerettes et de cornes.",
+      "hornwatch.shelter":
+        "La hutte de Brisa. Par les fentes du mur, toute la plaine murmure et meugle la nuit durant. Tu te reposes un moment.",
+      "hornfield.heap":
+        "Un tas de pierres rondes et lisses au bord du chemin. Au-delà, l'herbe laisse place au sable rouge, et le chemin continue vers le sud.",
+      "hornfield.skull":
+        "Un grand crâne à cornes, blanchi par le soleil. Une corne de front porte une rangée de profondes marques de dents, et l'os a repoussé par-dessus.",
       "longhearth.camp":
         "LONGHEARTH\nDeux huttes autour d'un feu qui ne s'est pas éteint depuis trois vies.",
       "longhearth.fire":
@@ -148,7 +160,6 @@ export const fr: Messages = {
         "Un tas de pierres rondes et lisses sur un récif en pleine mer, comme celles de la plaine de Redbed. Quelque chose de très grand s'est reposé ici.",
       "stepping-isles.last-heap":
         "Le dernier tas. À l'ouest, le récif se perd dans le sable mouillé et ferme, et des falaises blanches brillent, basses, de l'autre côté de l'eau.",
-      "hornfield.cairn": "Un crâne à cornes, posé face à la plaine.",
       "flaming-cliffs.cairn": "Un pilier de grès rouge, gravé d'un nid d'œufs ronds.",
       "greatriver.cairn": "Un crâne énorme au long museau étroit, à moitié enfoncé dans la boue.",
       "titan-plains.cairn":

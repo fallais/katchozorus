@@ -343,6 +343,28 @@ export const SET_BATTLES = [
       },
     },
   },
+  {
+    id: "hornwater-tyrannosaurus",
+    speciesId: "tyrannosaurus",
+    level: 74,
+    questId: "the-tyrant",
+    text: {
+      en: {
+        challenge: [
+          "The herd at the lake goes quiet all at once. Every horned head turns the same way, toward the mud on the east shore.",
+          "What lies there gets up slowly, the way old things do: a head as long as you are, on a body as long as a hut, and two tiny arms folded under its chest.",
+          "The old tyrant breathes in, tasting the air, and turns its head from the herd to you.",
+        ],
+      },
+      fr: {
+        challenge: [
+          "Le troupeau du lac se tait d'un coup. Toutes les têtes à cornes se tournent du même côté, vers la boue de la rive est.",
+          "Ce qui y est couché se relève lentement, comme les vieilles choses : une tête aussi longue que toi, sur un corps aussi long qu'une hutte, et deux bras minuscules repliés sous la poitrine.",
+          "Le vieux tyran inspire, goûte l'air, et détourne la tête du troupeau vers toi.",
+        ],
+      },
+    },
+  },
 ] as const satisfies readonly SetBattleContent[];
 
 export type SetBattleId = (typeof SET_BATTLES)[number]["id"];

@@ -26,11 +26,13 @@ The route runs west from the Chalk Coast up the great river to Firstbloom, north
    - The Drowned Ford: a whole Pachyrhinosaurus herd drowned crossing the river in flood, as at the real Pipestone Creek bonebed, and an old bull guards the bar below their bones (set battle).
    - Stones Under the Snow: the giants' stone heaps lie under the moss, from when the north was warm; they lead west to Hornfield.
    - Side quests: The Armour That Kept Its Colour (a Borealopelta in stone kept its skin, dark above and pale beneath, so even armour hid from something), The Lump on Its Nose (Pachyrhinosaurus has a boss of bone, not a lost horn).
-4. **Hornfield (Lv 68–72).** Open floodplain of horned and dome-headed herds, and the tyrant.
-   - Bitten Horns: a Triceratops horn healed over a tyrant's bite: they fought and lived.
-   - Domes at the Gate: Pachycephalosaurus butt the palisade; beat three.
-   - The Tyrant: an old Tyrannosaurus follows the horned herd to the river (set battle).
-   - The Stones Go South: the heaps turn south, toward the red dunes.
+4. **Hornfield (Lv 69–72), built.** Open floodplain of horned and dome-headed herds, and the tyrant. Hornwatch is a village on a rise: Brisa leads it, Oddo keeps the gate, Tor hunts and Wren counts horns.
+   - Out of the Trees: Hesk sends the player west to Brisa, who knows three heaps at the south end of the plain.
+   - Bitten Horns: a Triceratops brow horn healed over a bite, so it turned to fight and lived; a tamed one shows the horns are solid bone.
+   - Domes at the Gate: Pachycephalosaurus butt Hornwatch's gate; beat three. A dome with a healed dent shows they really hit each other.
+   - The Tyrant: an old Tyrannosaurus lies in the mud by the lake and the herd is afraid to drink (set battle). A bite that goes through bone, and arms too short to scratch its chin.
+   - The Stones Go South: the three heaps at the south end of the plain point south, to the red sands and Duneholm's egg-readers.
+   - Side quests: A Crown of Spikes (Styracosaurus's six frill spikes are too thin to fight with, made for showing), The Club Tail (Ankylosaurus has bone plates even on its eyelids, and a club of fused bone on a stiffened tail).
 5. **Flaming Cliffs (Lv 70–74).** Red dunes and cliffs that glow at sunset. Duneholm's egg-readers dig old nests.
    - The Egg Thief: the Oviraptor the dune-folk call an egg thief is sitting on its own eggs, as a real fossil showed.
    - Locked in Stone: a Velociraptor and a Protoceratops locked in a fight, buried together by a falling dune.

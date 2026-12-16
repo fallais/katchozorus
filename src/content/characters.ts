@@ -721,6 +721,59 @@ export const CHARACTERS = [
     },
   },
   {
+    id: "brisa",
+    look: "chief",
+    text: {
+      en: {
+        name: "Brisa of Hornwatch",
+        idle: "From the rise you can see every herd on the plain, and every herd can see you. That's the bargain, out here.",
+      },
+      fr: {
+        name: "Brisa de Hornwatch",
+        idle: "Depuis la butte, on voit chaque troupeau de la plaine, et chaque troupeau te voit. C'est le marché, par ici.",
+      },
+    },
+  },
+  {
+    id: "oddo",
+    look: "warden",
+    text: {
+      en: { name: "Oddo", idle: "I keep the south gate. Mostly I keep it from being butted down." },
+      fr: {
+        name: "Oddo",
+        idle: "Je garde la porte sud. Surtout, je l'empêche de se faire défoncer à coups de tête.",
+      },
+    },
+  },
+  {
+    id: "tor",
+    look: "hunter",
+    text: {
+      en: {
+        name: "Tor",
+        idle: "Nobody hunts the club-tails. You only hunt something you can get close to.",
+      },
+      fr: {
+        name: "Tor",
+        idle: "Personne ne chasse les queues-à-massue. On ne chasse que ce dont on peut s'approcher.",
+      },
+    },
+  },
+  {
+    id: "wren",
+    look: "apprentice",
+    text: {
+      en: {
+        name: "Wren",
+        idle: "I count horns. Three on the big ones, one on the frilly ones and lots on their frills. I'm up to four thousand.",
+      },
+      fr: {
+        name: "Wren",
+        idle: "Je compte les cornes. Trois sur les gros, une sur ceux à collerette, et plein sur leurs collerettes. J'en suis à quatre mille.",
+      },
+    },
+  },
+  {
     id: "imke",
     look: "beachcomber",
     text: {

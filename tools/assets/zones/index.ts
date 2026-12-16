@@ -2,6 +2,7 @@ import { ashmereWoods } from "./ashmereWoods";
 import { emberstrand } from "./emberstrand";
 import { fernhollowCave } from "./fernhollowCave";
 import { greypineHeights } from "./greypineHeights";
+import { hornfield } from "./hornfield";
 import { lastwaterBasin } from "./lastwaterBasin";
 import { longneckPlains } from "./longneckPlains";
 import { longnightForest } from "./longnightForest";
@@ -44,6 +45,7 @@ export const ZONES: readonly ZoneBlueprint[] = [
   chalkCoast(),
   wealdwood(),
   longnightForest(),
+  hornfield(),
   dryHeart(),
   fernwallHighlands(),
   firstWall(),

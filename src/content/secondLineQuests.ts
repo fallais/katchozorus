@@ -6,7 +6,8 @@ import type { QuestContent } from "./questContent";
  * her brother leads the way across to a younger land. Chalkmouth, the first place there, has never
  * seen a giant, and sends the player up the great river to Firstbloom, round the first tree to
  * flower, where the songs say the giants went north before any flower opened. At Longhearth, which keeps
- * its fire through the polar winter's weeks of dark, their stones lie under the moss and lead west.
+ * its fire through the polar winter's weeks of dark, their stones lie under the moss and lead west,
+ * to Hornfield's horned herds and their old tyrant, and then south.
  */
 export const SECOND_LINE_QUESTS: readonly QuestContent[] = [
   {
@@ -664,6 +665,240 @@ export const SECOND_LINE_QUESTS: readonly QuestContent[] = [
           "Vers l'ouest, donc. Les tas vont vers l'ouest, vers les plaines ouvertes où vont les troupeaux à cornes : Hornfield, après le gué et au pied des montagnes.",
           "Alors tes géants sont passés ici, quand cette forêt était chaude, avant la première fleur et bien avant le premier feu. Puis ils sont partis vers l'ouest, hors des arbres.",
           "Emporte un peu du feu avec toi. Pas la flamme : l'habitude. Garde quelque chose allumé, quand il fait noir.",
+        ],
+      },
+    },
+  },
+  {
+    id: "out-of-the-trees",
+    giverId: "hesk",
+    turnInId: "brisa",
+    requires: ["stones-under-the-snow"],
+    level: 70,
+    objectives: [],
+    reward: { xp: 13000, money: 2800, items: {} },
+    text: {
+      en: {
+        title: "Out of the Trees",
+        offer: [
+          "West of the ford the pines thin out, and then there's nothing but grass to the mountains: Hornfield. The folk there live behind a palisade on a rise, watching the herds. Brisa leads them.",
+          "She'll want to know why a stranger is following stones across her plain. Tell her Hesk sent you. She owes me a winter.",
+        ],
+        accepted:
+          "Over the ford and west, out of the trees. You'll see the palisade on its rise from a long way off.",
+        summary:
+          "The giants' heaps lead west out of the forest to Hornfield. Go to Brisa, at Hornwatch, on the rise above the plain.",
+        reminder: "West over the ford, to Hornwatch on its rise. Brisa leads them.",
+        complete: [
+          "Hesk sent you? Then Hesk wants something. No, sit: if she sent you, you're welcome at the fire.",
+          "Heaps of stones, going west and then south? I know them. There are three at the south end of the plain. Nobody touches them.",
+          "But you'll need to learn the plain before you go poking at its stones. Out here, everything is horns, and something is always watching the horns.",
+        ],
+      },
+      fr: {
+        title: "Hors des arbres",
+        offer: [
+          "À l'ouest du gué, les pins s'éclaircissent, puis il n'y a plus que de l'herbe jusqu'aux montagnes : Hornfield. Les gens de là-bas vivent derrière une palissade, sur une butte, à surveiller les troupeaux. C'est Brisa qui les mène.",
+          "Elle voudra savoir pourquoi un étranger suit des pierres à travers sa plaine. Dis-lui que c'est Hesk qui t'envoie. Elle me doit un hiver.",
+        ],
+        accepted:
+          "Passe le gué et va vers l'ouest, hors des arbres. Tu verras la palissade sur sa butte de très loin.",
+        summary:
+          "Les tas de pierres des géants mènent vers l'ouest, hors de la forêt, jusqu'à Hornfield. Va trouver Brisa, à Hornwatch, sur la butte au-dessus de la plaine.",
+        reminder:
+          "À l'ouest après le gué, jusqu'à Hornwatch sur sa butte. C'est Brisa qui les mène.",
+        complete: [
+          "C'est Hesk qui t'envoie ? Alors Hesk veut quelque chose. Non, assieds-toi : si c'est elle qui t'envoie, tu es le bienvenu au feu.",
+          "Des tas de pierres, qui vont vers l'ouest puis vers le sud ? Je les connais. Il y en a trois au bout sud de la plaine. Personne n'y touche.",
+          "Mais il faudra apprendre la plaine avant d'aller fouiller ses pierres. Ici, tout n'est que cornes, et il y a toujours quelque chose qui surveille les cornes.",
+        ],
+      },
+    },
+  },
+  {
+    id: "bitten-horns",
+    giverId: "brisa",
+    turnInId: "brisa",
+    requires: ["out-of-the-trees"],
+    level: 70,
+    objectives: [{ kind: "show", speciesId: "triceratops", count: 1 }],
+    reward: { xp: 13400, money: 2900, items: { "emberroot-tonic": 3 } },
+    text: {
+      en: {
+        title: "Bitten Horns",
+        offer: [
+          "See the skull out on the plain, east of the path? A three-horn's. Look at its brow horn: there's a bite in it, teeth marks you could lay your fingers in. And the bone has grown back over them.",
+          "It was bitten, and it lived, and it went on living long enough to heal. I want to see what kind of beast takes a bite like that and walks away. Tame a three-horn and bring it to me.",
+        ],
+        accepted:
+          "The three-horns graze the middle of the plain. Mind the frills: they swing them.",
+        summary:
+          "Brisa found a Triceratops skull with a bite in its horn that healed over. Tame a Triceratops on the Horn Plain and show it to Brisa at Hornwatch.",
+        reminder: "A three-horn from the plain. Bring it to the fire.",
+        complete: [
+          "Look at the size of that frill, and the brow horns, longer than my arm. Solid bone, right through.",
+          "Whatever bit the one on the plain, it bit the horn, so the three-horn must have been facing it. It turned to fight, and it won, or at least it didn't lose.",
+          "There's only one thing on this plain with teeth that size. You'll meet it soon enough.",
+        ],
+      },
+      fr: {
+        title: "Cornes mordues",
+        offer: [
+          "Tu vois le crâne là-bas dans la plaine, à l'est du chemin ? Celui d'un trois-cornes. Regarde sa corne de front : il y a une morsure dedans, des marques de dents où tu pourrais poser les doigts. Et l'os a repoussé par-dessus.",
+          "Il a été mordu, il a survécu, et il a vécu assez longtemps pour guérir. Je veux voir quel genre de bête prend une morsure pareille et s'en va. Apprivoise un trois-cornes et amène-le-moi.",
+        ],
+        accepted:
+          "Les trois-cornes broutent au milieu de la plaine. Méfie-toi des collerettes : ils les balancent.",
+        summary:
+          "Brisa a trouvé un crâne de Triceratops avec une morsure dans la corne, refermée par l'os. Apprivoise un Triceratops sur la Horn Plain et montre-le à Brisa, à Hornwatch.",
+        reminder: "Un trois-cornes de la plaine. Amène-le au feu.",
+        complete: [
+          "Regarde-moi la taille de cette collerette, et les cornes de front, plus longues que mon bras. De l'os plein, d'un bout à l'autre.",
+          "Ce qui a mordu celui de la plaine a mordu la corne, alors le trois-cornes lui faisait face. Il s'est retourné pour se battre, et il a gagné, ou du moins il n'a pas perdu.",
+          "Il n'y a qu'une seule chose dans cette plaine avec des dents de cette taille. Tu la rencontreras bien assez tôt.",
+        ],
+      },
+    },
+  },
+  {
+    id: "domes-at-the-gate",
+    giverId: "oddo",
+    turnInId: "oddo",
+    requires: ["bitten-horns"],
+    level: 71,
+    objectives: [{ kind: "defeat", speciesId: "pachycephalosaurus", mapId: "hornfield", count: 3 }],
+    reward: { xp: 13800, money: 3000, items: { "forkfern-wrap": 2 } },
+    text: {
+      en: {
+        title: "Domes at the Gate",
+        offer: [
+          "Every spring the dome-heads come down off the rocks and start butting things. Each other, mostly. This year, my gate.",
+          "Their heads are solid bone on top, thick as a hearthstone, and they don't seem to feel it. Three of them have been at the posts since dawn. Chase them back up to the rocks for me.",
+        ],
+        accepted:
+          "They come from the rocks north-east of the village. Don't stand in front of one.",
+        summary:
+          "Pachycephalosaurus have been butting Hornwatch's gate. Beat 3 Pachycephalosaurus in Hornfield, then go back to Oddo at the south gate.",
+        reminder: "Three dome-heads, back up to the rocks north-east.",
+        complete: [
+          "That's the gate saved for another year. The posts are dented, look. Dented!",
+          "Tor found a dome once with a dent in it, healed over, just like Brisa's bitten horn. So they do hit each other, and hard. I'd always wondered whether they were just showing off.",
+        ],
+      },
+      fr: {
+        title: "Des dômes à la porte",
+        offer: [
+          "Chaque printemps, les têtes-dures descendent des rochers et se mettent à cogner sur tout. Entre eux, surtout. Cette année, sur ma porte.",
+          "Le dessus de leur tête est en os plein, épais comme une pierre de foyer, et ils n'ont pas l'air de le sentir. Trois d'entre eux s'en prennent aux poteaux depuis l'aube. Renvoie-les sur leurs rochers.",
+        ],
+        accepted:
+          "Ils viennent des rochers au nord-est du village. Ne te mets pas devant l'un d'eux.",
+        summary:
+          "Des Pachycephalosaurus défoncent la porte de Hornwatch. Bats 3 Pachycephalosaurus à Hornfield, puis retourne voir Oddo à la porte sud.",
+        reminder: "Trois têtes-dures, renvoyés sur les rochers au nord-est.",
+        complete: [
+          "La porte est sauvée pour un an de plus. Les poteaux sont cabossés, regarde. Cabossés !",
+          "Tor a trouvé un jour un dôme avec un creux dedans, refermé, comme la corne mordue de Brisa. Donc ils se cognent bien, et fort. Je m'étais toujours demandé s'ils ne faisaient que se montrer.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-tyrant",
+    giverId: "brisa",
+    turnInId: "brisa",
+    requires: ["domes-at-the-gate"],
+    level: 72,
+    objectives: [{ kind: "setBattle", setBattleId: "hornwater-tyrannosaurus", count: 1 }],
+    reward: { xp: 14600, money: 3200, items: { "black-glass-lure": 3 } },
+    text: {
+      en: {
+        title: "The Tyrant",
+        offer: [
+          "The one that bit that horn is still on the plain. Old, now, and slower, so it doesn't chase. It lies in the mud by the lake and waits for the herd to come and drink.",
+          "It can smell a calf from the far side of the plain, and its bite goes through bone like ours goes through bread. The herd won't drink, and they're starting to thin.",
+          "You came across the sea. Go down to the water and face it.",
+        ],
+        accepted:
+          "West of the plain, down to the lake. It lies on the east shore, in the mud. You'll know.",
+        summary:
+          "An old Tyrannosaurus lies by the lake and the horned herd is afraid to drink. Face it on the east shore of Hornwater, then go back to Brisa.",
+        reminder: "The tyrant, in the mud on the east shore of the lake.",
+        complete: [
+          "It's gone off into the hills? Then the herd will drink tonight. Wren's already counting them down to the water.",
+          "You know what struck me, all those years watching it? Those little arms. A head that could bite a three-horn's horn, and arms it couldn't scratch its own chin with.",
+          "Now. The stones. Go and look at the three at the south end of the plain.",
+        ],
+        completeIfTamed: [
+          "It's walking behind you. The tyrant of Hornfield, walking behind a stranger like a calf behind its mother.",
+          "Keep it away from the herd, and away from Wren. Those little arms couldn't hurt a fly. The rest of it could.",
+          "Now. The stones. Go and look at the three at the south end of the plain.",
+        ],
+      },
+      fr: {
+        title: "Le tyran",
+        offer: [
+          "Celui qui a mordu cette corne est toujours dans la plaine. Vieux, maintenant, et plus lent, alors il ne poursuit plus. Il se couche dans la boue près du lac et attend que le troupeau vienne boire.",
+          "Il sent un petit depuis l'autre bout de la plaine, et sa morsure traverse l'os comme la nôtre traverse le pain. Le troupeau n'ose plus boire, et il commence à maigrir.",
+          "Tu as traversé la mer. Descends au bord de l'eau et affronte-le.",
+        ],
+        accepted:
+          "À l'ouest de la plaine, jusqu'au lac. Il est couché sur la rive est, dans la boue. Tu le reconnaîtras.",
+        summary:
+          "Un vieux Tyrannosaurus est couché au bord du lac, et le troupeau à cornes n'ose plus boire. Affronte-le sur la rive est de Hornwater, puis retourne voir Brisa.",
+        reminder: "Le tyran, dans la boue de la rive est du lac.",
+        complete: [
+          "Il est parti dans les collines ? Alors le troupeau boira ce soir. Wren est déjà en train de les compter jusqu'à l'eau.",
+          "Tu sais ce qui m'a frappée, toutes ces années à le regarder ? Ces petits bras. Une tête capable de mordre la corne d'un trois-cornes, et des bras qui ne lui grattent même pas le menton.",
+          "Bon. Les pierres. Va voir les trois au bout sud de la plaine.",
+        ],
+        completeIfTamed: [
+          "Il marche derrière toi. Le tyran de Hornfield, qui suit un étranger comme un petit suit sa mère.",
+          "Garde-le loin du troupeau, et loin de Wren. Ces petits bras ne feraient pas de mal à une mouche. Le reste, si.",
+          "Bon. Les pierres. Va voir les trois au bout sud de la plaine.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-stones-go-south",
+    giverId: "brisa",
+    turnInId: "brisa",
+    requires: ["the-tyrant"],
+    level: 72,
+    objectives: [{ kind: "visit", mapId: "hornfield", area: "South Heaps", count: 1 }],
+    reward: { xp: 14800, money: 3200, items: {} },
+    text: {
+      en: {
+        title: "The Stones Go South",
+        offer: [
+          "Three heaps at the south end of the plain, where the path goes down toward the red country. Go and look at them, and tell me what you see.",
+        ],
+        accepted:
+          "Down the path south of the village. The heaps are by the path, just before it leaves the grass.",
+        summary:
+          "Brisa sends you to the three stone heaps at the south end of Hornfield. Visit the South Heaps, then go back to Brisa.",
+        reminder: "The three heaps at the south end of the plain.",
+        complete: [
+          "South. Of course they go south. Everything that walks out of this plain goes south in the end, into the red sands. The wind comes back from there smelling of fire.",
+          "The dune-folk at Duneholm dig in the sand for old eggs, they say, and read them like Onni reads her cords. If your giants laid eggs on the way, the egg-readers will know.",
+          "Mind the sun down there. And mind the sand: it moves when you're not looking.",
+        ],
+      },
+      fr: {
+        title: "Les pierres vont vers le sud",
+        offer: [
+          "Trois tas au bout sud de la plaine, là où le chemin descend vers le pays rouge. Va les voir, et dis-moi ce que tu vois.",
+        ],
+        accepted:
+          "Descends le chemin au sud du village. Les tas sont au bord du chemin, juste avant qu'il quitte l'herbe.",
+        summary:
+          "Brisa t'envoie voir les trois tas de pierres au bout sud de Hornfield. Va voir les South Heaps, puis retourne voir Brisa.",
+        reminder: "Les trois tas au bout sud de la plaine.",
+        complete: [
+          "Vers le sud. Bien sûr qu'ils vont vers le sud. Tout ce qui sort de cette plaine finit par aller au sud, dans les sables rouges. Le vent qui en revient sent le feu.",
+          "Les gens des dunes, à Duneholm, creusent le sable pour trouver de vieux œufs, à ce qu'on dit, et les lisent comme Onni lit ses cordelettes. Si tes géants ont pondu en chemin, les liseurs d'œufs le sauront.",
+          "Méfie-toi du soleil, là-bas. Et du sable : il bouge quand on ne regarde pas.",
         ],
       },
     },

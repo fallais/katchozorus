@@ -88,22 +88,6 @@ function sketched(sketch: Sketch): ZoneBlueprint {
 
 const SKETCHES: readonly Sketch[] = [
   {
-    id: "hornfield",
-    name: "Hornfield",
-    seed: 64,
-    ground: "grass",
-    border: "conifer-base",
-    trail: "path",
-    hub: [44, 22],
-    cairn: { at: [47, 19], tile: "grass-skull" },
-    patches: [
-      { at: [22, 14], radius: [11, 6], tile: "dry-grass" },
-      { at: [64, 30], radius: [11, 6], tile: "dry-grass" },
-      { at: [30, 32], radius: [6, 3], tile: "water" },
-    ],
-    scatter: [{ tile: "palm-base", on: ["grass"], density: 0.01 }],
-  },
-  {
     id: "flaming-cliffs",
     name: "Flaming Cliffs",
     seed: 65,

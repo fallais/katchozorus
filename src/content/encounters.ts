@@ -534,6 +534,41 @@ export const ENCOUNTER_TABLES = {
       ],
     },
   },
+  // The plain's grass; the horned herds' plain, the dome-heads' rocks, the club-tails' thicket and
+  // the lake where everything drinks each have their own.
+  hornfield: {
+    rate: 0.12,
+    slots: [
+      { speciesId: "triceratops", minLevel: 69, maxLevel: 71, weight: 30 },
+      { speciesId: "styracosaurus", minLevel: 69, maxLevel: 71, weight: 25 },
+      { speciesId: "pachycephalosaurus", minLevel: 69, maxLevel: 71, weight: 20 },
+      { speciesId: "ankylosaurus", minLevel: 70, maxLevel: 72, weight: 15 },
+      { speciesId: "edmontosaurus", minLevel: 69, maxLevel: 71, weight: 10 },
+    ],
+    habitats: {
+      "Horn Plain": [
+        { speciesId: "triceratops", minLevel: 69, maxLevel: 71, weight: 45 },
+        { speciesId: "styracosaurus", minLevel: 69, maxLevel: 71, weight: 35 },
+        { speciesId: "edmontosaurus", minLevel: 69, maxLevel: 71, weight: 20 },
+      ],
+      "Dome Rocks": [
+        { speciesId: "pachycephalosaurus", minLevel: 69, maxLevel: 71, weight: 60 },
+        { speciesId: "styracosaurus", minLevel: 69, maxLevel: 71, weight: 20 },
+        { speciesId: "ankylosaurus", minLevel: 70, maxLevel: 72, weight: 20 },
+      ],
+      "Club Thicket": [
+        { speciesId: "ankylosaurus", minLevel: 70, maxLevel: 72, weight: 55 },
+        { speciesId: "pachycephalosaurus", minLevel: 69, maxLevel: 71, weight: 25 },
+        { speciesId: "triceratops", minLevel: 69, maxLevel: 71, weight: 20 },
+      ],
+      Hornwater: [
+        { speciesId: "triceratops", minLevel: 69, maxLevel: 71, weight: 40 },
+        { speciesId: "edmontosaurus", minLevel: 69, maxLevel: 71, weight: 35 },
+        { speciesId: "ankylosaurus", minLevel: 70, maxLevel: 72, weight: 20 },
+        { speciesId: "tyrannosaurus", minLevel: 71, maxLevel: 72, weight: 5 },
+      ],
+    },
+  },
 } as const satisfies Readonly<Record<string, ContentEncounterTable>>;
 
 export type EncounterTableId = keyof typeof ENCOUNTER_TABLES;

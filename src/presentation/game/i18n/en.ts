@@ -109,6 +109,17 @@ export const en = {
       knownFossil: (species: string): string => `Another ${species}, kept in stone.`,
     },
     signs: {
+      "hornwatch.camp":
+        "HORNWATCH\nA palisade on a rise above the plain. From here you can count every herd.",
+      "hornwatch.fire":
+        "A fire of dry grass and dung, burning low. Horn tips are lined up along the stones round it.",
+      "hornwatch.hut": "A plains hut, its doorposts carved with frills and horns.",
+      "hornwatch.shelter":
+        "Brisa's hut. Through the gaps in the wall the whole plain murmurs and lows all night. You rest a while.",
+      "hornfield.heap":
+        "A heap of smooth round stones by the path. Beyond it the grass gives way to red sand, and the path goes on south.",
+      "hornfield.skull":
+        "A great horned skull, bleached white. One brow horn has a row of deep bite marks, and the bone has grown back over them.",
       "longhearth.camp":
         "LONGHEARTH\nTwo huts round a fire that has not gone out in three lifetimes.",
       "longhearth.fire":
@@ -151,7 +162,6 @@ export const en = {
         "A heap of smooth round stones on a reef in the open sea, like the ones on the Redbed flats. Something very big rested here.",
       "stepping-isles.last-heap":
         "The last heap. West of it the reef runs out into firm wet sand, and white cliffs shine low across the water.",
-      "hornfield.cairn": "A horned skull, set facing the open plain.",
       "flaming-cliffs.cairn": "A red sandstone pillar, carved with a nest of round eggs.",
       "greatriver.cairn": "A huge skull with a long, narrow snout lies half sunk in the mud.",
       "titan-plains.cairn": "A heap of smooth round stones, each one bigger than your fist.",
