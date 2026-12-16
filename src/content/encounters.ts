@@ -32,6 +32,7 @@ export const ENCOUNTER_TABLES = {
       ],
     },
   },
+  // The fen everywhere else; the Lystrosaurus herds that left Mossbank's reeds crowd the Far Lake.
   mirefen: {
     rate: 0.12,
     slots: [
@@ -43,7 +44,18 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "meganeura", minLevel: 7, maxLevel: 9, weight: 8 },
       { speciesId: "eryops", minLevel: 8, maxLevel: 9, weight: 5 },
     ],
+    habitats: {
+      "Far Lake": [
+        { speciesId: "lystrosaurus", minLevel: 5, maxLevel: 7, weight: 40 },
+        { speciesId: "diplocaulus", minLevel: 5, maxLevel: 7, weight: 20 },
+        { speciesId: "tiktaalik", minLevel: 6, maxLevel: 8, weight: 15 },
+        { speciesId: "acanthostega", minLevel: 5, maxLevel: 8, weight: 10 },
+        { speciesId: "meganeura", minLevel: 7, maxLevel: 9, weight: 10 },
+        { speciesId: "eryops", minLevel: 8, maxLevel: 9, weight: 5 },
+      ],
+    },
   },
+  // The beach everywhere else; under the spiral cliff, the shell-crushers and fliers keep to the rocks.
   "saltreef-coast": {
     rate: 0.12,
     slots: [
@@ -55,7 +67,18 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "placodus", minLevel: 10, maxLevel: 12, weight: 7 },
       { speciesId: "nothosaurus", minLevel: 11, maxLevel: 12, weight: 5 },
     ],
+    habitats: {
+      "Spiral Rocks": [
+        { speciesId: "placodus", minLevel: 10, maxLevel: 12, weight: 30 },
+        { speciesId: "eudimorphodon", minLevel: 8, maxLevel: 11, weight: 30 },
+        { speciesId: "paradoxides", minLevel: 8, maxLevel: 10, weight: 20 },
+        { speciesId: "nothosaurus", minLevel: 11, maxLevel: 12, weight: 10 },
+        { speciesId: "ichthyosaurus", minLevel: 9, maxLevel: 12, weight: 10 },
+      ],
+    },
   },
+  // The island's grass everywhere else; the small long-necks feed in the Cropwood, and the spiral-shells
+  // and fish-catchers keep to the north beach's shallows.
   "tidewalk-isle": {
     rate: 0.12,
     slots: [
@@ -66,6 +89,19 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "dilophosaurus", minLevel: 14, maxLevel: 16, weight: 12 },
       { speciesId: "juravenator", minLevel: 14, maxLevel: 16, weight: 10 },
     ],
+    habitats: {
+      Cropwood: [
+        { speciesId: "europasaurus", minLevel: 13, maxLevel: 16, weight: 50 },
+        { speciesId: "compsognathus", minLevel: 12, maxLevel: 14, weight: 20 },
+        { speciesId: "juravenator", minLevel: 14, maxLevel: 16, weight: 20 },
+        { speciesId: "dilophosaurus", minLevel: 14, maxLevel: 16, weight: 10 },
+      ],
+      "North Beach": [
+        { speciesId: "perisphinctes", minLevel: 12, maxLevel: 15, weight: 45 },
+        { speciesId: "rhamphorhynchus", minLevel: 12, maxLevel: 15, weight: 40 },
+        { speciesId: "dilophosaurus", minLevel: 14, maxLevel: 16, weight: 15 },
+      ],
+    },
   },
   "redcrag-badlands": {
     rate: 0.12,
@@ -79,6 +115,8 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "gorgonops", minLevel: 14, maxLevel: 15, weight: 7 },
     ],
   },
+  // The open plains everywhere else; at the Warm Sands, where the long-necks bury their eggs, the
+  // Ornitholestes wait for the hatchlings.
   "longneck-plains": {
     rate: 0.12,
     slots: [
@@ -91,6 +129,14 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "camarasaurus", minLevel: 18, maxLevel: 19, weight: 3 },
       { speciesId: "torvosaurus", minLevel: 19, maxLevel: 19, weight: 2 },
     ],
+    habitats: {
+      "Warm Sands": [
+        { speciesId: "ornitholestes", minLevel: 15, maxLevel: 17, weight: 40 },
+        { speciesId: "camarasaurus", minLevel: 18, maxLevel: 19, weight: 20 },
+        { speciesId: "dryosaurus", minLevel: 15, maxLevel: 17, weight: 20 },
+        { speciesId: "pterodactylus", minLevel: 15, maxLevel: 18, weight: 20 },
+      ],
+    },
   },
   "greypine-heights": {
     rate: 0.12,
@@ -105,6 +151,8 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "monolophosaurus", minLevel: 22, maxLevel: 23, weight: 5 },
     ],
   },
+  // The lagoon shore everywhere else; the swimmers come in at the Reef Gate, and only the stone-birds,
+  // the dart-squid and the small hunters go near the Bitter Shallows.
   "stillwater-lagoon": {
     rate: 0.12,
     slots: [
@@ -116,7 +164,22 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "plesiosaurus", minLevel: 25, maxLevel: 28, weight: 13 },
       { speciesId: "ceratosaurus", minLevel: 26, maxLevel: 28, weight: 10 },
     ],
+    habitats: {
+      "Reef Gate": [
+        { speciesId: "plesiosaurus", minLevel: 25, maxLevel: 28, weight: 35 },
+        { speciesId: "belemnotheutis", minLevel: 24, maxLevel: 27, weight: 30 },
+        { speciesId: "machimosaurus", minLevel: 25, maxLevel: 27, weight: 20 },
+        { speciesId: "dimorphodon", minLevel: 24, maxLevel: 27, weight: 15 },
+      ],
+      "Bitter Shallows": [
+        { speciesId: "archaeopteryx", minLevel: 24, maxLevel: 26, weight: 35 },
+        { speciesId: "belemnotheutis", minLevel: 24, maxLevel: 27, weight: 35 },
+        { speciesId: "juravenator", minLevel: 24, maxLevel: 26, weight: 30 },
+      ],
+    },
   },
+  // The dry basin everywhere else; the herds drink at the last pool, and graze the reeds of the
+  // Greenline where the river still runs under the sand.
   "lastwater-basin": {
     rate: 0.12,
     slots: [
@@ -128,7 +191,25 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "ceratosaurus", minLevel: 30, maxLevel: 32, weight: 10 },
       { speciesId: "brachiosaurus", minLevel: 31, maxLevel: 32, weight: 6 },
     ],
+    habitats: {
+      Lastwater: [
+        { speciesId: "ceratodus", minLevel: 28, maxLevel: 31, weight: 30 },
+        { speciesId: "diplodocus", minLevel: 29, maxLevel: 31, weight: 25 },
+        { speciesId: "stegosaurus", minLevel: 29, maxLevel: 32, weight: 15 },
+        { speciesId: "ceratosaurus", minLevel: 30, maxLevel: 32, weight: 15 },
+        { speciesId: "brachiosaurus", minLevel: 31, maxLevel: 32, weight: 15 },
+      ],
+      Greenline: [
+        { speciesId: "camptosaurus", minLevel: 28, maxLevel: 30, weight: 35 },
+        { speciesId: "diplodocus", minLevel: 29, maxLevel: 31, weight: 25 },
+        { speciesId: "stegosaurus", minLevel: 29, maxLevel: 32, weight: 20 },
+        { speciesId: "ceratodus", minLevel: 28, maxLevel: 31, weight: 10 },
+        { speciesId: "fruitafossor", minLevel: 28, maxLevel: 30, weight: 10 },
+      ],
+    },
   },
+  // The pines everywhere else; the net-thieves swim the lake, with eye-wings over the water and crested
+  // hunters on its shore.
   "ashmere-woods": {
     rate: 0.12,
     slots: [
@@ -140,7 +221,17 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "monolophosaurus", minLevel: 34, maxLevel: 36, weight: 11 },
       { speciesId: "mamenchisaurus", minLevel: 35, maxLevel: 36, weight: 5 },
     ],
+    habitats: {
+      Ashmere: [
+        { speciesId: "castorocauda", minLevel: 33, maxLevel: 35, weight: 40 },
+        { speciesId: "kalligramma", minLevel: 32, maxLevel: 34, weight: 25 },
+        { speciesId: "monolophosaurus", minLevel: 34, maxLevel: 36, weight: 20 },
+        { speciesId: "volaticotherium", minLevel: 32, maxLevel: 35, weight: 15 },
+      ],
+    },
   },
+  // The strand everywhere else; the striped hunters keep to their great nest, the turtle mothers to the
+  // beach, and the turtle-crushers wait for them at the river mouth.
   emberstrand: {
     rate: 0.12,
     slots: [
@@ -152,6 +243,24 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "dryosaurus", minLevel: 36, maxLevel: 38, weight: 11 },
       { speciesId: "torvosaurus", minLevel: 39, maxLevel: 40, weight: 4 },
     ],
+    habitats: {
+      "Great Nest": [
+        { speciesId: "lourinhanosaurus", minLevel: 36, maxLevel: 39, weight: 60 },
+        { speciesId: "dryosaurus", minLevel: 36, maxLevel: 38, weight: 25 },
+        { speciesId: "rhamphorhynchus", minLevel: 36, maxLevel: 38, weight: 15 },
+      ],
+      "Moonwash Beach": [
+        { speciesId: "plesiochelys", minLevel: 36, maxLevel: 38, weight: 50 },
+        { speciesId: "machimosaurus", minLevel: 36, maxLevel: 38, weight: 25 },
+        { speciesId: "rhamphorhynchus", minLevel: 36, maxLevel: 38, weight: 25 },
+      ],
+      Rivermouth: [
+        { speciesId: "machimosaurus", minLevel: 36, maxLevel: 38, weight: 40 },
+        { speciesId: "plesiochelys", minLevel: 36, maxLevel: 38, weight: 20 },
+        { speciesId: "miragaia", minLevel: 37, maxLevel: 40, weight: 20 },
+        { speciesId: "rhamphorhynchus", minLevel: 36, maxLevel: 38, weight: 20 },
+      ],
+    },
   },
   "cinder-gate": {
     rate: 0.12,

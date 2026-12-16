@@ -73,6 +73,8 @@ Built: a minimap with the nearby exits, a key and a touch button for the world m
 
 Built: a named area of a region can have wildlife of its own, so the land reads as more than one patch of grass. In Verdant Hollow, Dimorphodon and Ceratodus live on the Broadwater shore, and Scelidosaurus and Fruitafossor on the dry Cycad Terraces; the fern thickets elsewhere hold Compsognathus, Dryosaurus and Heterodontosaurus, with a rare Cryolophosaurus anywhere.
 
+Built across Laurasia too: the Lystrosaurus herds crowd Mirefen's Far Lake; shell-crushers and fliers keep to Saltreef's Spiral Rocks; Europasaurus feed in Tidewalk's Cropwood, with spiral-shells and fish-catchers on its North Beach; Ornitholestes wait at the Longneck Plains' Warm Sands; swimmers come in at Stillwater's Reef Gate, and only stone-birds, dart-squid and Juravenator go near the Bitter Shallows; Lastwater's herds drink at the last pool and graze the Greenline; Castorocauda swim the Ashmere; and at Emberstrand, the striped hunters keep to the Great Nest, turtle mothers to Moonwash Beach, and the turtle-crushing Machimosaurus to the Rivermouth. Every Pangaea region but Cinder Gate has habitats of its own.
+
 ## Species: period
 
 Every dex entry already records its period ("Late Jurassic, ~155–145 million years ago"). Options:
