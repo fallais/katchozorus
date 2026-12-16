@@ -60,7 +60,9 @@ const HOLLOW_MOUTH: Point = [TOWER_AT[0] + 4, TOWER_AT[1] + 5];
 const LONGHOUSE = ["<^^^^^^^>", "<^^^^^^^>", "WoWoDoWoW"] as const;
 const LONGHOUSE_AT = town(19, 16);
 
-const HOMES: readonly Point[] = [town(3, 2), town(3, 8), town(22, 8)];
+/** Garo the ash-tracker lives in the home by the east gate, nearest the open fields. */
+const EAST_HOME = town(22, 8);
+const HOMES: readonly Point[] = [town(3, 2), town(3, 8), EAST_HOME];
 const DIGGERS_HUT = town(3, 15);
 const TRADERS_HUT = town(22, 2);
 const hutDoor = (hut: Point): Point => [hut[0] + 2, hut[1] + 2];
@@ -163,6 +165,11 @@ export function cinderGate(): ZoneBlueprint {
       character: "pahi",
       ...at([hutDoor(TRADERS_HUT)[0] - 2, hutDoor(TRADERS_HUT)[1] + 1]),
       facing: "right",
+    },
+    {
+      character: "garo",
+      ...at([hutDoor(EAST_HOME)[0] + 2, hutDoor(EAST_HOME)[1] + 1]),
+      facing: "left",
     },
   ];
   return {

@@ -455,6 +455,34 @@ export const CHARACTERS = [
     },
   },
   {
+    id: "garo",
+    look: "hunter",
+    text: {
+      en: {
+        name: "Garo the ash-tracker",
+        idle: "Ash keeps a track better than mud. Every morning the fields tell me who walked them in the night.",
+      },
+      fr: {
+        name: "Garo, pisteur des cendres",
+        idle: "La cendre garde une trace mieux que la boue. Chaque matin, les champs me disent qui les a foulés pendant la nuit.",
+      },
+    },
+  },
+  {
+    id: "yeli",
+    look: "apprentice",
+    text: {
+      en: {
+        name: "Yeli",
+        idle: "Sabu lets me sit up with the spring at night. The old ones come to drink, and they don't mind me any more.",
+      },
+      fr: {
+        name: "Yeli",
+        idle: "Sabu me laisse veiller la source la nuit. Les vieilles bêtes viennent boire, et elles ne font plus attention à moi.",
+      },
+    },
+  },
+  {
     id: "wenna",
     look: "tidereader",
     text: {

@@ -165,7 +165,10 @@ export function dryHeart(): ZoneBlueprint {
       sign([BONE_SPRING[0] - 3, BONE_SPRING[1]], "dry-heart.bone-spring"),
     ],
     rests: [sign(hutDoor(SABUS_HUT), "warmwell.shelter")],
-    characters: [{ character: "sabu", ...point([FIRE[0] - 2, FIRE[1]]), facing: "right" }],
+    characters: [
+      { character: "sabu", ...point([FIRE[0] - 2, FIRE[1]]), facing: "right" },
+      { character: "yeli", ...point([FIRE[0] + 2, FIRE[1]]), facing: "left" },
+    ],
     setBattles: [
       {
         setBattle: "last-spring-inostrancevia",

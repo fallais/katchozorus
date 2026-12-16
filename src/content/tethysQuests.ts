@@ -3,7 +3,8 @@ import type { QuestContent } from "./questContent";
 /**
  * A side road off the Smoke Road while the herd waits for the rains: Stilthaven's reef-gatherers find
  * their shellfish beds cracked open, and learn that their stilt houses stand over the shell-crushers'
- * old grazing.
+ * old grazing. Lomi, who fishes off the ladders at night, finds out what reaches for her catch and
+ * what scrapes the stilts.
  */
 export const TETHYS_QUESTS: readonly QuestContent[] = [
   {
@@ -178,6 +179,97 @@ export const TETHYS_QUESTS: readonly QuestContent[] = [
           "Bien. Personne de Stilthaven ne cueillera au-delà de ce poteau.",
           "Les casseurs peuvent prendre le récif. S'ils laissent les bancs du dedans tranquilles, nous aurons assez. Sinon, nous y repenserons.",
           "Ma mère disait que la mer donne, et que la mer reprend. Elle n'a jamais dit qu'elle reprend ce qu'on lui a pris d'abord.",
+        ],
+      },
+    },
+  },
+  {
+    id: "lines-off-the-ladders",
+    giverId: "lomi",
+    turnInId: "lomi",
+    requires: ["the-cracked-beds"],
+    level: 50,
+    objectives: [{ kind: "catch", speciesId: "tanystropheus", mapId: "tethys-shallows", count: 1 }],
+    reward: { xp: 4200, money: 900, items: { "disc-lure": 2 } },
+    text: {
+      en: {
+        title: "Lines Off the Ladders",
+        offer: [
+          "I fish off the ladders at night, when the others are asleep. Lately something takes the fish off my lines. Not the bait. The fish, once they're hooked.",
+          "Last night I saw it. A head came out of the dark on a neck longer than the ladder, took the fish, and went back. Whatever it was on the other end stayed out in the shallows.",
+          "Tame it, whatever it is. I want to see the rest of it before it reaches in at a window.",
+        ],
+        accepted: "Out in the open shallows, off the boardwalk. Look for a neck, not a body.",
+        summary:
+          "Something takes the fish off Lomi's lines at night with a head on a neck longer than a ladder. Tame a Tanystropheus in Tethys Shallows and bring it to Lomi in Stilthaven.",
+        reminder: "A head on a long neck, out in the shallows.",
+        complete: [
+          "So that's the rest of it. The neck is longer than its body, and so stiff it hardly bends.",
+          "It doesn't come near the stilts at all. It stands out in the shallows where the fish can't see it, and reaches.",
+          "It doesn't want the village. It wants my fish. Well, I can fish further along the boardwalk. There's sea enough for both of us.",
+        ],
+      },
+      fr: {
+        title: "Des lignes au bout des échelles",
+        offer: [
+          "Je pêche du haut des échelles la nuit, quand les autres dorment. Ces temps-ci, quelque chose prend les poissons sur mes lignes. Pas l'appât. Les poissons, une fois pris.",
+          "Cette nuit, je l'ai vu. Une tête est sortie du noir au bout d'un cou plus long que l'échelle, a pris le poisson, et est repartie. Ce qu'il y avait à l'autre bout est resté dans les hauts-fonds.",
+          "Apprivoise-le, quoi que ce soit. Je veux voir le reste avant qu'il passe la tête par une fenêtre.",
+        ],
+        accepted: "Dans les hauts-fonds ouverts, au large du ponton. Cherche un cou, pas un corps.",
+        summary:
+          "Quelque chose prend les poissons sur les lignes de Lomi la nuit, avec une tête au bout d'un cou plus long qu'une échelle. Apprivoise un Tanystropheus à Tethys Shallows et amène-le à Lomi, à Stilthaven.",
+        reminder: "Une tête au bout d'un long cou, dans les hauts-fonds.",
+        complete: [
+          "Alors voilà le reste. Le cou est plus long que le corps, et si raide qu'il plie à peine.",
+          "Il ne vient pas du tout près des pilotis. Il se tient dans les hauts-fonds, là où les poissons ne le voient pas, et il tend le cou.",
+          "Il ne veut pas du village. Il veut mes poissons. Eh bien, je pêcherai plus loin sur le ponton. Il y a assez de mer pour nous deux.",
+        ],
+      },
+    },
+  },
+  {
+    id: "stripes-on-the-stilts",
+    giverId: "lomi",
+    turnInId: "lomi",
+    requires: ["lines-off-the-ladders"],
+    level: 51,
+    objectives: [{ kind: "visit", mapId: "tethys-shallows", area: "Inner Beds", count: 1 }],
+    reward: { xp: 4500, money: 1000, items: { "cone-flower-nectar": 2 } },
+    text: {
+      en: {
+        title: "Stripes on the Stilts",
+        offer: [
+          "Every morning there's less weed on the stilts. Not torn off: scraped, in clean stripes, as if someone had run a comb down the wood.",
+          "Our grandparents put the houses on legs to keep ahead of the sea. If something's eating the legs now, there's nowhere left to stand.",
+          "Go down to the inner beds under the village at low tide, and watch what grazes round the stilts. I'll stay up here and pretend I'm not worried.",
+        ],
+        accepted: "Down the ladders while the beds are out of the water. Keep still and watch.",
+        summary:
+          "Something scrapes the weed off Stilthaven's stilts in clean stripes, and Lomi fears for the wood. Go to the Inner Beds under the village in Tethys Shallows, watch what grazes there, then return to Lomi.",
+        reminder: "The inner beds, under the village. Watch the stilts.",
+        complete: [
+          "The shovel-mouths? Tell me about the mouth. ...As wide as a shovel and split down the middle, like the head of a hammer. Little chisels along the front, and teeth as fine as a comb behind.",
+          "So it scrapes the weed off with the front and sieves it with the back. The wood is too hard for teeth like that. It's only cleaning the legs.",
+          "The stilts are safe, then. And if the sea keeps coming up, Pesa says, we'll make the legs longer. We've done it before.",
+        ],
+      },
+      fr: {
+        title: "Des rayures sur les pilotis",
+        offer: [
+          "Chaque matin, il y a moins d'algues sur les pilotis. Pas arrachées : raclées, en bandes nettes, comme si quelqu'un avait passé un peigne sur le bois.",
+          "Nos grands-parents ont mis les maisons sur des pattes pour garder une longueur d'avance sur la mer. Si quelque chose mange les pattes maintenant, il ne reste plus d'endroit où se tenir.",
+          "Descends aux bancs intérieurs, sous le village, à marée basse, et regarde ce qui broute autour des pilotis. Je reste ici à faire semblant de ne pas m'inquiéter.",
+        ],
+        accepted:
+          "Descends les échelles pendant que les bancs sont hors de l'eau. Reste immobile et regarde.",
+        summary:
+          "Quelque chose racle les algues des pilotis de Stilthaven en bandes nettes, et Lomi a peur pour le bois. Va aux Inner Beds, sous le village, à Tethys Shallows, regarde ce qui y broute, puis retourne voir Lomi.",
+        reminder: "Les bancs intérieurs, sous le village. Regarde les pilotis.",
+        complete: [
+          "Les gueules-pelles ? Raconte-moi la bouche. ...Large comme une pelle et fendue au milieu, comme une tête de marteau. Des petits ciseaux devant, et des dents fines comme un peigne derrière.",
+          "Alors elle racle les algues avec l'avant et les tamise avec l'arrière. Le bois est trop dur pour des dents pareilles. Elle ne fait que nettoyer les pattes.",
+          "Les pilotis ne risquent rien, alors. Et si la mer continue de monter, dit Pesa, on allongera les pattes. On l'a déjà fait.",
         ],
       },
     },

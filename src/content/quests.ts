@@ -14,6 +14,8 @@ import { LASTWATER_QUESTS } from "./lastwaterQuests";
 import { STILLWATER_QUESTS } from "./stillwaterQuests";
 import { TIDEWALK_QUESTS } from "./tidewalkQuests";
 import { STONE_QUESTS } from "./stoneQuests";
+import { CINDER_GATE_QUESTS } from "./cinderGateQuests";
+import { DRY_HEART_QUESTS } from "./dryHeartQuests";
 
 export type { QuestContent, QuestText } from "./questContent";
 
@@ -1072,6 +1074,8 @@ export const QUEST_CHAINS: readonly QuestChain[] = [
   { id: "fernwall-highlands", kind: "side", quests: FERNWALL_QUESTS },
   { id: "verdant-hollow", kind: "side", quests: HOLLOW_QUESTS },
   { id: "kept-in-stone", kind: "side", quests: STONE_QUESTS },
+  { id: "cinder-gate", kind: "side", quests: CINDER_GATE_QUESTS },
+  { id: "dry-heart", kind: "side", quests: DRY_HEART_QUESTS },
 ];
 
 /** Every quest, each chain in story order; a quest only ever requires quests listed before it. */

@@ -11,7 +11,7 @@
   "tileheight": 32,
   "compressionlevel": -1,
   "nextlayerid": 4,
-  "nextobjectid": 36,
+  "nextobjectid": 37,
   "properties": [
     {
       "name": "name",
@@ -8132,6 +8132,30 @@
         },
         {
           "id": 18,
+          "name": "",
+          "type": "character",
+          "point": true,
+          "x": 1744,
+          "y": 1776,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "character",
+              "type": "string",
+              "value": "garo"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ]
+        },
+        {
+          "id": 19,
           "name": "ash-bed-1",
           "type": "gather",
           "point": true,
@@ -8150,7 +8174,7 @@
           ]
         },
         {
-          "id": 19,
+          "id": 20,
           "name": "ash-bed-2",
           "type": "gather",
           "point": true,
@@ -8169,7 +8193,7 @@
           ]
         },
         {
-          "id": 20,
+          "id": 21,
           "name": "ash-bed-3",
           "type": "gather",
           "point": true,
@@ -8188,7 +8212,7 @@
           ]
         },
         {
-          "id": 21,
+          "id": 22,
           "name": "ash-bed-4",
           "type": "gather",
           "point": true,
@@ -8207,7 +8231,7 @@
           ]
         },
         {
-          "id": 22,
+          "id": 23,
           "name": "obsidian-flow-1",
           "type": "gather",
           "point": true,
@@ -8226,7 +8250,7 @@
           ]
         },
         {
-          "id": 23,
+          "id": 24,
           "name": "obsidian-flow-2",
           "type": "gather",
           "point": true,
@@ -8245,7 +8269,7 @@
           ]
         },
         {
-          "id": 24,
+          "id": 25,
           "name": "emberroot-tuft-1",
           "type": "gather",
           "point": true,
@@ -8264,7 +8288,7 @@
           ]
         },
         {
-          "id": 25,
+          "id": 26,
           "name": "emberroot-tuft-2",
           "type": "gather",
           "point": true,
@@ -8283,7 +8307,7 @@
           ]
         },
         {
-          "id": 26,
+          "id": 27,
           "name": "stonewood-log-1",
           "type": "gather",
           "point": true,
@@ -8302,7 +8326,7 @@
           ]
         },
         {
-          "id": 27,
+          "id": 28,
           "x": 864,
           "y": 1376,
           "width": 1056,
@@ -8314,7 +8338,7 @@
           "properties": []
         },
         {
-          "id": 28,
+          "id": 29,
           "x": 1216,
           "y": 2368,
           "width": 416,
@@ -8326,7 +8350,7 @@
           "properties": []
         },
         {
-          "id": 29,
+          "id": 30,
           "x": 1728,
           "y": 128,
           "width": 960,
@@ -8338,7 +8362,7 @@
           "properties": []
         },
         {
-          "id": 30,
+          "id": 31,
           "x": 128,
           "y": 704,
           "width": 512,
@@ -8350,7 +8374,7 @@
           "properties": []
         },
         {
-          "id": 31,
+          "id": 32,
           "x": 1408,
           "y": 2784,
           "width": 64,
@@ -8373,7 +8397,7 @@
           ]
         },
         {
-          "id": 32,
+          "id": 33,
           "x": 2784,
           "y": 800,
           "width": 32,
@@ -8396,7 +8420,7 @@
           ]
         },
         {
-          "id": 33,
+          "id": 34,
           "x": 0,
           "y": 608,
           "width": 32,
@@ -8419,7 +8443,7 @@
           ]
         },
         {
-          "id": 34,
+          "id": 35,
           "x": 1664,
           "y": 0,
           "width": 32,
@@ -8442,7 +8466,7 @@
           ]
         },
         {
-          "id": 35,
+          "id": 36,
           "x": 1376,
           "y": 1696,
           "width": 32,
