@@ -482,6 +482,38 @@ function darkReefStone(image: PixelImage, ready: boolean): void {
 const darkReefStoneReady: Draw = (image) => darkReefStone(image, true);
 const darkReefStoneSpent: Draw = (image) => darkReefStone(image, false);
 
+const PAGE_STONE = hex("#9a968a");
+const PAGE_STONE_LIGHT = hex("#c4bfae");
+const PAGE_STONE_DARK = hex("#66625a");
+
+/** A ledge of fine grey stone split into thin pages, the top one bare with a small creature on it. */
+function pageStone(image: PixelImage, ready: boolean): void {
+  const p = new Painter(image);
+  const height = ready ? 12 : 6;
+  const top = BASE - height;
+  p.rect(5, top, 22, height, PAGE_STONE);
+  finish(image, PAGE_STONE_DARK);
+  for (let y = top + 2; y < BASE - 1; y += 2) {
+    p.line([6, y], [25, y], 1, PAGE_STONE_DARK);
+    p.line([6, y + 1], [25, y + 1], 1, PAGE_STONE_LIGHT);
+  }
+  p.line([6, top + 1], [25, top + 1], 1, PAGE_STONE_LIGHT);
+  if (!ready) {
+    image.set(21, top + 1, PAGE_STONE_DARK);
+    image.set(22, top + 1, PAGE_STONE_DARK);
+    return;
+  }
+  // A lifted page, propped on the ledge, with a dark body and a row of spines pressed into it.
+  p.rect(9, top - 3, 14, 3, PAGE_STONE_LIGHT);
+  p.line([9, top - 1], [22, top - 1], 1, PAGE_STONE_DARK);
+  p.line([11, top - 2], [19, top - 2], 1, PAGE_STONE_DARK);
+  for (const x of [12, 14, 16, 18]) image.set(x, top - 3, PAGE_STONE_DARK);
+  image.set(20, top - 2, PAGE_STONE_DARK);
+}
+
+const pageStoneReady: Draw = (image) => pageStone(image, true);
+const pageStoneSpent: Draw = (image) => pageStone(image, false);
+
 const SPOTS: Readonly<Record<GatherNodeId, readonly [ready: Draw, spent: Draw]>> = {
   "fern-patch": [fernReady, fernSpent],
   "cycad-cone": [cycadReady, cycadSpent],
@@ -497,6 +529,7 @@ const SPOTS: Readonly<Record<GatherNodeId, readonly [ready: Draw, spent: Draw]>>
   "shale-bank": [shaleBankReady, shaleBankSpent],
   "ash-bed": [ashBedReady, ashBedSpent],
   "dark-reef-stone": [darkReefStoneReady, darkReefStoneSpent],
+  "page-stone-ledge": [pageStoneReady, pageStoneSpent],
   "swimmer-bones": [swimmerBonesReady, swimmerBonesSpent],
 };
 

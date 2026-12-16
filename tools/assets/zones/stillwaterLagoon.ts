@@ -148,6 +148,9 @@ export function stillwaterLagoon(): ZoneBlueprint {
         beside: ["water", "shallows"],
       },
       { node: "cone-flower", near: [48, 10], on: ["grass"], beside: ["cycad"] },
+      { node: "page-stone-ledge", near: [12, 5], on: ["grass"], beside: ["limestone"] },
+      { node: "page-stone-ledge", near: [19, 5], on: ["grass"], beside: ["limestone"] },
+      { node: "page-stone-ledge", near: [49, 6], on: ["grass"], beside: ["limestone"] },
     ],
   );
   return placeBlueprint(

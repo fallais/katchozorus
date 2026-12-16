@@ -194,6 +194,26 @@ export const GATHER_NODES = [
     },
   },
   {
+    id: "page-stone-ledge",
+    profession: "digging",
+    level: 10,
+    xp: 24,
+    regrowMs: 8 * MINUTE_MS,
+    yield: { itemId: "stone-page", min: 1, max: 2 },
+    bonus: null,
+    finds: [
+      { speciesId: "anomalocaris", weight: 25 },
+      { speciesId: "opabinia", weight: 25 },
+      { speciesId: "hallucigenia", weight: 20 },
+      { speciesId: "pikaia", weight: 15 },
+      { speciesId: "paradoxides", weight: 15 },
+    ],
+    name: {
+      en: "a ledge of grey stone that splits into pages",
+      fr: "une corniche de pierre grise qui se fend en pages",
+    },
+  },
+  {
     id: "swimmer-bones",
     profession: "digging",
     level: 12,

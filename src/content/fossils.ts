@@ -91,6 +91,26 @@ const FOSSIL_READINGS: Readonly<Partial<Record<SpeciesId, Localized<string>>>> =
     en: "A Helicoprion. Not a shell: count the ridges, they are teeth. It never shed one. The old small teeth rolled into the middle and new ones grew at the edge, a wheel of them in its lower jaw.",
     fr: "Un Helicoprion. Pas une coquille : compte les arêtes, ce sont des dents. Il n'en perdait aucune. Les vieilles, petites, s'enroulaient au centre et les neuves poussaient au bord : une roue de dents dans sa mâchoire du bas.",
   },
+  anomalocaris: {
+    en: "An Anomalocaris. A mouth like a ring of plates, and two spiny arms curled before it. Found apart, you would call the mouth a jellyfish and the arms two shrimps. It was the great hunter of the oldest sea.",
+    fr: "Un Anomalocaris. Une bouche en anneau de plaques, et deux bras épineux recourbés devant. Trouvés à part, on prendrait la bouche pour une méduse et les bras pour deux crevettes. Le grand chasseur de la plus vieille mer.",
+  },
+  opabinia: {
+    en: "An Opabinia. Count its eyes: five, on stalks. In front, a long hose with a claw at the end, to grope in the mud and pass food back to its mouth. Nobody would believe it if the stone had not kept it.",
+    fr: "Un Opabinia. Compte ses yeux : cinq, sur des tiges. Devant, une longue trompe finie par une pince, pour fouiller la vase et porter la nourriture à sa bouche. Personne n'y croirait si la pierre ne l'avait gardé.",
+  },
+  hallucigenia: {
+    en: "A Hallucigenia. Spines on one side, soft legs on the other, and it is easy to read it walking on its spines with its legs in the air. It walked on its legs. The spines were to keep hunters off its back.",
+    fr: "Un Hallucigenia. Des épines d'un côté, des pattes molles de l'autre, et on le lit vite marchant sur ses épines, les pattes en l'air. Il marchait sur ses pattes. Les épines gardaient son dos des chasseurs.",
+  },
+  pikaia: {
+    en: "A Pikaia. A ribbon of a swimmer no longer than your finger, with a stiff rod down its back. Small and plain, but that rod is the first hint of a backbone, the kind you have.",
+    fr: "Un Pikaia. Un ruban de nageur pas plus long que ton doigt, avec une baguette raide le long du dos. Petit et simple, mais cette baguette annonce déjà une colonne vertébrale, comme la tienne.",
+  },
+  paradoxides: {
+    en: "A Paradoxides. A crawler in jointed armour as long as your forearm, with eyes made of clear stone. Its kind filled the old seas for longer than almost anything since, and left their shells everywhere.",
+    fr: "Un Paradoxides. Un rampeur en armure articulée long comme ton avant-bras, aux yeux de pierre claire. Les siens ont peuplé les vieilles mers plus longtemps que presque tout depuis, et laissé leurs carapaces partout.",
+  },
   mixosaurus: {
     en: "A Mixosaurus. A fish-lizard no longer than your arm, with a fin on its back. Its name means mixed lizard: half like the old crawlers, half like the swimmers after it.",
     fr: "Un Mixosaurus. Un poisson-lézard pas plus long que ton bras, avec une nageoire sur le dos. Son nom veut dire lézard mélangé : mi-vieux rampant, mi-nageur.",

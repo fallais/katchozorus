@@ -253,6 +253,23 @@ export const ITEMS = [
     },
   },
   {
+    id: "stone-splint",
+    price: 1100,
+    effect: { kind: "restoreHp", amount: 110 },
+    text: {
+      en: {
+        name: "Stone Splint",
+        description:
+          "Leaves of page stone bound round a wound with horsetail and its sap. Holds a hurt creature together while it heals a good deal.",
+      },
+      fr: {
+        name: "Attelle de pierre",
+        description:
+          "Des feuilles de pierre-page liées autour d'une blessure avec de la prêle et sa sève. Tient une créature blessée le temps qu'elle guérisse bien.",
+      },
+    },
+  },
+  {
     id: "fern-frond",
     price: 20,
     effect: { kind: "material" },
@@ -413,6 +430,23 @@ export const ITEMS = [
         name: "Gravier coquillier",
         description:
           "De la pierre sombre et de la vieille coquille broyées ensemble, grises et râpeuses. Ça a un goût de sel, et les créatures viennent le lécher dans ta paume.",
+      },
+    },
+  },
+  {
+    id: "stone-page",
+    price: 60,
+    effect: { kind: "material" },
+    text: {
+      en: {
+        name: "Stone Page",
+        description:
+          "A leaf of grey stone thinner than a fingernail, split from the oldest ledge under the reef. Held to the light, it almost lets it through.",
+      },
+      fr: {
+        name: "Pierre-page",
+        description:
+          "Une feuille de pierre grise plus fine qu'un ongle, fendue de la plus vieille corniche sous le récif. Tenue à la lumière, elle la laisse presque passer.",
       },
     },
   },

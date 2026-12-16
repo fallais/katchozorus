@@ -113,6 +113,14 @@ export const RECIPES = [
     output: { itemId: "disc-lure", count: 1 },
   },
   {
+    id: "stone-splint",
+    profession: "digging",
+    level: 14,
+    xp: 32,
+    ingredients: { "stone-page": 2, "horsetail-stem": 2 },
+    output: { itemId: "stone-splint", count: 1 },
+  },
+  {
     id: "hearth-disc",
     profession: "digging",
     level: 17,

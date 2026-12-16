@@ -11,7 +11,7 @@
   "tileheight": 32,
   "compressionlevel": -1,
   "nextlayerid": 4,
-  "nextobjectid": 20,
+  "nextobjectid": 23,
   "properties": [
     {
       "name": "name",
@@ -4216,6 +4216,63 @@
         },
         {
           "id": 16,
+          "name": "page-stone-ledge-1",
+          "type": "gather",
+          "point": true,
+          "x": 848,
+          "y": 176,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "page-stone-ledge"
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "name": "page-stone-ledge-2",
+          "type": "gather",
+          "point": true,
+          "x": 1040,
+          "y": 208,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "page-stone-ledge"
+            }
+          ]
+        },
+        {
+          "id": 18,
+          "name": "page-stone-ledge-3",
+          "type": "gather",
+          "point": true,
+          "x": 2032,
+          "y": 208,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "page-stone-ledge"
+            }
+          ]
+        },
+        {
+          "id": 19,
           "x": 512,
           "y": 800,
           "width": 672,
@@ -4227,7 +4284,7 @@
           "properties": []
         },
         {
-          "id": 17,
+          "id": 20,
           "x": 1216,
           "y": 64,
           "width": 608,
@@ -4239,7 +4296,7 @@
           "properties": []
         },
         {
-          "id": 18,
+          "id": 21,
           "x": 1728,
           "y": 384,
           "width": 352,
@@ -4251,7 +4308,7 @@
           "properties": []
         },
         {
-          "id": 19,
+          "id": 22,
           "x": 1440,
           "y": 1376,
           "width": 32,
