@@ -102,6 +102,12 @@ export const fr: Messages = {
       knownFossil: (species) => `Encore un ${species}, gardé dans la pierre.`,
     },
     signs: {
+      "spraycliff.reef":
+        "Un poteau planté dans la roche au bout de la plage, entaillé à chaque hauteur où la mer s'est retirée. L'entaille la plus basse est toute fraîche.",
+      "stepping-isles.first-heap":
+        "Un tas de pierres rondes et lisses sur un récif en pleine mer, comme celles de la plaine de Redbed. Quelque chose de très grand s'est reposé ici.",
+      "stepping-isles.last-heap":
+        "Le dernier tas. À l'ouest, le récif se perd dans le sable mouillé et ferme, et des falaises blanches brillent, basses, de l'autre côté de l'eau.",
       "chalk-coast.cairn":
         "Un bloc de craie blanche. Il s'effrite sous le pouce, tendre comme du pain sec.",
       "wealdwood.cairn":

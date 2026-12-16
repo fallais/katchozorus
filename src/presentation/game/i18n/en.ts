@@ -109,6 +109,12 @@ export const en = {
       knownFossil: (species: string): string => `Another ${species}, kept in stone.`,
     },
     signs: {
+      "spraycliff.reef":
+        "A post driven into the rock at the end of the beach, notched at every height the sea has gone out to. The lowest notch is fresh.",
+      "stepping-isles.first-heap":
+        "A heap of smooth round stones on a reef in the open sea, like the ones on the Redbed flats. Something very big rested here.",
+      "stepping-isles.last-heap":
+        "The last heap. West of it the reef runs out into firm wet sand, and white cliffs shine low across the water.",
       "chalk-coast.cairn":
         "A white boulder of chalk. It crumbles under your thumb, soft as dry bread.",
       "wealdwood.cairn": "A mossy stone under the trees. Pale petals have drifted against it.",

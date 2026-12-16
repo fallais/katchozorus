@@ -1,5 +1,6 @@
 import { HUT, PREFAB_LEGEND } from "./prefabs";
-import { canvasOf, crossing, crossTo, placeGatherSpots, type ZoneBlueprint } from "./zone";
+import { STEPPING_ISLES_ID, STEPPING_ISLES_ROW } from "./steppingIsles";
+import { canvasOf, crossing, crossTo, link, placeGatherSpots, type ZoneBlueprint } from "./zone";
 import { ZoneBuilder, type Point } from "./ZoneBuilder";
 
 const ID = "panthalassa-reach";
@@ -27,6 +28,8 @@ const FORD: Point = [58, 14];
 /** The bay, the headlands that pinch it to a channel, and the sandspit out to where the great bull lies. */
 const BAY: Point = [50, 38];
 const BULL: Point = [46, 40];
+/** Where the reef the lowest tide uncovers starts, at the west end of the beach. */
+const REEF_POST: Point = [6, STEPPING_ISLES_ROW - 1];
 /** Where the cliff west of the gully is banded with the bones of swimmers, low enough to dig. */
 const BONE_CLIFF_X = 25;
 
@@ -84,6 +87,16 @@ export function panthalassaReach(): ZoneBlueprint {
     for (let dy = 0; dy < CLIFF_ROWS; dy += 1) zone.put("waterfall", [x, top + dy]);
     for (let y = top + CLIFF_ROWS; y < beachEnd(x); y += 1) zone.put("shallows", [x, y]);
   }
+  zone
+    .trail(
+      [
+        [REEF_POST[0] + 4, STEPPING_ISLES_ROW],
+        [REEF_POST[0], STEPPING_ISLES_ROW],
+        [-2, STEPPING_ISLES_ROW],
+      ],
+      { tile: "slabs", radius: 0.5 },
+    )
+    .put("tide-post", REEF_POST);
   const trail = { tile: "path", radius: 1, keep: ["water"] } as const;
   zone
     .trail(
@@ -126,6 +139,10 @@ export function panthalassaReach(): ZoneBlueprint {
 
   const east = crossTo(zone, ID, "cinder-gate", "path");
   const north = crossTo(zone, ID, "fernwall-highlands", "path");
+  const reef = link(zone.exit("west", "slabs", STEPPING_ISLES_ROW), "from-stepping-isles", {
+    map: STEPPING_ISLES_ID,
+    spawn: "from-panthalassa-reach",
+  });
   const gather = placeGatherSpots(
     zone,
     [east.spawn.x, east.spawn.y],
@@ -149,13 +166,14 @@ export function panthalassaReach(): ZoneBlueprint {
     encounterTable: ID,
     ground: "clay",
     tiles: zone.rows(),
-    spawns: [east.spawn, north.spawn],
-    warps: [east.warp, north.warp],
+    spawns: [east.spawn, north.spawn, reef.spawn],
+    warps: [east.warp, north.warp, reef.warp],
     signs: [
       sign(SPRAYCLIFF_SIGN, "spraycliff.camp"),
       sign(FIRE, "spraycliff.fire"),
       sign(hutDoor(HUT_EAST), "spraycliff.hut"),
       sign([BONE_CLIFF_X, cliffTop(BONE_CLIFF_X) + CLIFF_ROWS - 1], "spraycliff.bone-cliff"),
+      sign(REEF_POST, "spraycliff.reef"),
     ],
     rests: [sign(hutDoor(WENNAS_HUT), "spraycliff.shelter")],
     characters: [

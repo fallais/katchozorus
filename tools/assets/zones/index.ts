@@ -18,6 +18,7 @@ import { firstWall } from "./firstWall";
 import { paintedHollow } from "./paintedHollow";
 import { saltreefCoast } from "./saltreefCoast";
 import { smokeRoad } from "./smokeRoad";
+import { steppingIsles } from "./steppingIsles";
 import { stillwaterLagoon } from "./stillwaterLagoon";
 import { tidewalkIsle } from "./tidewalkIsle";
 import { verdantHollow } from "./verdantHollow";
@@ -36,6 +37,7 @@ export const ZONES: readonly ZoneBlueprint[] = [
   monsoonFens(),
   tethysShallows(),
   panthalassaReach(),
+  steppingIsles(),
   dryHeart(),
   fernwallHighlands(),
   firstWall(),

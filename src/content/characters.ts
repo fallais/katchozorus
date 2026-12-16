@@ -539,6 +539,20 @@ export const CHARACTERS = [
     },
   },
   {
+    id: "tuo",
+    look: "nightfisher",
+    text: {
+      en: {
+        name: "Tuo",
+        idle: "At the lowest tides the reef comes up out of the sea, bar after bar. My grandfather walked it to the second heap and turned back. The sea comes in faster than you can run.",
+      },
+      fr: {
+        name: "Tuo",
+        idle: "Aux plus basses marées, le récif sort de la mer, une barre après l'autre. Mon grand-père l'a suivi jusqu'au deuxième tas, puis il a fait demi-tour. La mer remonte plus vite qu'on ne court.",
+      },
+    },
+  },
+  {
     id: "imke",
     look: "beachcomber",
     text: {

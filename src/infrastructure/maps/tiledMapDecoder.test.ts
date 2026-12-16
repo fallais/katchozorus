@@ -355,6 +355,7 @@ const STORY_POINTS = [
 /** Exits a character stands in the way of until the story moves them. */
 const STORY_GATES = [
   { mapId: "redcrag-badlands", to: "smoke-road", opensAfter: "the-song-for-the-road" },
+  { mapId: "stepping-isles", to: "chalk-coast", opensAfter: "the-other-line" },
 ] as const;
 
 const isGated = (mapId: string, warp: Warp, quests: QuestLog): boolean =>
@@ -510,9 +511,15 @@ describe("shipped maps", () => {
     ),
   )("%s lets every spawn reach every exit and interaction %s", (id, _, quests) => {
     const map = maps.get(id) as WorldMap;
+    // While a gate inside the map is shut, what lies past it is for the far side to reach.
+    const shut = map.warps.some((warp) => isGated(id, warp, quests));
+    const fromAnywhere = new Set(
+      [...map.spawns.values()].flatMap((spawn) => [...reachableFrom(map, spawn, quests)]),
+    );
     for (const [name, spawn] of map.spawns) {
       if (behindGate(id, name, quests)) continue;
       const reachable = reachableFrom(map, spawn, quests);
+      const reaches = shut ? fromAnywhere : reachable;
       for (const warp of map.warps) {
         if (isGated(id, warp, quests)) continue;
         expect(reachable.has(`${warp.x},${warp.y}`), `${name} → ${warp.targetMapId}`).toBe(true);
@@ -520,14 +527,14 @@ describe("shipped maps", () => {
       for (const interaction of map.interactions) {
         const faceable = DIRECTIONS.some((direction) => {
           const from = neighbor(interaction, direction);
-          return reachable.has(`${from.x},${from.y}`);
+          return reaches.has(`${from.x},${from.y}`);
         });
         expect(faceable, `${name} → ${interaction.textKey}`).toBe(true);
       }
       for (const spot of map.gatherSpots) {
         const faceable = DIRECTIONS.some((direction) => {
           const from = neighbor(spot, direction);
-          return reachable.has(`${from.x},${from.y}`);
+          return reaches.has(`${from.x},${from.y}`);
         });
         expect(faceable, `${name} → ${spot.id}`).toBe(true);
       }

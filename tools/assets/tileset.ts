@@ -348,6 +348,8 @@ export const TILES = [
     draw: saltSteamVent(0),
   },
   { name: "salt-steam-vent-2", collides: true, draw: saltSteamVent(1) },
+  { name: "sand-heap", collides: true, draw: stoneHeap(sand, PALETTE.sand) },
+  { name: "clay-heap", collides: true, draw: stoneHeap(clay, PALETTE.clay) },
 ] as const satisfies readonly TileDefinition[];
 
 export type TileName = (typeof TILES)[number]["name"];

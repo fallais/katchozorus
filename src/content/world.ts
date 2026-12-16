@@ -172,7 +172,7 @@ const PANGAEA = createContinent({
       mapId: "panthalassa-reach",
       name: "Panthalassa Reach",
       theme: "shore",
-      interiors: [],
+      interiors: [{ mapId: "stepping-isles", entrance: { x: 0, y: 34 } }],
       ...cells(0, 1, 2, 1),
     }),
     region({

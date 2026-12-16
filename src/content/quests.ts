@@ -19,6 +19,7 @@ import { DRY_HEART_QUESTS } from "./dryHeartQuests";
 import { SHELLMOUND_QUESTS } from "./shellmoundQuests";
 import { COLDSPRING_QUESTS } from "./coldspringQuests";
 import { SANDWELL_QUESTS } from "./sandwellQuests";
+import { SECOND_LINE_QUESTS } from "./secondLineQuests";
 
 export type { QuestContent, QuestText } from "./questContent";
 
@@ -1082,6 +1083,7 @@ export const QUEST_CHAINS: readonly QuestChain[] = [
   { id: "shellmound", kind: "side", quests: SHELLMOUND_QUESTS },
   { id: "coldspring", kind: "side", quests: COLDSPRING_QUESTS },
   { id: "sandwell", kind: "side", quests: SANDWELL_QUESTS },
+  { id: "second-line", kind: "story", quests: SECOND_LINE_QUESTS },
 ];
 
 /** Every quest, each chain in story order; a quest only ever requires quests listed before it. */
