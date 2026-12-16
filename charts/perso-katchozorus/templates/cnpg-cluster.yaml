@@ -1,9 +1,10 @@
 {{- with .Values.database.cnpg }}
 {{- if .enabled }}
+{{- $cluster := include "katchozorus.cnpgCluster" $ }}
 apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
 metadata:
-  name: {{ include "katchozorus.cnpgCluster" $ }}
+  name: {{ $cluster }}
   labels:
     {{- include "katchozorus.labels" $ | nindent 4 }}
   annotations:
@@ -18,6 +19,9 @@ spec:
   {{- with .imageName }}
   imageName: {{ . }}
   {{- end }}
+  primaryUpdateStrategy: unsupervised
+  # With one instance, a PodDisruptionBudget would forbid every node drain.
+  enablePDB: {{ gt (int .instances) 1 }}
   bootstrap:
     initdb:
       database: {{ .database }}
@@ -36,5 +40,86 @@ spec:
     parameters:
       {{- toYaml . | nindent 6 }}
   {{- end }}
+  {{- if .backup.enabled }}
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: {{ $cluster }}-backups
+  {{- end }}
+{{- with .backup }}
+{{- if .enabled }}
+{{- $credentials := .existingSecret | default (printf "%s-backups" $cluster) }}
+---
+apiVersion: barmancloud.cnpg.io/v1
+kind: ObjectStore
+metadata:
+  name: {{ $cluster }}-backups
+  labels:
+    {{- include "katchozorus.labels" $ | nindent 4 }}
+  annotations:
+    # Before the Cluster, which archives its WAL here from the start.
+    argocd.argoproj.io/sync-wave: "-2"
+spec:
+  retentionPolicy: {{ .retention | quote }}
+  configuration:
+    destinationPath: {{ required "database.cnpg.backup.destinationPath is required" .destinationPath | quote }}
+    {{- with .endpointURL }}
+    endpointURL: {{ . | quote }}
+    {{- end }}
+    s3Credentials:
+      accessKeyId:
+        name: {{ $credentials }}
+        key: ACCESS_KEY_ID
+      secretAccessKey:
+        name: {{ $credentials }}
+        key: ACCESS_SECRET_KEY
+      region:
+        name: {{ $credentials }}
+        key: ACCESS_REGION
+    wal:
+      compression: gzip
+    data:
+      compression: gzip
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: ScheduledBackup
+metadata:
+  name: {{ $cluster }}
+  labels:
+    {{- include "katchozorus.labels" $ | nindent 4 }}
+spec:
+  schedule: {{ .schedule | quote }}
+  backupOwnerReference: self
+  cluster:
+    name: {{ $cluster }}
+  method: plugin
+  pluginConfiguration:
+    name: barman-cloud.cloudnative-pg.io
+{{- if and (not .existingSecret) .externalSecret.enabled }}
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: {{ $cluster }}-backups
+  labels:
+    {{- include "katchozorus.labels" $ | nindent 4 }}
+  annotations:
+    argocd.argoproj.io/sync-wave: "-2"
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    {{- include "katchozorus.secretStore" $ | nindent 4 }}
+  target:
+    name: {{ $cluster }}-backups
+    creationPolicy: Owner
+  dataFrom:
+    - extract:
+        key: {{ required "database.cnpg.backup.externalSecret.remoteKey is required" .externalSecret.remoteKey | quote }}
+{{- else if not .existingSecret }}
+{{- fail "database.cnpg.backup needs existingSecret or externalSecret for its bucket credentials" }}
+{{- end }}
+{{- end }}
+{{- end }}
 {{- end }}
 {{- end }}

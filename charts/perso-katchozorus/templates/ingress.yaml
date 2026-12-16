@@ -1,8 +1,9 @@
 {{- if .Values.ingress.enabled }}
+{{- $service := include "katchozorus.fullname" . }}
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: {{ include "katchozorus.fullname" . }}
+  name: {{ $service }}
   labels:
     {{- include "katchozorus.labels" . | nindent 4 }}
   {{- with .Values.ingress.annotations }}
@@ -13,11 +14,11 @@ spec:
   {{- with .Values.ingress.className }}
   ingressClassName: {{ . }}
   {{- end }}
-  {{- if .Values.ingress.tls.enabled }}
+  {{- if .Values.tls.enabled }}
   tls:
     - hosts:
         {{- toYaml .Values.ingress.hosts | nindent 8 }}
-      secretName: {{ .Values.ingress.tls.secretName }}
+      secretName: {{ .Values.tls.secretName }}
   {{- end }}
   rules:
     {{- range .Values.ingress.hosts }}
@@ -28,8 +29,57 @@ spec:
             pathType: Prefix
             backend:
               service:
-                name: {{ include "katchozorus.fullname" $ }}
+                name: {{ $service }}
                 port:
                   name: http
     {{- end }}
+{{- with .Values.ingress.redirectHosts }}
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: {{ $service }}-canonical
+  labels:
+    {{- include "katchozorus.labels" $ | nindent 4 }}
+spec:
+  redirectRegex:
+    regex: "^https?://[^/]+(.*)"
+    replacement: {{ printf "https://%s${1}" (first $.Values.ingress.hosts) | quote }}
+    permanent: true
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ $service }}-redirects
+  labels:
+    {{- include "katchozorus.labels" $ | nindent 4 }}
+  annotations:
+    {{- with $.Values.ingress.annotations }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+    traefik.ingress.kubernetes.io/router.middlewares: {{ printf "%s-%s-canonical@kubernetescrd" $.Release.Namespace $service }}
+spec:
+  {{- with $.Values.ingress.className }}
+  ingressClassName: {{ . }}
+  {{- end }}
+  {{- if $.Values.tls.enabled }}
+  tls:
+    - hosts:
+        {{- toYaml . | nindent 8 }}
+      secretName: {{ $.Values.tls.secretName }}
+  {{- end }}
+  rules:
+    {{- range . }}
+    - host: {{ . | quote }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ $service }}
+                port:
+                  name: http
+    {{- end }}
+{{- end }}
 {{- end }}

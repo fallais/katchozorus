@@ -18,7 +18,7 @@ spec:
   template:
     metadata:
       {{- $annotations := deepCopy .Values.podAnnotations }}
-      {{- if not .Values.secrets.existingSecret }}
+      {{- if not (or .Values.secrets.existingSecret .Values.secrets.externalSecret.enabled) }}
       {{- $_ := set $annotations "checksum/secret" (include (print $.Template.BasePath "/secret.yaml") . | sha256sum) }}
       {{- end }}
       {{- with $annotations }}

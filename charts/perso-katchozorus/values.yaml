@@ -16,12 +16,22 @@ app:
   url: https://katchozorus.com
   mailFrom: "Katchozorus <no-reply@katchozorus.com>"
 
-# BETTER_AUTH_SECRET and SMTP_URL. Name a Secret you manage (sealed, external, by hand) holding
-# those two keys, or leave existingSecret empty and give the values here for the chart to create it.
+# BETTER_AUTH_SECRET and SMTP_URL, from the first of: a Secret you manage (existingSecret), one
+# External Secrets syncs from a store (externalSecret), or the values here.
 secrets:
   existingSecret: ""
+  externalSecret:
+    enabled: false
+    # A JSON secret in the store holding both keys.
+    remoteKey: ""
   betterAuthSecret: ""
   smtpUrl: ""
+
+# The External Secrets store every ExternalSecret of this chart reads from.
+externalSecrets:
+  store:
+    name: ""
+    kind: ClusterSecretStore
 
 database:
   # A CloudNativePG cluster made by this chart; needs the CNPG operator on the cluster.
@@ -44,6 +54,21 @@ database:
     parameters:
       shared_buffers: 64MB
       max_connections: "50"
+    # Continuous WAL archive and scheduled base backups through the Barman Cloud plugin, which the
+    # cluster must have next to the operator.
+    backup:
+      enabled: false
+      destinationPath: ""
+      endpointURL: ""
+      retention: 30d
+      # Six fields: CloudNativePG's cron has seconds.
+      schedule: "0 15 3 * * *"
+      # ACCESS_KEY_ID, ACCESS_SECRET_KEY and ACCESS_REGION: a Secret you manage, or one External
+      # Secrets syncs from a JSON secret in the store.
+      existingSecret: ""
+      externalSecret:
+        enabled: false
+        remoteKey: ""
     # Argo CD leaves the database (and its volumes) in place when the app is deleted or the
     # cluster is dropped from the chart, so a mistake cannot wipe the players' saves.
     keepOnDelete: true
@@ -83,9 +108,26 @@ ingress:
   annotations: {}
   hosts:
     - katchozorus.com
-  tls:
-    enabled: true
-    secretName: perso-katchozorus-tls
+  # Hosts sent on to the first of `hosts`, path kept (permanent). Needs Traefik: the redirect is
+  # one of its Middlewares, and the annotations above must route through the TLS entrypoint.
+  redirectHosts: []
+
+tls:
+  enabled: true
+  secretName: perso-katchozorus-tls
+  # A cert-manager Certificate for every host. Off, the Secret comes from elsewhere (an Ingress
+  # annotation, or one made by hand).
+  certificate:
+    enabled: false
+    issuer:
+      name: ""
+      kind: ClusterIssuer
+    # A Let's Encrypt issuer of this chart's own, solving HTTP-01 through the Ingress class: for a
+    # zone the cluster's DNS-01 issuers cannot write to. Takes the place of `issuer`.
+    http01Issuer:
+      enabled: false
+      email: ""
+      server: https://acme-v02.api.letsencrypt.org/directory
 
 # Gateway API, for clusters routing through a Gateway instead of an Ingress controller.
 httpRoute:

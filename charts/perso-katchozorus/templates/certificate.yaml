@@ -1,0 +1,39 @@
+{{- if and .Values.tls.enabled .Values.tls.certificate.enabled }}
+{{- with .Values.tls.certificate.http01Issuer }}
+{{- if .enabled }}
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: {{ include "katchozorus.fullname" $ }}-acme
+  labels:
+    {{- include "katchozorus.labels" $ | nindent 4 }}
+spec:
+  acme:
+    server: {{ .server }}
+    {{- with .email }}
+    email: {{ . }}
+    {{- end }}
+    privateKeySecretRef:
+      name: {{ include "katchozorus.fullname" $ }}-acme-account
+    solvers:
+      - http01:
+          ingress:
+            {{- with $.Values.ingress.className }}
+            ingressClassName: {{ . }}
+            {{- end }}
+---
+{{- end }}
+{{- end }}
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: {{ include "katchozorus.fullname" . }}
+  labels:
+    {{- include "katchozorus.labels" . | nindent 4 }}
+spec:
+  secretName: {{ .Values.tls.secretName }}
+  dnsNames:
+    {{- toYaml (concat .Values.ingress.hosts .Values.ingress.redirectHosts) | nindent 4 }}
+  issuerRef:
+    {{- include "katchozorus.tlsIssuerRef" . | nindent 4 }}
+{{- end }}

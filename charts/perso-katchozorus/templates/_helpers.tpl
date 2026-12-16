@@ -47,6 +47,23 @@ app.kubernetes.io/managed-by: {{ .Release.Service }}
 {{- end }}
 {{- end }}
 
+{{- define "katchozorus.secretStore" -}}
+name: {{ required "externalSecrets.store.name is required for an ExternalSecret" .Values.externalSecrets.store.name }}
+kind: {{ .Values.externalSecrets.store.kind }}
+{{- end }}
+
+{{- define "katchozorus.tlsIssuerRef" -}}
+{{- with .Values.tls.certificate }}
+{{- if .http01Issuer.enabled }}
+name: {{ include "katchozorus.fullname" $ }}-acme
+kind: Issuer
+{{- else }}
+name: {{ required "tls.certificate.issuer.name is required, or turn on tls.certificate.http01Issuer" .issuer.name }}
+kind: {{ .issuer.kind }}
+{{- end }}
+{{- end }}
+{{- end }}
+
 {{- define "katchozorus.cnpgCluster" -}}
 {{- printf "%s-db" (include "katchozorus.fullname" .) | trunc 50 | trimSuffix "-" }}
 {{- end }}
