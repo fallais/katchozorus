@@ -501,6 +501,39 @@ export const ENCOUNTER_TABLES = {
       ],
     },
   },
+  // The bracken under the pines; the herds' valley, the dark pines, the ford and the heaps under
+  // the moss each have their own.
+  "longnight-forest": {
+    rate: 0.12,
+    slots: [
+      { speciesId: "edmontosaurus", minLevel: 65, maxLevel: 67, weight: 40 },
+      { speciesId: "troodon", minLevel: 65, maxLevel: 67, weight: 25 },
+      { speciesId: "pachyrhinosaurus", minLevel: 66, maxLevel: 68, weight: 20 },
+      { speciesId: "borealopelta", minLevel: 66, maxLevel: 68, weight: 15 },
+    ],
+    habitats: {
+      "Herd Valley": [
+        { speciesId: "edmontosaurus", minLevel: 65, maxLevel: 67, weight: 60 },
+        { speciesId: "pachyrhinosaurus", minLevel: 66, maxLevel: 68, weight: 25 },
+        { speciesId: "troodon", minLevel: 65, maxLevel: 67, weight: 15 },
+      ],
+      "Dark Pines": [
+        { speciesId: "troodon", minLevel: 65, maxLevel: 67, weight: 55 },
+        { speciesId: "borealopelta", minLevel: 66, maxLevel: 68, weight: 25 },
+        { speciesId: "edmontosaurus", minLevel: 65, maxLevel: 67, weight: 20 },
+      ],
+      "Drowned Ford": [
+        { speciesId: "pachyrhinosaurus", minLevel: 66, maxLevel: 68, weight: 55 },
+        { speciesId: "edmontosaurus", minLevel: 65, maxLevel: 67, weight: 30 },
+        { speciesId: "troodon", minLevel: 65, maxLevel: 67, weight: 15 },
+      ],
+      "Moss Heaps": [
+        { speciesId: "borealopelta", minLevel: 66, maxLevel: 68, weight: 45 },
+        { speciesId: "troodon", minLevel: 65, maxLevel: 67, weight: 30 },
+        { speciesId: "edmontosaurus", minLevel: 65, maxLevel: 67, weight: 25 },
+      ],
+    },
+  },
 } as const satisfies Readonly<Record<string, ContentEncounterTable>>;
 
 export type EncounterTableId = keyof typeof ENCOUNTER_TABLES;

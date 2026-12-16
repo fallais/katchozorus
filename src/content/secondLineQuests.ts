@@ -5,7 +5,8 @@ import type { QuestContent } from "./questContent";
  * the tide-reader, who knows the line's dots for the islets the year's lowest tide uncovers, and
  * her brother leads the way across to a younger land. Chalkmouth, the first place there, has never
  * seen a giant, and sends the player up the great river to Firstbloom, round the first tree to
- * flower, where the songs say the giants went north before any flower opened.
+ * flower, where the songs say the giants went north before any flower opened. At Longhearth, which keeps
+ * its fire through the polar winter's weeks of dark, their stones lie under the moss and lead west.
  */
 export const SECOND_LINE_QUESTS: readonly QuestContent[] = [
   {
@@ -435,6 +436,234 @@ export const SECOND_LINE_QUESTS: readonly QuestContent[] = [
           "Trois ? Les petits auront une saison tranquille, alors.",
           "Onni dit que tu cherches des géants. J'ai chassé dans chaque vallée d'ici aux falaises blanches, et je n'en ai jamais vu un.",
           "Mais les chants disent que les géants sont passés par ici avant que s'ouvre la première fleur, vers le nord, là où la nuit d'hiver ne finit jamais. Demande ce chant à Onni, quand elle voudra bien le chanter.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-long-night",
+    giverId: "onni",
+    turnInId: "hesk",
+    requires: ["sickle-claws"],
+    level: 66,
+    objectives: [],
+    reward: { xp: 11000, money: 2300, items: {} },
+    text: {
+      en: {
+        title: "The Long Night",
+        offer: [
+          "Rena told you there's a song. Here it is, then, the way my grandmother sang it to me:",
+          "'Before the first cup opened, the long-necks walked north, past the forest, to where the sun goes down in autumn and does not rise again until spring. There they left their stones under the snow, and turned toward the setting sun.'",
+          "North of us is the Longnight Forest. The folk at Longhearth keep a fire burning all winter, through the dark, and Hesk keeps it. Go and ask Hesk about the stones.",
+        ],
+        accepted: "Out of the west gate and north, into the pines. The trees get darker as you go.",
+        summary:
+          "Onni's song says the giants walked north long ago, to where the winter night lasts for weeks, and left their stones under the snow. Go to Hesk, who keeps the fire at Longhearth, in the Longnight Forest.",
+        reminder: "North into the pines, to the fire that never goes out. Hesk keeps it.",
+        complete: [
+          "A stranger from the south, in the light season. You picked your time well: come at midwinter and you'd walk the whole way in the dark.",
+          "Every autumn the sun goes down behind those mountains and stays down, for weeks. We keep this fire burning the whole time. It hasn't gone out since my grandmother lit it.",
+          "Stones, you say? There are heaps of round stones under the moss, north-east of here. But first you should see how we live through the dark, and who lives through it with us.",
+        ],
+      },
+      fr: {
+        title: "La longue nuit",
+        offer: [
+          "Rena t'a dit qu'il y avait un chant. Le voici, comme ma grand-mère me le chantait :",
+          "« Avant que s'ouvre la première coupe, les longs-cous ont marché vers le nord, au-delà de la forêt, jusqu'où le soleil se couche à l'automne et ne se relève qu'au printemps. Là, ils ont laissé leurs pierres sous la neige, et se sont tournés vers le soleil couchant. »",
+          "Au nord de chez nous, il y a la Longnight Forest. Les gens de Longhearth y gardent un feu allumé tout l'hiver, dans le noir, et c'est Hesk qui le garde. Va demander à Hesk, pour les pierres.",
+        ],
+        accepted:
+          "Sors par la porte ouest, puis va au nord, dans les pins. Les arbres s'assombrissent à mesure qu'on avance.",
+        summary:
+          "Le chant d'Onni dit que les géants ont marché vers le nord il y a longtemps, là où la nuit d'hiver dure des semaines, et ont laissé leurs pierres sous la neige. Va trouver Hesk, qui garde le feu de Longhearth, dans la Longnight Forest.",
+        reminder:
+          "Au nord dans les pins, jusqu'au feu qui ne s'éteint jamais. C'est Hesk qui le garde.",
+        complete: [
+          "Un étranger venu du sud, à la saison claire. Tu as bien choisi ton moment : viens au cœur de l'hiver et tu ferais tout le chemin dans le noir.",
+          "Chaque automne, le soleil passe derrière ces montagnes et y reste, des semaines durant. On garde ce feu allumé tout ce temps-là. Il ne s'est pas éteint depuis que ma grand-mère l'a allumé.",
+          "Des pierres, tu dis ? Il y a des tas de pierres rondes sous la mousse, au nord-est d'ici. Mais d'abord, tu devrais voir comment on traverse le noir, et qui le traverse avec nous.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-herd-that-stays",
+    giverId: "hesk",
+    turnInId: "hesk",
+    requires: ["the-long-night"],
+    level: 67,
+    objectives: [{ kind: "show", speciesId: "edmontosaurus", count: 1 }],
+    reward: { xp: 11400, money: 2400, items: { "emberroot-tonic": 3 } },
+    text: {
+      en: {
+        title: "The Herd That Stays",
+        offer: [
+          "In the south, they say, the grazers walk away from the cold. Ours don't. The duckbills stay all winter, eating bark and twigs and whatever's under the snow, in the dark.",
+          "Their calves hatch here in the spring. I've watched them for fifty winters. Tame one of the duckbills from the valley and bring it to the fire, and you'll see.",
+        ],
+        accepted: "South of the fire, in the bracken of the valley. You'll hear them honk.",
+        summary:
+          "Hesk says the duckbilled herds of the Longnight Forest stay through the winter dark instead of leaving. Tame an Edmontosaurus in the Herd Valley and show it to Hesk at Longhearth.",
+        reminder: "A duckbill from the valley. Bring it to the fire.",
+        complete: [
+          "There. Feel its teeth: hundreds of them, packed in rows and worn flat like a grinding stone. It can chew anything the forest has, even in the dark.",
+          "And look at the top of its head: a soft comb, like a cockerel's. You'd never guess it from the bones.",
+          "They stay because they can eat what's here. And because the hunters that follow herds south don't come back until spring. Mostly.",
+        ],
+      },
+      fr: {
+        title: "Le troupeau qui reste",
+        offer: [
+          "Au sud, à ce qu'on dit, les brouteurs s'en vont quand vient le froid. Pas les nôtres. Les becs-de-canard restent tout l'hiver, à manger l'écorce, les brindilles et ce qu'il y a sous la neige, dans le noir.",
+          "Leurs petits éclosent ici, au printemps. Ça fait cinquante hivers que je les regarde. Apprivoise un bec-de-canard de la vallée et amène-le près du feu, tu verras.",
+        ],
+        accepted: "Au sud du feu, dans les fougères de la vallée. Tu les entendras cancaner.",
+        summary:
+          "Hesk dit que les troupeaux de becs-de-canard de la Longnight Forest traversent la nuit d'hiver au lieu de partir. Apprivoise un Edmontosaurus dans la Herd Valley et montre-le à Hesk, à Longhearth.",
+        reminder: "Un bec-de-canard de la vallée. Amène-le près du feu.",
+        complete: [
+          "Là. Tâte ses dents : des centaines, serrées en rangées et usées à plat comme une meule. Il peut mâcher tout ce que la forêt a, même dans le noir.",
+          "Et regarde le dessus de sa tête : une crête molle, comme celle d'un coq. Jamais tu ne la devinerais d'après les os.",
+          "Ils restent parce qu'ils peuvent manger ce qu'il y a ici. Et parce que les chasseurs qui suivent les troupeaux vers le sud ne reviennent pas avant le printemps. La plupart.",
+        ],
+      },
+    },
+  },
+  {
+    id: "eyes-in-the-dark",
+    giverId: "taavi",
+    turnInId: "taavi",
+    requires: ["the-herd-that-stays"],
+    level: 68,
+    objectives: [{ kind: "catch", speciesId: "troodon", mapId: "longnight-forest", count: 1 }],
+    reward: { xp: 11800, money: 2500, items: { "black-glass-lure": 2 } },
+    text: {
+      en: {
+        title: "Eyes in the Dark",
+        offer: [
+          "'Mostly', Hesk says. She's being kind. One hunter stays all winter too, and it doesn't need the light.",
+          "Small and quick, with eyes as big as the palm of your hand, and it hunts under the pines in the dark, when we can't see our own feet. I'd like to see something that sees in the dark, in the light. Tame one.",
+        ],
+        accepted: "In the dark pines, east and south. Go in daylight. Not that it helps much.",
+        summary:
+          "Taavi says a small hunter with huge eyes hunts through the long winter night. Tame a Troodon in the Dark Pines and bring it to Taavi at Longhearth.",
+        reminder: "The big-eyed hunter, from the dark pines.",
+        complete: [
+          "Look at those eyes. Facing forward, like an owl's, and so big there's hardly room in its head for anything else. Except a brain, and a big one for its size.",
+          "And that claw, held up off the ground like the sickle-claws' in the south, only smaller. It doesn't need the light. It needs you not to see it.",
+        ],
+      },
+      fr: {
+        title: "Des yeux dans le noir",
+        offer: [
+          "« La plupart », dit Hesk. Elle est gentille. Il y a un chasseur qui reste tout l'hiver, lui aussi, et il n'a pas besoin de lumière.",
+          "Petit et vif, avec des yeux aussi grands que le creux de ta main, et il chasse sous les pins dans le noir, quand on ne voit même plus ses pieds. J'aimerais voir à la lumière quelque chose qui voit dans le noir. Apprivoise-en un.",
+        ],
+        accepted:
+          "Dans les pins sombres, à l'est et au sud. Vas-y de jour. Pas que ça aide beaucoup.",
+        summary:
+          "Taavi dit qu'un petit chasseur aux yeux immenses chasse pendant toute la longue nuit d'hiver. Apprivoise un Troodon dans les Dark Pines et rapporte-le à Taavi, à Longhearth.",
+        reminder: "Le chasseur aux grands yeux, des pins sombres.",
+        complete: [
+          "Regarde ces yeux. Tournés vers l'avant, comme ceux d'une chouette, et si grands qu'il reste à peine de la place pour le reste dans sa tête. Sauf pour un cerveau, et un gros pour sa taille.",
+          "Et cette griffe, tenue levée comme celle des griffes-en-faucille du sud, en plus petit. Il n'a pas besoin de lumière. Il a besoin que tu ne le voies pas.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-drowned-ford",
+    giverId: "hesk",
+    turnInId: "hesk",
+    requires: ["eyes-in-the-dark"],
+    level: 69,
+    objectives: [{ kind: "setBattle", setBattleId: "drowned-ford-pachyrhinosaurus", count: 1 }],
+    reward: { xp: 12400, money: 2700, items: { "forkfern-wrap": 2 } },
+    text: {
+      en: {
+        title: "The Drowned Ford",
+        offer: [
+          "West of here the road wades the river at a ford. Long ago a whole herd of the lump-nosed horned beasts tried to cross it in the spring flood, and drowned. Hundreds of them. Their bones are still in the bank.",
+          "Every year the herd comes back to that ford, as if they remember. This year an old bull has taken it, and he charges anyone who comes down to the water, even us.",
+          "The road west goes through there, and so do your stones. Move him.",
+        ],
+        accepted: "West, down to the river. He stands on the bar below the bones.",
+        summary:
+          "An old Pachyrhinosaurus bull charges anyone who comes to the Drowned Ford, where a whole herd once drowned in a flood. Face him on the bar below the bones, then go back to Hesk.",
+        reminder: "The old bull at the Drowned Ford, on the bar below the bones.",
+        complete: [
+          "He's gone up the bank? Good. Bulls get like that when they're old. He was standing on his own herd's bones, you know.",
+          "Now. You came for stones.",
+        ],
+        completeIfTamed: [
+          "He's following you? Well. He's never followed anyone before.",
+          "Keep him away from my fire; he charges sparks. Now. You came for stones.",
+        ],
+      },
+      fr: {
+        title: "Le gué des noyés",
+        offer: [
+          "À l'ouest d'ici, la route traverse la rivière à gué. Il y a longtemps, tout un troupeau de bêtes à cornes au nez bosselé a voulu la passer pendant la crue de printemps, et s'est noyé. Des centaines. Leurs os sont encore dans la berge.",
+          "Chaque année, le troupeau revient à ce gué, comme s'il se souvenait. Cette année, un vieux mâle l'a pris pour lui, et il charge quiconque descend à l'eau, même nous.",
+          "La route de l'ouest passe par là, et tes pierres aussi. Déloge-le.",
+        ],
+        accepted: "À l'ouest, jusqu'à la rivière. Il se tient sur le banc, sous les os.",
+        summary:
+          "Un vieux Pachyrhinosaurus mâle charge quiconque approche du Drowned Ford, où tout un troupeau s'est noyé autrefois pendant une crue. Affronte-le sur le banc sous les os, puis retourne voir Hesk.",
+        reminder: "Le vieux mâle du Drowned Ford, sur le banc sous les os.",
+        complete: [
+          "Il est remonté sur la berge ? Bien. Les vieux mâles deviennent comme ça. Il se tenait sur les os de son propre troupeau, tu sais.",
+          "Bon. Tu es venu pour des pierres.",
+        ],
+        completeIfTamed: [
+          "Il te suit ? Eh bien. Il n'a jamais suivi personne.",
+          "Garde-le loin de mon feu ; il charge les étincelles. Bon. Tu es venu pour des pierres.",
+        ],
+      },
+    },
+  },
+  {
+    id: "stones-under-the-snow",
+    giverId: "hesk",
+    turnInId: "hesk",
+    requires: ["the-drowned-ford"],
+    level: 69,
+    objectives: [{ kind: "visit", mapId: "longnight-forest", area: "Moss Heaps", count: 1 }],
+    reward: { xp: 12600, money: 2700, items: {} },
+    text: {
+      en: {
+        title: "Stones Under the Snow",
+        offer: [
+          "North-east of the fire, under the moss, there are heaps of stones, round and smooth, each the size of a fist or bigger. My grandmother said they were there before the first fire was lit.",
+          "Go and look. Then come back and tell me which way they point.",
+        ],
+        accepted:
+          "North-east, up the slope past the fire. The moss is thick there; dig with your fingers.",
+        summary:
+          "Hesk says there are heaps of smooth round stones under the moss north-east of Longhearth. Visit the Moss Heaps, then go back to Hesk.",
+        reminder: "The heaps under the moss, north-east of the fire.",
+        complete: [
+          "West, then. The heaps run west, to the open plains where the horned herds go: Hornfield, over the ford and past the feet of the mountains.",
+          "So your giants were here, when this forest was warm, before the first flower and long before the first fire. And then they went west, out of the trees.",
+          "Take some of the fire with you. Not the flame: the habit. Keep something burning, when it gets dark.",
+        ],
+      },
+      fr: {
+        title: "Des pierres sous la neige",
+        offer: [
+          "Au nord-est du feu, sous la mousse, il y a des tas de pierres, rondes et lisses, chacune grosse comme un poing ou plus. Ma grand-mère disait qu'elles étaient là avant qu'on allume le premier feu.",
+          "Va voir. Puis reviens me dire dans quel sens elles vont.",
+        ],
+        accepted:
+          "Au nord-est, en montant après le feu. La mousse est épaisse là-haut ; creuse avec les doigts.",
+        summary:
+          "Hesk dit qu'il y a des tas de pierres rondes et lisses sous la mousse, au nord-est de Longhearth. Va voir les Moss Heaps, puis retourne voir Hesk.",
+        reminder: "Les tas sous la mousse, au nord-est du feu.",
+        complete: [
+          "Vers l'ouest, donc. Les tas vont vers l'ouest, vers les plaines ouvertes où vont les troupeaux à cornes : Hornfield, après le gué et au pied des montagnes.",
+          "Alors tes géants sont passés ici, quand cette forêt était chaude, avant la première fleur et bien avant le premier feu. Puis ils sont partis vers l'ouest, hors des arbres.",
+          "Emporte un peu du feu avec toi. Pas la flamme : l'habitude. Garde quelque chose allumé, quand il fait noir.",
         ],
       },
     },

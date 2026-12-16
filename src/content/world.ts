@@ -282,6 +282,7 @@ const LARAMIDIA = createContinent({
     { kind: "trail", maps: ["hornfield", "flaming-cliffs"], at: 40 },
     { kind: "trail", maps: ["flaming-cliffs", "greatriver"], at: 66 },
     { kind: "trail", maps: ["greatriver", "titan-plains"], at: 124 },
+    { kind: "river", maps: ["longnight-forest", "greatriver"], at: 108 },
     { kind: "river", maps: ["greatriver", "wealdwood"], at: 76 },
     { kind: "river", maps: ["wealdwood", "chalk-coast"], at: 74 },
   ],

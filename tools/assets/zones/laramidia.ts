@@ -88,24 +88,6 @@ function sketched(sketch: Sketch): ZoneBlueprint {
 
 const SKETCHES: readonly Sketch[] = [
   {
-    id: "longnight-forest",
-    name: "Longnight Forest",
-    seed: 63,
-    ground: "needles",
-    border: "granite",
-    trail: "path",
-    hub: [44, 22],
-    cairn: { at: [47, 19], tile: "granite-boulder" },
-    patches: [
-      { at: [20, 14], radius: [9, 6], tile: "bracken" },
-      { at: [68, 30], radius: [9, 6], tile: "bracken" },
-    ],
-    scatter: [
-      { tile: "pine-base", on: ["needles"], density: 0.06 },
-      { tile: "conifer-base", on: ["needles"], density: 0.02 },
-    ],
-  },
-  {
     id: "hornfield",
     name: "Hornfield",
     seed: 64,

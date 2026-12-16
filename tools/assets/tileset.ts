@@ -370,6 +370,8 @@ export const TILES = [
   { name: "chalk-cliff", collides: true, draw: chalkCliff },
   ...BLOOM_TREE_TILES,
   { name: "flowers", draw: flowers },
+  { name: "needle-sign", collides: true, draw: sign(needles, PALETTE.needles) },
+  { name: "needle-heap", collides: true, draw: stoneHeap(needles, PALETTE.needles) },
 ] as const satisfies readonly TileDefinition[];
 
 export type TileName = (typeof TILES)[number]["name"];

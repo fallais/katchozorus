@@ -679,6 +679,48 @@ export const CHARACTERS = [
     },
   },
   {
+    id: "hesk",
+    look: "elder",
+    text: {
+      en: {
+        name: "Hesk the hearth-keeper",
+        idle: "When the sun goes down behind those mountains in autumn, it doesn't come up again for weeks. This fire is the only sunrise we get.",
+      },
+      fr: {
+        name: "Hesk, gardienne du foyer",
+        idle: "Quand le soleil passe derrière ces montagnes en automne, il ne se relève pas avant des semaines. Ce feu, c'est le seul lever de soleil qu'on ait.",
+      },
+    },
+  },
+  {
+    id: "taavi",
+    look: "veteran",
+    text: {
+      en: {
+        name: "Taavi",
+        idle: "I've hunted these pines through forty long nights. You learn to listen, because there's nothing to see.",
+      },
+      fr: {
+        name: "Taavi",
+        idle: "J'ai chassé dans ces pins pendant quarante longues nuits. On apprend à écouter, parce qu'il n'y a rien à voir.",
+      },
+    },
+  },
+  {
+    id: "lumi",
+    look: "weaver",
+    text: {
+      en: {
+        name: "Lumi",
+        idle: "I'm weaving a blanket from duckbill down. Well, from moss. The duckbills won't give me any down.",
+      },
+      fr: {
+        name: "Lumi",
+        idle: "Je tisse une couverture en duvet de bec-de-canard. Enfin, en mousse. Les becs-de-canard ne veulent pas me donner de duvet.",
+      },
+    },
+  },
+  {
     id: "imke",
     look: "beachcomber",
     text: {

@@ -321,6 +321,28 @@ export const SET_BATTLES = [
       },
     },
   },
+  {
+    id: "drowned-ford-pachyrhinosaurus",
+    speciesId: "pachyrhinosaurus",
+    level: 70,
+    questId: "the-drowned-ford",
+    text: {
+      en: {
+        challenge: [
+          "Below the ford, bones stick out of the bank in layers: frills, ribs, the flat bosses of a hundred noses.",
+          "On the gravel bar beneath them an old bull stands knee-deep in the cold water, steam rising off his back.",
+          "He lowers his head, the rough lump on his nose toward you, and stamps once.",
+        ],
+      },
+      fr: {
+        challenge: [
+          "Sous le gué, des os sortent de la berge par couches : des collerettes, des côtes, les bosses plates d'une centaine de nez.",
+          "Sur le banc de gravier, en dessous, un vieux mâle se tient dans l'eau froide jusqu'aux genoux, le dos fumant.",
+          "Il baisse la tête, la bosse rugueuse de son nez pointée vers toi, et frappe le sol une fois.",
+        ],
+      },
+    },
+  },
 ] as const satisfies readonly SetBattleContent[];
 
 export type SetBattleId = (typeof SET_BATTLES)[number]["id"];

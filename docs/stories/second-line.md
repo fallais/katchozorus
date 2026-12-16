@@ -19,11 +19,13 @@ The route runs west from the Chalk Coast up the great river to Firstbloom, north
    - A Spike on the Thumb: Firstbloom's oldest carving puts the Iguanodon's spike on its nose; a tamed one shows it is on its thumb, as early scientists also got wrong.
    - Sickle Claws: Deinonychus hunt the Iguanodon calves; beat three. Rena has never seen a giant, but the songs say they went north before the first flower opened, to where the winter night never ends.
    - Side quests: Fish in the Claws (Baryonyx, with set-back nostrils and a thumb claw like a gaff, which eats fish and a grazer calf now and then), Four Wings (Microraptor's feathered legs, and its blue-black shine), The Nest of Thirty-Four (one older Psittacosaurus curled round thirty-four young).
-3. **Longnight Forest (Lv 65–69).** A polar forest of conifers where the sun does not rise for weeks. Longhearth keeps its fires all night.
-   - The Long Night: the duck-billed herds stay through the dark instead of leaving, as real polar Edmontosaurus did.
-   - Eyes in the Dark: a tamed Troodon has eyes big enough to hunt through the long night.
-   - The Drowned Ford: a whole Pachyrhinosaurus herd drowned crossing a flooded river, as at the real bonebed of Pipestone Creek.
-   - Stones Under the Snow: the giants' stone heaps lie under the moss, from when the north was warm; they lead west.
+3. **Longnight Forest (Lv 65–69), built.** A polar forest of pines where the sun does not rise for weeks. Longhearth keeps its fire burning all winter; Hesk tends it, Taavi hunts and Lumi weaves.
+   - The Long Night: Onni sings the song of the giants walking north before the first flower, and sends the player to Hesk.
+   - The Herd That Stays: the Edmontosaurus herds stay through the dark instead of leaving, as real polar ones did, grinding twigs with hundreds of packed teeth; a soft comb on the head that the bones never show.
+   - Eyes in the Dark: a tamed Troodon has forward-facing eyes so big there is hardly room for anything else in its skull, but a big brain too.
+   - The Drowned Ford: a whole Pachyrhinosaurus herd drowned crossing the river in flood, as at the real Pipestone Creek bonebed, and an old bull guards the bar below their bones (set battle).
+   - Stones Under the Snow: the giants' stone heaps lie under the moss, from when the north was warm; they lead west to Hornfield.
+   - Side quests: The Armour That Kept Its Colour (a Borealopelta in stone kept its skin, dark above and pale beneath, so even armour hid from something), The Lump on Its Nose (Pachyrhinosaurus has a boss of bone, not a lost horn).
 4. **Hornfield (Lv 68–72).** Open floodplain of horned and dome-headed herds, and the tyrant.
    - Bitten Horns: a Triceratops horn healed over a tyrant's bite: they fought and lived.
    - Domes at the Gate: Pachycephalosaurus butt the palisade; beat three.

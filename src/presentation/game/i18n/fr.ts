@@ -102,6 +102,18 @@ export const fr: Messages = {
       knownFossil: (species) => `Encore un ${species}, gardé dans la pierre.`,
     },
     signs: {
+      "longhearth.camp":
+        "LONGHEARTH\nDeux huttes autour d'un feu qui ne s'est pas éteint depuis trois vies.",
+      "longhearth.fire":
+        "Un grand feu de bûches de pin, bien couvert. Quelqu'un l'entretient, même maintenant, à la saison claire.",
+      "longhearth.hut":
+        "La hutte de Taavi. Les murs sont bourrés de mousse contre le froid, et des lances sont appuyées près de la porte.",
+      "longhearth.shelter":
+        "La hutte de Hesk. La chaleur du feu passe à travers le mur, et la fumée de pin reste dans le chaume. Tu te reposes un moment.",
+      "longnight-forest.heap":
+        "Un tas de pierres rondes et lisses, à moitié enfoncé dans une mousse épaisse. Les tas continuent vers l'ouest, l'un après l'autre.",
+      "longnight-forest.bones":
+        "Un énorme crâne à cornes gît dans la boue de la berge, le nez réduit à une bosse plate et rugueuse. D'autres os sont serrés dans la berge, derrière.",
       "firstbloom.camp":
         "FIRSTBLOOM\nLa capitale de la forêt, autour du premier arbre à fleurir. Ses pétales volent par-dessus la palissade.",
       "firstbloom.tree":
@@ -136,8 +148,6 @@ export const fr: Messages = {
         "Un tas de pierres rondes et lisses sur un récif en pleine mer, comme celles de la plaine de Redbed. Quelque chose de très grand s'est reposé ici.",
       "stepping-isles.last-heap":
         "Le dernier tas. À l'ouest, le récif se perd dans le sable mouillé et ferme, et des falaises blanches brillent, basses, de l'autre côté de l'eau.",
-      "longnight-forest.cairn":
-        "Une pierre de granite, avec un creux noirci par le feu à son pied.",
       "hornfield.cairn": "Un crâne à cornes, posé face à la plaine.",
       "flaming-cliffs.cairn": "Un pilier de grès rouge, gravé d'un nid d'œufs ronds.",
       "greatriver.cairn": "Un crâne énorme au long museau étroit, à moitié enfoncé dans la boue.",

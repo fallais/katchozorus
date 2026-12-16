@@ -4,6 +4,7 @@ import { fernhollowCave } from "./fernhollowCave";
 import { greypineHeights } from "./greypineHeights";
 import { lastwaterBasin } from "./lastwaterBasin";
 import { longneckPlains } from "./longneckPlains";
+import { longnightForest } from "./longnightForest";
 import { mirefen } from "./mirefen";
 import { laramidiaSketches } from "./laramidia";
 import { redcragBadlands } from "./redcragBadlands";
@@ -42,6 +43,7 @@ export const ZONES: readonly ZoneBlueprint[] = [
   steppingIsles(),
   chalkCoast(),
   wealdwood(),
+  longnightForest(),
   dryHeart(),
   fernwallHighlands(),
   firstWall(),

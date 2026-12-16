@@ -109,6 +109,18 @@ export const en = {
       knownFossil: (species: string): string => `Another ${species}, kept in stone.`,
     },
     signs: {
+      "longhearth.camp":
+        "LONGHEARTH\nTwo huts round a fire that has not gone out in three lifetimes.",
+      "longhearth.fire":
+        "A great fire of pine logs, banked high. Someone feeds it even now, in the light season.",
+      "longhearth.hut":
+        "Taavi's hut. The walls are stuffed with moss against the cold, and spears lean by the door.",
+      "longhearth.shelter":
+        "Hesk's hut. The fire's warmth comes in through the wall, and pine smoke hangs in the thatch. You rest a while.",
+      "longnight-forest.heap":
+        "A heap of smooth round stones, half sunk in thick moss. The heaps go on to the west, one after another.",
+      "longnight-forest.bones":
+        "A huge horned skull lies in the mud of the bank, its nose a rough flat lump. More bones are packed in the bank behind it.",
       "firstbloom.camp":
         "FIRSTBLOOM\nThe forest's capital, round the first tree to flower. Its petals drift over the palisade.",
       "firstbloom.tree":
@@ -139,7 +151,6 @@ export const en = {
         "A heap of smooth round stones on a reef in the open sea, like the ones on the Redbed flats. Something very big rested here.",
       "stepping-isles.last-heap":
         "The last heap. West of it the reef runs out into firm wet sand, and white cliffs shine low across the water.",
-      "longnight-forest.cairn": "A granite stone with a fire-blackened hollow at its foot.",
       "hornfield.cairn": "A horned skull, set facing the open plain.",
       "flaming-cliffs.cairn": "A red sandstone pillar, carved with a nest of round eggs.",
       "greatriver.cairn": "A huge skull with a long, narrow snout lies half sunk in the mud.",
