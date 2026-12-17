@@ -30,7 +30,6 @@ export interface LandingText {
   readonly accountNote: string;
   readonly figures: (facts: LandingFacts) => readonly Figure[];
   readonly timeTitle: string;
-  readonly timeLead: string;
   readonly screenshots: string;
   readonly shots: { readonly overworld: string; readonly cave: string; readonly battle: string };
   readonly features: (facts: LandingFacts) => readonly Feature[];
@@ -55,8 +54,6 @@ export const LANDING_TEXT: Localized<LandingText> = {
       { value: regions, label: "regions to explore" },
     ],
     timeTitle: "Half a billion years of animals",
-    timeLead:
-      "Every creature is an animal that lived, met in its own time: from the first hunters of the Cambrian seas to the mammoths of the last ice age.",
     screenshots: "In the game",
     shots: {
       overworld: "The player outside their cave, next to Fernhollow camp",
@@ -83,7 +80,7 @@ export const LANDING_TEXT: Localized<LandingText> = {
     ],
     controls:
       "Plays with a keyboard or on-screen touch controls, on a phone, a tablet or a computer.",
-    start: "Start in the cave",
+    start: "Play",
   },
   fr: {
     signIn: "Se connecter",
@@ -101,8 +98,6 @@ export const LANDING_TEXT: Localized<LandingText> = {
       { value: regions, label: "régions à explorer" },
     ],
     timeTitle: "Un demi-milliard d'années d'animaux",
-    timeLead:
-      "Chaque créature est un animal qui a vécu, rencontré à son époque : des premiers chasseurs des mers du Cambrien aux mammouths de la dernière glaciation.",
     screenshots: "Dans le jeu",
     shots: {
       overworld: "Le joueur devant sa grotte, à côté du camp de Fernhollow",
@@ -129,6 +124,6 @@ export const LANDING_TEXT: Localized<LandingText> = {
     ],
     controls:
       "Se joue au clavier ou avec les commandes tactiles à l'écran, sur téléphone, tablette ou ordinateur.",
-    start: "Commencer dans la grotte",
+    start: "Jouer",
   },
 };

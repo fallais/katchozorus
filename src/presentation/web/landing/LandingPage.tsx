@@ -144,7 +144,6 @@ function LandingCopy({
 
         <section className={styles.time}>
           <h2 className={styles.heading}>{text.timeTitle}</h2>
-          <p className={styles.sublead}>{text.timeLead}</p>
           <ol className={styles.ages}>
             {THROUGH_TIME.map((speciesId) => {
               const species = getSpecies(speciesId);
@@ -184,7 +183,6 @@ function LandingCopy({
                   }
                   unoptimized
                 />
-                <figcaption>{text.shots[shot.key]}</figcaption>
               </figure>
             ))}
           </div>
