@@ -12,7 +12,7 @@ export const WEALDWOOD_QUESTS: readonly QuestContent[] = [
     requires: ["up-the-river"],
     level: 63,
     objectives: [{ kind: "catch", speciesId: "baryonyx", mapId: "wealdwood", count: 1 }],
-    reward: { xp: 6800, money: 1400, items: { "amber-lure": 2 } },
+    reward: { xp: 6800, money: 1400, items: { "rainbow-lure": 2 } },
     text: {
       en: {
         title: "Fish in the Claws",
@@ -53,7 +53,7 @@ export const WEALDWOOD_QUESTS: readonly QuestContent[] = [
     requires: ["up-the-river"],
     level: 64,
     objectives: [{ kind: "catch", speciesId: "microraptor", mapId: "wealdwood", count: 1 }],
-    reward: { xp: 7000, money: 1500, items: { "cycad-nut": 3 } },
+    reward: { xp: 7000, money: 1500, items: { "lily-root-broth": 2 } },
     text: {
       en: {
         title: "Four Wings",
@@ -98,7 +98,7 @@ export const WEALDWOOD_QUESTS: readonly QuestContent[] = [
     requires: ["where-the-flowers-begin"],
     level: 64,
     objectives: [{ kind: "show", speciesId: "psittacosaurus", count: 1 }],
-    reward: { xp: 7000, money: 1500, items: { "fern-salve": 4 } },
+    reward: { xp: 7000, money: 1500, items: { "magnolia-salve": 2 } },
     text: {
       en: {
         title: "The Nest of Thirty-Four",

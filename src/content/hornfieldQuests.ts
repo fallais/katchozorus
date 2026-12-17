@@ -12,7 +12,7 @@ export const HORNFIELD_QUESTS: readonly QuestContent[] = [
     requires: ["out-of-the-trees"],
     level: 70,
     objectives: [{ kind: "catch", speciesId: "styracosaurus", mapId: "hornfield", count: 1 }],
-    reward: { xp: 8200, money: 1800, items: { "cycad-nut": 3 } },
+    reward: { xp: 8200, money: 1800, items: { "eggshell-grit": 2 } },
     text: {
       en: {
         title: "A Crown of Spikes",

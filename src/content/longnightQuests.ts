@@ -12,7 +12,7 @@ export const LONGNIGHT_QUESTS: readonly QuestContent[] = [
     requires: ["the-long-night"],
     level: 67,
     objectives: [{ kind: "show", speciesId: "borealopelta", count: 1 }],
-    reward: { xp: 7400, money: 1600, items: { "amber-lure": 2 } },
+    reward: { xp: 7400, money: 1600, items: { "rainbow-lure": 2 } },
     text: {
       en: {
         title: "The Armour That Kept Its Colour",
@@ -57,7 +57,7 @@ export const LONGNIGHT_QUESTS: readonly QuestContent[] = [
     objectives: [
       { kind: "catch", speciesId: "pachyrhinosaurus", mapId: "longnight-forest", count: 1 },
     ],
-    reward: { xp: 7800, money: 1700, items: { "cycad-nut": 3 } },
+    reward: { xp: 7800, money: 1700, items: { "lily-root-broth": 2 } },
     text: {
       en: {
         title: "The Lump on Its Nose",

@@ -55,6 +55,8 @@ export const SHOPS: readonly ShopContent[] = [
       always("forkfern-balm"),
       always("forkfern-tea"),
       always("stonewood-lure"),
+      { itemId: "magnolia-salve", afterQuest: "the-long-night" },
+      { itemId: "rainbow-lure", afterQuest: "the-tyrant" },
     ],
   },
 ];

@@ -12,7 +12,7 @@ export const TITAN_PLAINS_QUESTS: readonly QuestContent[] = [
     requires: ["the-giants-country"],
     level: 79,
     objectives: [{ kind: "catch", speciesId: "quetzalcoatlus", mapId: "titan-plains", count: 1 }],
-    reward: { xp: 10600, money: 2400, items: { "cycad-nut": 3 } },
+    reward: { xp: 10600, money: 2400, items: { "lily-root-broth": 3 } },
     text: {
       en: {
         title: "The Leap",

@@ -12,7 +12,7 @@ export const FLAMING_CLIFFS_QUESTS: readonly QuestContent[] = [
     requires: ["into-the-red-sands"],
     level: 73,
     objectives: [{ kind: "catch", speciesId: "protoceratops", mapId: "flaming-cliffs", count: 1 }],
-    reward: { xp: 9000, money: 2000, items: { "cycad-nut": 3 } },
+    reward: { xp: 9000, money: 2000, items: { "eggshell-grit": 2 } },
     text: {
       en: {
         title: "A Beak and Four Legs",

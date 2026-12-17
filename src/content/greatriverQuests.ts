@@ -12,7 +12,7 @@ export const GREATRIVER_QUESTS: readonly QuestContent[] = [
     requires: ["the-ferry-at-reedraft"],
     level: 77,
     objectives: [{ kind: "catch", speciesId: "corythosaurus", mapId: "greatriver", count: 1 }],
-    reward: { xp: 9800, money: 2200, items: { "cycad-nut": 3 } },
+    reward: { xp: 9800, money: 2200, items: { "lily-root-broth": 3 } },
     text: {
       en: {
         title: "The Hollow Crest",
