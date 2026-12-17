@@ -148,6 +148,7 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "scelidosaurus", minLevel: 21, maxLevel: 23, weight: 10 },
       { speciesId: "yi", minLevel: 21, maxLevel: 23, weight: 6 },
       { speciesId: "monolophosaurus", minLevel: 22, maxLevel: 23, weight: 5 },
+      { speciesId: "megalosaurus", minLevel: 22, maxLevel: 23, weight: 3 },
     ],
   },
   // The lagoon shore everywhere else; the swimmers come in at the Reef Gate, and only the stone-birds,
@@ -169,6 +170,7 @@ export const ENCOUNTER_TABLES = {
         { speciesId: "belemnotheutis", minLevel: 24, maxLevel: 27, weight: 30 },
         { speciesId: "machimosaurus", minLevel: 25, maxLevel: 27, weight: 20 },
         { speciesId: "dimorphodon", minLevel: 24, maxLevel: 27, weight: 15 },
+        { speciesId: "liopleurodon", minLevel: 27, maxLevel: 28, weight: 4 },
       ],
       "Bitter Shallows": [
         { speciesId: "archaeopteryx", minLevel: 24, maxLevel: 26, weight: 35 },
@@ -189,6 +191,7 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "stegosaurus", minLevel: 29, maxLevel: 32, weight: 12 },
       { speciesId: "ceratosaurus", minLevel: 30, maxLevel: 32, weight: 10 },
       { speciesId: "brachiosaurus", minLevel: 31, maxLevel: 32, weight: 6 },
+      { speciesId: "allosaurus", minLevel: 31, maxLevel: 32, weight: 3 },
     ],
     habitats: {
       Lastwater: [
@@ -197,6 +200,7 @@ export const ENCOUNTER_TABLES = {
         { speciesId: "stegosaurus", minLevel: 29, maxLevel: 32, weight: 15 },
         { speciesId: "ceratosaurus", minLevel: 30, maxLevel: 32, weight: 15 },
         { speciesId: "brachiosaurus", minLevel: 31, maxLevel: 32, weight: 15 },
+        { speciesId: "allosaurus", minLevel: 31, maxLevel: 32, weight: 5 },
       ],
       Greenline: [
         { speciesId: "camptosaurus", minLevel: 28, maxLevel: 30, weight: 35 },
@@ -261,6 +265,8 @@ export const ENCOUNTER_TABLES = {
       ],
     },
   },
+  // The ash fields everywhere else; the hunters keep to the warm black flows, and the beaked grubbers
+  // to the soft ash of the beds.
   "cinder-gate": {
     rate: 0.12,
     slots: [
@@ -272,6 +278,20 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "herrerasaurus", minLevel: 41, maxLevel: 43, weight: 12 },
       { speciesId: "eoraptor", minLevel: 40, maxLevel: 42, weight: 10 },
     ],
+    habitats: {
+      "Black Flows": [
+        { speciesId: "saurosuchus", minLevel: 41, maxLevel: 44, weight: 35 },
+        { speciesId: "herrerasaurus", minLevel: 41, maxLevel: 43, weight: 30 },
+        { speciesId: "postosuchus", minLevel: 41, maxLevel: 44, weight: 20 },
+        { speciesId: "eoraptor", minLevel: 40, maxLevel: 42, weight: 15 },
+      ],
+      "Ash Beds": [
+        { speciesId: "hyperodapedon", minLevel: 40, maxLevel: 42, weight: 45 },
+        { speciesId: "eoraptor", minLevel: 40, maxLevel: 42, weight: 25 },
+        { speciesId: "desmatosuchus", minLevel: 40, maxLevel: 43, weight: 20 },
+        { speciesId: "herrerasaurus", minLevel: 41, maxLevel: 43, weight: 10 },
+      ],
+    },
   },
   // The open brush everywhere else; the tusked Placerias hold what water is left in the riverbed, and
   // the beaked Kannemeyeria crop the forkfern by Redfold, where the plume-lizards live.
@@ -317,6 +337,7 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "postosuchus", minLevel: 48, maxLevel: 50, weight: 10 },
       { speciesId: "diplocaulus", minLevel: 46, maxLevel: 48, weight: 10 },
       { speciesId: "eryops", minLevel: 47, maxLevel: 49, weight: 6 },
+      { speciesId: "mastodonsaurus", minLevel: 49, maxLevel: 50, weight: 3 },
     ],
     habitats: {
       "Packed Pool": [
@@ -377,7 +398,8 @@ export const ENCOUNTER_TABLES = {
       ],
     },
   },
-  // The scrub everywhere else; the sail-backs bask on the rocks, and the wallowers keep to the last spring's mud.
+  // The scrub everywhere else; the sail-backs bask on the rocks, and the wallowers keep to the last spring's
+  // mud, where the old hunter waits for them.
   "dry-heart": {
     rate: 0.12,
     slots: [
@@ -388,6 +410,7 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "edaphosaurus", minLevel: 55, maxLevel: 57, weight: 14 },
       { speciesId: "gorgonops", minLevel: 56, maxLevel: 58, weight: 12 },
       { speciesId: "coelurosauravus", minLevel: 54, maxLevel: 56, weight: 12 },
+      { speciesId: "inostrancevia", minLevel: 57, maxLevel: 58, weight: 3 },
     ],
     habitats: {
       "Sail Rocks": [
@@ -399,6 +422,7 @@ export const ENCOUNTER_TABLES = {
         { speciesId: "scutosaurus", minLevel: 55, maxLevel: 58, weight: 40 },
         { speciesId: "estemmenosuchus", minLevel: 55, maxLevel: 58, weight: 35 },
         { speciesId: "moschops", minLevel: 55, maxLevel: 57, weight: 25 },
+        { speciesId: "inostrancevia", minLevel: 57, maxLevel: 58, weight: 5 },
       ],
     },
   },
