@@ -7,9 +7,10 @@ import { trackPointer, watchSize } from "../webgpu/host";
 import { runLoop, type Loop } from "../webgpu/loop";
 import type { LabScene } from "../webgpu/scene";
 import { createShoreScene } from "../webgpu/shoreScene";
-import { LANDING_TEXT } from "./landingText";
 import { SpeciesCard } from "./SpeciesCard";
 import styles from "./ShoreHero.module.css";
+
+const CARD_GAP = 18;
 
 export interface ShoreHeroProps {
   readonly assetsBaseUrl: string;
@@ -35,12 +36,22 @@ export function ShoreHero({ assetsBaseUrl, language }: ShoreHeroProps) {
     let time = 0;
     const stops: (() => void)[] = [];
     const moveCard = (event: PointerEvent): void => {
+      const card = cardRef.current;
+      if (card === null) return;
       const box = canvas.getBoundingClientRect();
+      const x = event.clientX - box.left;
+      const y = event.clientY - box.top;
+      // Beside the pointer, flipped to its other side near the right or bottom edge.
+      const left =
+        x + CARD_GAP + card.offsetWidth > box.width
+          ? x - CARD_GAP - card.offsetWidth
+          : x + CARD_GAP;
+      const top =
+        y + CARD_GAP + card.offsetHeight > box.height
+          ? y - CARD_GAP - card.offsetHeight
+          : y + CARD_GAP;
       // Moved by hand rather than through state, so following the pointer never re-renders.
-      cardRef.current?.style.setProperty(
-        "translate",
-        `${event.clientX - box.left + 18}px ${event.clientY - box.top + 18}px`,
-      );
+      card.style.setProperty("translate", `${left}px ${top}px`);
     };
     const showing = (visible: boolean): void => {
       if (scene === null) return;
@@ -95,7 +106,6 @@ export function ShoreHero({ assetsBaseUrl, language }: ShoreHeroProps) {
       <div ref={cardRef} className={styles.card} hidden={hovered === null}>
         {hovered === null ? null : <SpeciesCard speciesId={hovered} language={language} />}
       </div>
-      {live ? <p className={styles.hint}>{LANDING_TEXT[language].wake}</p> : null}
     </>
   );
 }

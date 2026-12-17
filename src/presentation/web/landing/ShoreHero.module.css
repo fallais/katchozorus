@@ -21,17 +21,19 @@
   position: absolute;
   top: 0;
   left: 0;
-  z-index: 3;
+  z-index: 4;
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
   max-width: 18rem;
   padding: 0.55rem 0.8rem;
   pointer-events: none;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
+  line-height: 1.35;
   color: #f4ffe8;
-  background: rgb(11 15 11 / 85%);
+  background: rgb(11 15 11 / 88%);
   border: 2px solid #9bd36a;
+  box-shadow: 4px 4px 0 rgb(5 8 5 / 70%);
 }
 
 .card[hidden] {
@@ -39,30 +41,11 @@
 }
 
 .card strong {
+  font-family: var(--font-pixel), ui-monospace, monospace;
+  font-size: 1.1rem;
   color: #9bd36a;
 }
 
 .card em {
   color: #c6dcb4;
-}
-
-.hint {
-  position: absolute;
-  bottom: 5.5rem;
-  left: 0;
-  right: 0;
-  z-index: 3;
-  margin: 0;
-  pointer-events: none;
-  text-align: center;
-  font-size: 0.85rem;
-  color: #f4ffe8;
-  text-shadow: 0 1px 3px rgb(0 0 0 / 80%);
-  animation: appear 1.2s 1.5s ease-out both;
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-  }
 }

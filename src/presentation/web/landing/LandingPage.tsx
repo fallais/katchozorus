@@ -2,6 +2,7 @@ import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { LANGUAGES, type Language } from "@/domain/shared/language";
+import { pixelFont } from "../fonts/pixelFont";
 import battle from "./battle.png";
 import cave from "./cave.png";
 import { LANDING_TEXT, type LandingFacts, type LandingText } from "./landingText";
@@ -37,7 +38,7 @@ const SHOTS: readonly {
  */
 export function LandingPage({ facts, languageSwitch, hero }: LandingPageProps) {
   return (
-    <div className={styles.page}>
+    <div className={`${styles.page} ${pixelFont.variable}`}>
       <div className={styles.backdrop}>
         <Image
           src={shore}
@@ -73,9 +74,13 @@ function LandingCopy({
     <div lang={language} data-copy={language} className={styles.copy}>
       <div className={styles.top}>
         <header className={styles.header}>
-          <span className={styles.brand}>KATCHOZORUS</span>
+          <span className={styles.brand}>Katchozorus</span>
           <nav className={styles.nav}>
-            {facts.accounts ? <Link href="/login">{text.signIn}</Link> : null}
+            {facts.accounts ? (
+              <Link href="/login" className={styles.navLink}>
+                {text.signIn}
+              </Link>
+            ) : null}
             <Link href="/play" className={styles.navPlay}>
               {text.play}
             </Link>

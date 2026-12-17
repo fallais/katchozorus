@@ -181,7 +181,7 @@ fn earth(p: vec2f, top: f32) -> vec3f {
   if (below < 3.0 && p.x < shoreX(CUT) - 30.0) { c = vec3f(0.36, 0.52, 0.22); }
 
   // An ammonite turned to stone in the cut face.
-  let fossil = p - vec2f(250.0, 640.0);
+  let fossil = p - vec2f(735.0, 592.0);
   let r = length(fossil);
   if (r < 30.0) {
     let spiral = fract(log(max(r, 1.0)) * 2.2 - atan2(fossil.y, fossil.x) / TAU);
@@ -259,6 +259,12 @@ fn shadowTint(screen: vec2f) -> vec3f {
 }
 
 fn shade(rgb: vec3f, screen: vec2f, haze: f32, gait: f32) -> vec4f {
+  if (gait > 2.5) {
+    let lum = dot(rgb, vec3f(0.3, 0.59, 0.11));
+    // Bone pressed into the rock: pale where the drawing is light, sunk into the stone elsewhere.
+    let bone = mix(vec3f(0.40, 0.31, 0.23), vec3f(0.86, 0.79, 0.65), smoothstep(0.12, 0.75, lum));
+    return vec4f(bone, 0.62);
+  }
   if (gait > 0.5 && gait < 1.5) {
     if (screen.y < CUT + 2.0) { return vec4f(0.0); }
     let d = depthAt(screen.y);
@@ -352,25 +358,40 @@ const CREATURES: readonly Creature[] = [
   {
     frame: { speciesId: "pteranodon", stage: "adult" },
     gait: "glide",
-    x: 880,
-    baseline: 190,
+    x: 960,
+    baseline: 200,
     speed: 100,
-    scale: 1.25,
   },
   {
     frame: { speciesId: "pteranodon", stage: "juvenile" },
     gait: "glide",
-    x: 1120,
-    baseline: 226,
+    x: 1150,
+    baseline: 236,
     speed: 100,
     scale: 0.75,
   },
   {
     frame: { speciesId: "rhamphorhynchus", stage: "adult" },
     gait: "glide",
-    x: 420,
-    baseline: 150,
+    x: 120,
+    baseline: 170,
     speed: 110,
+    scale: 0.75,
+  },
+  {
+    frame: { speciesId: "tyrannosaurus", stage: "adult" },
+    gait: "fossil",
+    x: 330,
+    baseline: 676,
+    speed: 0,
+  },
+  {
+    frame: { speciesId: "paradoxides", stage: "adult" },
+    gait: "fossil",
+    x: 70,
+    baseline: 700,
+    speed: 0,
+    scale: 0.75,
   },
   {
     frame: { speciesId: "ichthyosaurus", stage: "adult" },
@@ -470,11 +491,13 @@ function step(live: Live, hovered: boolean, dt: number, width: number): void {
   live.activity += (want - live.activity) * Math.min(1, dt * rate);
   live.glow += ((hovered ? 1 : 0) - live.glow) * Math.min(1, dt * 10);
   const pace =
-    creature.gait === "glide"
-      ? DRIFT + (1 - DRIFT) * live.activity
-      : creature.gait === "swim"
-        ? WATER_IDLE + (1 - WATER_IDLE) * live.activity
-        : live.activity;
+    creature.gait === "fossil"
+      ? 0
+      : creature.gait === "glide"
+        ? DRIFT + (1 - DRIFT) * live.activity
+        : creature.gait === "swim"
+          ? WATER_IDLE + (1 - WATER_IDLE) * live.activity
+          : live.activity;
   live.phase += dt * (1.2 + creature.speed * 0.14) * pace;
   live.x += live.facing * creature.speed * pace * dt;
   const size = FRAME * actor.scale;

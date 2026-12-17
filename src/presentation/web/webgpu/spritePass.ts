@@ -2,7 +2,8 @@ import { anatomyData, FRAME, frameTexture, type LoadedFrame } from "./creatureFr
 import { compile, storageBuffer, uniformBuffer, type Gpu } from "./gpu";
 import { WGSL_COMMON } from "./wgsl";
 
-export type Gait = "walk" | "swim" | "glide";
+/** A fossil keeps still in the rock; the scene's `shade` turns it to stone. */
+export type Gait = "walk" | "swim" | "glide" | "fossil";
 
 /** One creature in a scene: what it looks like and how it moves. Where it is, frame by frame, is in its motion. */
 export interface Actor {
@@ -26,14 +27,14 @@ export interface Actor {
 
 /**
  * The scene's own WGSL: `shade` lights a sprite pixel at a screen point (alpha 0 hides it) for a
- * gait (0 walk, 1 swim, 2 glide),
+ * gait (0 walk, 1 swim, 2 glide, 3 fossil),
  * `warp` bends where a pixel is read from, and `shadowTint` colours the shadows of walkers.
  */
 export interface SpriteLook {
   readonly wgsl: string;
 }
 
-const GAIT_CODE: Readonly<Record<Gait, number>> = { walk: 0, swim: 1, glide: 2 };
+const GAIT_CODE: Readonly<Record<Gait, number>> = { walk: 0, swim: 1, glide: 2, fossil: 3 };
 const ACTOR_FLOATS = 12;
 export const MOTION_FLOATS = 8;
 export const GLOBALS_FLOATS = 12;
@@ -95,6 +96,7 @@ struct SpriteOut {
 fn lift(a: Actor, m: Motion) -> f32 {
   if (a.gait < 0.5) { return -round(abs(sin(m.phase)) * 0.9 * m.activity); }
   if (a.gait < 1.5) { return round(sin(g.time * 0.6 + a.phase) * 3.0); }
+  if (a.gait > 2.5) { return 0.0; }
   return round(sin(g.time * 1.4 + a.phase) * 5.0 - sin(m.phase + 0.6) * 3.0 * a.stride * m.activity);
 }
 
@@ -164,7 +166,7 @@ fn posed(cell: vec2f, screen: vec2f, a: Actor, m: Motion, an: Anatomy, layer: u3
   var s = warp(cell, screen);
   if (a.gait < 0.5) { s = walk(s, an, m.phase, amount); }
   else if (a.gait < 1.5) { s = swim(s, an, m.phase, amount); }
-  else { s = flap(s, an, m.phase, amount); }
+  else if (a.gait < 2.5) { s = flap(s, an, m.phase, amount); }
   return texel(s, layer);
 }
 
