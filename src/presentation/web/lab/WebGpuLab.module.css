@@ -1,0 +1,121 @@
+.lab {
+  min-height: 100dvh;
+  padding: 1.5rem;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  color: #e0f8d0;
+  background: #0b0f0b;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: #9bd36a;
+  letter-spacing: 0.1em;
+}
+
+.header p {
+  margin: 0.25rem 0 1rem;
+  color: #8aa47a;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.tab,
+.tabActive {
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  color: #e0f8d0;
+  background: transparent;
+  border: 2px solid #3a5a2a;
+  cursor: pointer;
+}
+
+.tabActive {
+  border-color: #9bd36a;
+  color: #0b0f0b;
+  background: #9bd36a;
+}
+
+.toggle {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #8aa47a;
+}
+
+.stage {
+  position: relative;
+  max-width: 1280px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 6%;
+  gap: 1rem;
+  pointer-events: none;
+  text-align: center;
+}
+
+.overlay h2 {
+  margin: 0;
+  max-width: 22ch;
+  font-size: clamp(1.4rem, 3.6vw, 2.8rem);
+  line-height: 1.15;
+  color: #f4ffe8;
+  text-shadow:
+    2px 2px 0 #0b0f0b,
+    0 0 12px rgb(0 0 0 / 60%);
+}
+
+.play {
+  padding: 0.6rem 1.4rem;
+  font-weight: 700;
+  color: #0b0f0b;
+  background: #9bd36a;
+  border: 2px solid #0b0f0b;
+}
+
+.status {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  white-space: pre-wrap;
+  color: #ffd0c0;
+  background: rgb(40 10 10 / 85%);
+}
+
+.footer {
+  max-width: 1280px;
+  margin: 1rem auto 0;
+  color: #c6dcb4;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #8aa47a;
+}
