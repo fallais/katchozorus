@@ -5,6 +5,7 @@ import type { Result } from "@/domain/shared/result";
 import { LANDING_TEXT } from "../landing/landingText";
 import { openGpu, type Gpu, type GpuFailure } from "./webgpu/gpu";
 import { createHerdScene } from "./webgpu/herdScene";
+import { createLagoonScene } from "./webgpu/lagoonScene";
 import { runLoop } from "./webgpu/loop";
 import { createStoneScene } from "./webgpu/stoneScene";
 import type { LabScene, SceneFactory } from "./webgpu/scene";
@@ -31,6 +32,13 @@ const DEMOS: readonly Demo[] = [
     about:
       "One grain of sand for every pixel of a sprite, moved by a compute shader: the creature is built from the feet up, stands a while, then the wind takes it away.",
     create: createStoneScene,
+  },
+  {
+    id: "lagoon",
+    name: "The lagoon",
+    about:
+      "The swimmers use the same sprites, with a swimming gait instead of a walk: bodies wave and flippers row. The water tints them by depth and ripples them row by row.",
+    create: createLagoonScene,
   },
 ];
 
