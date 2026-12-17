@@ -1,7 +1,9 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { getSpecies } from "@/content/catalog";
 import { LANGUAGES, type Language } from "@/domain/shared/language";
+import { MESSAGES } from "@/presentation/game/i18n/language";
 import { pixelFont } from "../fonts/pixelFont";
 import battle from "./battle.png";
 import cave from "./cave.png";
@@ -17,6 +19,8 @@ export interface SiteFacts extends LandingFacts {
 
 export interface LandingPageProps {
   readonly facts: SiteFacts;
+  /** Where the game's public assets are served from, ending with a slash. */
+  readonly assetsBaseUrl: string;
   /** The footer's language picker; the page itself stays static. */
   readonly languageSwitch: ReactNode;
   /** The live scene drawn over the hero's still, where the browser can. */
@@ -32,11 +36,23 @@ const SHOTS: readonly {
   { key: "battle", image: battle },
 ];
 
+/** One creature for each age the game reaches, oldest first. */
+const THROUGH_TIME = [
+  "anomalocaris",
+  "dunkleosteus",
+  "meganeura",
+  "dimetrodon",
+  "coelophysis",
+  "stegosaurus",
+  "triceratops",
+  "mammuthus",
+] as const;
+
 /**
  * Every language's copy is in the page, and the one matching `<html data-language>` shows (see
  * globals.css). The page stays one static file that reads right before any script has run.
  */
-export function LandingPage({ facts, languageSwitch, hero }: LandingPageProps) {
+export function LandingPage({ facts, assetsBaseUrl, languageSwitch, hero }: LandingPageProps) {
   return (
     <div className={`${styles.page} ${pixelFont.variable}`}>
       <div className={styles.backdrop}>
@@ -52,7 +68,12 @@ export function LandingPage({ facts, languageSwitch, hero }: LandingPageProps) {
         {hero}
       </div>
       {LANGUAGES.map((language) => (
-        <LandingCopy key={language} language={language} facts={facts} />
+        <LandingCopy
+          key={language}
+          language={language}
+          facts={facts}
+          assetsBaseUrl={assetsBaseUrl}
+        />
       ))}
       <footer className={styles.footer}>
         <span>Katchozorus · katchozorus.com</span>
@@ -65,11 +86,14 @@ export function LandingPage({ facts, languageSwitch, hero }: LandingPageProps) {
 function LandingCopy({
   language,
   facts,
+  assetsBaseUrl,
 }: {
   readonly language: Language;
   readonly facts: SiteFacts;
+  readonly assetsBaseUrl: string;
 }) {
   const text = LANDING_TEXT[language];
+  const messages = MESSAGES[language];
   return (
     <div lang={language} data-copy={language} className={styles.copy}>
       <div className={styles.top}>
@@ -86,44 +110,84 @@ function LandingCopy({
             </Link>
           </nav>
         </header>
-
-        <main className={styles.main}>
-          <section className={styles.hero}>
-            <h1 className={styles.title}>{text.title}</h1>
-            <p className={styles.lead}>{text.lead}</p>
-            <div className={styles.actions}>
-              <Link href="/play" className={styles.primary}>
-                {text.playNow}
-              </Link>
-              {facts.accounts ? (
-                <Link href="/login" className={styles.secondary}>
-                  {text.backUp}
-                </Link>
-              ) : null}
-            </div>
-          </section>
-          <a href={`#more-${language}`} className={styles.more} aria-label={text.more} />
-        </main>
+        <a href={`#more-${language}`} className={styles.more} aria-label={text.more} />
       </div>
 
-      <div className={styles.rest}>
-        <p className={styles.note}>
-          {text.guestNote}
-          {facts.accounts ? ` ${text.accountNote}` : ""}
-        </p>
-        <section id={`more-${language}`} className={styles.shots} aria-label={text.screenshots}>
-          {SHOTS.map((shot, index) => (
-            <Image
-              key={shot.key}
-              src={shot.image}
-              alt={text.shots[shot.key]}
-              className={index === 0 ? styles.shotWide : styles.shot}
-              sizes={
-                index === 0 ? "(max-width: 900px) 100vw, 900px" : "(max-width: 900px) 100vw, 450px"
-              }
-              unoptimized
-            />
+      <main id={`more-${language}`} className={styles.rest}>
+        <section className={styles.intro}>
+          <h1 className={styles.title}>{text.title}</h1>
+          <p className={styles.lead}>{text.lead}</p>
+          <div className={styles.actions}>
+            <Link href="/play" className={styles.primary}>
+              {text.playNow}
+            </Link>
+            {facts.accounts ? (
+              <Link href="/login" className={styles.secondary}>
+                {text.backUp}
+              </Link>
+            ) : null}
+          </div>
+          <p className={styles.note}>
+            {text.guestNote}
+            {facts.accounts ? ` ${text.accountNote}` : ""}
+          </p>
+        </section>
+
+        <ul className={styles.figures}>
+          {text.figures(facts).map((figure) => (
+            <li key={figure.label}>
+              <strong>{figure.value}</strong>
+              <span>{figure.label}</span>
+            </li>
           ))}
+        </ul>
+
+        <section className={styles.time}>
+          <h2 className={styles.heading}>{text.timeTitle}</h2>
+          <p className={styles.sublead}>{text.timeLead}</p>
+          <ol className={styles.ages}>
+            {THROUGH_TIME.map((speciesId) => {
+              const species = getSpecies(speciesId);
+              const { unit, fromMa } = species.dex.period;
+              const when = messages.number(fromMa);
+              return (
+                <li key={speciesId} className={styles.age}>
+                  <span
+                    role="img"
+                    aria-label={species.name}
+                    className={styles.sprite}
+                    style={{
+                      backgroundImage: `url(${assetsBaseUrl}assets/sprites/creatures/${speciesId}.png)`,
+                    }}
+                  />
+                  <span className={styles.era}>{messages.geologicUnit(unit, null)}</span>
+                  <span className={styles.species}>{species.name}</span>
+                  <span className={styles.ago}>{messages.millionYearsAgo(when, when)}</span>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+
+        <section className={styles.shots}>
+          <h2 className={styles.heading}>{text.screenshots}</h2>
+          <div className={styles.shotGrid}>
+            {SHOTS.map((shot, index) => (
+              <figure key={shot.key} className={index === 0 ? styles.shotWide : styles.shot}>
+                <Image
+                  src={shot.image}
+                  alt={text.shots[shot.key]}
+                  sizes={
+                    index === 0
+                      ? "(max-width: 1000px) 100vw, 1000px"
+                      : "(max-width: 1000px) 100vw, 500px"
+                  }
+                  unoptimized
+                />
+                <figcaption>{text.shots[shot.key]}</figcaption>
+              </figure>
+            ))}
+          </div>
         </section>
 
         <section className={styles.features}>
@@ -141,7 +205,7 @@ function LandingCopy({
             {text.start}
           </Link>
         </section>
-      </div>
+      </main>
     </div>
   );
 }

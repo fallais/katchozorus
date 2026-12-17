@@ -12,6 +12,11 @@ export interface Feature {
   readonly body: string;
 }
 
+export interface Figure {
+  readonly value: number;
+  readonly label: string;
+}
+
 export interface LandingText {
   readonly signIn: string;
   readonly play: string;
@@ -23,6 +28,9 @@ export interface LandingText {
   /** The label of the arrow down to the rest of the page. */
   readonly more: string;
   readonly accountNote: string;
+  readonly figures: (facts: LandingFacts) => readonly Figure[];
+  readonly timeTitle: string;
+  readonly timeLead: string;
   readonly screenshots: string;
   readonly shots: { readonly overworld: string; readonly cave: string; readonly battle: string };
   readonly features: (facts: LandingFacts) => readonly Feature[];
@@ -41,7 +49,15 @@ export const LANDING_TEXT: Localized<LandingText> = {
     guestNote: "No account needed: your game is saved in this browser.",
     more: "See more",
     accountNote: "Sign in with your email to keep a copy online.",
-    screenshots: "Screenshots",
+    figures: ({ species, continents, regions }) => [
+      { value: species, label: "real species" },
+      { value: continents, label: "lost continents" },
+      { value: regions, label: "regions to explore" },
+    ],
+    timeTitle: "Half a billion years of animals",
+    timeLead:
+      "Every creature is an animal that lived, met in its own time: from the first hunters of the Cambrian seas to the mammoths of the last ice age.",
+    screenshots: "In the game",
     shots: {
       overworld: "The player outside their cave, next to Fernhollow camp",
       cave: "The torchlit cave where the journey starts",
@@ -79,7 +95,15 @@ export const LANDING_TEXT: Localized<LandingText> = {
     guestNote: "Pas besoin de compte : ta partie est sauvegardée dans ce navigateur.",
     more: "Voir la suite",
     accountNote: "Connecte-toi avec ton e-mail pour en garder une copie en ligne.",
-    screenshots: "Captures d'écran",
+    figures: ({ species, continents, regions }) => [
+      { value: species, label: "espèces réelles" },
+      { value: continents, label: "continents disparus" },
+      { value: regions, label: "régions à explorer" },
+    ],
+    timeTitle: "Un demi-milliard d'années d'animaux",
+    timeLead:
+      "Chaque créature est un animal qui a vécu, rencontré à son époque : des premiers chasseurs des mers du Cambrien aux mammouths de la dernière glaciation.",
+    screenshots: "Dans le jeu",
     shots: {
       overworld: "Le joueur devant sa grotte, à côté du camp de Fernhollow",
       cave: "La grotte éclairée de torches où commence l'aventure",
