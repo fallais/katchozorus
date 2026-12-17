@@ -6,6 +6,7 @@ import battle from "./battle.png";
 import cave from "./cave.png";
 import { LANDING_TEXT, type LandingFacts, type LandingText } from "./landingText";
 import overworld from "./overworld.png";
+import shore from "./shore.webp";
 import styles from "./LandingPage.module.css";
 
 export interface SiteFacts extends LandingFacts {
@@ -17,6 +18,8 @@ export interface LandingPageProps {
   readonly facts: SiteFacts;
   /** The footer's language picker; the page itself stays static. */
   readonly languageSwitch: ReactNode;
+  /** The live scene drawn over the hero's still, where the browser can. */
+  readonly hero: ReactNode;
 }
 
 const SHOTS: readonly {
@@ -32,9 +35,21 @@ const SHOTS: readonly {
  * Every language's copy is in the page, and the one matching `<html data-language>` shows (see
  * globals.css). The page stays one static file that reads right before any script has run.
  */
-export function LandingPage({ facts, languageSwitch }: LandingPageProps) {
+export function LandingPage({ facts, languageSwitch, hero }: LandingPageProps) {
   return (
     <div className={styles.page}>
+      <div className={styles.backdrop}>
+        <Image
+          src={shore}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className={styles.poster}
+          unoptimized
+        />
+        {hero}
+      </div>
       {LANGUAGES.map((language) => (
         <LandingCopy key={language} language={language} facts={facts} />
       ))}
@@ -56,37 +71,42 @@ function LandingCopy({
   const text = LANDING_TEXT[language];
   return (
     <div lang={language} data-copy={language} className={styles.copy}>
-      <header className={styles.header}>
-        <span className={styles.brand}>KATCHOZORUS</span>
-        <nav className={styles.nav}>
-          {facts.accounts ? <Link href="/login">{text.signIn}</Link> : null}
-          <Link href="/play" className={styles.navPlay}>
-            {text.play}
-          </Link>
-        </nav>
-      </header>
-
-      <main>
-        <section className={styles.hero}>
-          <h1 className={styles.title}>{text.title}</h1>
-          <p className={styles.lead}>{text.lead}</p>
-          <div className={styles.actions}>
-            <Link href="/play" className={styles.primary}>
-              {text.playNow}
+      <div className={styles.top}>
+        <header className={styles.header}>
+          <span className={styles.brand}>KATCHOZORUS</span>
+          <nav className={styles.nav}>
+            {facts.accounts ? <Link href="/login">{text.signIn}</Link> : null}
+            <Link href="/play" className={styles.navPlay}>
+              {text.play}
             </Link>
-            {facts.accounts ? (
-              <Link href="/login" className={styles.secondary}>
-                {text.backUp}
-              </Link>
-            ) : null}
-          </div>
-          <p className={styles.note}>
-            {text.guestNote}
-            {facts.accounts ? ` ${text.accountNote}` : ""}
-          </p>
-        </section>
+          </nav>
+        </header>
 
-        <section className={styles.shots} aria-label={text.screenshots}>
+        <main className={styles.main}>
+          <section className={styles.hero}>
+            <h1 className={styles.title}>{text.title}</h1>
+            <p className={styles.lead}>{text.lead}</p>
+            <div className={styles.actions}>
+              <Link href="/play" className={styles.primary}>
+                {text.playNow}
+              </Link>
+              {facts.accounts ? (
+                <Link href="/login" className={styles.secondary}>
+                  {text.backUp}
+                </Link>
+              ) : null}
+            </div>
+          </section>
+          <a href={`#more-${language}`} className={styles.more} aria-label={text.more} />
+        </main>
+      </div>
+
+      <div className={styles.rest}>
+        <p className={styles.note}>
+          {text.guestNote}
+          {facts.accounts ? ` ${text.accountNote}` : ""}
+        </p>
+        <section id={`more-${language}`} className={styles.shots} aria-label={text.screenshots}>
           {SHOTS.map((shot, index) => (
             <Image
               key={shot.key}
@@ -116,7 +136,7 @@ function LandingCopy({
             {text.start}
           </Link>
         </section>
-      </main>
+      </div>
     </div>
   );
 }

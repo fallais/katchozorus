@@ -3,22 +3,12 @@
 import { useSyncExternalStore } from "react";
 import { chooseLanguage } from "@/application/settings/chooseLanguage";
 import { DEFAULT_EFFECTS_VOLUME, DEFAULT_MUSIC_VOLUME } from "@/application/settings/volume";
-import { isLanguage, type Language } from "@/domain/shared/language";
+import type { Language } from "@/domain/shared/language";
 import { LANGUAGE_ATTRIBUTE } from "@/infrastructure/settings/languageBootScript";
 import { createLocalSettingsRepository } from "@/infrastructure/settings/localSettingsRepository";
 import { FORMER_KEYS, withRenamedKeys } from "@/infrastructure/storage/renamedKeys";
 import { LanguageSwitch } from "@/presentation/web/LanguageSwitch";
-
-const pageLanguage = (): Language | null => {
-  const value = document.documentElement.getAttribute(LANGUAGE_ATTRIBUTE);
-  return isLanguage(value) ? value : null;
-};
-
-const watchPageLanguage = (changed: () => void): (() => void) => {
-  const observer = new MutationObserver(changed);
-  observer.observe(document.documentElement, { attributeFilter: [LANGUAGE_ATTRIBUTE] });
-  return () => observer.disconnect();
-};
+import { pageLanguage, watchPageLanguage } from "./pageLanguage";
 
 /** Shows the page in the chosen language at once, and keeps the choice for the game too. */
 export function LanguageSwitchRoot() {

@@ -1,4 +1,5 @@
 .page {
+  position: relative;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
@@ -6,6 +7,90 @@
   background: radial-gradient(ellipse at top, #1d2b18 0%, transparent 60%), #0b0f0b;
   overflow-y: auto;
   touch-action: auto;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.backdrop::before,
+.backdrop::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Darkens the sky behind the title, and lets the cut-away stone fade into the page below. */
+.backdrop::before {
+  top: 0;
+  height: 55%;
+  background: linear-gradient(rgb(8 12 8 / 55%), rgb(8 12 8 / 0%));
+}
+
+.backdrop::after {
+  bottom: 0;
+  height: 22%;
+  background: linear-gradient(rgb(11 15 11 / 0%), #0b0f0b);
+}
+
+.poster {
+  object-fit: cover;
+  object-position: 60% 50%;
+}
+
+/* The hero's text floats over the scene and lets the pointer through to its creatures. */
+.copy {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.top {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.top a,
+.rest {
+  pointer-events: auto;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.more {
+  align-self: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin: auto 0 2rem;
+  border-right: 3px solid #f4ffe8;
+  border-bottom: 3px solid #f4ffe8;
+  rotate: 45deg;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 80%));
+  animation: nudge 2.4s ease-in-out infinite;
+}
+
+@keyframes nudge {
+  50% {
+    translate: 0 0.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .more {
+    animation: none;
+  }
 }
 
 .header {
@@ -49,24 +134,27 @@
 .hero {
   max-width: 960px;
   margin: 0 auto;
-  padding: 3rem 1.5rem 2rem;
+  padding: clamp(1rem, 6vh, 4rem) 1.5rem 1rem;
   text-align: center;
+  text-shadow:
+    0 2px 0 rgb(11 15 11 / 70%),
+    0 0 18px rgb(0 0 0 / 55%);
 }
 
 .title {
-  margin: 0 auto 1rem;
-  max-width: 22ch;
-  font-size: clamp(1.8rem, 5vw, 3rem);
+  margin: 0 auto 0.75rem;
+  max-width: 30ch;
+  font-size: clamp(1.6rem, 3.6vw, 2.6rem);
   line-height: 1.15;
   color: #f4ffe8;
 }
 
 .lead {
-  margin: 0 auto 2rem;
-  max-width: 52ch;
-  font-size: 1.1rem;
+  margin: 0 auto 1.5rem;
+  max-width: 56ch;
+  font-size: 1.05rem;
   line-height: 1.6;
-  color: #c6dcb4;
+  color: #eef8e4;
 }
 
 .actions {
@@ -107,9 +195,16 @@
 }
 
 .note {
-  margin: 1.5rem 0 0;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1.5rem 1.5rem;
+  text-align: center;
   color: #8fa680;
   font-size: 0.9rem;
+}
+
+.rest {
+  padding-top: 1rem;
 }
 
 .shots {
@@ -174,6 +269,11 @@
 
 .copy {
   flex: 1 0 auto;
+}
+
+.nav a,
+.brand {
+  text-shadow: 0 1px 3px rgb(0 0 0 / 70%);
 }
 
 .footer {

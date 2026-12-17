@@ -20,6 +20,10 @@ export interface LandingText {
   readonly playNow: string;
   readonly backUp: string;
   readonly guestNote: string;
+  /** The hero's hint once its creatures can be woken. */
+  readonly wake: string;
+  /** The label of the arrow down to the rest of the page. */
+  readonly more: string;
   readonly accountNote: string;
   readonly screenshots: string;
   readonly shots: { readonly overworld: string; readonly cave: string; readonly battle: string };
@@ -37,6 +41,8 @@ export const LANDING_TEXT: Localized<LandingText> = {
     playNow: "Play now",
     backUp: "Back up your game",
     guestNote: "No account needed: your game is saved in this browser.",
+    wake: "Point at a creature, or tap it, to wake it.",
+    more: "See more",
     accountNote: "Sign in with your email to keep a copy online.",
     screenshots: "Screenshots",
     shots: {
@@ -74,6 +80,8 @@ export const LANDING_TEXT: Localized<LandingText> = {
     playNow: "Jouer maintenant",
     backUp: "Sauvegarder ta partie",
     guestNote: "Pas besoin de compte : ta partie est sauvegardée dans ce navigateur.",
+    wake: "Pointe ou touche une créature pour la réveiller.",
+    more: "Voir la suite",
     accountNote: "Connecte-toi avec ton e-mail pour en garder une copie en ligne.",
     screenshots: "Captures d'écran",
     shots: {
