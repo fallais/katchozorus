@@ -5,6 +5,7 @@ import { getSpecies } from "@/content/catalog";
 import { LANGUAGES, type Language } from "@/domain/shared/language";
 import { MESSAGES } from "@/presentation/game/i18n/language";
 import { pixelFont } from "../fonts/pixelFont";
+import { SITE_TEXT } from "../site/siteText";
 import battle from "./battle.png";
 import cave from "./cave.png";
 import { LANDING_TEXT, type LandingFacts, type LandingText } from "./landingText";
@@ -100,6 +101,12 @@ function LandingCopy({
         <header className={styles.header}>
           <span className={styles.brand}>Katchozorus</span>
           <nav className={styles.nav}>
+            <Link href="/species" className={styles.navLink}>
+              {SITE_TEXT[language].species}
+            </Link>
+            <Link href="/world" className={styles.navLink}>
+              {SITE_TEXT[language].world}
+            </Link>
             {facts.accounts ? (
               <Link href="/login" className={styles.navLink}>
                 {text.signIn}

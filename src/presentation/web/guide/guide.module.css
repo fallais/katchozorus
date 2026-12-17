@@ -1,0 +1,441 @@
+.title {
+  margin: 0 0 0.5rem;
+  font-family: var(--pixel);
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--paper);
+}
+
+.lead {
+  margin: 0 0 1.75rem;
+  color: var(--dim);
+}
+
+.dim {
+  color: var(--dim);
+}
+
+.ageNav {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 -1.5rem 2rem;
+  padding: 0.75rem 1.5rem;
+  background: rgb(11 15 11 / 92%);
+  border-bottom: 2px solid var(--panel);
+}
+
+.ageNav a {
+  padding: 0.3rem 0.65rem;
+  font-family: var(--pixel);
+  font-size: 0.95rem;
+  color: var(--paper);
+  text-decoration: none;
+  background: var(--panel);
+  border: 2px solid var(--edge);
+}
+
+.ageNav a:hover,
+.ageNav a:focus-visible {
+  color: var(--ink);
+  background: var(--leaf);
+  border-color: var(--ink);
+}
+
+.age,
+.continent {
+  margin-bottom: 3rem;
+  scroll-margin-top: 4rem;
+}
+
+.ageTitle {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+  font-family: var(--pixel);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--leaf);
+}
+
+.ageTitle .dim {
+  font-family: system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  height: 100%;
+  padding: 0.6rem 0.5rem 0.8rem;
+  text-align: center;
+  text-decoration: none;
+  background: var(--panel);
+  border: 2px solid var(--edge);
+  box-shadow: 4px 4px 0 var(--shadow);
+  transition:
+    translate 0.12s,
+    border-color 0.12s;
+}
+
+.card:hover,
+.card:focus-visible {
+  translate: 0 -3px;
+  border-color: var(--leaf);
+}
+
+.cardName {
+  font-family: var(--pixel);
+  font-size: 1rem;
+  color: var(--paper);
+}
+
+.cardTypes {
+  font-size: 0.75rem;
+  color: var(--dim);
+}
+
+.species {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.back,
+.pager a {
+  font-family: var(--pixel);
+  color: var(--leaf);
+  text-decoration: none;
+}
+
+.back {
+  align-self: flex-start;
+}
+
+.speciesHead {
+  display: grid;
+  grid-template-columns: minmax(180px, 280px) 1fr;
+  align-items: center;
+  gap: clamp(1rem, 4vw, 2.5rem);
+}
+
+.portrait {
+  padding: 0.75rem;
+  background: radial-gradient(circle at 50% 70%, #24371b, var(--panel) 70%);
+  border: 2px solid var(--edge);
+  box-shadow: 6px 6px 0 var(--shadow);
+}
+
+.number {
+  margin: 0;
+  font-family: var(--pixel);
+  color: var(--dim);
+}
+
+.meaning {
+  margin: 0.25rem 0 0.75rem;
+  font-style: italic;
+  color: var(--moss);
+}
+
+.types {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0 0 1rem;
+}
+
+.type {
+  padding: 0.15rem 0.55rem;
+  font-family: var(--pixel);
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: var(--leaf);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.3rem 1rem;
+  margin: 0;
+}
+
+.facts dt {
+  color: var(--dim);
+}
+
+.facts dd {
+  margin: 0;
+  color: var(--paper);
+}
+
+.description,
+.fact {
+  margin: 0;
+  max-width: 70ch;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.fact {
+  padding-left: 1rem;
+  border-left: 3px solid var(--leaf);
+  color: var(--paper);
+}
+
+.block {
+  padding: 1.25rem 1.4rem;
+  background: var(--panel);
+  border: 2px solid var(--edge);
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+
+.blockTitle {
+  margin: 0 0 1rem;
+  font-family: var(--pixel);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--leaf);
+}
+
+.stages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 160px));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stages li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  color: var(--paper);
+}
+
+.where {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.where li {
+  display: grid;
+  grid-template-columns: 1.4fr 1.2fr 0.8fr 0.5fr;
+  gap: 0.75rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--edge);
+}
+
+.where a {
+  color: var(--paper);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.stats {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+}
+
+.stats div {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.stats dt {
+  color: var(--dim);
+}
+
+.stats dd {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  color: var(--paper);
+}
+
+.bar {
+  display: block;
+  height: 0.7rem;
+  background: var(--leaf);
+  box-shadow: 2px 2px 0 var(--shadow);
+}
+
+.moves {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.moves li {
+  display: grid;
+  grid-template-columns: 4rem 1fr auto;
+  gap: 0.75rem;
+  color: var(--paper);
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 1rem;
+  border-top: 2px solid var(--panel);
+}
+
+.map {
+  position: relative;
+  margin-bottom: 1.5rem;
+  border: 3px solid var(--edge);
+  box-shadow: 6px 6px 0 var(--shadow);
+}
+
+.map img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.mapRegion {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+  transition:
+    background 0.12s,
+    outline-color 0.12s;
+}
+
+.mapRegion span {
+  padding: 0.1rem 0.35rem;
+  font-family: var(--pixel);
+  font-size: clamp(0.55rem, 1.1vw, 0.85rem);
+  line-height: 1.1;
+  text-align: center;
+  color: var(--paper);
+  background: rgb(11 15 11 / 70%);
+}
+
+.mapRegion:hover,
+.mapRegion:focus-visible {
+  background: rgb(155 211 106 / 18%);
+  outline-color: var(--leaf);
+}
+
+.regions {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.region {
+  padding: 1rem 1.1rem;
+  background: var(--panel);
+  border: 2px solid var(--edge);
+  box-shadow: 4px 4px 0 var(--shadow);
+  scroll-margin-top: 1.5rem;
+}
+
+.region:target {
+  border-color: var(--leaf);
+}
+
+.region h3 {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 0.5rem;
+  font-family: var(--pixel);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--paper);
+}
+
+.region h3 .dim {
+  font-size: 0.95rem;
+}
+
+.region p {
+  margin: 0 0 0.6rem;
+  font-size: 0.85rem;
+}
+
+.residents {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 0.5rem 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.residents a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.68rem;
+  line-height: 1.2;
+  text-align: center;
+  hyphens: auto;
+  color: var(--moss);
+  text-decoration: none;
+}
+
+.residents a:hover,
+.residents a:focus-visible {
+  color: var(--leaf);
+}
+
+@media (max-width: 760px) {
+  .speciesHead,
+  .pair {
+    grid-template-columns: 1fr;
+  }
+
+  .portrait {
+    max-width: 240px;
+  }
+
+  .where li {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .mapRegion span {
+    display: none;
+  }
+}

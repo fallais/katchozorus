@@ -1,0 +1,120 @@
+.site {
+  --ink: #0b130a;
+  --leaf: #9bd36a;
+  --leaf-light: #b8e88e;
+  --paper: #fbfff4;
+  --moss: #c6dcb4;
+  --dim: #8fa680;
+  --panel: #121a10;
+  --edge: #26361f;
+  --shadow: #050805;
+  --pixel: var(--font-pixel), ui-monospace, monospace;
+
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  color: var(--moss);
+  background: radial-gradient(ellipse at top, #1a2715 0%, transparent 55%), #0b0f0b;
+  overflow-y: auto;
+  touch-action: auto;
+}
+
+.copy {
+  flex: 1 0 auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(0.9rem, 2.2vw, 1.5rem) clamp(1rem, 4vw, 3rem);
+  border-bottom: 2px solid var(--panel);
+}
+
+.brand {
+  font-family: var(--pixel);
+  font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+  font-weight: 700;
+  color: var(--paper);
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.25rem, 1.5vw, 1rem);
+  white-space: nowrap;
+}
+
+.navLink,
+.current,
+.play {
+  padding: 0.4rem 0.6rem;
+  font-family: var(--pixel);
+  font-size: 1.05rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.navLink {
+  color: var(--paper);
+}
+
+.navLink:hover,
+.navLink:focus-visible,
+.current {
+  color: var(--leaf);
+}
+
+.play {
+  margin-left: 0.25rem;
+  padding: 0.4rem 1rem;
+  color: var(--ink);
+  background: var(--leaf);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--shadow);
+}
+
+.play:hover,
+.play:focus-visible {
+  background: var(--leaf-light);
+}
+
+.main {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 3.5rem) 1.5rem clamp(3rem, 7vw, 5rem);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem 2rem;
+  padding: 1.5rem;
+  font-size: 0.85rem;
+  color: #5f7353;
+  border-top: 2px solid var(--panel);
+}
+
+@media (max-width: 640px) {
+  .navLink,
+  .current,
+  .play {
+    font-size: 0.95rem;
+    padding-inline: 0.35rem;
+  }
+
+  .play {
+    padding-inline: 0.7rem;
+  }
+}

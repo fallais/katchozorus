@@ -1,0 +1,24 @@
+.sprite {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  background-size: 300% 100%;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+
+.hatchling {
+  background-position: 0% 0;
+}
+
+.juvenile {
+  background-position: 50% 0;
+}
+
+.adult {
+  background-position: 100% 0;
+}
+
+.turned {
+  scale: -1 1;
+}
