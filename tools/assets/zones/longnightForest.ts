@@ -110,6 +110,14 @@ export function longnightForest(): ZoneBlueprint {
       { node: "fern-patch", near: [12, 18], on: ["needles", "bracken"] },
       { node: "horsetail-bed", near: [26, 16], on: ["needles"], beside: ["water"] },
       { node: "horsetail-bed", near: [16, 30], on: ["needles"], beside: ["water"] },
+      { node: "weeping-pine", near: [66, 30], on: ["needles"], beside: ["pine-base"] },
+      { node: "weeping-pine", near: [76, 8], on: ["needles", "bracken"], beside: ["pine-base"] },
+      {
+        node: "drowned-herd",
+        near: [18, 34],
+        on: ["needles", "mud", "bracken"],
+        beside: ["shallows", "water"],
+      },
     ],
   );
 

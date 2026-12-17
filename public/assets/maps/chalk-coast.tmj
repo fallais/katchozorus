@@ -11,7 +11,7 @@
   "tileheight": 32,
   "compressionlevel": -1,
   "nextlayerid": 4,
-  "nextobjectid": 26,
+  "nextobjectid": 28,
   "properties": [
     {
       "name": "name",
@@ -4202,6 +4202,44 @@
         },
         {
           "id": 15,
+          "name": "ammolite-shale-1",
+          "type": "gather",
+          "point": true,
+          "x": 1616,
+          "y": 1008,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "ammolite-shale"
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "name": "ammolite-shale-2",
+          "type": "gather",
+          "point": true,
+          "x": 1872,
+          "y": 1008,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "ammolite-shale"
+            }
+          ]
+        },
+        {
+          "id": 17,
           "name": "horsetail-bed-1",
           "type": "gather",
           "point": true,
@@ -4220,7 +4258,7 @@
           ]
         },
         {
-          "id": 16,
+          "id": 18,
           "name": "fern-patch-1",
           "type": "gather",
           "point": true,
@@ -4239,7 +4277,7 @@
           ]
         },
         {
-          "id": 17,
+          "id": 19,
           "name": "cone-flower-1",
           "type": "gather",
           "point": true,
@@ -4258,7 +4296,7 @@
           ]
         },
         {
-          "id": 18,
+          "id": 20,
           "x": 640,
           "y": 544,
           "width": 576,
@@ -4270,7 +4308,7 @@
           "properties": []
         },
         {
-          "id": 19,
+          "id": 21,
           "x": 1216,
           "y": 128,
           "width": 1088,
@@ -4282,7 +4320,7 @@
           "properties": []
         },
         {
-          "id": 20,
+          "id": 22,
           "x": 1184,
           "y": 768,
           "width": 1152,
@@ -4294,7 +4332,7 @@
           "properties": []
         },
         {
-          "id": 21,
+          "id": 23,
           "x": 0,
           "y": 960,
           "width": 960,
@@ -4306,7 +4344,7 @@
           "properties": []
         },
         {
-          "id": 22,
+          "id": 24,
           "x": 2336,
           "y": 736,
           "width": 480,
@@ -4318,7 +4356,7 @@
           "properties": []
         },
         {
-          "id": 23,
+          "id": 25,
           "x": 960,
           "y": 992,
           "width": 1376,
@@ -4330,7 +4368,7 @@
           "properties": []
         },
         {
-          "id": 24,
+          "id": 26,
           "x": 0,
           "y": 576,
           "width": 32,
@@ -4353,7 +4391,7 @@
           ]
         },
         {
-          "id": 25,
+          "id": 27,
           "x": 2784,
           "y": 704,
           "width": 32,

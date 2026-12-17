@@ -143,6 +143,30 @@ const FOSSIL_READINGS: Readonly<Partial<Record<SpeciesId, Localized<string>>>> =
     en: "A Cymbospondylus. Count the bones of its back: hundreds of them. It was one of the first giants of the sea, as long as a longhouse, only a few million years after almost everything died.",
     fr: "Un Cymbospondylus. Compte les os de son dos : des centaines. C'était l'un des premiers géants de la mer, long comme une maison longue, quelques millions d'années à peine après que presque tout fut mort.",
   },
+  protoceratops: {
+    en: "A Protoceratops, curled on its side in the sand, beak tucked in. A frill at the back of its skull and a parrot's beak. They lie in herds of every age, young and old together, buried at once when a dune slid down on them.",
+    fr: "Un Protoceratops, couché sur le flanc dans le sable, le bec rentré. Une collerette derrière le crâne et un bec de perroquet. Ils gisent en troupeaux de tous âges, jeunes et vieux ensemble, ensevelis d'un coup sous une dune.",
+  },
+  oviraptor: {
+    en: "An Oviraptor, sitting on a ring of eggs with its arms spread over them, the way a hen covers her chicks. The dune-folk call it the egg thief. It died on that nest, keeping its own eggs warm, and never got up to run.",
+    fr: "Un Oviraptor, assis sur un cercle d'œufs, les bras étendus dessus comme une poule sur ses poussins. Les gens des dunes l'appellent le voleur d'œufs. Il est mort sur ce nid, à garder ses propres œufs au chaud.",
+  },
+  velociraptor: {
+    en: "A Velociraptor, its sickle claw in a Protoceratops's throat, and the Protoceratops's beak shut on its arm. Neither let go. See the row of little bumps on its forearm? Its feathers were tied to the bone there.",
+    fr: "Un Velociraptor, la griffe plantée dans la gorge d'un Protoceratops, dont le bec serre encore son bras. Aucun n'a lâché. Tu vois ces petites bosses en rang sur l'avant-bras ? Ses plumes s'attachaient là, à l'os.",
+  },
+  pachyrhinosaurus: {
+    en: "A Pachyrhinosaurus, and under it another, and another. A whole herd in one bank, calves and old bulls together, more than you could dig in a lifetime. A river in flood took them all at the crossing.",
+    fr: "Un Pachyrhinosaurus, et dessous un autre, et encore un autre. Tout un troupeau dans un seul talus, petits et vieux mâles ensemble, plus qu'on n'en déterrerait en une vie. Une rivière en crue les a tous emportés au passage du gué.",
+  },
+  edmontosaurus: {
+    en: "An Edmontosaurus, with its skin pressed into the stone: little round scales like beads. And on its head, a soft crest like a cockerel's comb, which no bone could ever have told you was there.",
+    fr: "Un Edmontosaurus, avec sa peau imprimée dans la pierre : de petites écailles rondes comme des perles. Et sur la tête, une crête molle comme celle d'un coq, que pas un os n'aurait pu te révéler.",
+  },
+  troodon: {
+    en: "A Troodon. Big eyes that looked forward, for hunting in the half-light, and a brain large for its size. Its teeth are all through the drowned herd's bones: it came to eat, and the next flood took it too.",
+    fr: "Un Troodon. De grands yeux tournés vers l'avant, pour chasser dans la pénombre, et un cerveau gros pour sa taille. Ses dents sont partout dans les os du troupeau noyé : il est venu manger, et la crue suivante l'a emporté lui aussi.",
+  },
 };
 
 const readings: ReadonlyMap<string, Localized<string> | undefined> = new Map(

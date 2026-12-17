@@ -514,6 +514,246 @@ function pageStone(image: PixelImage, ready: boolean): void {
 const pageStoneReady: Draw = (image) => pageStone(image, true);
 const pageStoneSpent: Draw = (image) => pageStone(image, false);
 
+const MAGNOLIA = hex("#f4ece0");
+const MAGNOLIA_BLUSH = hex("#e8a8b8");
+const MAGNOLIA_LEAF = hex("#3e6a3a");
+const MAGNOLIA_LEAF_LIGHT = hex("#5e8e4a");
+
+/** A low magnolia bush; in flower, its white cups open among the leaves. */
+function magnolia(image: PixelImage, inFlower: boolean): void {
+  const p = new Painter(image);
+  p.line([16, BASE - 1], [16, BASE - 8], 2, PALETTE.trunkDark);
+  p.line([16, BASE - 6], [11, BASE - 10], 1, PALETTE.trunkDark);
+  p.line([16, BASE - 7], [21, BASE - 11], 1, PALETTE.trunkDark);
+  for (const [x, y, rx, ry] of [
+    [11, BASE - 12, 5, 4],
+    [21, BASE - 13, 5, 4],
+    [16, BASE - 16, 6, 4],
+  ] as const) {
+    p.ellipse([x, y], rx, ry, MAGNOLIA_LEAF);
+    p.ellipse([x - 1, y - 1], rx - 2, ry - 2, MAGNOLIA_LEAF_LIGHT);
+  }
+  finish(image, mix(MAGNOLIA_LEAF, INK, 0.5));
+  if (!inFlower) return;
+  for (const [x, y] of [
+    [10, BASE - 14],
+    [17, BASE - 19],
+    [22, BASE - 14],
+  ] as const) {
+    p.ellipse([x, y], 2, 2, MAGNOLIA);
+    image.set(x - 1, y - 2, MAGNOLIA);
+    image.set(x + 1, y - 2, MAGNOLIA);
+    image.set(x, y + 1, MAGNOLIA_BLUSH);
+    image.set(x, y - 1, WHITE);
+  }
+}
+
+const magnoliaReady: Draw = (image) => magnolia(image, true);
+const magnoliaSpent: Draw = (image) => magnolia(image, false);
+
+const LILY_PAD = hex("#4a8a4a");
+const LILY_PAD_LIGHT = hex("#72ac5e");
+
+/** Round pads, each with its notch, on a little pool at the water's edge. */
+function waterLily(image: PixelImage, inFlower: boolean): void {
+  const p = new Painter(image);
+  p.ellipse([16, BASE - 3], 12, 4, PALETTE.water);
+  p.ellipse([14, BASE - 4], 7, 2, PALETTE.waterLight);
+  const pads: readonly (readonly [number, number, number])[] = inFlower
+    ? [
+        [10, BASE - 3, 4],
+        [20, BASE - 2, 4],
+        [17, BASE - 6, 3],
+      ]
+    : [[19, BASE - 3, 3]];
+  for (const [x, y, r] of pads) {
+    p.ellipse([x, y], r, r * 0.55, LILY_PAD);
+    p.ellipse([x - 1, y - 1], r - 1.5, r * 0.3, LILY_PAD_LIGHT);
+    p.line([x, y], [x + r, y - 1], 1, PALETTE.water);
+  }
+  if (!inFlower) return;
+  p.ellipse([13, BASE - 7], 2.5, 1.5, MAGNOLIA);
+  for (const [dx, dy] of [
+    [-2, -2],
+    [0, -3],
+    [2, -2],
+  ] as const) {
+    image.set(13 + dx, BASE - 7 + dy, MAGNOLIA);
+  }
+  image.set(13, BASE - 8, AMBER_LIGHT);
+  image.set(12, BASE - 9, MAGNOLIA_BLUSH);
+  image.set(14, BASE - 9, MAGNOLIA_BLUSH);
+}
+
+const waterLilyReady: Draw = (image) => waterLily(image, true);
+const waterLilySpent: Draw = (image) => waterLily(image, false);
+
+const NEW_GRASS = hex("#9ab24a");
+const NEW_GRASS_LIGHT = hex("#c8d470");
+const NEW_GRASS_SEED = hex("#d8b860");
+
+/** Thin blades that grow back from the root, with seed heads nodding at the top. */
+function newGrass(image: PixelImage, grown: boolean): void {
+  const p = new Painter(image);
+  const blades: readonly (readonly [number, number])[] = [
+    [-9, -2],
+    [-6, -4],
+    [-3, -1],
+    [0, -3],
+    [3, 0],
+    [6, -2],
+    [9, -1],
+  ];
+  const height = grown ? 15 : 4;
+  for (const [dx, lean] of blades) {
+    const tip: [number, number] = [16 + dx + lean, BASE - height + Math.abs(dx) * 0.4];
+    p.line([16 + dx * 0.4, BASE - 1], tip, 1, dx % 2 === 0 ? NEW_GRASS : NEW_GRASS_LIGHT);
+    if (grown && dx % 3 === 0) {
+      image.set(tip[0], tip[1], NEW_GRASS_SEED);
+      image.set(tip[0] + 1, tip[1] + 1, NEW_GRASS_SEED);
+    }
+  }
+  finish(image, mix(NEW_GRASS, INK, 0.55));
+}
+
+const newGrassReady: Draw = (image) => newGrass(image, true);
+const newGrassSpent: Draw = (image) => newGrass(image, false);
+
+const RAINBOW: readonly Rgba[] = [hex("#d8504a"), hex("#e8b040"), hex("#58b860"), hex("#4a88d8")];
+
+/** A block of dark shale with a great coiled shell in its face, shining every colour as it turns. */
+function ammoliteShale(image: PixelImage, ready: boolean): void {
+  const p = new Painter(image);
+  p.rect(5, BASE - 14, 22, 14, SHALE_DARK);
+  for (let y = BASE - 11; y < BASE; y += 3) p.line([5, y], [26, y], 1, mix(SHALE_DARK, INK, 0.35));
+  finish(image, mix(SHALE_DARK, INK, 0.5));
+  const [cx, cy] = [16, BASE - 7];
+  if (!ready) {
+    p.ellipse([cx, cy], 5, 5, mix(SHALE_DARK, INK, 0.25));
+    p.ellipse([cx, cy], 2.5, 2.5, SHALE_DARK);
+    return;
+  }
+  for (let y = -6; y <= 6; y += 1) {
+    for (let x = -6; x <= 6; x += 1) {
+      const distance = Math.hypot(x, y);
+      if (distance > 5.6) continue;
+      const turn = (Math.atan2(y, x) / (2 * Math.PI) + 1 + distance / 6) % 1;
+      const band = RAINBOW[Math.floor(turn * RAINBOW.length) % RAINBOW.length] ?? WHITE;
+      const whorl = distance > 2.2 && distance < 3.2;
+      image.set(cx + x, cy + y, whorl ? mix(band, INK, 0.45) : band);
+    }
+  }
+  image.set(cx, cy, mix(SHALE, INK, 0.3));
+  image.set(cx - 3, cy - 4, WHITE);
+  image.set(cx - 2, cy - 4, WHITE);
+}
+
+const ammoliteReady: Draw = (image) => ammoliteShale(image, true);
+const ammoliteSpent: Draw = (image) => ammoliteShale(image, false);
+
+/** The stump of an old pine on splayed roots, with a fat drop of amber that has a feather inside. */
+function weepingPine(image: PixelImage, ready: boolean): void {
+  const p = new Painter(image);
+  p.polygon(
+    [
+      [7, BASE],
+      [11, BASE - 3],
+      [12, BASE - 15],
+      [20, BASE - 15],
+      [21, BASE - 3],
+      [25, BASE],
+    ],
+    PALETTE.logDark,
+  );
+  p.rect(14, BASE - 15, 4, 13, PALETTE.log);
+  p.line([12, BASE - 11], [15, BASE - 9], 1, mix(PALETTE.logDark, INK, 0.3));
+  p.line([17, BASE - 6], [20, BASE - 8], 1, mix(PALETTE.logDark, INK, 0.3));
+  finish(image);
+  p.ellipse([16, BASE - 15], 4, 1.5, PALETTE.logLight);
+  image.set(16, BASE - 15, PALETTE.logDark);
+  if (!ready) {
+    p.line([19, BASE - 12], [19, BASE - 8], 1, mix(AMBER, INK, 0.55));
+    return;
+  }
+  p.line([19, BASE - 13], [19, BASE - 9], 2, AMBER);
+  p.ellipse([19, BASE - 6], 3, 3.5, AMBER);
+  p.line([18, BASE - 7], [20, BASE - 5], 1, mix(AMBER, INK, 0.55));
+  image.set(18, BASE - 6, mix(AMBER, INK, 0.4));
+  image.set(18, BASE - 8, AMBER_LIGHT);
+  image.set(18, BASE - 9, WHITE);
+}
+
+const weepingPineReady: Draw = (image) => weepingPine(image, true);
+const weepingPineSpent: Draw = (image) => weepingPine(image, false);
+
+const EGG_STONE = hex("#c8b49a");
+const EGG_STONE_DARK = hex("#8a7864");
+
+/** A mound of red sandstone with a ring of long stone eggs breaking out of its top. */
+function stoneClutch(image: PixelImage, ready: boolean): void {
+  const p = new Painter(image);
+  p.ellipse([16, BASE - 4], 12, 5, PALETTE.redEarthDark);
+  p.ellipse([14, BASE - 5], 8, 3, PALETTE.redEarth);
+  speckle(image, 347, 0.1, 0.12);
+  const eggs: readonly (readonly [number, number])[] = [
+    [9, BASE - 7],
+    [13, BASE - 9],
+    [18, BASE - 9],
+    [22, BASE - 7],
+    [16, BASE - 5],
+  ];
+  if (!ready) {
+    for (const [x, y] of eggs.slice(0, 3)) p.ellipse([x, y + 2], 1.5, 1, PALETTE.redEarthDark);
+    finish(image, mix(PALETTE.redEarthDark, INK, 0.5));
+    return;
+  }
+  for (const [x, y] of eggs) {
+    p.ellipse([x, y], 2, 3, EGG_STONE);
+    image.set(x + 1, y + 1, EGG_STONE_DARK);
+    image.set(x - 1, y - 2, PALETTE.bone);
+  }
+  finish(image, mix(PALETTE.redEarthDark, INK, 0.5));
+}
+
+const stoneClutchReady: Draw = (image) => stoneClutch(image, true);
+const stoneClutchSpent: Draw = (image) => stoneClutch(image, false);
+
+/** A bank of river mud packed with bones, a horned grazer's frill fanned out on top. */
+function drownedHerd(image: PixelImage, ready: boolean): void {
+  const p = new Painter(image);
+  const height = ready ? 9 : 4;
+  p.rect(4, BASE - height, 24, height, PALETTE.mudDark);
+  p.line([4, BASE - height], [27, BASE - height], 1, PALETTE.mud);
+  finish(image, mix(PALETTE.mudDark, INK, 0.5));
+  if (!ready) {
+    p.line([10, BASE - 2], [15, BASE - 3], 1, PALETTE.bone);
+    return;
+  }
+  for (const [x, y] of [
+    [7, BASE - 4],
+    [21, BASE - 3],
+  ] as const) {
+    p.line([x, y], [x + 4, y - 1], 2, PALETTE.bone);
+    image.set(x + 4, y - 1, PALETTE.boneDark);
+  }
+  const hinge: [number, number] = [15, BASE - 8];
+  p.polygon([hinge, [9, BASE - 14], [15, BASE - 17], [21, BASE - 14]], PALETTE.bone);
+  for (const tip of [
+    [8, BASE - 16],
+    [12, BASE - 18],
+    [18, BASE - 18],
+    [22, BASE - 16],
+  ] as const) {
+    p.line([tip[0] + (hinge[0] - tip[0]) * 0.2, tip[1] + 2], tip, 1, PALETTE.bone);
+  }
+  p.ellipse([12, BASE - 13], 1, 1, PALETTE.boneDark);
+  p.ellipse([18, BASE - 13], 1, 1, PALETTE.boneDark);
+  image.set(15, BASE - 10, PALETTE.boneDark);
+}
+
+const drownedHerdReady: Draw = (image) => drownedHerd(image, true);
+const drownedHerdSpent: Draw = (image) => drownedHerd(image, false);
+
 const SPOTS: Readonly<Record<GatherNodeId, readonly [ready: Draw, spent: Draw]>> = {
   "fern-patch": [fernReady, fernSpent],
   "cycad-cone": [cycadReady, cycadSpent],
@@ -521,16 +761,23 @@ const SPOTS: Readonly<Record<GatherNodeId, readonly [ready: Draw, spent: Draw]>>
   "cone-flower": [coneFlowerReady, coneFlowerSpent],
   "emberroot-tuft": [emberrootReady, emberrootSpent],
   "forkfern-bush": [forkfernReady, forkfernSpent],
+  "magnolia-tree": [magnoliaReady, magnoliaSpent],
+  "water-lily": [waterLilyReady, waterLilySpent],
+  "new-grass-tuft": [newGrassReady, newGrassSpent],
   "flint-nodule": [flintReady, flintSpent],
   "amber-seam": [amberReady, amberSpent],
   "obsidian-flow": [obsidianReady, obsidianSpent],
   "stonewood-log": [stonewoodReady, stonewoodSpent],
+  "ammolite-shale": [ammoliteReady, ammoliteSpent],
+  "weeping-pine": [weepingPineReady, weepingPineSpent],
   "bone-bed": [boneBedReady, boneBedSpent],
   "shale-bank": [shaleBankReady, shaleBankSpent],
   "ash-bed": [ashBedReady, ashBedSpent],
   "dark-reef-stone": [darkReefStoneReady, darkReefStoneSpent],
   "page-stone-ledge": [pageStoneReady, pageStoneSpent],
   "swimmer-bones": [swimmerBonesReady, swimmerBonesSpent],
+  "stone-clutch": [stoneClutchReady, stoneClutchSpent],
+  "drowned-herd": [drownedHerdReady, drownedHerdSpent],
 };
 
 const isNodeId = (id: string): id is GatherNodeId => Object.hasOwn(SPOTS, id);

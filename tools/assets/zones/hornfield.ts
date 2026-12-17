@@ -122,6 +122,8 @@ export function hornfield(): ZoneBlueprint {
       { node: "fern-patch", near: [80, 30], on: ["grass"] },
       { node: "cone-flower", near: [24, 12], on: ["grass"] },
       { node: "cycad-cone", near: [58, 38], on: ["grass"] },
+      { node: "new-grass-tuft", near: [52, 31], on: ["dry-grass", "grass"] },
+      { node: "drowned-herd", near: [14, 31], on: ["grass", "mud"], beside: ["water"] },
     ],
   );
 

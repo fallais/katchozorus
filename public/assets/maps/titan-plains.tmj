@@ -11,7 +11,7 @@
   "tileheight": 32,
   "compressionlevel": -1,
   "nextlayerid": 4,
-  "nextobjectid": 24,
+  "nextobjectid": 26,
   "properties": [
     {
       "name": "name",
@@ -4269,6 +4269,44 @@
         },
         {
           "id": 18,
+          "name": "new-grass-tuft-1",
+          "type": "gather",
+          "point": true,
+          "x": 528,
+          "y": 720,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "new-grass-tuft"
+            }
+          ]
+        },
+        {
+          "id": 19,
+          "name": "new-grass-tuft-2",
+          "type": "gather",
+          "point": true,
+          "x": 1456,
+          "y": 1136,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "new-grass-tuft"
+            }
+          ]
+        },
+        {
+          "id": 20,
           "x": 1312,
           "y": 96,
           "width": 736,
@@ -4280,7 +4318,7 @@
           "properties": []
         },
         {
-          "id": 19,
+          "id": 21,
           "x": 128,
           "y": 384,
           "width": 960,
@@ -4292,7 +4330,7 @@
           "properties": []
         },
         {
-          "id": 20,
+          "id": 22,
           "x": 1024,
           "y": 960,
           "width": 768,
@@ -4304,7 +4342,7 @@
           "properties": []
         },
         {
-          "id": 21,
+          "id": 23,
           "x": 1984,
           "y": 96,
           "width": 768,
@@ -4316,7 +4354,7 @@
           "properties": []
         },
         {
-          "id": 22,
+          "id": 24,
           "x": 2048,
           "y": 896,
           "width": 704,
@@ -4328,7 +4366,7 @@
           "properties": []
         },
         {
-          "id": 23,
+          "id": 25,
           "x": 1152,
           "y": 0,
           "width": 32,

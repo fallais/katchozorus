@@ -170,6 +170,9 @@ export function wealdwood(): ZoneBlueprint {
       { node: "horsetail-bed", near: [22, 70], on: ["grass"], beside: ["water"] },
       { node: "horsetail-bed", near: [70, 69], on: ["grass"], beside: ["water"] },
       { node: "cycad-cone", near: [34, 52], on: ["grass"] },
+      { node: "magnolia-tree", near: [40, 8], on: ["grass", "flowers"] },
+      { node: "magnolia-tree", near: [22, 44], on: ["grass"] },
+      { node: "water-lily", near: [36, 76], on: ["grass", "reeds"], beside: ["water"] },
     ],
   );
 
@@ -177,6 +180,7 @@ export function wealdwood(): ZoneBlueprint {
   const sign = (point: Point, textKey: string) => ({ ...at(point), textKey });
   const people: ZoneCharacter[] = [
     { character: "onni", ...at([TRUNK[0] - 1, TRUNK[1] + 2]), facing: "up" },
+    { character: "ivi", ...at([TRUNK[0] + 3, TRUNK[1] + 2]), facing: "up" },
     {
       character: "sela",
       ...at([hutDoor(TRADERS_HUT)[0] - 2, hutDoor(TRADERS_HUT)[1] + 1]),

@@ -157,6 +157,8 @@ export function chalkCoast(): ZoneBlueprint {
         beside: ["chalk-cliff"],
       },
       { node: "flint-nodule", near: [65, 31], on: ["sand", "shells"], beside: ["chalk-cliff"] },
+      { node: "ammolite-shale", near: [50, 31], on: ["sand", "shells"], beside: ["chalk-cliff"] },
+      { node: "ammolite-shale", near: [58, 31], on: ["sand", "shells"], beside: ["chalk-cliff"] },
       { node: "horsetail-bed", near: [8, 29], on: ["grass"], beside: ["water"] },
       { node: "fern-patch", near: [20, 12], on: ["grass"] },
       { node: "cone-flower", near: [62, 8], on: ["grass"] },

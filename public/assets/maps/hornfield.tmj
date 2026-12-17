@@ -11,7 +11,7 @@
   "tileheight": 32,
   "compressionlevel": -1,
   "nextlayerid": 4,
-  "nextobjectid": 29,
+  "nextobjectid": 31,
   "properties": [
     {
       "name": "name",
@@ -4326,6 +4326,44 @@
         },
         {
           "id": 21,
+          "name": "new-grass-tuft-1",
+          "type": "gather",
+          "point": true,
+          "x": 1680,
+          "y": 1008,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "new-grass-tuft"
+            }
+          ]
+        },
+        {
+          "id": 22,
+          "name": "drowned-herd-1",
+          "type": "gather",
+          "point": true,
+          "x": 464,
+          "y": 1008,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "drowned-herd"
+            }
+          ]
+        },
+        {
+          "id": 23,
           "x": 1120,
           "y": 128,
           "width": 736,
@@ -4337,7 +4375,7 @@
           "properties": []
         },
         {
-          "id": 22,
+          "id": 24,
           "x": 896,
           "y": 992,
           "width": 448,
@@ -4349,7 +4387,7 @@
           "properties": []
         },
         {
-          "id": 23,
+          "id": 25,
           "x": 192,
           "y": 704,
           "width": 896,
@@ -4361,7 +4399,7 @@
           "properties": []
         },
         {
-          "id": 24,
+          "id": 26,
           "x": 1984,
           "y": 64,
           "width": 768,
@@ -4373,7 +4411,7 @@
           "properties": []
         },
         {
-          "id": 25,
+          "id": 27,
           "x": 1984,
           "y": 960,
           "width": 768,
@@ -4385,7 +4423,7 @@
           "properties": []
         },
         {
-          "id": 26,
+          "id": 28,
           "x": 1088,
           "y": 704,
           "width": 1024,
@@ -4397,7 +4435,7 @@
           "properties": []
         },
         {
-          "id": 27,
+          "id": 29,
           "x": 2784,
           "y": 832,
           "width": 32,
@@ -4420,7 +4458,7 @@
           ]
         },
         {
-          "id": 28,
+          "id": 30,
           "x": 1280,
           "y": 1376,
           "width": 64,

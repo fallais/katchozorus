@@ -11,7 +11,7 @@
   "tileheight": 32,
   "compressionlevel": -1,
   "nextlayerid": 4,
-  "nextobjectid": 29,
+  "nextobjectid": 32,
   "properties": [
     {
       "name": "name",
@@ -4322,6 +4322,63 @@
         },
         {
           "id": 20,
+          "name": "magnolia-tree-1",
+          "type": "gather",
+          "point": true,
+          "x": 2256,
+          "y": 464,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "magnolia-tree"
+            }
+          ]
+        },
+        {
+          "id": 21,
+          "name": "water-lily-1",
+          "type": "gather",
+          "point": true,
+          "x": 592,
+          "y": 400,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "water-lily"
+            }
+          ]
+        },
+        {
+          "id": 22,
+          "name": "water-lily-2",
+          "type": "gather",
+          "point": true,
+          "x": 2256,
+          "y": 1072,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "water-lily"
+            }
+          ]
+        },
+        {
+          "id": 23,
           "x": 1088,
           "y": 288,
           "width": 640,
@@ -4333,7 +4390,7 @@
           "properties": []
         },
         {
-          "id": 21,
+          "id": 24,
           "x": 96,
           "y": 96,
           "width": 544,
@@ -4345,7 +4402,7 @@
           "properties": []
         },
         {
-          "id": 22,
+          "id": 25,
           "x": 640,
           "y": 736,
           "width": 448,
@@ -4357,7 +4414,7 @@
           "properties": []
         },
         {
-          "id": 23,
+          "id": 26,
           "x": 1920,
           "y": 96,
           "width": 800,
@@ -4369,7 +4426,7 @@
           "properties": []
         },
         {
-          "id": 24,
+          "id": 27,
           "x": 1984,
           "y": 768,
           "width": 704,
@@ -4381,7 +4438,7 @@
           "properties": []
         },
         {
-          "id": 25,
+          "id": 28,
           "x": 96,
           "y": 1056,
           "width": 2624,
@@ -4393,7 +4450,7 @@
           "properties": []
         },
         {
-          "id": 26,
+          "id": 29,
           "x": 0,
           "y": 704,
           "width": 32,
@@ -4416,7 +4473,7 @@
           ]
         },
         {
-          "id": 27,
+          "id": 30,
           "x": 2784,
           "y": 704,
           "width": 32,
@@ -4439,7 +4496,7 @@
           ]
         },
         {
-          "id": 28,
+          "id": 31,
           "x": 1120,
           "y": 1376,
           "width": 64,

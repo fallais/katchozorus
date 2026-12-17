@@ -137,6 +137,9 @@ export function greatriver(): ZoneBlueprint {
       { node: "fern-patch", near: [30, 8], on: ["grass"] },
       { node: "fern-patch", near: [62, 38], on: ["grass"] },
       { node: "amber-seam", near: [64, 6], on: ["grass", "fern-thicket"], beside: ["tree-base"] },
+      { node: "magnolia-tree", near: [70, 14], on: ["grass", "fern-thicket"] },
+      { node: "water-lily", near: [12, 14], on: ["grass", "reeds"], beside: ["water"] },
+      { node: "water-lily", near: [70, 30], on: ["grass", "mud"], beside: ["shallows", "water"] },
     ],
   );
 

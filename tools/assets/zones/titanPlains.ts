@@ -134,6 +134,8 @@ export function titanPlains(): ZoneBlueprint {
       { node: "flint-nodule", near: [82, 26], on: ["clay"], beside: ["mesa"] },
       { node: "cycad-cone", near: [14, 30], on: ["clay"] },
       { node: "cone-flower", near: [28, 10], on: ["clay"] },
+      { node: "new-grass-tuft", near: [16, 22], on: ["dry-grass", "clay"] },
+      { node: "new-grass-tuft", near: [46, 35], on: ["dry-grass", "clay"] },
     ],
   );
 

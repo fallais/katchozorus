@@ -1069,6 +1069,20 @@ export const CHARACTERS = [
     },
   },
   {
+    id: "ivi",
+    look: "rootkeeper",
+    text: {
+      en: {
+        name: "Ivi the bloom-keeper",
+        idle: "Each flower on the tree opens for one night only. I've watched them open for sixty years, and I still sit up for it.",
+      },
+      fr: {
+        name: "Ivi, gardienne des fleurs",
+        idle: "Chaque fleur de l'arbre ne s'ouvre qu'une seule nuit. Je les regarde s'ouvrir depuis soixante ans, et je veille encore pour ça.",
+      },
+    },
+  },
+  {
     id: "duna",
     look: "trader",
     text: {

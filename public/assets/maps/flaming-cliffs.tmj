@@ -11,7 +11,7 @@
   "tileheight": 32,
   "compressionlevel": -1,
   "nextlayerid": 4,
-  "nextobjectid": 29,
+  "nextobjectid": 31,
   "properties": [
     {
       "name": "name",
@@ -4307,6 +4307,44 @@
         },
         {
           "id": 20,
+          "name": "stone-clutch-1",
+          "type": "gather",
+          "point": true,
+          "x": 816,
+          "y": 304,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "stone-clutch"
+            }
+          ]
+        },
+        {
+          "id": 21,
+          "name": "stone-clutch-2",
+          "type": "gather",
+          "point": true,
+          "x": 1616,
+          "y": 912,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "stone-clutch"
+            }
+          ]
+        },
+        {
+          "id": 22,
           "name": "forkfern-bush-1",
           "type": "gather",
           "point": true,
@@ -4325,7 +4363,7 @@
           ]
         },
         {
-          "id": 21,
+          "id": 23,
           "name": "forkfern-bush-2",
           "type": "gather",
           "point": true,
@@ -4344,7 +4382,7 @@
           ]
         },
         {
-          "id": 22,
+          "id": 24,
           "x": 960,
           "y": 256,
           "width": 736,
@@ -4356,7 +4394,7 @@
           "properties": []
         },
         {
-          "id": 23,
+          "id": 25,
           "x": 96,
           "y": 192,
           "width": 832,
@@ -4368,7 +4406,7 @@
           "properties": []
         },
         {
-          "id": 24,
+          "id": 26,
           "x": 96,
           "y": 704,
           "width": 480,
@@ -4380,7 +4418,7 @@
           "properties": []
         },
         {
-          "id": 25,
+          "id": 27,
           "x": 608,
           "y": 992,
           "width": 480,
@@ -4392,7 +4430,7 @@
           "properties": []
         },
         {
-          "id": 26,
+          "id": 28,
           "x": 1856,
           "y": 800,
           "width": 832,
@@ -4404,7 +4442,7 @@
           "properties": []
         },
         {
-          "id": 27,
+          "id": 29,
           "x": 1280,
           "y": 0,
           "width": 32,
@@ -4427,7 +4465,7 @@
           ]
         },
         {
-          "id": 28,
+          "id": 30,
           "x": 2784,
           "y": 704,
           "width": 32,

@@ -11,7 +11,7 @@
   "tileheight": 32,
   "compressionlevel": -1,
   "nextlayerid": 4,
-  "nextobjectid": 26,
+  "nextobjectid": 29,
   "properties": [
     {
       "name": "name",
@@ -4283,6 +4283,63 @@
         },
         {
           "id": 19,
+          "name": "weeping-pine-1",
+          "type": "gather",
+          "point": true,
+          "x": 2096,
+          "y": 976,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "weeping-pine"
+            }
+          ]
+        },
+        {
+          "id": 20,
+          "name": "weeping-pine-2",
+          "type": "gather",
+          "point": true,
+          "x": 2448,
+          "y": 240,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "weeping-pine"
+            }
+          ]
+        },
+        {
+          "id": 21,
+          "name": "drowned-herd-1",
+          "type": "gather",
+          "point": true,
+          "x": 592,
+          "y": 1072,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "drowned-herd"
+            }
+          ]
+        },
+        {
+          "id": 22,
           "x": 1216,
           "y": 320,
           "width": 640,
@@ -4294,7 +4351,7 @@
           "properties": []
         },
         {
-          "id": 20,
+          "id": 23,
           "x": 1984,
           "y": 96,
           "width": 704,
@@ -4306,7 +4363,7 @@
           "properties": []
         },
         {
-          "id": 21,
+          "id": 24,
           "x": 384,
           "y": 704,
           "width": 512,
@@ -4318,7 +4375,7 @@
           "properties": []
         },
         {
-          "id": 22,
+          "id": 25,
           "x": 1984,
           "y": 736,
           "width": 768,
@@ -4330,7 +4387,7 @@
           "properties": []
         },
         {
-          "id": 23,
+          "id": 26,
           "x": 960,
           "y": 864,
           "width": 1024,
@@ -4342,7 +4399,7 @@
           "properties": []
         },
         {
-          "id": 24,
+          "id": 27,
           "x": 2784,
           "y": 704,
           "width": 32,
@@ -4365,7 +4422,7 @@
           ]
         },
         {
-          "id": 25,
+          "id": 28,
           "x": 0,
           "y": 832,
           "width": 32,

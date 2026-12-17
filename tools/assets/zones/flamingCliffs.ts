@@ -154,6 +154,8 @@ export function flamingCliffs(): ZoneBlueprint {
       { node: "flint-nodule", near: [10, 9], on: ["dune", "desert-scrub"], beside: ["sandstone"] },
       { node: "flint-nodule", near: [62, 10], on: ["dune"], beside: ["sandstone"] },
       { node: "bone-bed", near: [17, 14], on: ["dune", "desert-scrub"], beside: ["dune-skull"] },
+      { node: "stone-clutch", near: [24, 10], on: ["dune", "desert-scrub"], beside: ["sandstone"] },
+      { node: "stone-clutch", near: [50, 29], on: ["dune", "desert-scrub"], beside: ["sandstone"] },
       { node: "forkfern-bush", near: [76, 30], on: ["dune", "desert-scrub"], beside: ["mud"] },
       { node: "forkfern-bush", near: [66, 37], on: ["dune", "desert-scrub"], beside: ["mud"] },
     ],

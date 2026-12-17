@@ -321,6 +321,159 @@ export const ITEMS = [
     },
   },
   {
+    id: "magnolia-salve",
+    price: 2600,
+    effect: { kind: "restoreHp", amount: 340 },
+    text: {
+      en: {
+        name: "Magnolia Salve",
+        description:
+          "Thick white magnolia petals pounded with horsetail. It smells of the first flowers. Restores 340 HP.",
+      },
+      fr: {
+        name: "Baume de magnolia",
+        description:
+          "D'épais pétales blancs de magnolia pilés avec de la prêle. Il sent les premières fleurs. Rend 340 PV.",
+      },
+    },
+  },
+  {
+    id: "lily-root-broth",
+    price: 2000,
+    effect: { kind: "restoreStamina", amount: 130 },
+    text: {
+      en: {
+        name: "Lily-Root Broth",
+        description:
+          "Water-lily root simmered with a magnolia petal until it turns sweet and cloudy. Restores 130 stamina.",
+      },
+      fr: {
+        name: "Bouillon de nénuphar",
+        description:
+          "De la racine de nénuphar mijotée avec un pétale de magnolia jusqu'à devenir douce et trouble. Rend 130 points d'endurance.",
+      },
+    },
+  },
+  {
+    id: "bloom-tonic",
+    price: 2400,
+    effect: { kind: "revive", hpShare: 0.75 },
+    text: {
+      en: {
+        name: "Bloom Tonic",
+        description:
+          "Emberroot steeped with lily root and magnolia: gentler than the old red brew, and stronger. Brings a worn-out creature back with three quarters of its HP.",
+      },
+      fr: {
+        name: "Tonique de fleur",
+        description:
+          "De la braiseracine infusée avec de la racine de nénuphar et du magnolia : plus douce que la vieille infusion rouge, et plus forte. Relève une créature épuisée avec les trois quarts de ses PV.",
+      },
+    },
+  },
+  {
+    id: "new-grass-wrap",
+    price: 3600,
+    effect: { kind: "restoreHp", amount: 500 },
+    text: {
+      en: {
+        name: "New Grass Wrap",
+        description:
+          "Blades of the new grass woven tight over magnolia and forkfern. Nothing else holds a wound so well. Restores 500 HP.",
+      },
+      fr: {
+        name: "Enveloppe d'herbe nouvelle",
+        description:
+          "Des brins d'herbe nouvelle tressés serré sur du magnolia et de la fourchefougère. Rien d'autre ne tient une blessure aussi bien. Rend 500 PV.",
+      },
+    },
+  },
+  {
+    id: "rainbow-lure",
+    price: 1800,
+    effect: { kind: "lure", bonus: 2.8 },
+    text: {
+      en: {
+        name: "Rainbow Shell Lure",
+        description:
+          "A chip of rainbow shell set on a flint point. It flashes red, green and blue as it turns, and creatures can't look away. Calms wild creatures better than a Black Glass Lure.",
+      },
+      fr: {
+        name: "Leurre arc-en-ciel",
+        description:
+          "Un éclat de coquille arc-en-ciel monté sur une pointe de silex. Il jette des éclairs rouges, verts et bleus en tournant, et les créatures ne peuvent plus en détacher les yeux. Apaise les créatures sauvages mieux qu'un leurre de verre noir.",
+      },
+    },
+  },
+  {
+    id: "feather-amber-lure",
+    price: 2400,
+    effect: { kind: "lure", bonus: 3.4 },
+    text: {
+      en: {
+        name: "Feather Amber Lure",
+        description:
+          "Amber with a feather caught inside, set in rainbow shell and black glass. The strongest lure there is: even a creature that has never trusted anything comes to look.",
+      },
+      fr: {
+        name: "Leurre d'ambre à plume",
+        description:
+          "De l'ambre où une plume est restée prise, serti de coquille arc-en-ciel et de verre noir. Le leurre le plus fort qui soit : même une créature qui ne s'est jamais fiée à rien vient voir.",
+      },
+    },
+  },
+  {
+    id: "eggshell-grit",
+    price: 1800,
+    effect: { kind: "restoreStamina", amount: 120 },
+    text: {
+      en: {
+        name: "Eggshell Grit",
+        description:
+          "Stone eggshell ground with shell grit into a salty meal. A tired creature laps it up and gets its wind back. Restores 120 stamina.",
+      },
+      fr: {
+        name: "Gravier de coquille",
+        description:
+          "De la coquille d'œuf de pierre moulue avec du gravier coquillier en une farine salée. Une créature fatiguée la lape et reprend son souffle. Rend 120 points d'endurance.",
+      },
+    },
+  },
+  {
+    id: "frill-splint",
+    price: 3000,
+    effect: { kind: "restoreHp", amount: 420 },
+    text: {
+      en: {
+        name: "Frill Splint",
+        description:
+          "A curved plate of frill bone, bound over a wound with page stone and horsetail. It holds like a shield while the hurt heals. Restores 420 HP.",
+      },
+      fr: {
+        name: "Attelle de collerette",
+        description:
+          "Une plaque incurvée d'os de collerette, liée sur une blessure avec de la pierre-page et de la prêle. Elle tient comme un bouclier le temps que la blessure guérisse. Rend 420 PV.",
+      },
+    },
+  },
+  {
+    id: "nest-stone",
+    price: 3200,
+    effect: { kind: "revive", hpShare: 1 },
+    text: {
+      en: {
+        name: "Nest Stone",
+        description:
+          "Eggshell, frill bone and a swimmer's disc, banked in the coals and laid against a worn-out creature the way a parent lies on its eggs. Brings it back with all its HP.",
+      },
+      fr: {
+        name: "Pierre de nid",
+        description:
+          "Coquille d'œuf, os de collerette et disque de nageur, couvés sous les braises et posés contre une créature épuisée comme un parent se couche sur ses œufs. La relève avec tous ses PV.",
+      },
+    },
+  },
+  {
     id: "fern-frond",
     price: 20,
     effect: { kind: "material" },
@@ -548,6 +701,125 @@ export const ITEMS = [
         name: "Bois-pierre",
         description:
           "Un éclat d'un tronc tombé et changé en pierre, écorce et cernes compris. Il est veiné de rouge, d'or et de violet.",
+      },
+    },
+  },
+  {
+    id: "magnolia-petal",
+    price: 120,
+    effect: { kind: "material" },
+    text: {
+      en: {
+        name: "Magnolia Petal",
+        description:
+          "A thick, waxy white petal, tough enough for the beetles that crawl inside the flower to feed. Pounded, it makes salves.",
+      },
+      fr: {
+        name: "Pétale de magnolia",
+        description:
+          "Un pétale blanc, épais et cireux, assez solide pour les scarabées qui entrent dans la fleur pour s'y nourrir. Pilé, il donne des baumes.",
+      },
+    },
+  },
+  {
+    id: "lily-root",
+    price: 140,
+    effect: { kind: "material" },
+    text: {
+      en: {
+        name: "Water-Lily Root",
+        description:
+          "A starchy root pulled from the river mud under a raft of lily pads. Boiled, it makes broths.",
+      },
+      fr: {
+        name: "Racine de nénuphar",
+        description:
+          "Une racine farineuse tirée de la vase sous un radeau de nénuphars. Bouillie, elle donne des bouillons.",
+      },
+    },
+  },
+  {
+    id: "new-grass",
+    price: 160,
+    effect: { kind: "material" },
+    text: {
+      en: {
+        name: "New Grass",
+        description:
+          "A few blades of a plant nobody knew before the giants' country: thin, tough, and growing back from the root however often it is cropped. Woven, it binds wounds.",
+      },
+      fr: {
+        name: "Herbe nouvelle",
+        description:
+          "Quelques brins d'une plante que personne ne connaissait avant le pays des géants : fine, coriace, et qui repousse de la racine aussi souvent qu'on la broute. Tressée, elle tient les blessures.",
+      },
+    },
+  },
+  {
+    id: "ammolite",
+    price: 150,
+    effect: { kind: "material" },
+    text: {
+      en: {
+        name: "Ammolite",
+        description:
+          "The shell of a great sea spiral turned to stone in the shale, its pearly inside turned to rainbow colours. Shaped, it makes lures.",
+      },
+      fr: {
+        name: "Ammolite",
+        description:
+          "La coquille d'une grande spirale de mer changée en pierre dans le schiste, sa nacre devenue couleurs d'arc-en-ciel. Taillée, elle donne des leurres.",
+      },
+    },
+  },
+  {
+    id: "feather-amber",
+    price: 200,
+    effect: { kind: "material" },
+    text: {
+      en: {
+        name: "Feather Amber",
+        description:
+          "A drop of pine resin turned to amber, with a tiny feather caught in it, every barb still in place. Set, it makes the finest lures.",
+      },
+      fr: {
+        name: "Ambre à plume",
+        description:
+          "Une goutte de résine de pin changée en ambre, avec une plume minuscule prise dedans, chaque barbe encore en place. Sertie, elle donne les plus beaux leurres.",
+      },
+    },
+  },
+  {
+    id: "eggshell",
+    price: 120,
+    effect: { kind: "material" },
+    text: {
+      en: {
+        name: "Stone Eggshell",
+        description:
+          "A curved piece of an egg laid long ago and turned to stone, rough outside and smooth within. Ground, it makes a salty grit.",
+      },
+      fr: {
+        name: "Coquille de pierre",
+        description:
+          "Un morceau incurvé d'un œuf pondu il y a longtemps et changé en pierre, rugueux dehors et lisse dedans. Moulu, il donne un gravier salé.",
+      },
+    },
+  },
+  {
+    id: "frill-shard",
+    price: 150,
+    effect: { kind: "material" },
+    text: {
+      en: {
+        name: "Frill Shard",
+        description:
+          "A broken piece of a horned grazer's frill, from the bank where a whole herd drowned at once. Bound, it makes splints.",
+      },
+      fr: {
+        name: "Éclat de collerette",
+        description:
+          "Un morceau brisé de la collerette d'un brouteur à cornes, tiré du talus où tout un troupeau s'est noyé d'un coup. Lié, il donne des attelles.",
       },
     },
   },
