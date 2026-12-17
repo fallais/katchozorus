@@ -5,12 +5,16 @@ export interface LabScene {
   /** The pixel grid it draws at; the canvas scales it up without smoothing. */
   readonly resolution: readonly [number, number];
   render(timeSeconds: number, deltaSeconds: number): void;
+  /** Where the mouse is, in the scene's pixels, or null once it has left the canvas. */
+  pointer?(at: readonly [number, number] | null): void;
   destroy(): void;
 }
 
 export interface SceneEvents {
   /** A line to show under the canvas, such as the name of the creature on show. */
   caption(text: string): void;
+  /** The species under the mouse, or null when there is none. */
+  hover(speciesId: string | null): void;
 }
 
 export type SceneFactory = (gpu: Gpu, events: SceneEvents) => Promise<LabScene>;

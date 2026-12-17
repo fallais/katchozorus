@@ -58,11 +58,44 @@
   background: #000;
 }
 
-.canvas {
+.canvas,
+.canvasHover {
   display: block;
   width: 100%;
   height: 100%;
   image-rendering: pixelated;
+}
+
+.canvasHover {
+  cursor: pointer;
+}
+
+.card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  max-width: 18rem;
+  padding: 0.5rem 0.75rem;
+  pointer-events: none;
+  font-size: 0.85rem;
+  color: #f4ffe8;
+  background: rgb(11 15 11 / 82%);
+  border: 2px solid #9bd36a;
+}
+
+.card[hidden] {
+  display: none;
+}
+
+.card strong {
+  color: #9bd36a;
+}
+
+.card em {
+  color: #c6dcb4;
 }
 
 .overlay {

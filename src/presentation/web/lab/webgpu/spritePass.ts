@@ -4,19 +4,20 @@ import { WGSL_COMMON } from "./wgsl";
 
 export type Gait = "walk" | "swim" | "glide";
 
-/** One creature crossing the scene, right to left, wrapping round when it leaves. */
+/** One creature in a scene: what it looks like and how it moves. Where it is, frame by frame, is in its motion. */
 export interface Actor {
   /** Index of its frame in the loaded frames. */
   readonly frame: number;
+  /** Screen column of the left of its frame when the scene starts. */
   readonly x: number;
   /** Screen row of the bottom of its frame. */
   readonly baseline: number;
-  /** Pixels per second, leftwards. */
+  /** Pixels per second, when it moves at full pace. */
   readonly speed: number;
   readonly gait: Gait;
   /** How far the distance washes it out, 0 to 1. */
   readonly haze: number;
-  /** How far legs, flippers and necks swing, in pixels. */
+  /** How far legs, flippers and necks swing, in pixels; for fliers, how deep the wings beat, 0 to 1. */
   readonly stride: number;
   readonly phase: number;
   /** 1 draws the sprite pixel for pixel; 0.5 halves it, for creatures far off. */
@@ -24,7 +25,8 @@ export interface Actor {
 }
 
 /**
- * The scene's own WGSL: `shade` lights a sprite pixel at a screen point (alpha 0 hides it),
+ * The scene's own WGSL: `shade` lights a sprite pixel at a screen point (alpha 0 hides it) for a
+ * gait (0 walk, 1 swim, 2 glide),
  * `warp` bends where a pixel is read from, and `shadowTint` colours the shadows of walkers.
  */
 export interface SpriteLook {
@@ -33,6 +35,7 @@ export interface SpriteLook {
 
 const GAIT_CODE: Readonly<Record<Gait, number>> = { walk: 0, swim: 1, glide: 2 };
 const ACTOR_FLOATS = 12;
+export const MOTION_FLOATS = 8;
 export const GLOBALS_BYTES = 16;
 
 /** The uniform every lab shader starts with: resolution, time in seconds and the frame size. */
@@ -48,10 +51,15 @@ struct Actor {
   layer: f32, gait: f32, haze: f32, stride: f32,
   scale: f32, pad0: f32, pad1: f32, pad2: f32,
 }
+struct Motion {
+  x: f32, y: f32, activity: f32, phase: f32,
+  glow: f32, facing: f32, pad0: f32, pad1: f32,
+}
 
 @group(0) @binding(1) var frames: texture_2d_array<f32>;
 @group(0) @binding(2) var<storage, read> anatomy: array<Anatomy>;
 @group(0) @binding(3) var<storage, read> actors: array<Actor>;
+@group(0) @binding(4) var<storage, read> motion: array<Motion>;
 
 struct SpriteOut {
   @builtin(position) pos: vec4f,
@@ -59,28 +67,22 @@ struct SpriteOut {
   @location(1) @interpolate(flat) index: u32,
 }
 
-fn gaitPhase(a: Actor) -> f32 {
-  return a.phase + g.time * (0.8 + a.speed * 0.22);
-}
-
-fn lift(a: Actor, ph: f32) -> f32 {
-  if (a.gait < 0.5) { return -round(abs(sin(ph)) * 0.9); }
+fn lift(a: Actor, m: Motion) -> f32 {
+  if (a.gait < 0.5) { return -round(abs(sin(m.phase)) * 0.9 * m.activity); }
   if (a.gait < 1.5) { return round(sin(g.time * 0.6 + a.phase) * 3.0); }
-  return round(sin(g.time * 1.4 + a.phase) * 5.0);
+  return round(sin(g.time * 1.4 + a.phase) * 5.0 - sin(m.phase + 0.6) * 3.0 * a.stride * m.activity);
 }
 
 @vertex
 fn vsSprite(@builtin(vertex_index) v: u32, @builtin(instance_index) n: u32) -> SpriteOut {
   let a = actors[n];
+  let m = motion[n];
   var corners = array<vec2f, 6>(
     vec2f(0.0, 0.0), vec2f(1.0, 0.0), vec2f(0.0, 1.0),
     vec2f(0.0, 1.0), vec2f(1.0, 0.0), vec2f(1.0, 1.0),
   );
   let size = g.frame * a.scale;
-  let span = g.res.x + 2.0 * size;
-  var x = a.x - a.speed * g.time;
-  x = x - span * floor((x + size) / span);
-  let origin = floor(vec2f(x, a.baseline - size + lift(a, gaitPhase(a)) * a.scale));
+  let origin = floor(vec2f(m.x, a.baseline + m.y - size + lift(a, m) * a.scale));
   var out: SpriteOut;
   out.pos = toClip(origin + corners[v] * size, g.res);
   out.origin = origin;
@@ -119,37 +121,84 @@ fn swim(p: vec2f, an: Anatomy, ph: f32, stride: f32) -> vec2f {
   return s;
 }
 
+fn flap(p: vec2f, an: Anatomy, ph: f32, depth: f32) -> vec2f {
+  // Everything above the body is wing: stretching it about the shoulder row beats it.
+  let shoulder = an.bottom - (an.bottom - an.top) * 0.4;
+  if (p.y >= shoulder) { return p; }
+  return vec2f(p.x, floor(shoulder + (p.y - shoulder) * (1.0 + 0.6 * sin(ph) * depth)));
+}
+
 fn texel(s: vec2f, layer: u32) -> vec4f {
   if (s.x < 0.0 || s.y < 0.0 || s.x >= g.frame || s.y >= g.frame) { return vec4f(0.0); }
   return textureLoad(frames, vec2i(s), layer, 0);
 }
 
+/** The frame's texel at an integer cell, once the gait has moved it. */
+fn posed(cell: vec2f, screen: vec2f, a: Actor, m: Motion, an: Anatomy, layer: u32) -> vec4f {
+  let amount = a.stride * m.activity;
+  var s = warp(cell, screen);
+  if (a.gait < 0.5) { s = walk(s, an, m.phase, amount); }
+  else if (a.gait < 1.5) { s = swim(s, an, m.phase, amount); }
+  else { s = flap(s, an, m.phase, amount); }
+  return texel(s, layer);
+}
+
 @fragment
 fn fsSprite(in: SpriteOut) -> @location(0) vec4f {
   let a = actors[in.index];
+  let m = motion[in.index];
   let layer = u32(a.layer);
   let an = anatomy[layer];
-  let p = floor((floor(in.pos.xy) - in.origin) / a.scale);
-  let ph = gaitPhase(a);
-  var s = warp(p, in.pos.xy);
-  if (a.gait < 0.5) { s = walk(s, an, ph, a.stride); }
-  else if (a.gait < 1.5) { s = swim(s, an, ph, a.stride); }
-  let c = texel(s, layer);
-  if (c.a < 0.5) {
+  let screen = in.pos.xy;
+  var u = (floor(screen) + 0.5 - in.origin) / a.scale;
+  if (m.facing > 0.0) { u.x = g.frame - u.x; }
+  // Sharp bilinear: texels stay square at any scale, with only their edges blended.
+  let base = floor(u - 0.5);
+  let w = clamp((fract(u - 0.5) - 0.5) * max(a.scale, 1.0) + 0.5, vec2f(0.0), vec2f(1.0));
+  let c00 = posed(base, screen, a, m, an, layer);
+  let c10 = posed(base + vec2f(1.0, 0.0), screen, a, m, an, layer);
+  let c01 = posed(base + vec2f(0.0, 1.0), screen, a, m, an, layer);
+  let c11 = posed(base + vec2f(1.0, 1.0), screen, a, m, an, layer);
+  let pre = mix(
+    mix(vec4f(c00.rgb * c00.a, c00.a), vec4f(c10.rgb * c10.a, c10.a), w.x),
+    mix(vec4f(c01.rgb * c01.a, c01.a), vec4f(c11.rgb * c11.a, c11.a), w.x),
+    w.y,
+  );
+  let p = floor(u);
+  var rim = 0.0;
+  if (m.glow > 0.01 && pre.a < 0.5) {
+    let near = posed(p + vec2f(1.0, 0.0), screen, a, m, an, layer).a
+      + posed(p - vec2f(1.0, 0.0), screen, a, m, an, layer).a
+      + posed(p + vec2f(0.0, 1.0), screen, a, m, an, layer).a
+      + posed(p - vec2f(0.0, 1.0), screen, a, m, an, layer).a;
+    rim = select(0.0, m.glow * 0.9, near > 0.5) * shade(vec3f(1.0), screen, 0.0, a.gait).a;
+  }
+  if (pre.a < 0.02 && rim == 0.0) {
     if (a.gait < 0.5) {
       let cx = (an.left + an.right) * 0.5;
       let rx = max((an.right - an.left) * 0.42, 2.0);
-      let dx = (p.x - cx) / rx;
-      let dy = (p.y - an.bottom - 0.5) / 2.2;
-      if (dx * dx + dy * dy < 1.0) { return vec4f(shadowTint(in.pos.xy), 0.32 * (1.0 - a.haze)); }
+      let dx = (u.x - cx) / rx;
+      let dy = (u.y - an.bottom - 0.5) / 2.2;
+      if (dx * dx + dy * dy < 1.0) { return vec4f(shadowTint(screen), 0.32 * (1.0 - a.haze)); }
     }
     discard;
   }
-  return shade(c.rgb, in.pos.xy, a.haze);
+  let rgb = pre.rgb / max(pre.a, 0.001);
+  let lit = shade(rgb * (1.0 + m.glow * 0.12), screen, a.haze, a.gait);
+  let alpha = pre.a * lit.a;
+  return vec4f(mix(vec3f(1.0, 0.95, 0.78), lit.rgb, alpha / max(alpha + rim * (1.0 - alpha), 0.001)), max(alpha, rim));
 }
 `;
 
 export interface SpritePass {
+  /** The actors in drawing order, back to front; motion follows the same order. */
+  readonly actors: readonly Actor[];
+  /**
+   * Per actor, MOTION_FLOATS numbers: frame left, row offset, activity (0 still to 1 full gait),
+   * gait phase, glow (0 to 1) and facing (-1 left, 1 right). Write it, then upload it.
+   */
+  readonly motion: Float32Array<ArrayBuffer>;
+  upload(): void;
   draw(pass: GPURenderPassEncoder): void;
   destroy(): void;
 }
@@ -173,6 +222,8 @@ export async function createSpritePass(
   const texture = frameTexture(device, frames);
   const anatomy = storageBuffer(device, "anatomy", anatomyData(frames));
   const actorBuffer = storageBuffer(device, "actors", actorData);
+  const motion = new Float32Array(Math.max(1, ordered.length) * MOTION_FLOATS);
+  const motionBuffer = storageBuffer(device, "motion", motion);
   const shader = await compile(
     device,
     "sprites",
@@ -203,9 +254,15 @@ export async function createSpritePass(
       { binding: 1, resource: texture.createView({ dimension: "2d-array" }) },
       { binding: 2, resource: { buffer: anatomy } },
       { binding: 3, resource: { buffer: actorBuffer } },
+      { binding: 4, resource: { buffer: motionBuffer } },
     ],
   });
   return {
+    actors: ordered,
+    motion,
+    upload() {
+      device.queue.writeBuffer(motionBuffer, 0, motion);
+    },
     draw(pass) {
       pass.setPipeline(pipeline);
       pass.setBindGroup(0, bindGroup);
@@ -215,8 +272,27 @@ export async function createSpritePass(
       texture.destroy();
       anatomy.destroy();
       actorBuffer.destroy();
+      motionBuffer.destroy();
     },
   };
+}
+
+/** Every actor walks, swims or glides leftwards at its own pace, coming back in on the right. */
+export function patrol(sprites: SpritePass, width: number, time: number): void {
+  sprites.actors.forEach((a, i) => {
+    const size = FRAME * a.scale;
+    const span = width + 2 * size;
+    const x = a.x - a.speed * time;
+    const at = i * MOTION_FLOATS;
+    const { motion } = sprites;
+    motion[at] = x - span * Math.floor((x + size) / span);
+    motion[at + 1] = 0;
+    motion[at + 2] = 1;
+    motion[at + 3] = a.phase + time * (0.8 + a.speed * 0.22);
+    motion[at + 4] = 0;
+    motion[at + 5] = -1;
+  });
+  sprites.upload();
 }
 
 /** Globals every lab shader reads: the resolution, the time in seconds and the frame size. */

@@ -1,7 +1,7 @@
 import { loadFrames, type CreatureFrame } from "./creatureFrames";
 import { createBackdropPass } from "./backdropPass";
 import { renderToCanvas, type SceneFactory } from "./scene";
-import { createSpritePass, globalsBuffer, writeGlobals, type Actor } from "./spritePass";
+import { createSpritePass, globalsBuffer, patrol, writeGlobals, type Actor } from "./spritePass";
 
 const RESOLUTION = [640, 360] as const;
 
@@ -104,7 +104,7 @@ fn shadowTint(screen: vec2f) -> vec3f {
   return vec3f(0.08, 0.10, 0.05);
 }
 
-fn shade(rgb: vec3f, screen: vec2f, haze: f32) -> vec4f {
+fn shade(rgb: vec3f, screen: vec2f, haze: f32, gait: f32) -> vec4f {
   let h = sunHeight();
   return vec4f(mix(rgb * lightAt(h), skyAt(1.0, h), haze), 1.0);
 }
@@ -178,6 +178,7 @@ export const createHerdScene: SceneFactory = async (gpu, events) => {
     resolution: RESOLUTION,
     render(time) {
       writeGlobals(gpu.device, globals, scratch, RESOLUTION, time);
+      patrol(sprites, RESOLUTION[0], time);
       renderToCanvas(gpu, draw);
     },
     destroy() {

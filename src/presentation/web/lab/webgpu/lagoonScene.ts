@@ -1,7 +1,7 @@
 import { loadFrames, type CreatureFrame } from "./creatureFrames";
 import { createBackdropPass } from "./backdropPass";
 import { renderToCanvas, type SceneFactory } from "./scene";
-import { createSpritePass, globalsBuffer, writeGlobals, type Actor } from "./spritePass";
+import { createSpritePass, globalsBuffer, patrol, writeGlobals, type Actor } from "./spritePass";
 
 const RESOLUTION = [640, 360] as const;
 
@@ -97,7 +97,7 @@ fn shadowTint(screen: vec2f) -> vec3f {
   return vec3f(0.0);
 }
 
-fn shade(rgb: vec3f, screen: vec2f, haze: f32) -> vec4f {
+fn shade(rgb: vec3f, screen: vec2f, haze: f32, gait: f32) -> vec4f {
   if (screen.y < surfaceAt(screen.x) + 1.0) { return vec4f(0.0); }
   let d = depthAt(screen.y);
   var c = mix(rgb, waterAt(d), clamp(d * 0.55 + haze, 0.0, 1.0));
@@ -164,6 +164,7 @@ export const createLagoonScene: SceneFactory = async (gpu, events) => {
     resolution: RESOLUTION,
     render(time) {
       writeGlobals(gpu.device, globals, scratch, RESOLUTION, time);
+      patrol(sprites, RESOLUTION[0], time);
       renderToCanvas(gpu, draw);
     },
     destroy() {
