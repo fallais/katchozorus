@@ -79,7 +79,7 @@ const eslintConfig = defineConfig([
     "dist/**",
     "next-env.d.ts",
     "public/**",
-    "drizzle/**",
+    "src/infrastructure/db/migrations/**",
   ]),
 ]);
 

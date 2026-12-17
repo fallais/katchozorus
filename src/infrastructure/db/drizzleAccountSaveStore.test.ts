@@ -9,7 +9,7 @@ import type { GameDatabase } from "./database";
 import { createDrizzleAccountSaveStore } from "./drizzleAccountSaveStore";
 import { save, schema, user } from "./schema";
 
-const MIGRATIONS = new URL("../../../drizzle", import.meta.url).pathname;
+const MIGRATIONS = new URL("./migrations", import.meta.url).pathname;
 
 const pg = drizzle(new PGlite(), { schema });
 const db: GameDatabase = pg;

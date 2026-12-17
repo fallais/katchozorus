@@ -12,7 +12,7 @@ async function main(): Promise<void> {
   const env = z
     .object({
       DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
-      MIGRATIONS_FOLDER: z.string().min(1).default("drizzle"),
+      MIGRATIONS_FOLDER: z.string().min(1).default("src/infrastructure/db/migrations"),
     })
     .parse(process.env);
 

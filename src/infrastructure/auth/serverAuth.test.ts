@@ -9,7 +9,7 @@ import { schema } from "../db/schema";
 import type { Mailer } from "../mail/smtpMailer";
 import { createServerAuth } from "./serverAuth";
 
-const MIGRATIONS = new URL("../../../drizzle", import.meta.url).pathname;
+const MIGRATIONS = new URL("../db/migrations", import.meta.url).pathname;
 const BASE_URL = "http://katchozorus.test";
 
 const pg = drizzle(new PGlite(), { schema });

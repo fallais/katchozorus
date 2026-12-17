@@ -65,9 +65,9 @@ jobs:
           DATABASE_URL: postgres://ci:ci@localhost:5432/ci
         run: |
           pnpm -s db:generate
-          if [ -n "$(git status --porcelain -- drizzle)" ]; then
-            git status --porcelain -- drizzle
-            echo "::error::The schema changed without a migration: run pnpm db:generate and commit drizzle/."
+          if [ -n "$(git status --porcelain -- src/infrastructure/db/migrations)" ]; then
+            git status --porcelain -- src/infrastructure/db/migrations
+            echo "::error::The schema changed without a migration: run pnpm db:generate and commit src/infrastructure/db/migrations/."
             exit 1
           fi
 

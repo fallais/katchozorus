@@ -22,11 +22,11 @@ ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     HOSTNAME=0.0.0.0 \
     PORT=3000 \
-    MIGRATIONS_FOLDER=/app/drizzle
+    MIGRATIONS_FOLDER=/app/migrations
 COPY --from=build /app/.next/standalone ./
 COPY --from=build /app/.next/static ./.next/static
 COPY --from=build /app/public ./public
-COPY --from=build /app/drizzle ./drizzle
+COPY --from=build /app/src/infrastructure/db/migrations ./migrations
 COPY --from=build /app/dist/migrate.mjs ./migrate.mjs
 # The code stays root-owned and read-only; only Next's cache is the app's to write.
 RUN mkdir -p .next/cache && chown node:node .next/cache

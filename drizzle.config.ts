@@ -10,7 +10,7 @@ if (url === undefined) throw new Error("DATABASE_URL is not set; see .env.exampl
 export default defineConfig({
   dialect: "postgresql",
   schema: "./src/infrastructure/db/schema.ts",
-  out: "./drizzle",
+  out: "./src/infrastructure/db/migrations",
   dbCredentials: { url },
   strict: true,
 });
