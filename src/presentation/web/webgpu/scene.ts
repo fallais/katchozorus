@@ -1,11 +1,13 @@
 import type { Gpu } from "./gpu";
 
-/** One running demo; it owns its GPU objects and draws a frame when asked. */
+/** One running scene; it owns its GPU objects and draws a frame when asked. */
 export interface LabScene {
-  /** The pixel grid it draws at; the canvas scales it up without smoothing. */
+  /** The world it draws, in pixels; the canvas has this size unless the scene can be resized. */
   readonly resolution: readonly [number, number];
+  /** Present when the scene draws at any canvas size: it then fills the canvas with its world. */
+  resize?(width: number, height: number): void;
   render(timeSeconds: number, deltaSeconds: number): void;
-  /** Where the mouse is, in the scene's pixels, or null once it has left the canvas. */
+  /** Where the pointer is, in canvas pixels, or null once it has left the canvas. */
   pointer?(at: readonly [number, number] | null): void;
   destroy(): void;
 }
@@ -17,7 +19,14 @@ export interface SceneEvents {
   hover(speciesId: string | null): void;
 }
 
-export type SceneFactory = (gpu: Gpu, events: SceneEvents) => Promise<LabScene>;
+export interface SceneSetup {
+  readonly gpu: Gpu;
+  readonly events: SceneEvents;
+  /** Where the game's assets are served from, ending with a slash. */
+  readonly assetsBaseUrl: string;
+}
+
+export type SceneFactory = (setup: SceneSetup) => Promise<LabScene>;
 
 /** Clears to black and runs `draw` in one render pass over the canvas. */
 export function renderToCanvas(

@@ -35,8 +35,8 @@ export interface LoadedFrame {
 
 const ANATOMY_FLOATS = 8;
 
-async function loadSheet(speciesId: string): Promise<ImageBitmap> {
-  const response = await fetch(`/assets/sprites/creatures/${speciesId}.png`);
+async function loadSheet(assetsBaseUrl: string, speciesId: string): Promise<ImageBitmap> {
+  const response = await fetch(`${assetsBaseUrl}assets/sprites/creatures/${speciesId}.png`);
   if (!response.ok) throw new Error(`No sprite sheet for ${speciesId} (${response.status})`);
   return createImageBitmap(await response.blob());
 }
@@ -97,12 +97,16 @@ export function anatomyOf(pixels: ImageData): Anatomy {
   };
 }
 
-export async function loadFrames(frames: readonly CreatureFrame[]): Promise<LoadedFrame[]> {
+/** Loads frames from the sheets under `assetsBaseUrl`, which ends with a slash. */
+export async function loadFrames(
+  assetsBaseUrl: string,
+  frames: readonly CreatureFrame[],
+): Promise<LoadedFrame[]> {
   const sheets = new Map<string, Promise<ImageBitmap>>();
   const sheetOf = (speciesId: string): Promise<ImageBitmap> => {
     const known = sheets.get(speciesId);
     if (known !== undefined) return known;
-    const loading = loadSheet(speciesId);
+    const loading = loadSheet(assetsBaseUrl, speciesId);
     sheets.set(speciesId, loading);
     return loading;
   };

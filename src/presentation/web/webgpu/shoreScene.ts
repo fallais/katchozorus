@@ -3,7 +3,9 @@ import { createBackdropPass } from "./backdropPass";
 import { renderToCanvas, type SceneFactory } from "./scene";
 import {
   createSpritePass,
+  type View,
   globalsBuffer,
+  globalsScratch,
   MOTION_FLOATS,
   writeGlobals,
   type Actor,
@@ -11,6 +13,11 @@ import {
 } from "./spritePass";
 
 const RESOLUTION = [1280, 720] as const;
+/**
+ * Which part of the world a canvas of another shape keeps, as CSS `object-position` would: a
+ * little right of centre, so a narrow screen still shows where the land meets the sea.
+ */
+export const SHORE_FOCUS = [0.6, 0.5] as const;
 /** Seconds a creature carries on after the mouse has left it. */
 const LINGER = 1.4;
 /** Texels of slack round a sprite's outline, so thin necks and legs are easy to catch. */
@@ -152,9 +159,10 @@ fn surface(p: vec2f) -> vec3f {
   let wave = sin(p.y * (0.25 + (1.0 - d) * 1.2) - g.time * 1.6 + noise1(p.x * 0.01) * 6.0);
   c += vec3f(0.03, 0.05, 0.05) * smoothstep(0.75, 1.0, wave) * (0.3 + d);
   let toSunColumn = abs(p.x - SUN.x) / (24.0 + d * 120.0);
-  let cell = floor(p / vec2f(3.0, 2.0));
-  let twinkle = hash21(cell + floor(g.time * 5.0 + hash21(cell) * 5.0));
-  c += vec3f(1.0, 0.92, 0.74) * step(0.9, twinkle) * exp(-toSunColumn * toSunColumn) * (0.35 + d * 0.4);
+  let n = noise2(vec2f(p.x * 0.21, p.y * 0.8) + vec2f(g.time * 0.7, -g.time * 1.3));
+  let m = noise2(vec2f(p.x * 0.27, p.y * 1.1) - vec2f(g.time * 0.5, g.time * 0.9));
+  let spark = smoothstep(0.5, 0.72, n * m);
+  c += vec3f(1.0, 0.92, 0.74) * spark * exp(-toSunColumn * toSunColumn) * (0.5 + d * 0.4);
   return c;
 }
 
@@ -212,7 +220,7 @@ fn underwater(p: vec2f) -> vec3f {
 
 @fragment
 fn fsBackdrop(@builtin(position) frag: vec4f) -> @location(0) vec4f {
-  let p = frag.xy;
+  let p = worldAt(frag.xy);
   if (p.y >= CUT) {
     let bed = seabed(p.x);
     if (p.x > shoreX(CUT) - 4.0 && p.y < bed) { return vec4f(underwater(p), 1.0); }
@@ -480,10 +488,13 @@ function step(live: Live, hovered: boolean, dt: number, width: number): void {
 }
 
 /** A coast where land, sky and sea meet; each creature comes alive while the mouse is on it. */
-export const createShoreScene: SceneFactory = async (gpu, events) => {
+export const createShoreScene: SceneFactory = async ({ gpu, events, assetsBaseUrl }) => {
   const globals = globalsBuffer(gpu.device);
-  const scratch = new Float32Array(4);
-  const frames = await loadFrames(CREATURES.map((creature) => creature.frame));
+  const scratch = globalsScratch();
+  const frames = await loadFrames(
+    assetsBaseUrl,
+    CREATURES.map((creature) => creature.frame),
+  );
   const actors = CREATURES.map(actorOf);
   const backdrop = await createBackdropPass(gpu, globals, "shore backdrop", BACKDROP_WGSL);
   const sprites = await createSpritePass(gpu, globals, frames, actors, { wgsl: LOOK_WGSL });
@@ -505,7 +516,8 @@ export const createShoreScene: SceneFactory = async (gpu, events) => {
       linger: 0,
     };
   });
-  let pointer: readonly [number, number] | null = null;
+  let view: View = { canvas: RESOLUTION, zoom: 1, origin: [0, 0] };
+  let pointer: [number, number] | null = null;
   let hovered: Live | null = null;
   const draw = (pass: GPURenderPassEncoder): void => {
     backdrop.draw(pass);
@@ -519,11 +531,27 @@ export const createShoreScene: SceneFactory = async (gpu, events) => {
     }
     return null;
   };
-  events.caption("Move the mouse over a creature to wake it.");
+  events.caption("Point at a creature to wake it.");
   return {
     resolution: RESOLUTION,
+    resize(width, height) {
+      // Cover the canvas with the world, cropping whichever way it is too long.
+      const zoom = Math.max(width / RESOLUTION[0], height / RESOLUTION[1]);
+      view = {
+        canvas: [width, height],
+        zoom,
+        origin: [
+          (RESOLUTION[0] - width / zoom) * SHORE_FOCUS[0],
+          (RESOLUTION[1] - height / zoom) * SHORE_FOCUS[1],
+        ],
+      };
+    },
     pointer(at) {
-      pointer = at;
+      if (at === null) {
+        pointer = null;
+        return;
+      }
+      pointer = [at[0] / view.zoom + view.origin[0], at[1] / view.zoom + view.origin[1]];
     },
     render(time, dt) {
       const next = pick();
@@ -543,7 +571,7 @@ export const createShoreScene: SceneFactory = async (gpu, events) => {
         motion[at + 5] = live.facing;
       });
       sprites.upload();
-      writeGlobals(gpu.device, globals, scratch, RESOLUTION, time);
+      writeGlobals(gpu.device, globals, scratch, RESOLUTION, time, view);
       renderToCanvas(gpu, draw);
     },
     destroy() {

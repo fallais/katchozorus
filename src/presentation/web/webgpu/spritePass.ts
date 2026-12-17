@@ -36,12 +36,37 @@ export interface SpriteLook {
 const GAIT_CODE: Readonly<Record<Gait, number>> = { walk: 0, swim: 1, glide: 2 };
 const ACTOR_FLOATS = 12;
 export const MOTION_FLOATS = 8;
-export const GLOBALS_BYTES = 16;
+export const GLOBALS_FLOATS = 12;
 
-/** The uniform every lab shader starts with: resolution, time in seconds and the frame size. */
+/**
+ * How the scene's world maps onto the canvas: the canvas size in pixels, how many canvas pixels
+ * one world pixel takes, and the world point at the canvas's top left corner.
+ */
+export interface View {
+  readonly canvas: readonly [number, number];
+  readonly zoom: number;
+  readonly origin: readonly [number, number];
+}
+
+/**
+ * The uniform every scene shader starts with: the world's size, the time in seconds, the frame
+ * size, and the view onto the canvas.
+ */
 export const GLOBALS_WGSL = /* wgsl */ `
-struct Globals { res: vec2f, time: f32, frame: f32 }
+struct Globals {
+  res: vec2f, time: f32, frame: f32,
+  canvas: vec2f, zoom: f32, pad0: f32,
+  origin: vec2f, pad1: vec2f,
+}
 @group(0) @binding(0) var<uniform> g: Globals;
+
+fn worldAt(canvasPixel: vec2f) -> vec2f {
+  return canvasPixel / g.zoom + g.origin;
+}
+
+fn worldToClip(p: vec2f) -> vec4f {
+  return toClip((p - g.origin) * g.zoom, g.canvas);
+}
 `;
 
 const SPRITE_WGSL = /* wgsl */ `
@@ -84,7 +109,7 @@ fn vsSprite(@builtin(vertex_index) v: u32, @builtin(instance_index) n: u32) -> S
   let size = g.frame * a.scale;
   let origin = floor(vec2f(m.x, a.baseline + m.y - size + lift(a, m) * a.scale));
   var out: SpriteOut;
-  out.pos = toClip(origin + corners[v] * size, g.res);
+  out.pos = worldToClip(origin + corners[v] * size);
   out.origin = origin;
   out.index = n;
   return out;
@@ -149,12 +174,12 @@ fn fsSprite(in: SpriteOut) -> @location(0) vec4f {
   let m = motion[in.index];
   let layer = u32(a.layer);
   let an = anatomy[layer];
-  let screen = in.pos.xy;
-  var u = (floor(screen) + 0.5 - in.origin) / a.scale;
+  let screen = worldAt(in.pos.xy);
+  var u = (screen - in.origin) / a.scale;
   if (m.facing > 0.0) { u.x = g.frame - u.x; }
   // Sharp bilinear: texels stay square at any scale, with only their edges blended.
   let base = floor(u - 0.5);
-  let w = clamp((fract(u - 0.5) - 0.5) * max(a.scale, 1.0) + 0.5, vec2f(0.0), vec2f(1.0));
+  let w = clamp((fract(u - 0.5) - 0.5) * max(a.scale * g.zoom, 1.0) + 0.5, vec2f(0.0), vec2f(1.0));
   let c00 = posed(base, screen, a, m, an, layer);
   let c10 = posed(base + vec2f(1.0, 0.0), screen, a, m, an, layer);
   let c01 = posed(base + vec2f(0.0, 1.0), screen, a, m, an, layer);
@@ -295,20 +320,28 @@ export function patrol(sprites: SpritePass, width: number, time: number): void {
   sprites.upload();
 }
 
-/** Globals every lab shader reads: the resolution, the time in seconds and the frame size. */
+/** Writes the globals; with no view, the canvas is the world, pixel for pixel. */
 export function writeGlobals(
   device: GPUDevice,
   buffer: GPUBuffer,
   scratch: Float32Array<ArrayBuffer>,
   resolution: readonly [number, number],
   time: number,
+  view?: View,
 ): void {
   scratch[0] = resolution[0];
   scratch[1] = resolution[1];
   scratch[2] = time;
   scratch[3] = FRAME;
+  scratch[4] = view?.canvas[0] ?? resolution[0];
+  scratch[5] = view?.canvas[1] ?? resolution[1];
+  scratch[6] = view?.zoom ?? 1;
+  scratch[8] = view?.origin[0] ?? 0;
+  scratch[9] = view?.origin[1] ?? 0;
   device.queue.writeBuffer(buffer, 0, scratch);
 }
 
 export const globalsBuffer = (device: GPUDevice): GPUBuffer =>
-  uniformBuffer(device, "globals", GLOBALS_BYTES);
+  uniformBuffer(device, "globals", GLOBALS_FLOATS * 4);
+
+export const globalsScratch = (): Float32Array<ArrayBuffer> => new Float32Array(GLOBALS_FLOATS);

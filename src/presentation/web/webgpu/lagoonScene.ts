@@ -1,7 +1,14 @@
 import { loadFrames, type CreatureFrame } from "./creatureFrames";
 import { createBackdropPass } from "./backdropPass";
 import { renderToCanvas, type SceneFactory } from "./scene";
-import { createSpritePass, globalsBuffer, patrol, writeGlobals, type Actor } from "./spritePass";
+import {
+  createSpritePass,
+  globalsBuffer,
+  globalsScratch,
+  patrol,
+  writeGlobals,
+  type Actor,
+} from "./spritePass";
 
 const RESOLUTION = [640, 360] as const;
 
@@ -147,10 +154,10 @@ const ACTORS: readonly Actor[] = [
 ];
 
 /** A Jurassic lagoon seen from below the surface, with light coming down through the water. */
-export const createLagoonScene: SceneFactory = async (gpu, events) => {
+export const createLagoonScene: SceneFactory = async ({ gpu, events, assetsBaseUrl }) => {
   const globals = globalsBuffer(gpu.device);
-  const scratch = new Float32Array(4);
-  const frames = await loadFrames(FRAMES);
+  const scratch = globalsScratch();
+  const frames = await loadFrames(assetsBaseUrl, FRAMES);
   const backdrop = await createBackdropPass(gpu, globals, "lagoon backdrop", BACKDROP_WGSL);
   const sprites = await createSpritePass(gpu, globals, frames, ACTORS, { wgsl: LOOK_WGSL });
   const draw = (pass: GPURenderPassEncoder): void => {

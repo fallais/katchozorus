@@ -2,7 +2,7 @@ import { FRAME, loadFrames, type CreatureFrame, type LoadedFrame } from "./creat
 import { createBackdropPass } from "./backdropPass";
 import { compile, storageBuffer, uniformBuffer } from "./gpu";
 import { renderToCanvas, type SceneFactory } from "./scene";
-import { globalsBuffer, writeGlobals } from "./spritePass";
+import { globalsBuffer, globalsScratch, writeGlobals } from "./spritePass";
 import { WGSL_COMMON } from "./wgsl";
 
 const RESOLUTION = [320, 180] as const;
@@ -207,15 +207,15 @@ function scatteredGrains(count: number): Float32Array<ArrayBuffer> {
 }
 
 /** Each creature is built grain by grain out of the sand, stands a while, then the wind takes it. */
-export const createStoneScene: SceneFactory = async (gpu, events) => {
+export const createStoneScene: SceneFactory = async ({ gpu, events, assetsBaseUrl }) => {
   const { device } = gpu;
-  const frames = await loadFrames(SPECIES);
+  const frames = await loadFrames(assetsBaseUrl, SPECIES);
   const targets = frames.map((frame) => targetsOf(device, frame));
   const count = Math.max(...targets.map((t) => t.count));
   const particles = storageBuffer(device, "grains", scatteredGrains(count));
   const sim = uniformBuffer(device, "sim", SIM_BYTES);
   const globals = globalsBuffer(device);
-  const globalsScratch = new Float32Array(4);
+  const scratch = globalsScratch();
   const simRaw = new ArrayBuffer(SIM_BYTES);
   const simFloats = new Float32Array(simRaw);
   const simInts = new Uint32Array(simRaw);
@@ -286,7 +286,7 @@ export const createStoneScene: SceneFactory = async (gpu, events) => {
       simFloats[7] = GROUND;
       [simFloats[8], simFloats[9], simFloats[10], simFloats[11]] = t.bounds;
       device.queue.writeBuffer(sim, 0, simRaw);
-      writeGlobals(device, globals, globalsScratch, RESOLUTION, time);
+      writeGlobals(device, globals, scratch, RESOLUTION, time);
       renderToCanvas(gpu, draw, step);
     },
     destroy() {

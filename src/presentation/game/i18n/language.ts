@@ -87,8 +87,10 @@ export function itemList(items: Readonly<Record<string, number>>): string {
 
 export const speciesText = (speciesId: string): SpeciesText => getSpecies(speciesId).text[current];
 
-export function periodText({ unit, part, fromMa, toMa }: GeologicSpan): string {
-  const messages = t();
+export function periodText(
+  { unit, part, fromMa, toMa }: GeologicSpan,
+  messages: Messages = t(),
+): string {
   return `${messages.geologicUnit(unit, part)}, ${messages.millionYearsAgo(
     messages.number(fromMa),
     messages.number(toMa),
