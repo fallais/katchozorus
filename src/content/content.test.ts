@@ -4,6 +4,7 @@ import { CREATURE_TYPES, typeMultiplier } from "@/domain/creature/creatureType";
 import { latestMovesAt } from "@/domain/creature/creature";
 import { isValidSpan } from "@/domain/creature/geologicTime";
 import { MAX_LEVEL } from "@/domain/creature/stats";
+import { MAX_PARTY_SIZE } from "@/domain/save/saveData";
 import {
   MAX_PROFESSION_LEVEL,
   MIN_PROFESSION_LEVEL,
@@ -298,6 +299,16 @@ describe("quests", () => {
     for (const quest of QUESTS) {
       for (const objective of quest.objectives) {
         if (objective.kind === "show") expect(living.has(objective.speciesId), quest.id).toBe(true);
+      }
+    }
+  });
+
+  it("only ask for a team that fits in the party", () => {
+    for (const quest of QUESTS) {
+      for (const objective of quest.objectives) {
+        if (objective.kind !== "team") continue;
+        expect(objective.count, quest.id).toBeGreaterThanOrEqual(1);
+        expect(objective.count, quest.id).toBeLessThanOrEqual(MAX_PARTY_SIZE);
       }
     }
   });

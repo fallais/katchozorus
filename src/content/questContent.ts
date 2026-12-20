@@ -5,6 +5,7 @@ import type {
   Quest,
   SetBattleObjective,
   ShowObjective,
+  TeamObjective,
   VisitObjective,
   WorkObjective,
 } from "@/domain/quest/quest";
@@ -36,7 +37,8 @@ type ContentObjective =
   | (WorkObjective & { readonly itemId: ItemId })
   | (DigObjective & { readonly speciesId: SpeciesId | null })
   | (DeliverObjective & { readonly itemId: ItemId })
-  | (ShowObjective & { readonly speciesId: SpeciesId });
+  | (ShowObjective & { readonly speciesId: SpeciesId })
+  | TeamObjective;
 
 export interface QuestContent extends Quest {
   readonly giverId: CharacterId;

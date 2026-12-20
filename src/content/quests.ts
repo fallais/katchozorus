@@ -135,7 +135,7 @@ const RED_CLIFFS: readonly QuestContent[] = [
     turnInId: "ysa",
     requires: ["small-teeth"],
     level: 4,
-    objectives: [{ kind: "catch", speciesId: null, mapId: "verdant-hollow", count: 1 }],
+    objectives: [{ kind: "team", count: 2 }],
     reward: { xp: 90, money: 0, items: { "amber-lure": 3 } },
     text: {
       en: {
@@ -147,7 +147,7 @@ const RED_CLIFFS: readonly QuestContent[] = [
         ],
         accepted: "Gently. Tired, not hurt. That is when they listen.",
         summary:
-          "Elder Ysa wants you to grow your team. Tame a wild creature in Verdant Hollow, then return to her at the ford.",
+          "Elder Ysa wants you to grow your team. Tame a wild creature so that two travel with you, then return to her at the ford.",
         reminder: "Weaken it first, then tame it. A tired creature listens.",
         complete: [
           "There. Look at how it watches you already.",
@@ -163,7 +163,7 @@ const RED_CLIFFS: readonly QuestContent[] = [
         ],
         accepted: "Doucement. Fatiguée, pas blessée. C'est là qu'elles écoutent.",
         summary:
-          "L'ancienne Ysa veut que tu agrandisses ton équipe. Apprivoise une créature sauvage à Verdant Hollow, puis retourne la voir au gué.",
+          "L'ancienne Ysa veut que tu agrandisses ton équipe. Apprivoise une créature sauvage pour que deux voyagent avec toi, puis retourne la voir au gué.",
         reminder: "Affaiblis-la d'abord, puis apprivoise-la. Une créature fatiguée écoute.",
         complete: [
           "Voilà. Regarde comme elle te suit déjà des yeux.",

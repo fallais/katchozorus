@@ -57,8 +57,14 @@ export interface ShowObjective {
   readonly count: 1;
 }
 
+/** Have at least this many creatures in the team, however and whenever they joined it. */
+export interface TeamObjective {
+  readonly kind: "team";
+  readonly count: number;
+}
+
 /** Met by what the player holds when handing in, not by anything done while the quest is active. */
-export type HandInObjective = DeliverObjective | ShowObjective;
+export type HandInObjective = DeliverObjective | ShowObjective | TeamObjective;
 
 /** Something the player must do while a quest is active. */
 export type QuestObjective =
@@ -127,11 +133,13 @@ function held(objective: HandInObjective, holdings: QuestHoldings): number {
       return Math.min(objective.count, holdings.inventory[objective.itemId] ?? 0);
     case "show":
       return holdings.teamSpecies.includes(objective.speciesId) ? 1 : 0;
+    case "team":
+      return Math.min(objective.count, holdings.teamSpecies.length);
   }
 }
 
 const isHandIn = (objective: QuestObjective): objective is HandInObjective =>
-  objective.kind === "deliver" || objective.kind === "show";
+  objective.kind === "deliver" || objective.kind === "show" || objective.kind === "team";
 
 function doneOf(
   objective: QuestObjective,
@@ -206,6 +214,7 @@ function advance(objective: QuestObjective, event: QuestEvent): number {
         : 0;
     case "deliver":
     case "show":
+    case "team":
       return 0;
   }
 }

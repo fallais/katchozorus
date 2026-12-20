@@ -241,6 +241,35 @@ describe("hand-in objectives", () => {
   });
 });
 
+describe("team objectives", () => {
+  const company = quest({ objectives: [{ kind: "team", count: 2 }] });
+  const team = (...species: string[]): QuestHoldings => ({ inventory: {}, teamSpecies: species });
+
+  it("counts creatures that joined before the quest was accepted", () => {
+    expect(questStatus(acceptQuest({}, company), company, team("compy", "dryosaurus"))).toBe(
+      "ready",
+    );
+  });
+
+  it("waits while the team is smaller than asked, and shows how far it is", () => {
+    const accepted = acceptQuest({}, company);
+    expect(questStatus(accepted, company, team("compy"))).toBe("active");
+    expect(objectiveProgress(accepted, company, team("compy")).map(({ done }) => done)).toEqual([
+      1,
+    ]);
+    expect(
+      objectiveProgress(accepted, company, team("a", "b", "c")).map(({ done }) => done),
+    ).toEqual([2]);
+  });
+
+  it("is not advanced by catching, and takes nobody when handed in", () => {
+    const accepted = acceptQuest({}, company);
+    const caught = { kind: "catch", speciesId: "compy", mapId: "hollow" } as const;
+    expect(recordQuestEvent(accepted, [company], caught)).toBe(accepted);
+    expect(questDeliveries(company)).toEqual([]);
+  });
+});
+
 describe("objectiveProgress", () => {
   it("pairs each objective with what is done, nothing before accepting and all once completed", () => {
     const hunt = quest();

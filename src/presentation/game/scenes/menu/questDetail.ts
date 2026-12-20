@@ -51,6 +51,8 @@ function objectiveLine(objective: QuestObjective, done: number): string {
       return log[objective.kind](itemName(objective.itemId), done, objective.count);
     case "show":
       return log.show(getSpecies(objective.speciesId).name, done, objective.count);
+    case "team":
+      return log.team(done, objective.count);
     case "dig": {
       const species = objective.speciesId === null ? null : getSpecies(objective.speciesId).name;
       return log.dig(species, done, objective.count);

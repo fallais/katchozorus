@@ -122,6 +122,12 @@ function work(
       if (loan !== null) loans.push(loan);
       return;
     }
+    case "team": {
+      const anywhere = { kind: "catch", speciesId: null, mapId: null, count: 1 } as const;
+      const ground = huntingGround(world, quest, anywhere);
+      bot.hunt(ground, () => true, done, MAX_HUNT_STEPS, () => stockLures(bot, world));
+      return;
+    }
     case "dig":
       digFor(bot, world, objective.speciesId);
       return;
