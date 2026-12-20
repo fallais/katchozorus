@@ -36,6 +36,8 @@ Decided: fossils are for collection and lore. No creature is brought back from s
 
 Built: Duna at Greatroot sells lures, salves and nuts at each item's price. Traders only sell, and never what a profession teaches to gather.
 
+Built: every battle won pays a small prize, 10 plus 2 per level of the beaten creature, so the lure on sale costs about a dozen wins at any stage and a player who spent their quest money can always earn more. Verdant Hollow has two amber seams among its pines, by Sapwell and near the Fern Pool, so the first lures can be made before reaching Mirefen.
+
 Built: a trader's stock can grow as the camp's quests are done.
 
 Ideas still open: one trader per capital with its own stock.

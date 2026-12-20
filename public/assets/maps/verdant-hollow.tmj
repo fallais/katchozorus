@@ -11,7 +11,7 @@
   "tileheight": 32,
   "compressionlevel": -1,
   "nextlayerid": 4,
-  "nextobjectid": 64,
+  "nextobjectid": 66,
   "properties": [
     {
       "name": "name",
@@ -8704,6 +8704,44 @@
         },
         {
           "id": 45,
+          "name": "amber-seam-1",
+          "type": "gather",
+          "point": true,
+          "x": 144,
+          "y": 2512,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "amber-seam"
+            }
+          ]
+        },
+        {
+          "id": 46,
+          "name": "amber-seam-2",
+          "type": "gather",
+          "point": true,
+          "x": 1424,
+          "y": 1840,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "node",
+              "type": "string",
+              "value": "amber-seam"
+            }
+          ]
+        },
+        {
+          "id": 47,
           "name": "cycad-cone-1",
           "type": "gather",
           "point": true,
@@ -8722,7 +8760,7 @@
           ]
         },
         {
-          "id": 46,
+          "id": 48,
           "name": "cycad-cone-2",
           "type": "gather",
           "point": true,
@@ -8741,7 +8779,7 @@
           ]
         },
         {
-          "id": 47,
+          "id": 49,
           "name": "cycad-cone-3",
           "type": "gather",
           "point": true,
@@ -8760,7 +8798,7 @@
           ]
         },
         {
-          "id": 48,
+          "id": 50,
           "name": "horsetail-bed-1",
           "type": "gather",
           "point": true,
@@ -8779,7 +8817,7 @@
           ]
         },
         {
-          "id": 49,
+          "id": 51,
           "name": "bone-bed-1",
           "type": "gather",
           "point": true,
@@ -8798,7 +8836,7 @@
           ]
         },
         {
-          "id": 50,
+          "id": 52,
           "name": "bone-bed-2",
           "type": "gather",
           "point": true,
@@ -8817,7 +8855,7 @@
           ]
         },
         {
-          "id": 51,
+          "id": 53,
           "name": "bone-bed-3",
           "type": "gather",
           "point": true,
@@ -8836,7 +8874,7 @@
           ]
         },
         {
-          "id": 52,
+          "id": 54,
           "name": "shale-bank-1",
           "type": "gather",
           "point": true,
@@ -8855,7 +8893,7 @@
           ]
         },
         {
-          "id": 53,
+          "id": 55,
           "name": "shale-bank-2",
           "type": "gather",
           "point": true,
@@ -8874,7 +8912,7 @@
           ]
         },
         {
-          "id": 54,
+          "id": 56,
           "x": 1632,
           "y": 608,
           "width": 672,
@@ -8886,7 +8924,7 @@
           "properties": []
         },
         {
-          "id": 55,
+          "id": 57,
           "x": 1216,
           "y": 320,
           "width": 384,
@@ -8898,7 +8936,7 @@
           "properties": []
         },
         {
-          "id": 56,
+          "id": 58,
           "x": 288,
           "y": 1344,
           "width": 928,
@@ -8910,7 +8948,7 @@
           "properties": []
         },
         {
-          "id": 57,
+          "id": 59,
           "x": 96,
           "y": 672,
           "width": 864,
@@ -8922,7 +8960,7 @@
           "properties": []
         },
         {
-          "id": 58,
+          "id": 60,
           "x": 192,
           "y": 2176,
           "width": 576,
@@ -8934,7 +8972,7 @@
           "properties": []
         },
         {
-          "id": 59,
+          "id": 61,
           "x": 1760,
           "y": 1408,
           "width": 320,
@@ -8946,7 +8984,7 @@
           "properties": []
         },
         {
-          "id": 60,
+          "id": 62,
           "x": 1856,
           "y": 1856,
           "width": 384,
@@ -8958,7 +8996,7 @@
           "properties": []
         },
         {
-          "id": 61,
+          "id": 63,
           "x": 2240,
           "y": 1152,
           "width": 448,
@@ -8970,7 +9008,7 @@
           "properties": []
         },
         {
-          "id": 62,
+          "id": 64,
           "x": 1376,
           "y": 0,
           "width": 96,
@@ -8993,7 +9031,7 @@
           ]
         },
         {
-          "id": 63,
+          "id": 65,
           "x": 2432,
           "y": 2496,
           "width": 32,

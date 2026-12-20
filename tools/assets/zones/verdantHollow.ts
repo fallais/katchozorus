@@ -280,6 +280,8 @@ export function verdantHollow(): ZoneBlueprint {
       { node: "flint-nodule", near: [68, 64], on: ["grass"], beside: ["grass-skull", "boulder"] },
       { node: "flint-nodule", near: [80, 44], on: ["grass"], beside: ["boulder"] },
       { node: "flint-nodule", near: [52, 7], on: ["grass"] },
+      { node: "amber-seam", near: [8, 64], on: ["grass"], beside: ["conifer-base"] },
+      { node: "amber-seam", near: [44, 57], on: ["grass"], beside: ["conifer-base"] },
       { node: "cycad-cone", near: [75, 42], on: ["grass"], beside: ["cycad"] },
       { node: "cycad-cone", near: [74, 56], on: ["grass"], beside: ["cycad"] },
       { node: "cycad-cone", near: [40, 70], on: ["grass"], beside: ["cycad"] },
