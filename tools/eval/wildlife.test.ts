@@ -1,11 +1,23 @@
 import { describe, expect, it } from "vitest";
+import { battlePrize } from "@/domain/battle/prize";
 import { levelGapFactor, scaledXp, xpReward } from "@/domain/creature/experience";
 import { makeCatalog, makeSpecies } from "@/domain/testing/fixtures";
-import { averageXp, bestGroundFor, expectedLures, shareOf } from "./wildlife";
+import { averagePrize, averageXp, bestGroundFor, expectedLures, shareOf } from "./wildlife";
 
 const small = makeSpecies({ id: "small", xpYield: 50 });
 const big = makeSpecies({ id: "big", xpYield: 100 });
 const catalog = makeCatalog({ species: [small, big] });
+
+describe("averagePrize", () => {
+  it("weights each slot and averages over its levels", () => {
+    const slots = [
+      { speciesId: "small", minLevel: 5, maxLevel: 5, weight: 3 },
+      { speciesId: "big", minLevel: 4, maxLevel: 6, weight: 1 },
+    ];
+    expect(averagePrize(slots)).toBeCloseTo((3 * battlePrize(5) + battlePrize(5)) / 4);
+    expect(averagePrize([])).toBe(0);
+  });
+});
 
 describe("averageXp", () => {
   it("weights each slot and averages over its levels", () => {

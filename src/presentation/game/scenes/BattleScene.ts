@@ -514,6 +514,7 @@ export class BattleScene extends Scene {
       case null:
         break;
     }
+    if (conclusion.prize > 0) await this.say(t().battle.prize(t().number(conclusion.prize)));
     if (conclusion.outcome === "lost") {
       await this.say(t().battle.teamWornOut);
       const linked = this.sessions.current.data.linkedRest !== null;

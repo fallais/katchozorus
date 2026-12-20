@@ -1,8 +1,9 @@
 import type { BattleOutcome, BattleState } from "../battle/battle";
+import { battlePrize } from "../battle/prize";
 import type { Catalog } from "../catalog";
 import { fullyRestored, statsOf, type Creature } from "../creature/creature";
 import type { PlayerLocation } from "../world/location";
-import { MAX_PARTY_SIZE, MAX_STORAGE_SIZE, type SaveData } from "./saveData";
+import { MAX_MONEY, MAX_PARTY_SIZE, MAX_STORAGE_SIZE, type SaveData } from "./saveData";
 
 export type CreatureDestination = "party" | "storage" | "released";
 
@@ -59,6 +60,8 @@ export interface BattleConclusion {
   readonly outcome: BattleOutcome;
   /** Where a tamed creature went; `null` unless the outcome is `caught`. */
   readonly caughtTo: CreatureDestination | null;
+  /** Money the win brought in, once the purse is full no more; 0 unless the outcome is `won`. */
+  readonly prize: number;
 }
 
 /** Losing a battle will wake the player here, until they link to another shelter. */
@@ -79,7 +82,7 @@ export function isLinkedTo(data: SaveData, shelter: PlayerLocation): boolean {
 /**
  * Stamina is a per-battle resource and refills afterwards; HP carries over.
  * Losing sends the player back to the shelter they linked to, or home, where the team is tended
- * back to full health.
+ * back to full health. Winning pays a prize for the beaten creature.
  */
 export function concludeBattle(
   data: SaveData,
@@ -102,7 +105,12 @@ export function concludeBattle(
         markCaught(next, battle.wild.speciesId),
         rested(battle.wild),
       );
-      return { data: received.data, outcome: "caught", caughtTo: received.destination };
+      return {
+        data: received.data,
+        outcome: "caught",
+        caughtTo: received.destination,
+        prize: 0,
+      };
     }
     case "lost":
       next = restParty(next, catalog);
@@ -110,9 +118,18 @@ export function concludeBattle(
         data: { ...next, player: { ...next.player, ...(next.linkedRest ?? home) } },
         outcome: "lost",
         caughtTo: null,
+        prize: 0,
       };
-    case "won":
+    case "won": {
+      const prize = Math.min(battlePrize(battle.wild.level), MAX_MONEY - next.money);
+      return {
+        data: { ...next, money: next.money + prize },
+        outcome: "won",
+        caughtTo: null,
+        prize,
+      };
+    }
     case "fled":
-      return { data: next, outcome: battle.outcome, caughtTo: null };
+      return { data: next, outcome: "fled", caughtTo: null, prize: 0 };
   }
 }

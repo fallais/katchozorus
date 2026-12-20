@@ -492,6 +492,7 @@ export const en = {
     joinedTeam: (name: string): string => `${name} joined your team!`,
     sentToStorage: (name: string): string => `Your team is full, so ${name} was sent to storage.`,
     released: (name: string): string => `There is no room left, so ${name} returned to the wild.`,
+    prize: (amount: string): string => `Your purse grows by ${amount}.`,
     teamWornOut: "Your team is worn out...",
     hurryHome: "You hurry home, where everyone gets some rest.",
     hurryToShelter: "You hurry back to your shelter, where everyone gets some rest.",

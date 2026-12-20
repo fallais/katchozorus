@@ -1,4 +1,5 @@
 import { catchProbability } from "@/domain/battle/catching";
+import { battlePrize } from "@/domain/battle/prize";
 import type { Catalog } from "@/domain/catalog";
 import { scaledXp, xpReward } from "@/domain/creature/experience";
 import type { EncounterSlot, EncounterTable } from "@/domain/world/encounter";
@@ -23,6 +24,21 @@ export function averageXp(
     let levels = 0;
     for (let level = slot.minLevel; level <= slot.maxLevel; level += 1) {
       levels += scaledXp(xpReward(species, level), level, earnerLevel);
+    }
+    sum += (slot.weight * levels) / (slot.maxLevel - slot.minLevel + 1);
+  }
+  return sum / total;
+}
+
+/** Average money beating a creature drawn from these slots pays. */
+export function averagePrize(slots: readonly EncounterSlot[]): number {
+  const total = totalWeight(slots);
+  if (total === 0) return 0;
+  let sum = 0;
+  for (const slot of slots) {
+    let levels = 0;
+    for (let level = slot.minLevel; level <= slot.maxLevel; level += 1) {
+      levels += battlePrize(level);
     }
     sum += (slot.weight * levels) / (slot.maxLevel - slot.minLevel + 1);
   }

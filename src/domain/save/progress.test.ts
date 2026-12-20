@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { startWildBattle, type BattleState } from "../battle/battle";
+import { battlePrize } from "../battle/prize";
 import { createCreature, statsOf, type Creature } from "../creature/creature";
 import { makeCatalog, makeMove, makeSpecies } from "../testing/fixtures";
 import type { PlayerLocation } from "../world/location";
@@ -13,7 +14,7 @@ import {
   restParty,
   swapPartyMembers,
 } from "./progress";
-import { MAX_PARTY_SIZE, type SaveData } from "./saveData";
+import { MAX_MONEY, MAX_PARTY_SIZE, type SaveData } from "./saveData";
 
 const species = makeSpecies({ id: "dino" });
 const other = makeSpecies({ id: "other" });
@@ -117,6 +118,24 @@ describe("concludeBattle", () => {
     expect(caughtTo).toBeNull();
     expect(data.party[0]).toMatchObject({ hp: 3, stamina: statsOf(member, species).stamina });
     expect(data.inventory).toEqual({ lure: 1 });
+  });
+
+  it("pays a prize for the beaten creature, and none for taming, fleeing or losing", () => {
+    const won = concludeBattle(save([member]), ended(battle, "won"), catalog, HOME);
+    expect(won.prize).toBe(battlePrize(5));
+    expect(won.data.money).toBe(battlePrize(5));
+    for (const outcome of ["caught", "fled", "lost"] as const) {
+      const other = concludeBattle(save([member]), ended(battle, outcome), catalog, HOME);
+      expect(other.prize, outcome).toBe(0);
+      expect(other.data.money, outcome).toBe(0);
+    }
+  });
+
+  it("pays no more than the purse can hold", () => {
+    const nearlyFull = { ...save([member]), money: MAX_MONEY - 3 };
+    const { data, prize } = concludeBattle(nearlyFull, ended(battle, "won"), catalog, HOME);
+    expect(prize).toBe(3);
+    expect(data.money).toBe(MAX_MONEY);
   });
 
   it("adds a tamed creature to the collection and the dex", () => {

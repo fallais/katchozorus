@@ -1,9 +1,10 @@
+import { battlePrize } from "@/domain/battle/prize";
 import type { SetBattle } from "@/domain/battle/setBattle";
 import { levelForXp, scaledXp, xpForLevel, xpReward } from "@/domain/creature/experience";
 import type { CreatureObjective, Quest } from "@/domain/quest/quest";
 import { levelRange, type EncounterSlot } from "@/domain/world/encounter";
 import { battleMs, dialogueMs, searchMs, type TimeModel } from "./timeModel";
-import { averageXp, bestGroundFor, shareOf } from "./wildlife";
+import { averagePrize, averageXp, bestGroundFor, shareOf } from "./wildlife";
 import type { EvalWorld } from "./world";
 
 /** Far beyond any sensible amount of training: only content no wildlife can train for gets here. */
@@ -169,10 +170,11 @@ export function progressStory(input: StoryInput): readonly StoryStep[] {
   let money = input.startingMoney;
   const battleTime = (ground: HuntingGround): number =>
     battleMs(time, input.wildTurns(ground.mapId)) + searchMs(time, ground.rate);
-  /** Fights battles one by one, each teaching less as the lead outgrows the ground. */
+  /** Fights battles one by one, each teaching less as the lead outgrows the ground; won ones pay. */
   const fightOn = (ground: HuntingGround, battles: number, learns: boolean): number => {
     if (learns) {
       for (let i = 0; i < battles; i += 1) xp += averageXp(ground.slots, catalog, levelForXp(xp));
+      money += battles * averagePrize(ground.slots);
     }
     return battles * battleTime(ground);
   };
@@ -213,11 +215,13 @@ export function progressStory(input: StoryInput): readonly StoryStep[] {
             trainingBattles += 1;
           }
           timeMs += trainingBattles * battleTime(ground);
+          money += trainingBattles * averagePrize(ground.slots);
         }
         setBattleLevel = levelForXp(xp);
         timeMs += battleMs(time, input.setBattleTurns(found, setBattleLevel));
         const reward = xpReward(catalog.species(found.speciesId), found.level);
         xp += scaledXp(reward, found.level, setBattleLevel);
+        money += battlePrize(found.level);
       }
     }
 
@@ -229,7 +233,7 @@ export function progressStory(input: StoryInput): readonly StoryStep[] {
       guideLevel: quest.level,
       arrivalLevel,
       leavingLevel: levelForXp(xp),
-      money,
+      money: Math.round(money),
       setBattle,
       setBattleLevel,
       battles,

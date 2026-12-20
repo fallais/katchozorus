@@ -5,7 +5,7 @@ import { makeCatalog, makeSpecies } from "@/domain/testing/fixtures";
 import type { WorldMap } from "@/domain/world/worldMap";
 import { progressStory, questRoute, type StoryInput } from "./story";
 import { TIME_MODEL } from "./timeModel";
-import { averageXp } from "./wildlife";
+import { averagePrize, averageXp } from "./wildlife";
 import { createEvalWorld } from "./world";
 
 const quest = (id: string, level: number, overrides: Partial<Quest> = {}): Quest => ({
@@ -112,7 +112,7 @@ describe("progressStory", () => {
     time: TIME_MODEL,
   });
 
-  it("counts the battles met while looking for a species, and the experience they bring", () => {
+  it("counts the battles met while looking for a species, and what they bring", () => {
     const [hunt] = progressStory(input(null));
     const met = 2 / 0.25;
     let xp = xpForLevel(5);
@@ -120,7 +120,8 @@ describe("progressStory", () => {
       xp += averageXp(slots, catalog, levelForXp(xp));
     }
     xp += scaledXp(100, 5, levelForXp(xp));
-    expect(hunt).toMatchObject({ battles: met, arrivalLevel: 5, money: 140 });
+    const money = Math.round(100 + met * averagePrize(slots) + 40);
+    expect(hunt).toMatchObject({ battles: met, arrivalLevel: 5, money });
     expect(hunt?.leavingLevel).toBe(levelForXp(xp));
   });
 
