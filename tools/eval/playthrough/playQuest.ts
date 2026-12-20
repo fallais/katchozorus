@@ -125,7 +125,13 @@ function work(
     case "team": {
       const anywhere = { kind: "catch", speciesId: null, mapId: null, count: 1 } as const;
       const ground = huntingGround(world, quest, anywhere);
-      bot.hunt(ground, () => true, done, MAX_HUNT_STEPS, () => stockLures(bot, world));
+      bot.hunt(
+        ground,
+        () => true,
+        done,
+        MAX_HUNT_STEPS,
+        () => stockLures(bot, world),
+      );
       return;
     }
     case "dig":
