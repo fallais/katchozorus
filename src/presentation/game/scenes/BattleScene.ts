@@ -38,6 +38,7 @@ import { addWindow } from "../ui/window";
 import { YES_NO_SIZE, YesNoPanel } from "../ui/YesNoPanel";
 import { FADE_MS, MAX_FRAME_DELTA_MS, SCENE_KEYS } from "./sceneKeys";
 import { centreStage } from "../ui/stage";
+import { DexEntryScreen } from "./menu/DexEntryScreen";
 
 export interface BattleData {
   readonly battle: BattleState;
@@ -53,7 +54,7 @@ type TeamMode = "replace" | "switch" | { readonly itemId: string };
 const BOX = BATTLE_LAYOUT.box;
 const COMMANDS_X = BOX.x + BOX.width - BATTLE_LAYOUT.commands.width;
 const COMMANDS = ["fight", "bag", "team", "run"] as const;
-const DEPTH = { sprites: 10, huds: 20, box: 30, panels: 40 } as const;
+const DEPTH = { sprites: 10, huds: 20, box: 30, panels: 40, page: 50 } as const;
 const BAG_SLOTS = 8;
 
 const frameOf = (creature: Creature): number => creatureFrame(creature.speciesId, creature.level);
@@ -78,6 +79,7 @@ export class BattleScene extends Scene {
   private bagMenu!: Menu;
   private team!: PartyList;
   private yesNo!: YesNoPanel;
+  private dexEntry!: DexEntryScreen;
 
   constructor(
     private readonly controls: InputController,
@@ -114,6 +116,10 @@ export class BattleScene extends Scene {
     this.createBagPanel();
     this.createTeamPanel();
     this.createYesNoPanel();
+    this.dexEntry = new DexEntryScreen(
+      { scene: this, flow: this.flow, controls: this.controls },
+      DEPTH.page,
+    );
 
     this.cameras.main.fadeIn(FADE_MS);
     this.run().catch(reportError);
@@ -502,6 +508,8 @@ export class BattleScene extends Scene {
 
   private async conclude(): Promise<void> {
     const wildName = creatureName(this.state.wild);
+    const species = getSpecies(this.state.wild.speciesId);
+    const firstOfItsKind = dexStatus(this.sessions.current.data.dex, species.id) !== "caught";
     const conclusion = this.sessions.current.finishBattle(this.state);
     switch (conclusion.caughtTo) {
       case "party":
@@ -515,6 +523,10 @@ export class BattleScene extends Scene {
         break;
       case null:
         break;
+    }
+    if (conclusion.outcome === "caught" && firstOfItsKind) {
+      await this.say(t().battle.newDexPage(species.name));
+      await this.dexEntry.open(species, "caught");
     }
     if (conclusion.prize > 0) await this.say(t().battle.prize(t().number(conclusion.prize)));
     if (conclusion.outcome === "lost") {

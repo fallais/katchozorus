@@ -507,6 +507,7 @@ export const fr: Messages = {
     joinedTeam: (name) => `${name} rejoint ton équipe !`,
     sentToStorage: (name) => `Ton équipe est complète : ${name} est envoyé à la réserve.`,
     released: (name) => `Il n'y a plus de place : ${name} retourne à la nature.`,
+    newDexPage: (name) => `${name} a maintenant sa page dans le Dino-Dex.`,
     prize: (amount) => `Ta bourse s'alourdit de ${amount}.`,
     teamWornOut: "Ton équipe est épuisée...",
     hurryHome: "Tu rentres vite à la maison, où tout le monde se repose.",

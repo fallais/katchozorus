@@ -22,6 +22,9 @@ const TEXT_CHARS = Math.floor((PAGE.width - 40) / FONT_LAYOUT.cellWidth);
 const FACT_CHARS = Math.floor((PAGE.x + PAGE.width - 18 - INFO_X) / FONT_LAYOUT.cellWidth);
 const ADULT_FRAME = stageFrame("adult");
 
+/** What the page needs from the scene showing it: the start menu, or a battle after a first catch. */
+export type DexEntryContext = Pick<MenuContext, "scene" | "flow" | "controls">;
+
 /** One species' Dino-Dex page. Details stay hidden until the species has been tamed. */
 export class DexEntryScreen {
   private readonly container: GameObjects.Container;
@@ -30,7 +33,10 @@ export class DexEntryScreen {
   private readonly facts: GameObjects.BitmapText;
   private readonly text: GameObjects.BitmapText;
 
-  constructor(private readonly context: MenuContext) {
+  constructor(
+    private readonly context: DexEntryContext,
+    depth: number = MENU_DEPTH.pages,
+  ) {
     const { scene } = context;
     this.sprite = scene.add
       .sprite(
@@ -58,7 +64,7 @@ export class DexEntryScreen {
           UI_COLORS.muted,
         ),
       ])
-      .setDepth(MENU_DEPTH.pages)
+      .setDepth(depth)
       .setVisible(false);
   }
 
