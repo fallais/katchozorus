@@ -16,6 +16,7 @@ import {
 } from "@/domain/battle/battle";
 import { MAX_MOVES, statsOf, type Creature } from "@/domain/creature/creature";
 import { xpForLevel } from "@/domain/creature/experience";
+import { dexStatus } from "@/domain/save/dex";
 import type { SoundPlayer } from "../sounds";
 import type { SessionStore } from "../SessionStore";
 import { ASSETS, backdropKey, creatureKey } from "../assets";
@@ -143,7 +144,8 @@ export class BattleScene extends Scene {
     wild.setX((SCREEN_WIDTH + this.scale.width) / 2 + 80);
     player.setVisible(false);
     await this.flow.tween({ targets: wild, x: wildX, duration: 500, ease: "Cubic.Out" });
-    this.huds.wild.show(this.state.wild);
+    const { dex } = this.sessions.current.data;
+    this.huds.wild.show(this.state.wild, dexStatus(dex, this.state.wild.speciesId) === "caught");
     this.huds.wild.container.setVisible(true);
     const name = creatureName(this.state.wild);
     await this.say(

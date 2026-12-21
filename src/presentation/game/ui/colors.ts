@@ -10,5 +10,6 @@ export const UI_COLORS = {
   hpMid: 0xe8c040,
   hpLow: 0xe05038,
   stamina: 0xe8a038,
+  amber: 0xf0a020,
   xp: 0x48a0e8,
 } as const;

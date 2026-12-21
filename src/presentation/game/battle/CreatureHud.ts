@@ -15,6 +15,35 @@ const PAD = 14;
 const BAR_X = 44;
 const BAR_WIDTH = WIDTH - BAR_X - PAD - 4;
 const HEIGHT = { wild: 58, player: 100 } as const;
+const NAME_Y = 12;
+const MARK_GAP = 5;
+/** Rows down the name's glyph cell, so the mark sits on the same baseline as its capitals. */
+const MARK_DROP = 2;
+
+/** A drop of amber, the lure's stone, drawn row by row: outline, amber, then a glint. */
+const AMBER_DROP = [
+  "...o...",
+  "..oao..",
+  ".oaaao.",
+  "oagaaao",
+  "oagaaao",
+  "oaaaaao",
+  ".oaaao.",
+  "..ooo..",
+] as const;
+const DROP_COLORS = { o: UI_COLORS.ink, a: UI_COLORS.amber, g: UI_COLORS.paperLight } as const;
+
+function addAmberDrop(scene: Scene): GameObjects.Graphics {
+  const graphics = scene.add.graphics();
+  AMBER_DROP.forEach((row, y) => {
+    [...row].forEach((pixel, x) => {
+      if (pixel === "o" || pixel === "a" || pixel === "g") {
+        graphics.fillStyle(DROP_COLORS[pixel]).fillRect(x, y, 1, 1);
+      }
+    });
+  });
+  return graphics;
+}
 
 export type HudVariant = keyof typeof HEIGHT;
 
@@ -27,13 +56,15 @@ export class CreatureHud {
   private readonly hpText: GameObjects.BitmapText | null;
   private readonly staminaBar: Bar | null;
   private readonly xpBar: Bar | null;
+  /** On the wild side only: shown when the player has already tamed one of its kind. */
+  private readonly tamedMark: GameObjects.Graphics | null;
   private creature: Creature | null = null;
   private max: Stats | null = null;
 
   constructor(scene: Scene, x: number, y: number, variant: HudVariant) {
     const label = (text: string, row: number) => addText(scene, PAD, row - 4, text);
-    this.name = addText(scene, PAD, 12, "");
-    this.level = addText(scene, 0, 12, "");
+    this.name = addText(scene, PAD, NAME_Y, "");
+    this.level = addText(scene, 0, NAME_Y, "");
     this.hpBar = new Bar(scene, BAR_X, 36, BAR_WIDTH, 6, HP_COLOR);
     const parts: GameObjects.GameObject[] = [
       addWindow(scene, 0, 0, WIDTH, HEIGHT[variant]),
@@ -59,6 +90,8 @@ export class CreatureHud {
       this.staminaBar = null;
       this.xpBar = null;
     }
+    this.tamedMark = variant === "wild" ? addAmberDrop(scene).setVisible(false) : null;
+    if (this.tamedMark) parts.push(this.tamedMark);
     this.container = scene.add.container(x, y, parts);
   }
 
@@ -67,12 +100,16 @@ export class CreatureHud {
     return this.creature;
   }
 
-  show(creature: Creature): void {
+  /** `tamed`: the player already has one of its kind, so the wild side marks it. */
+  show(creature: Creature, tamed = false): void {
     this.creature = creature;
     this.max = statsOf(creature, getSpecies(creature.speciesId));
     this.name.setText(creatureName(creature));
     this.level.setText(t().common.level(creature.level));
     this.level.setX(WIDTH - PAD - Math.ceil(this.level.width));
+    this.tamedMark
+      ?.setPosition(PAD + Math.ceil(this.name.width) + MARK_GAP, NAME_Y + MARK_DROP)
+      .setVisible(tamed);
     this.setHp(creature.hp);
     this.setStamina(creature.stamina);
     this.setXp(creature.xp);
