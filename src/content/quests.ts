@@ -19,6 +19,7 @@ import { DRY_HEART_QUESTS } from "./dryHeartQuests";
 import { SHELLMOUND_QUESTS } from "./shellmoundQuests";
 import { COLDSPRING_QUESTS } from "./coldspringQuests";
 import { SANDWELL_QUESTS } from "./sandwellQuests";
+import { REDCRAG_QUESTS } from "./redcragQuests";
 import { SECOND_LINE_QUESTS } from "./secondLineQuests";
 import { CHALK_COAST_QUESTS } from "./chalkCoastQuests";
 import { WEALDWOOD_QUESTS } from "./wealdwoodQuests";
@@ -1094,6 +1095,7 @@ export const QUEST_CHAINS: readonly QuestChain[] = [
   { id: "shellmound", kind: "side", quests: SHELLMOUND_QUESTS },
   { id: "coldspring", kind: "side", quests: COLDSPRING_QUESTS },
   { id: "sandwell", kind: "side", quests: SANDWELL_QUESTS },
+  { id: "redcrag-badlands", kind: "side", quests: REDCRAG_QUESTS },
   { id: "second-line", kind: "story", quests: SECOND_LINE_QUESTS },
   { id: "chalk-coast", kind: "side", quests: CHALK_COAST_QUESTS },
   { id: "wealdwood", kind: "side", quests: WEALDWOOD_QUESTS },

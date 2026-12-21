@@ -2,7 +2,8 @@ import type { QuestContent } from "./questContent";
 
 /**
  * A side road on Tidewalk Isle: Suli, who weaves Shellmound's fish traps, finds that the long-tailed
- * fliers carry a trap in their jaws, and that the sea's traps catch the catchers too.
+ * fliers carry a trap in their jaws, and that the sea's traps catch the catchers too. On land, a
+ * thief leaves her both scales and fuzz.
  */
 export const SHELLMOUND_QUESTS: readonly QuestContent[] = [
   {
@@ -91,6 +92,66 @@ export const SHELLMOUND_QUESTS: readonly QuestContent[] = [
           "Les deux, alors. Le volant traînait sa mâchoire dans l'eau, et le gros poisson est monté sous lui et a mordu.",
           "Mais une aile, ce n'est que de la peau et de l'os fin. Elle s'est prise dans les dents du poisson sans pouvoir se dégager, et le volant était trop gros pour être avalé. Alors ils ont coulé ensemble, et la mer nous les a rendus tous les deux.",
           "Toute nasse attrape quelque chose qu'elle ne devrait pas. Même celles qui ont des dents.",
+        ],
+      },
+    },
+  },
+  {
+    id: "scales-and-fuzz",
+    giverId: "suli",
+    turnInId: "suli",
+    requires: ["the-fish-that-bit-back"],
+    level: 16,
+    objectives: [
+      {
+        kind: "catch",
+        speciesId: "juravenator",
+        mapId: "tidewalk-isle",
+        count: 1,
+      },
+    ],
+    reward: {
+      xp: 850,
+      money: 300,
+      items: {
+        "fern-salve": 2,
+      },
+    },
+    text: {
+      en: {
+        title: "Scales and Fuzz",
+        offer: [
+          "Something's been robbing the traps I set on land, in the Cropwood. Small, quick, and it eats the bait without springing the trap.",
+          "Last night it caught on a spike on the way out. It left this: a strip of skin with scales on it, like a lizard's. And stuck to the same spike, a tuft of fuzz.",
+          "Two thieves, or one strange one? Tame it and bring it to me, whatever it is.",
+        ],
+        accepted:
+          "The Cropwood, where the little long-necks have eaten the trees short. It hunts at the edges.",
+        summary:
+          "Something robs Suli's land traps and left behind a strip of scaly skin and a tuft of fuzz. Tame a Juravenator in Tidewalk's Cropwood and bring it to Suli at Shellmound.",
+        reminder: "The trap-robber, from the Cropwood.",
+        complete: [
+          "Look at its tail. Scales, all the way down, little bumpy ones. Now run your hand along its back. Fuzz, soft as moss.",
+          "One thief, then. Wearing both.",
+          "I'll weave the spikes closer on the land traps. Scales slip through a gap that fuzz would catch on, it seems.",
+        ],
+      },
+      fr: {
+        title: "Écailles et duvet",
+        offer: [
+          "Quelque chose pille les pièges que je pose à terre, dans le Cropwood. Petit, rapide, et il mange l'appât sans déclencher le piège.",
+          "Cette nuit, il s'est accroché à une pointe en ressortant. Il a laissé ça : une bande de peau couverte d'écailles, comme celle d'un lézard. Et collée à la même pointe, une touffe de duvet.",
+          "Deux voleurs, ou un seul, bizarre ? Apprivoise-le et amène-le-moi, quoi qu'il soit.",
+        ],
+        accepted:
+          "Le Cropwood, là où les petits long-cous ont brouté les arbres ras. Il chasse sur les bords.",
+        summary:
+          "Quelque chose pille les pièges à terre de Suli et a laissé une bande de peau écailleuse et une touffe de duvet. Apprivoise un Juravenator dans le Cropwood de Tidewalk et amène-le à Suli, à Shellmound.",
+        reminder: "Le pilleur de pièges, du Cropwood.",
+        complete: [
+          "Regarde sa queue. Des écailles, jusqu'au bout, des petites bosselées. Maintenant passe la main sur son dos. Du duvet, doux comme de la mousse.",
+          "Un seul voleur, alors. Qui porte les deux.",
+          "Je tresserai les pointes plus serrées sur les pièges à terre. Les écailles glissent dans un trou où le duvet resterait accroché, on dirait.",
         ],
       },
     },

@@ -8,6 +8,8 @@ import type { QuestContent } from "./questContent";
  * Ilka painted twice, the herd-keepers' apprentice who finds out where long-neck calves come
  * from, a stone holding a creature's last walk, which Maren sends to Ysa to be read, a fish in
  * Ossa's fen that lifts its head to look about, and ink kept in a stone, which Ilka paints with.
+ * At Drumstone, Pell counts the long-necks' fallen teeth, and Hadu finally sees the grazers he has
+ * only ever heard change from four feet to two.
  */
 export const SIDE_QUESTS: readonly QuestContent[] = [
   {
@@ -1160,6 +1162,126 @@ export const SIDE_QUESTS: readonly QuestContent[] = [
           "Pour moi ? De l'enfileuse de coquilles de la côte ? ... Ce ne sont pas des coquilles. C'est de la pierre. C'est lourd comme de la pierre.",
           "Plus haut qu'une hutte, dit-elle. Alors un jour la mer a recouvert cette plage, et toute cette île, et les spirales nageaient au-dessus. Puis un jour elle s'est retirée, très loin, et nous voilà tous.",
           "Je taillais mes encoches comme si je comptais à rebours. Peut-être que je comptais, simplement. Je les porterai au poteau des marées. Dis merci à Asi.",
+        ],
+      },
+    },
+  },
+  {
+    id: "teeth-under-the-trees",
+    giverId: "pell",
+    turnInId: "pell",
+    requires: ["a-knot-for-each"],
+    level: 19,
+    objectives: [
+      {
+        kind: "catch",
+        speciesId: "camarasaurus",
+        mapId: "longneck-plains",
+        count: 1,
+      },
+    ],
+    reward: {
+      xp: 950,
+      money: 300,
+      items: {
+        "cycad-nut": 2,
+      },
+    },
+    text: {
+      en: {
+        title: "Teeth Under the Trees",
+        offer: [
+          "Now the tally is mine, I count everything. Calves, eggshells, droppings. And teeth: under the trees where the big round-headed long-necks feed, the ground is covered in them.",
+          "Wide teeth, shaped like little spoons. Fresh ones, too, not old and worn. Hadu says they're losing them because they're getting old.",
+          "But I've seen young ones drop them too. Tame me one from the Warm Sands, and we'll look.",
+        ],
+        accepted:
+          "The round-headed ones come down to the Warm Sands, by the nests. There aren't many; be patient.",
+        summary:
+          "Pell keeps finding fresh spoon-shaped teeth under the trees where the round-headed long-necks feed. Tame a Camarasaurus at the Warm Sands in the Longneck Plains and bring it to Pell.",
+        reminder: "A round-headed long-neck, from the Warm Sands.",
+        complete: [
+          "Lift its lip. ...There. A new tooth coming up under the old one, already pushing. And under that one, another, smaller.",
+          "They chew branches all day, and the teeth wear down fast. So each one falls out, and the next one is ready. I've counted the teeth under one tree: every tooth in its mouth, new about every two moons.",
+          "So they're not getting old. They're just eating. I'm putting that in the tally too.",
+        ],
+      },
+      fr: {
+        title: "Des dents sous les arbres",
+        offer: [
+          "Depuis que le compte est à moi, je compte tout. Les petits, les coquilles, les crottes. Et les dents : sous les arbres où mangent les grands long-cous à tête ronde, le sol en est couvert.",
+          "Des dents larges, en forme de petites cuillères. Fraîches, en plus, pas vieilles et usées. Hadu dit qu'ils les perdent parce qu'ils vieillissent.",
+          "Mais j'en ai vu des jeunes en perdre aussi. Apprivoise-m'en un aux Warm Sands, et on regardera.",
+        ],
+        accepted:
+          "Ceux à tête ronde descendent aux Warm Sands, près des nids. Ils ne sont pas nombreux ; prends patience.",
+        summary:
+          "Pell trouve sans cesse des dents fraîches en forme de cuillère sous les arbres où mangent les long-cous à tête ronde. Apprivoise un Camarasaurus aux Warm Sands, dans les Longneck Plains, et amène-le à Pell.",
+        reminder: "Un long-cou à tête ronde, des Warm Sands.",
+        complete: [
+          "Soulève-lui la lèvre. ...Là. Une nouvelle dent qui monte sous l'ancienne, et qui pousse déjà. Et sous celle-là, une autre, plus petite.",
+          "Ils mâchent des branches toute la journée, et les dents s'usent vite. Alors chacune tombe, et la suivante est prête. J'ai compté les dents sous un arbre : toutes les dents de sa bouche, neuves environ toutes les deux lunes.",
+          "Alors ils ne vieillissent pas. Ils mangent, c'est tout. Je mets ça dans le compte aussi.",
+        ],
+      },
+    },
+  },
+  {
+    id: "two-legs-or-four",
+    giverId: "hadu",
+    turnInId: "hadu",
+    requires: ["counting-heads"],
+    level: 18,
+    objectives: [
+      {
+        kind: "catch",
+        speciesId: "camptosaurus",
+        mapId: "longneck-plains",
+        count: 1,
+      },
+    ],
+    reward: {
+      xp: 900,
+      money: 250,
+      items: {
+        "fern-salve": 2,
+      },
+    },
+    text: {
+      en: {
+        title: "Two Legs or Four",
+        offer: [
+          "While you were counting, I was listening. Under the long-necks' hum there's another sound in the ground. Lighter. It changes as you listen.",
+          "It's the beaked grazers that walk with the herd. When they eat, the ground says four feet. When something frightens them, it says two.",
+          "I've listened to them all my life and never once seen it with my own eyes. Tame me one, and show me.",
+        ],
+        accepted:
+          "They keep close to the herd, all over the plains. Come at them slowly, then fast.",
+        summary:
+          "Hadu hears the beaked grazers that walk with the herd go from four feet to two when they are frightened. Tame a Camptosaurus in the Longneck Plains and bring it to Hadu at Drumstone.",
+        reminder: "A beaked grazer, from among the herd.",
+        complete: [
+          "Look at its hands. The fingers are short and blunt, with flat nails like little hooves. Hands for standing on, not for holding.",
+          "So it grazes on all fours, nose to the grass. Then it lifts its front end, and the back legs carry it away. The ground was telling the truth.",
+          "All my life listening, and I only ever needed to look up.",
+        ],
+      },
+      fr: {
+        title: "Deux pattes ou quatre",
+        offer: [
+          "Pendant que tu comptais, moi j'écoutais. Sous le bourdonnement des long-cous, il y a un autre bruit dans le sol. Plus léger. Il change pendant qu'on l'écoute.",
+          "Ce sont les brouteurs à bec qui marchent avec le troupeau. Quand ils mangent, le sol dit quatre pattes. Quand quelque chose les effraie, il dit deux.",
+          "Je les écoute depuis toujours, et je ne l'ai jamais vu de mes yeux. Apprivoise-m'en un, et montre-moi.",
+        ],
+        accepted:
+          "Ils restent près du troupeau, partout dans les plaines. Approche-les doucement, puis vite.",
+        summary:
+          "Hadu entend les brouteurs à bec qui suivent le troupeau passer de quatre pattes à deux quand ils ont peur. Apprivoise un Camptosaurus dans les Longneck Plains et amène-le à Hadu, à Drumstone.",
+        reminder: "Un brouteur à bec, parmi le troupeau.",
+        complete: [
+          "Regarde ses mains. Les doigts sont courts et émoussés, avec des ongles plats comme de petits sabots. Des mains pour se tenir debout, pas pour attraper.",
+          "Alors il broute à quatre pattes, le nez dans l'herbe. Puis il lève l'avant, et les pattes arrière l'emportent. Le sol disait vrai.",
+          "Toute une vie à écouter, et il suffisait de lever les yeux.",
         ],
       },
     },

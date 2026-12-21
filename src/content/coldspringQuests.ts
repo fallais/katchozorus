@@ -2,7 +2,8 @@ import type { QuestContent } from "./questContent";
 
 /**
  * A side road in Greypine Heights: Brann, who climbs Coldspring's pines for their sap, meets a
- * creature with wings of skin held out on a rod of bone, which only ever flies down.
+ * creature with wings of skin held out on a rod of bone, which only ever flies down, and a small
+ * plated one that bites the resin with teeth its bigger kin have lost.
  */
 export const COLDSPRING_QUESTS: readonly QuestContent[] = [
   {
@@ -94,6 +95,64 @@ export const COLDSPRING_QUESTS: readonly QuestContent[] = [
           "Vers le bas, alors ? Toujours vers le bas ?",
           "Grimper en haut d'un tronc avec ces doigts crochus, sauter, planer jusqu'au pied du suivant, et regrimper. Monter au tronc, descendre par l'air. Jamais vers le haut.",
           "C'est à peu près comme ça que je traverse les pins moi-même, en tombant un peu plus. J'appellerais ça un cousin.",
+        ],
+      },
+    },
+  },
+  {
+    id: "front-teeth",
+    giverId: "brann",
+    turnInId: "brann",
+    requires: ["up-the-trunk-down-the-air"],
+    level: 23,
+    objectives: [
+      {
+        kind: "catch",
+        speciesId: "huayangosaurus",
+        mapId: "greypine-heights",
+        count: 1,
+      },
+    ],
+    reward: {
+      xp: 1400,
+      money: 350,
+      items: {
+        "clear-amber": 1,
+      },
+    },
+    text: {
+      en: {
+        title: "Front Teeth",
+        offer: [
+          "Something's been at the resin on my lowest cuts. Not licking it: biting. Little bites, clean, from the front of a mouth.",
+          "Plant-eaters bite with a beak up here. A beak tears. This cuts, like teeth.",
+          "Ilka's seen a small plated one by the pines, with spikes at its shoulders. Tame one and bring it to Coldspring. I want to look in its mouth.",
+        ],
+        accepted: "Small, low, with plates down its back. It nibbles at the foot of the pines.",
+        summary:
+          "Something bites the resin on Brann's lowest cuts with teeth at the front of its mouth, not a beak. Tame a Huayangosaurus in Greypine Heights and bring it to Brann at Coldspring.",
+        reminder: "A small plated one, from the foot of the pines.",
+        complete: [
+          "Open up... Teeth at the very front of the top jaw, in front of the beak. Little ones, in a row.",
+          "The big plated ones down in the lowlands don't have those. Their top jaw starts with bare beak. This one's a small, old kind, and it kept the front teeth the others lost.",
+          "Small, spiky and bites my trees. I'll tap higher. I seem to say that a lot.",
+        ],
+      },
+      fr: {
+        title: "Les dents de devant",
+        offer: [
+          "Quelque chose s'attaque à la résine de mes entailles les plus basses. Pas en la léchant : en la mordant. De petites morsures nettes, faites avec le devant d'une bouche.",
+          "Ici, les mangeurs de plantes mordent avec un bec. Un bec, ça arrache. Ça, ça coupe, comme des dents.",
+          "Ilka a vu une petite bête à plaques près des pins, avec des pointes aux épaules. Apprivoises-en une et amène-la à Coldspring. Je veux regarder dans sa bouche.",
+        ],
+        accepted: "Petite, basse, des plaques le long du dos. Elle grignote au pied des pins.",
+        summary:
+          "Quelque chose mord la résine des entailles les plus basses de Brann avec des dents de devant, pas un bec. Apprivoise un Huayangosaurus dans les Greypine Heights et amène-le à Brann, à Coldspring.",
+        reminder: "Une petite bête à plaques, du pied des pins.",
+        complete: [
+          "Ouvre... Des dents tout à l'avant de la mâchoire du haut, devant le bec. Des petites, en rang.",
+          "Les grandes bêtes à plaques des basses terres n'en ont pas. Leur mâchoire du haut commence par un bec nu. Celle-ci est d'une petite espèce ancienne, et elle a gardé les dents de devant que les autres ont perdues.",
+          "Petite, pleine de pointes, et elle mord mes arbres. J'entaillerai plus haut. Je dis souvent ça, on dirait.",
         ],
       },
     },

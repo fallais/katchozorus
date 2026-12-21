@@ -4,7 +4,8 @@ import type { QuestContent } from "./questContent";
  * At the mouth of Ashmere's river, the sand-watchers of Driftwall share a warm black beach with
  * everything that lays eggs on it. All summer, striped hunters have circled their wall at night,
  * calling. They are answering a chick that Lusa's son Tilo stole from their great nest and hatched
- * under the store hut, because he wanted one thing on the beach that would stay.
+ * under the store hut, because he wanted one thing on the beach that would stay. Afterwards, Tilo
+ * finds out that one call he always knew belongs to a creature he never guessed.
  */
 export const EMBERSTRAND_QUESTS: readonly QuestContent[] = [
   {
@@ -423,6 +424,64 @@ export const EMBERSTRAND_QUESTS: readonly QuestContent[] = [
           "Une mère-à-carapace ? Elle est lourde. ... Elle enterre ses œufs au-dessus de la laisse de mer, elle retourne dans l'eau, et elle ne les voit jamais. Pas une fois.",
           "Et eux trouvent quand même la mer. Tout seuls, dans le noir, grâce à la lune. Ce matin, toutes les traces de Moonwash Beach descendaient vers la mer. Toutes.",
           "Alors les chasseurs restent, et les tortues s'en vont, et ce sont des mères toutes les deux. ... Je crois que Nib va bien s'en sortir. Et moi aussi.",
+        ],
+      },
+    },
+  },
+  {
+    id: "seventeen-bones",
+    giverId: "tilo",
+    turnInId: "tilo",
+    requires: ["the-same-call"],
+    level: 39,
+    objectives: [
+      {
+        kind: "catch",
+        speciesId: "miragaia",
+        mapId: "emberstrand",
+        count: 1,
+      },
+    ],
+    reward: {
+      xp: 2800,
+      money: 600,
+      items: {
+        "clear-amber": 2,
+      },
+    },
+    text: {
+      en: {
+        title: "Seventeen Bones",
+        offer: [
+          "There's a call on this beach I've got wrong for years. A long, low one from the river mouth, the kind a long-neck makes. So I always said: long-neck.",
+          "Then this morning I saw what was making it. Plates on its back, spikes on its tail, like the plated ones. And a neck as long as a long-neck's.",
+          "I don't trust my ears any more. Tame me one and bring it to Driftwall. I want to count its neck.",
+        ],
+        accepted: "Up by the river mouth, in the morning. Listen for the long-neck that isn't one.",
+        summary:
+          "The long, low call Tilo always took for a long-neck's comes from a plated creature with a very long neck. Tame a Miragaia in Emberstrand and bring it to Tilo at Driftwall.",
+        reminder: "The plated one with the long neck, from the river mouth.",
+        complete: [
+          "Hold its head. I'll go down the neck, bone by bone. ...Fifteen. Sixteen. Seventeen.",
+          "Seventeen bones in its neck. Mother says even the big whip-tails inland have fewer than that. It's a plated one that grew a long-neck's neck, and it got the call with it.",
+          "So I wasn't wrong about the call. I was wrong about the rest of it.",
+        ],
+      },
+      fr: {
+        title: "Dix-sept os",
+        offer: [
+          "Il y a un cri sur cette plage que je reconnais de travers depuis des années. Un long cri grave, venu de l'embouchure, comme celui d'un long-cou. Alors j'ai toujours dit : long-cou.",
+          "Et ce matin, j'ai vu qui le poussait. Des plaques sur le dos, des pointes sur la queue, comme les bêtes à plaques. Et un cou aussi long que celui d'un long-cou.",
+          "Je ne me fie plus à mes oreilles. Apprivoise-m'en une et amène-la à Driftwall. Je veux compter son cou.",
+        ],
+        accepted: "Du côté de l'embouchure, le matin. Écoute le long-cou qui n'en est pas un.",
+        summary:
+          "Le long cri grave que Tilo prenait pour celui d'un long-cou vient d'une bête à plaques au cou très long. Apprivoise un Miragaia à Emberstrand et amène-le à Tilo, à Driftwall.",
+        reminder: "La bête à plaques au long cou, de l'embouchure.",
+        complete: [
+          "Tiens-lui la tête. Je descends le long du cou, os par os. ...Quinze. Seize. Dix-sept.",
+          "Dix-sept os dans le cou. Maman dit que même les grands fouets-queues de l'intérieur en ont moins. C'est une bête à plaques à qui il a poussé un cou de long-cou, et le cri est venu avec.",
+          "Alors je ne me trompais pas sur le cri. Je me trompais sur tout le reste.",
         ],
       },
     },

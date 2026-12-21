@@ -2,7 +2,8 @@ import type { QuestContent } from "./questContent";
 
 /**
  * A side road in Lastwater Basin: Dess, who digs Sandwell's wells, finds another digger in her shafts
- * and a long-neck's worn teeth in the mud, and learns to read creatures by their teeth.
+ * and a long-neck's worn teeth in the mud, and learns to read creatures by their teeth, then by the
+ * blade of bone on a hunter's snout.
  */
 export const SANDWELL_QUESTS: readonly QuestContent[] = [
   {
@@ -93,6 +94,64 @@ export const SANDWELL_QUESTS: readonly QuestContent[] = [
           "Toutes leurs dents devant, en rang comme un peigne ? Et derrière chacune, une autre qui attend, et encore une autre derrière ?",
           "Alors ils ne sont pas malades. Ils passent la tête dans les fougères et en peignent les feuilles, et le peigne s'use. Chaque dent tombe et la suivante prend sa place. À peu près une fois par mois, à voir les tas.",
           "Toute une bouche de dents neuves, encore et encore, toute leur vie. Et moi qui me plains d'une dent qui bouge.",
+        ],
+      },
+    },
+  },
+  {
+    id: "a-blade-on-the-nose",
+    giverId: "dess",
+    turnInId: "dess",
+    requires: ["pegs-in-the-mud"],
+    level: 32,
+    objectives: [
+      {
+        kind: "catch",
+        speciesId: "ceratosaurus",
+        mapId: "lastwater-basin",
+        count: 1,
+      },
+    ],
+    reward: {
+      xp: 2100,
+      money: 450,
+      items: {
+        "horsetail-poultice": 2,
+      },
+    },
+    text: {
+      en: {
+        title: "A Blade on the Nose",
+        offer: [
+          "Digging the new well, I hit bone. A long skull, and on top of the snout a thin blade of bone standing up, like a knife held on its edge.",
+          "There were little round bones in the sand along its back, too, in a line, like buttons.",
+          "Oru says it's a hunter that still comes to the pool. Tame me one, and I'll see if my skull had a living face.",
+        ],
+        accepted: "It hunts the pool's edge, at Lastwater. It doesn't share the shade.",
+        summary:
+          "While digging a well, Dess uncovered a skull with a blade of bone on its snout and a line of small bones along its back. Tame a Ceratosaurus at Lastwater and bring it to Dess at Sandwell.",
+        reminder: "A hunter with a blade on its nose, from the pool at Lastwater.",
+        complete: [
+          "There it is. Same blade on the snout, thin, and sitting right between the nostrils.",
+          "And look down its back: a row of little bony studs under the skin, just like my buttons. Nobody else in the basin wears those.",
+          "The blade's too thin to fight with. Oru thinks it's for showing off. I think Oru would know.",
+        ],
+      },
+      fr: {
+        title: "Une lame sur le nez",
+        offer: [
+          "En creusant le nouveau puits, j'ai heurté un os. Un long crâne, et sur le museau une fine lame d'os dressée, comme un couteau posé sur la tranche.",
+          "Il y avait aussi de petits os ronds dans le sable le long de son dos, en ligne, comme des boutons.",
+          "Oru dit que c'est un chasseur qui vient encore à la mare. Apprivoise-m'en un, que je voie si mon crâne avait un visage vivant.",
+        ],
+        accepted: "Il chasse au bord de la mare, à Lastwater. Il ne partage pas l'ombre.",
+        summary:
+          "En creusant un puits, Dess a déterré un crâne avec une lame d'os sur le museau et une ligne de petits os le long du dos. Apprivoise un Ceratosaurus à Lastwater et amène-le à Dess, à Sandwell.",
+        reminder: "Un chasseur avec une lame sur le nez, de la mare de Lastwater.",
+        complete: [
+          "Le voilà. La même lame sur le museau, fine, posée juste entre les narines.",
+          "Et regarde son dos : une rangée de petits boutons d'os sous la peau, comme mes boutons. Personne d'autre dans le bassin n'en porte.",
+          "La lame est trop fine pour se battre. Oru pense que c'est pour se montrer. Je crois qu'Oru s'y connaît.",
         ],
       },
     },

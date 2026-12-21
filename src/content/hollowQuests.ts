@@ -5,7 +5,7 @@ import type { QuestContent } from "./questContent";
  * things, from a gnat in a drop of resin to Oskel's amber. Miro reads three prints and becomes
  * Ysa's apprentice. Vesa weaves a cloak in the colours of lands she will never see. And when the
  * player comes home, the Speaker gathers the Hollow to hear it, and the giants of Ysa's painting
- * walk through.
+ * walk through. Kesh the resin-tapper wants to know what licks his cuts and is gone before he moves.
  */
 export const HOLLOW_QUESTS: readonly QuestContent[] = [
   {
@@ -646,6 +646,66 @@ export const HOLLOW_QUESTS: readonly QuestContent[] = [
           "Les premières marques du nouveau poteau iront là-dessus : les trois de Miro. Elles dureront plus que le poteau, plus que moi, et peut-être plus que le grand arbre.",
           "La terre t'a montré une forme, pendant que tu creusais ? Des côtes, une mâchoire, une queue enroulée ? Ça lui arrive.",
           "Moi, je grave les formes. Je ne les lis pas. Maren, la liseuse de pierres, sait les lire, à Stillwater, si tu marches un jour jusque-là. Apporte à Maren ce que tu trouves.",
+        ],
+      },
+    },
+  },
+  {
+    id: "too-quick-for-the-axe",
+    giverId: "kesh",
+    turnInId: "kesh",
+    requires: ["second-partner"],
+    level: 5,
+    objectives: [
+      {
+        kind: "catch",
+        speciesId: "dryosaurus",
+        mapId: "verdant-hollow",
+        count: 1,
+      },
+    ],
+    reward: {
+      xp: 170,
+      money: 80,
+      items: {
+        "amber-lure": 2,
+      },
+    },
+    text: {
+      en: {
+        title: "Too Quick for the Axe",
+        offer: [
+          "Some beaked thing comes to lick the resin off my cuts before it hardens. Every morning, half a night's tapping, gone.",
+          "I've tried to chase it. I take one step, and it's already three trees away, with its tail held out straight behind it like a stick.",
+          "You're quicker with creatures than I am. Tame me one, and let me see how it does that.",
+        ],
+        accepted:
+          "They come to the cuts at first light, all around Sapwell. Don't run after it. Let it come to you.",
+        summary:
+          "Something quick licks the fresh resin off Kesh's cuts every morning. Tame a Dryosaurus in Verdant Hollow and bring it to Kesh at Sapwell.",
+        reminder: "One of the quick beaked ones. Let it come to you.",
+        complete: [
+          "Feel its legs. The thighbone is short, and the shin below it is long, longer than the thigh. Like a deer's.",
+          "And the tail doesn't wag. It's stiff all the way down. It holds it out to keep its balance when it turns.",
+          "Nothing I can do about legs like those. I'll tap higher up the trunk, out of reach.",
+        ],
+      },
+      fr: {
+        title: "Trop vif pour la hache",
+        offer: [
+          "Une bête à bec vient lécher la résine sur mes entailles avant qu'elle durcisse. Chaque matin, la moitié d'une nuit de saignée, partie.",
+          "J'ai essayé de la chasser. Je fais un pas, et elle est déjà trois arbres plus loin, la queue tendue derrière elle comme un bâton.",
+          "Tu t'y connais mieux que moi en créatures. Apprivoise-m'en une, que je voie comment elle fait.",
+        ],
+        accepted:
+          "Elles viennent aux entailles au premier jour, tout autour de Sapwell. Ne lui cours pas après. Laisse-la venir.",
+        summary:
+          "Une bête rapide lèche chaque matin la résine fraîche sur les entailles de Kesh. Apprivoise un Dryosaurus à Verdant Hollow et amène-le à Kesh, à Sapwell.",
+        reminder: "Une des bêtes à bec rapides. Laisse-la venir à toi.",
+        complete: [
+          "Touche ses pattes. L'os de la cuisse est court, et le tibia en dessous est long, plus long que la cuisse. Comme chez un cerf.",
+          "Et la queue ne remue pas. Elle est raide jusqu'au bout. Elle la tient tendue pour garder l'équilibre quand elle tourne.",
+          "Je ne peux rien contre des pattes pareilles. J'entaillerai plus haut sur le tronc, hors de sa portée.",
         ],
       },
     },
