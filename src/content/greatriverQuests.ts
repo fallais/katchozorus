@@ -2,7 +2,7 @@ import type { QuestContent } from "./questContent";
 
 /**
  * Reedraft's errands: a child who knocks on a crested duckbill to hear it ring, and the crocodile
- * that left round holes in the bones at the river bend.
+ * that left round holes in the bones at the river bend, and a horn in the reeds that plays two notes.
  */
 export const GREATRIVER_QUESTS: readonly QuestContent[] = [
   {
@@ -89,6 +89,64 @@ export const GREATRIVER_QUESTS: readonly QuestContent[] = [
           "Ouvre grand... regarde-moi ces dents. Épaisses et émoussées, comme des galets. Elles ne coupent pas, elles écrasent : c'est ça qui a percé ces trous.",
           "Un crocodile aussi long qu'un radeau, qui attend au coude tout ce qui descend boire. Des becs-de-canard. Des bêtes à cornes. Même, une fois, un tyran.",
           "Quatre chasseurs sur ce fleuve, alors. Il va falloir que je recompte.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-horn-in-the-reeds",
+    giverId: "sula",
+    turnInId: "sula",
+    requires: ["the-sail-in-the-water"],
+    level: 77,
+    objectives: [
+      {
+        kind: "catch",
+        speciesId: "parasaurolophus",
+        mapId: "greatriver",
+        count: 1,
+      },
+    ],
+    reward: {
+      xp: 9800,
+      money: 2200,
+      items: {
+        "lily-root-broth": 2,
+      },
+    },
+    text: {
+      en: {
+        title: "The Horn in the Reeds",
+        offer: [
+          "At dusk, from the reed beds, something blows a horn. A deep note that you feel in the raft before you hear it. Then, from further in, the same note, but high and thin.",
+          "Pim says it's the duckbills with the long swept-back crests. The high one too? Something that size squeaking?",
+          "Tame me one of the swept-back ones. I want to see where the note comes out.",
+        ],
+        accepted: "The reed beds, north-west of the rafts. Follow the low note.",
+        summary:
+          "Each dusk Sula hears a deep horn from the reed beds, then the same note high and thin. Tame a Parasaurolophus in the Greatriver and bring it to Sula at Reedraft.",
+        reminder: "A duckbill with a long swept-back crest, from the reed beds.",
+        complete: [
+          "The crest's hollow. Look, the air goes up from the nose, all the way round inside it, and back down. A horn, grown on its head.",
+          "A long crest makes a long tube, and a long tube makes a deep note. The young ones' crests are only little bumps yet, so their tubes are short and their call is high.",
+          "So the thin note is a calf, calling to its mother. I'll stop laughing at it.",
+        ],
+      },
+      fr: {
+        title: "Le cor dans les roseaux",
+        offer: [
+          "Au crépuscule, quelque chose sonne du cor dans les roselières. Une note grave, qu'on sent dans le radeau avant de l'entendre. Puis, plus loin, la même note, mais aiguë et grêle.",
+          "Pim dit que ce sont les becs-de-canard à la longue crête tirée en arrière. L'aiguë aussi ? Une bête de cette taille qui couine ?",
+          "Apprivoise-m'en un, de ceux à la crête en arrière. Je veux voir par où sort la note.",
+        ],
+        accepted: "Les roselières, au nord-ouest des radeaux. Suis la note grave.",
+        summary:
+          "Chaque soir, Sula entend un cor grave dans les roselières, puis la même note aiguë et grêle. Apprivoise un Parasaurolophus à Greatriver et amène-le à Sula, à Reedraft.",
+        reminder: "Un bec-de-canard à la longue crête tirée en arrière, des roselières.",
+        complete: [
+          "La crête est creuse. Regarde, l'air monte par le nez, fait tout le tour dedans, et redescend. Un cor, qui lui a poussé sur la tête.",
+          "Une longue crête fait un long tuyau, et un long tuyau fait une note grave. Chez les petits, la crête n'est encore qu'une bosse, alors leur tuyau est court et leur cri aigu.",
+          "Alors la note grêle, c'est un petit qui appelle sa mère. Je vais arrêter d'en rire.",
         ],
       },
     },

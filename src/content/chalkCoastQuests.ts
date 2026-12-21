@@ -3,7 +3,7 @@ import type { QuestContent } from "./questContent";
 /**
  * Chalkmouth's errands, round the white cliffs, which give up something new every storm: a fish
  * that died of its last meal, a turtle that lost a flipper to something below, and a flier that
- * hunts on foot.
+ * hunts on foot, and the fliers that rob the racks and leave no bones.
  */
 export const CHALK_COAST_QUESTS: readonly QuestContent[] = [
   {
@@ -131,6 +131,66 @@ export const CHALK_COAST_QUESTS: readonly QuestContent[] = [
         complete: [
           "Regarde-moi ce cou ! Court, et épais comme un jeune arbre. Les autres volants ont un long cou fin pour attraper les poissons. Celui-là est fait pour mordre et ne pas lâcher.",
           "Rien sur les hauteurs n'est assez grand pour lui tenir tête. Alors il s'y promène comme s'il en était le maître. Il l'est, j'imagine.",
+        ],
+      },
+    },
+  },
+  {
+    id: "down-in-one",
+    giverId: "haru",
+    turnInId: "haru",
+    requires: ["the-missing-flipper"],
+    level: 62,
+    objectives: [
+      {
+        kind: "catch",
+        speciesId: "pteranodon",
+        mapId: "chalk-coast",
+        count: 1,
+      },
+    ],
+    reward: {
+      xp: 7100,
+      money: 1500,
+      items: {
+        "forkfern-wrap": 2,
+      },
+    },
+    text: {
+      en: {
+        title: "Down in One",
+        offer: [
+          "The big fliers over the cliffs take my fish off the drying racks. I don't mind that. What I mind is that I can't find a single bone after.",
+          "Every other thief leaves a mess: heads, spines, scales. These leave nothing. The fish is there, then it's gone, and the flier's already over the sea.",
+          "Tame me one. I want to see its teeth.",
+        ],
+        accepted:
+          "Over the cliff downs, or out above the shallows. The big ones, with a crest pointing back.",
+        summary:
+          "The big fliers take fish from Haru's racks and leave no bones at all. Tame a Pteranodon on the Chalk Coast and bring it to Haru at Chalkmouth.",
+        reminder: "A big flier, with a crest pointing back.",
+        complete: [
+          "Open it... No teeth. None at all. Just a long beak, sharp at the edges, and a pouch of skin under it.",
+          "It doesn't tear the fish. It swallows it whole, head first, bones and all. That's why there's nothing left.",
+          "And see the ones on the cliffs with crests twice as long? Those are the males. The small-crested ones are the females. I've been calling them two kinds all my life.",
+        ],
+      },
+      fr: {
+        title: "D'un seul coup",
+        offer: [
+          "Les grands volants au-dessus des falaises prennent mes poissons sur les séchoirs. Ça, ça m'est égal. Ce qui me gêne, c'est que je ne retrouve jamais un seul os après.",
+          "Tous les autres voleurs laissent du désordre : des têtes, des arêtes, des écailles. Ceux-là ne laissent rien. Le poisson est là, puis il n'y est plus, et le volant est déjà au-dessus de la mer.",
+          "Apprivoise-m'en un. Je veux voir ses dents.",
+        ],
+        accepted:
+          "Au-dessus des Cliff Downs, ou au large des hauts-fonds. Les grands, avec une crête pointée vers l'arrière.",
+        summary:
+          "Les grands volants prennent les poissons sur les séchoirs de Haru sans laisser un seul os. Apprivoise un Pteranodon sur la Chalk Coast et amène-le à Haru, à Chalkmouth.",
+        reminder: "Un grand volant, à la crête pointée vers l'arrière.",
+        complete: [
+          "Ouvre-lui... Pas de dents. Aucune. Juste un long bec, tranchant sur les bords, et une poche de peau en dessous.",
+          "Il ne déchire pas le poisson. Il l'avale entier, la tête la première, avec les arêtes. Voilà pourquoi il ne reste rien.",
+          "Et tu vois ceux des falaises, avec des crêtes deux fois plus longues ? Ce sont les mâles. Ceux à petite crête sont les femelles. Toute ma vie, j'en ai fait deux espèces.",
         ],
       },
     },

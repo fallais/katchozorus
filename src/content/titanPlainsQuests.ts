@@ -2,7 +2,7 @@ import type { QuestContent } from "./questContent";
 
 /**
  * Stonestep's errands: a wing-beast as tall as a hut that vaults into the air, and the looping nose
- * inside an armoured grazer's skull.
+ * inside an armoured grazer's skull, and a giant that started as small as anything on the plains.
  */
 export const TITAN_PLAINS_QUESTS: readonly QuestContent[] = [
   {
@@ -87,6 +87,66 @@ export const TITAN_PLAINS_QUESTS: readonly QuestContent[] = [
           "Écoute-la respirer : par ces boucles, lentement et profondément. Et elle sent tout. Elle s'est tournée vers les nids avant même que je sache qu'il y avait quelque chose.",
           "Ici, en plein soleil, sous toute cette armure, elle doit cuire. Je crois que les boucles rafraîchissent l'air, et le sang avec, avant qu'il arrive au cerveau.",
           "Un nez pour sentir et un nez pour se rafraîchir, tout dans une même boîte. Pas étonnant que rien ne la dérange.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-smallest-start",
+    giverId: "ume",
+    turnInId: "ume",
+    requires: ["nests-in-the-dust"],
+    level: 80,
+    objectives: [
+      {
+        kind: "visit",
+        mapId: "titan-plains",
+        area: "Giants' Walk",
+        count: 1,
+      },
+    ],
+    reward: {
+      xp: 11000,
+      money: 2500,
+      items: {
+        "lily-root-broth": 3,
+      },
+    },
+    text: {
+      en: {
+        title: "The Smallest Start",
+        offer: [
+          "I count the hatchlings. I can hold one in two hands. The grown giants I only see from far off, walking the line, the ground shaking under them.",
+          "Every year I tell myself the same thing: one comes out of the other. And every year I don't believe it.",
+          "Go out to the Giants' Walk and stand next to one. Then come back and tell me how big it is, next to you.",
+        ],
+        accepted:
+          "West of the village, where the ground is trodden flat. Stand still and let one pass.",
+        summary:
+          "Ume can hold a hatchling in two hands and can't believe it grows into a giant. Go to the Giants' Walk in the Titan Plains, stand next to one, then return to Ume at Stonestep.",
+        reminder: "The Giants' Walk, west of the village. Stand next to one.",
+        complete: [
+          "Its knee above your head? Here. Hold this one. Now think of that knee.",
+          "An egg can't grow big. The shell would have to be too thick for the chick to breathe through, or to break out of. So the biggest beast that walks starts out no bigger than a lizard, and grows the rest out here in the dust, alone.",
+          "I'll keep counting. Every one I count, one day, might shake the ground.",
+        ],
+      },
+      fr: {
+        title: "Le plus petit départ",
+        offer: [
+          "Je compte les nouveau-nés. J'en tiens un dans mes deux mains. Les géants adultes, je ne les vois que de loin, sur la ligne, le sol qui tremble sous eux.",
+          "Chaque année, je me répète la même chose : l'un sort de l'autre. Et chaque année, je n'y crois pas.",
+          "Va sur le Giants' Walk et tiens-toi à côté de l'un d'eux. Puis reviens me dire quelle taille il a, à côté de toi.",
+        ],
+        accepted:
+          "À l'ouest du village, là où le sol est piétiné à plat. Reste immobile et laisse-en passer un.",
+        summary:
+          "Ume tient un nouveau-né dans ses deux mains et n'arrive pas à croire qu'il devient un géant. Va sur le Giants' Walk, dans les Titan Plains, tiens-toi à côté de l'un d'eux, puis retourne voir Ume à Stonestep.",
+        reminder: "Le Giants' Walk, à l'ouest du village. Tiens-toi à côté de l'un d'eux.",
+        complete: [
+          "Son genou au-dessus de ta tête ? Tiens. Prends celui-ci. Maintenant, pense à ce genou.",
+          "Un œuf ne peut pas être grand. La coquille devrait être trop épaisse pour que le petit respire à travers, ou pour qu'il la casse. Alors la plus grande bête qui marche commence pas plus grosse qu'un lézard, et fait tout le reste de sa croissance ici, dans la poussière, seule.",
+          "Je continuerai à compter. Chacun de ceux que je compte fera peut-être un jour trembler le sol.",
         ],
       },
     },
