@@ -7,6 +7,8 @@ The catching item becomes an egg made of scales (écailles) instead of the Amber
 - It comes in silver and gold. What the metal changes is still open: catch rate, or which creatures it can hold.
 - Open: what catching an adult into an egg means in the story, for example a protective shell it curls into.
 
+Built: the website's Guide page shows the type chart, each type's first creatures, and every lure's odds by health, so players can choose between amber and bone. In battle, a wild creature of a kind already tamed has a small amber mark by its name, and the first one of a kind tamed opens its Dino-Dex page.
+
 ## Professions and crafting
 
 Gathering and crafting professions, like the trades of a large online RPG.
