@@ -421,6 +421,104 @@
   color: var(--leaf);
 }
 
+.prose {
+  max-width: 70ch;
+  margin-bottom: 1.5rem;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.prose p {
+  margin: 0 0 0.75rem;
+}
+
+.block .prose {
+  margin-bottom: 0;
+}
+
+.block .prose p:last-child {
+  margin-bottom: 0;
+}
+
+.chart {
+  margin: 0 0 1.75rem;
+  overflow-x: auto;
+}
+
+.chart table {
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 2px solid var(--edge);
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+
+.chart th,
+.chart td {
+  min-width: 3.2rem;
+  padding: 0.45rem 0.6rem;
+  text-align: center;
+  border: 1px solid var(--edge);
+}
+
+.chart th {
+  font-family: var(--pixel);
+  font-weight: 600;
+  color: var(--paper);
+}
+
+.chart tbody th {
+  text-align: left;
+  white-space: nowrap;
+}
+
+.chart td {
+  font-variant-numeric: tabular-nums;
+  color: var(--paper);
+}
+
+.chart figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+}
+
+.chart .lures + figcaption,
+.chart figcaption + .lures {
+  margin-top: 0.6rem;
+}
+
+.chart .strong {
+  color: var(--ink);
+  background: var(--leaf);
+}
+
+.chart .weak {
+  color: var(--dim);
+  background: rgb(0 0 0 / 25%);
+}
+
+.lures td,
+.lures th {
+  text-align: left;
+}
+
+.typeCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.typeCards .facts {
+  margin-bottom: 0.9rem;
+}
+
+.typeCards p {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+}
+
 @media (max-width: 760px) {
   .speciesHead,
   .pair {

@@ -5,7 +5,7 @@ import { pixelFont } from "../fonts/pixelFont";
 import { SITE_TEXT } from "./siteText";
 import styles from "./SiteFrame.module.css";
 
-export type SiteSection = "species" | "world";
+export type SiteSection = "species" | "world" | "guide";
 
 /**
  * The guide's pages: header, footer, and the body once per language, the one matching
@@ -42,6 +42,7 @@ export function SiteFrame({
               <nav className={styles.nav}>
                 {link("species")}
                 {link("world")}
+                {link("guide")}
                 <Link href="/play" className={styles.play}>
                   {text.play}
                 </Link>

@@ -107,6 +107,9 @@ function LandingCopy({
             <Link href="/world" className={styles.navLink}>
               {SITE_TEXT[language].world}
             </Link>
+            <Link href="/guide" className={styles.navLink}>
+              {SITE_TEXT[language].guide}
+            </Link>
             {facts.accounts ? (
               <Link href="/login" className={styles.navLink}>
                 {text.signIn}
