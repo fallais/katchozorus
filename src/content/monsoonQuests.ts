@@ -2,7 +2,8 @@ import type { QuestContent } from "./questContent";
 
 /**
  * A side road in Rainmark: Ubo, who fishes with a digging stick since the pools dried, finds a
- * fish asleep in the mud, and stone burrows under it where others slept and never woke.
+ * fish asleep in the mud, and stone burrows under it where others slept and never woke. When the
+ * rain comes back he sets his traps again, and meets what the fen's old swimmers are built for.
  */
 export const MONSOON_QUESTS: readonly QuestContent[] = [
   {
@@ -94,6 +95,187 @@ export const MONSOON_QUESTS: readonly QuestContent[] = [
           "Des dizaines ? Serrés les uns contre les autres, jusqu'en bas, couche sous couche ?",
           "Alors ça se passe comme ça ici depuis avant tout le monde. Une année sèche, les poissons descendent dormir, et la plupart se réveillent quand la pluie vient. Certains non, et la boue les garde.",
           "Je remets ceux que j'ai déterrés, tous, avec un roseau pour respirer. Je pêcherai des écrevisses jusqu'à la pluie. Tiens, prends ça. Je n'en aurai pas besoin.",
+        ],
+      },
+    },
+  },
+  {
+    id: "a-head-like-a-spearhead",
+    giverId: "ubo",
+    turnInId: "ubo",
+    requires: ["stone-burrows"],
+    level: 48,
+    objectives: [
+      {
+        kind: "catch",
+        speciesId: "diplocaulus",
+        mapId: "monsoon-fens",
+        count: 1,
+      },
+    ],
+    reward: {
+      xp: 4200,
+      money: 880,
+      items: {
+        "horsetail-poultice": 2,
+      },
+    },
+    text: {
+      en: {
+        title: "A Head Like a Spearhead",
+        offer: [
+          "The rain's coming back to the pools, and the fish with it, so I've set my traps again. Reed cones: in at the wide end, and no way out through the narrow one.",
+          "This morning something was stuck in the mouth of a trap. It couldn't get in and couldn't back out. Its head was wider than its whole body, swept back at the corners like a spearhead.",
+          "It wriggled free before I could look properly. Tame me one, will you? I'd like to know what my traps are up against.",
+        ],
+        accepted:
+          "In the pools that have water again. Look for a flat head with horns at its corners.",
+        summary:
+          "A creature with a head like a spearhead got stuck in the mouth of Ubo's fish trap. Tame a Diplocaulus in Monsoon Fens and bring it to Ubo.",
+        reminder: "The one with the wide head. In the pools that have filled again.",
+        complete: [
+          "Look at it. Nothing in the fen could swallow that head, and it knows it. It doesn't even hide.",
+          "And watch it swim: it tips the head up and rises, like a leaf on the wind, then tips it down to sink. The head steers it.",
+          "I'll weave the mouths of my traps rounder. The fish get in, and the spearheads stay outside.",
+        ],
+      },
+      fr: {
+        title: "Une tête en fer de lance",
+        offer: [
+          "La pluie revient dans les mares, et les poissons avec, alors j'ai reposé mes nasses. Des cônes de roseau : on entre par le grand bout, et on ne ressort pas par le petit.",
+          "Ce matin, quelque chose était coincé dans l'entrée d'une nasse. Ça ne pouvait ni entrer, ni reculer. Sa tête était plus large que tout son corps, avec les coins tirés en arrière comme un fer de lance.",
+          "Il s'est dégagé avant que j'aie pu bien regarder. Tu m'en apprivoises un ? J'aimerais savoir contre quoi mes nasses se battent.",
+        ],
+        accepted:
+          "Dans les mares qui ont retrouvé de l'eau. Cherche une tête plate avec des cornes aux coins.",
+        summary:
+          "Une créature à la tête en fer de lance s'est coincée dans l'entrée d'une nasse d'Ubo. Apprivoise un Diplocaulus à Monsoon Fens et amène-le à Ubo.",
+        reminder: "Celui à la tête large. Dans les mares qui se sont remplies.",
+        complete: [
+          "Regarde-le. Rien dans le marais ne pourrait avaler cette tête, et il le sait. Il ne se cache même pas.",
+          "Et regarde-le nager : il lève la tête et il monte, comme une feuille dans le vent, puis il la baisse et il descend. C'est sa tête qui le dirige.",
+          "Je tresserai l'entrée de mes nasses plus ronde. Les poissons entreront, et les fers de lance resteront dehors.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-mouth-that-opens-up",
+    giverId: "ubo",
+    turnInId: "ubo",
+    requires: ["a-head-like-a-spearhead"],
+    level: 49,
+    objectives: [
+      {
+        kind: "catch",
+        speciesId: "gerrothorax",
+        mapId: "monsoon-fens",
+        count: 1,
+      },
+    ],
+    reward: {
+      xp: 4300,
+      money: 900,
+      items: {
+        "cone-flower-nectar": 2,
+      },
+    },
+    text: {
+      en: {
+        title: "The Mouth That Opens Up",
+        offer: [
+          "I stepped on a stone in the packed pool, and the stone opened its mouth.",
+          "Flat as a plate, the colour of mud, with red frills behind its head. And when it opened, it didn't drop its jaw like a fish. The whole top of its head lifted.",
+          "I didn't believe it either. Tame one at the packed pool, and I'll show you.",
+        ],
+        accepted:
+          "The packed pool, where the fish crowded in. Watch where you put your feet. Or don't, and you'll find one sooner.",
+        summary:
+          "Ubo stepped on a flat creature that opened its mouth by lifting the top of its head. Tame a Gerrothorax at the Packed Pool in Monsoon Fens and bring it to Ubo.",
+        reminder: "A flat one, from the packed pool. It looks like a stone until it doesn't.",
+        complete: [
+          "Watch. It lies flat on the bottom and lets the fish swim over it. Then the head tips up, the water rushes in, and the fish with it.",
+          "It can't drop its jaw: it's lying on it. So it lifts everything else instead.",
+          "And those red frills are gills, like a tadpole's. It keeps them all its life. Some creatures never quite leave the water, do they?",
+        ],
+      },
+      fr: {
+        title: "La bouche qui s'ouvre par le haut",
+        offer: [
+          "J'ai marché sur une pierre dans la mare bondée, et la pierre a ouvert la bouche.",
+          "Plate comme une assiette, couleur de boue, avec des franges rouges derrière la tête. Et quand elle s'est ouverte, elle n'a pas baissé la mâchoire comme un poisson. C'est tout le dessus de la tête qui s'est levé.",
+          "Moi non plus, je n'y croyais pas. Apprivoises-en une à la mare bondée, et je te montrerai.",
+        ],
+        accepted:
+          "La mare bondée, là où les poissons se sont entassés. Fais attention où tu mets les pieds. Ou pas : tu en trouveras une plus vite.",
+        summary:
+          "Ubo a marché sur une créature plate qui ouvre la bouche en levant le dessus de sa tête. Apprivoise un Gerrothorax au Packed Pool de Monsoon Fens et amène-le à Ubo.",
+        reminder:
+          "Une plate, de la mare bondée. On dirait une pierre, jusqu'à ce que ça n'en soit plus une.",
+        complete: [
+          "Regarde. Elle se couche à plat au fond et laisse les poissons passer au-dessus. Puis la tête bascule vers le haut, l'eau s'engouffre, et les poissons avec.",
+          "Elle ne peut pas baisser la mâchoire : elle est couchée dessus. Alors elle lève tout le reste.",
+          "Et ces franges rouges, ce sont des branchies, comme celles d'un têtard. Elle les garde toute sa vie. Il y a des créatures qui ne quittent jamais tout à fait l'eau, hein ?",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-folded-tooth",
+    giverId: "ubo",
+    turnInId: "ubo",
+    requires: ["the-mouth-that-opens-up"],
+    level: 50,
+    objectives: [
+      {
+        kind: "catch",
+        speciesId: "eryops",
+        mapId: "monsoon-fens",
+        count: 1,
+      },
+    ],
+    reward: {
+      xp: 4500,
+      money: 950,
+      items: {
+        "emberroot-tonic": 2,
+      },
+    },
+    text: {
+      en: {
+        title: "The Folded Tooth",
+        offer: [
+          "Digging for sleeping fish, I turned up a tooth. Broken, and as long as my thumb. Look at the broken end.",
+          "Inside, it's folded. Layer on layer, like the edge of a leaf crumpled in your fist.",
+          "Kiri says the heavy beasts on the banks have teeth like that, the ones that sun themselves and slide in when you come close. Tame one, and we'll see if this is its tooth.",
+        ],
+        accepted:
+          "On the banks between the pools. They're slow on land, but don't get between one and the water.",
+        summary:
+          "Ubo dug up a broken tooth whose inside is folded like a crumpled leaf. Tame an Eryops in Monsoon Fens and bring it to Ubo.",
+        reminder: "One of the heavy ones that bask on the banks.",
+        complete: [
+          "Open wide... Yes. Every tooth in that mouth is folded inside the same way.",
+          "The folds hold the tooth fast in the jaw, so it can grip a thrashing fish and not snap. A tooth like that lasts.",
+          "Heavy legs for the bank, a wide mouth for the pool, and teeth that don't break. It isn't the fastest thing in the fen. It doesn't need to be.",
+        ],
+      },
+      fr: {
+        title: "La dent pliée",
+        offer: [
+          "En creusant pour trouver des poissons endormis, j'ai déterré une dent. Cassée, et longue comme mon pouce. Regarde le bout cassé.",
+          "Dedans, elle est pliée. Couche sur couche, comme le bord d'une feuille froissée dans le poing.",
+          "Kiri dit que les grosses bêtes des berges ont des dents comme ça, celles qui se chauffent au soleil et glissent à l'eau quand on approche. Apprivoises-en une, et on verra si c'est sa dent.",
+        ],
+        accepted:
+          "Sur les berges entre les mares. Elles sont lentes sur la terre, mais ne te mets pas entre l'une d'elles et l'eau.",
+        summary:
+          "Ubo a déterré une dent cassée dont l'intérieur est plié comme une feuille froissée. Apprivoise un Eryops à Monsoon Fens et amène-le à Ubo.",
+        reminder: "Une des lourdes qui se chauffent sur les berges.",
+        complete: [
+          "Ouvre grand... Oui. Chaque dent de cette gueule est pliée dedans de la même façon.",
+          "Les plis tiennent la dent bien serrée dans la mâchoire, pour qu'elle garde un poisson qui se débat sans casser. Une dent pareille, ça dure.",
+          "De grosses pattes pour la berge, une large gueule pour la mare, et des dents qui ne cassent pas. Ce n'est pas la bête la plus rapide du marais. Elle n'en a pas besoin.",
         ],
       },
     },

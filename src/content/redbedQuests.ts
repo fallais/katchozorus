@@ -1,8 +1,10 @@
 import type { QuestContent } from "./questContent";
 
 /**
- * A side road in Redfold: Odo, who brews forkfern for the herd-singers' throats, finds his slope
+ * Side roads in Redfold: Odo, who brews forkfern for the herd-singers' throats, finds his slope
  * cropped bare, and learns that the croppers are what keep it thick, and the plume-lizards in it.
+ * Sira, who fills the village's water skins, finds a two-legged giant sunk in the mud, the diggers
+ * that outlasted the fire years, and the armoured grubber no hunter will bite.
  */
 export const REDBED_QUESTS: readonly QuestContent[] = [
   {
@@ -135,6 +137,191 @@ export const REDBED_QUESTS: readonly QuestContent[] = [
           "Regarde-le : il chasse les mouches dans la fourche des feuilles, et replie ses plumes quand il ne bouge plus.",
           "Ils ne vivent que là où la fourchefougère est touffue. Et elle n'est touffue que là où les tondeurs sont passés. Si j'avais chassé les tondeurs, j'aurais perdu les lézards aussi.",
           "Alors je couperai après les tondeurs, pas avant, et je leur laisserai la pente tant qu'ils sont là. Prends ça. Mon premier baume des feuilles de cette année.",
+        ],
+      },
+    },
+  },
+  {
+    id: "stuck-at-the-water-holes",
+    giverId: "sira",
+    turnInId: "sira",
+    requires: ["a-road-older-than-songs"],
+    level: 44,
+    objectives: [
+      {
+        kind: "visit",
+        mapId: "redbed-flats",
+        area: "Water Holes",
+        count: 1,
+      },
+    ],
+    reward: {
+      xp: 3000,
+      money: 650,
+      items: {},
+    },
+    text: {
+      en: {
+        title: "Stuck at the Water Holes",
+        offer: [
+          "Every skin I fill at the holes comes back half mud. Something big has been wallowing in the last good one, and this morning it was still there.",
+          "It isn't drinking. It just stands in the middle and groans. The herd-singers won't go near it.",
+          "Go out to the water holes and see what it is. If it's hurt, I'd rather know before Ebba starts singing over it.",
+        ],
+        accepted:
+          "Past the herd's trail, where the ground goes dark and soft. Don't walk in after it.",
+        summary:
+          "Something big is stuck in the last good water hole, and Sira's skins come back full of mud. Go to the Water Holes in Redbed Flats, then return to Sira at Redfold.",
+        reminder: "The water holes. Mind your feet: the mud takes whatever stands still.",
+        complete: [
+          "A long-neck, sunk to the belly? Standing on its back legs, with its arms held up out of the mud?",
+          "Ebba says that's a Plateosaurus. They walk on two legs, so all that weight comes down on two feet, and two feet go straight through wet ground. Her grandmother once found a whole row of them in an old bank, still upright where they sank.",
+          "The herd-singers took ropes out to it, and it's limping off now. I'll fill my skins at the far hole until this one dries.",
+        ],
+      },
+      fr: {
+        title: "Enlisé aux points d'eau",
+        offer: [
+          "Chaque outre que je remplis aux points d'eau revient à moitié pleine de boue. Quelque chose de gros se vautre dans le dernier trou encore bon, et ce matin il y était toujours.",
+          "Il ne boit pas. Il reste planté au milieu et il gémit. Les chanteurs de troupeau n'osent pas approcher.",
+          "Va aux points d'eau voir ce que c'est. S'il est blessé, je préfère le savoir avant qu'Ebba se mette à chanter pour lui.",
+        ],
+        accepted:
+          "Au-delà de la piste du troupeau, là où le sol devient sombre et mou. Ne le suis pas dans la boue.",
+        summary:
+          "Quelque chose de gros est enlisé dans le dernier bon point d'eau, et les outres de Sira reviennent pleines de boue. Va aux Water Holes à Redbed Flats, puis retourne voir Sira à Redfold.",
+        reminder:
+          "Les points d'eau. Attention où tu mets les pieds : la boue prend tout ce qui reste immobile.",
+        complete: [
+          "Un long-cou, enfoncé jusqu'au ventre ? Debout sur ses pattes arrière, les bras levés hors de la boue ?",
+          "Ebba dit que c'est un Plateosaurus. Ils marchent sur deux pattes, alors tout ce poids repose sur deux pieds, et deux pieds traversent la terre mouillée d'un coup. Sa grand-mère en a trouvé une fois toute une rangée dans une vieille berge, encore debout là où ils s'étaient enfoncés.",
+          "Les chanteurs de troupeau y sont allés avec des cordes, et il s'en va en boitant. Je remplirai mes outres au trou du fond jusqu'à ce que celui-ci sèche.",
+        ],
+      },
+    },
+  },
+  {
+    id: "diggers-after-the-fire",
+    giverId: "sira",
+    turnInId: "sira",
+    requires: ["stuck-at-the-water-holes"],
+    level: 45,
+    objectives: [
+      {
+        kind: "catch",
+        speciesId: "lystrosaurus",
+        mapId: "redbed-flats",
+        count: 1,
+      },
+    ],
+    reward: {
+      xp: 3700,
+      money: 800,
+      items: {
+        "forkfern-tea": 2,
+      },
+    },
+    text: {
+      en: {
+        title: "Diggers After the Fire",
+        offer: [
+          "With the near hole ruined, I've been digging for water instead. Wherever I dig, I break into somebody's burrow. Round holes, sloping down, cool at the bottom.",
+          "My grandmother had a story about burrows. She said that after the fire years, when the sky stayed dark and the grass died, the only beasts left on the flats were the ones that dug.",
+          "I want to see a digger. Tame me one of the small tusked ones, half the size of the big tuskers at the holes, and bring it here.",
+        ],
+        accepted:
+          "They're all over the flats. Look for the ones that run for a hole instead of away.",
+        summary:
+          "Sira keeps breaking into burrows as she digs for water, and remembers her grandmother's tale of the beasts that dug. Tame a Lystrosaurus in Redbed Flats and bring it to Sira.",
+        reminder: "A small tusked digger, from the flats. The ones that bolt for a hole.",
+        complete: [
+          "Look at the shoulders on it. It digs with its front feet and shovels with that beak.",
+          "And down where it sleeps, the ground keeps the night's cool all day. In a bad dry season, Ebba says, they stay down there and sleep, and hardly eat at all.",
+          "That's how they outlasted the fire years. Not by being strong. By going underground and waiting. I'm going to dig my wells where they dig their holes.",
+        ],
+      },
+      fr: {
+        title: "Les fouisseurs d'après le feu",
+        offer: [
+          "Depuis que le trou d'à côté est fichu, je creuse pour trouver de l'eau. Partout où je creuse, je tombe dans le terrier de quelqu'un. Des trous ronds, en pente, frais au fond.",
+          "Ma grand-mère avait une histoire de terriers. Elle disait qu'après les années de feu, quand le ciel est resté noir et que l'herbe est morte, les seules bêtes restées sur les plaines étaient celles qui creusaient.",
+          "Je veux voir un fouisseur. Apprivoise-moi un des petits à défenses, deux fois plus petits que les grosses bêtes à défenses des points d'eau, et amène-le ici.",
+        ],
+        accepted:
+          "Il y en a partout sur les plaines. Cherche ceux qui filent vers un trou au lieu de s'enfuir.",
+        summary:
+          "Sira tombe sans cesse dans des terriers en creusant pour trouver de l'eau, et se souvient de l'histoire de sa grand-mère sur les bêtes qui creusaient. Apprivoise un Lystrosaurus à Redbed Flats et amène-le à Sira.",
+        reminder: "Un petit fouisseur à défenses, des plaines. Ceux qui filent vers un trou.",
+        complete: [
+          "Regarde ces épaules. Il creuse avec les pattes avant et il pellette avec son bec.",
+          "Et là-dessous, où il dort, la terre garde la fraîcheur de la nuit toute la journée. Quand la saison sèche est mauvaise, dit Ebba, ils restent au fond à dormir, et ne mangent presque rien.",
+          "C'est comme ça qu'ils ont survécu aux années de feu. Pas en étant forts. En descendant sous terre pour attendre. Je vais creuser mes puits là où ils creusent leurs trous.",
+        ],
+      },
+    },
+  },
+  {
+    id: "spikes-at-the-shoulders",
+    giverId: "sira",
+    turnInId: "sira",
+    requires: ["diggers-after-the-fire"],
+    level: 46,
+    objectives: [
+      {
+        kind: "defeat",
+        speciesId: "postosuchus",
+        mapId: "redbed-flats",
+        count: 2,
+      },
+      {
+        kind: "catch",
+        speciesId: "desmatosuchus",
+        mapId: "redbed-flats",
+        count: 1,
+      },
+    ],
+    reward: {
+      xp: 4100,
+      money: 900,
+      items: {
+        "emberroot-tonic": 1,
+      },
+    },
+    text: {
+      en: {
+        title: "Spikes at the Shoulders",
+        offer: [
+          "There's a hunter at my new well that walks like a three-toe, legs straight under it, but it has a crocodile's head. Every evening it waits there for whoever comes to drink.",
+          "And every evening the same armoured grubber comes, drinks and leaves, and the hunter never touches it. It goes for everything else.",
+          "Drive the hunters off, two of them, so I can fill a skin in peace. Then tame me one of the armoured ones. I want to know what the hunter's afraid of.",
+        ],
+        accepted:
+          "The hunters come at dusk. The armoured one snuffles along the ground; you'll hear it before you see it.",
+        summary:
+          "Upright-walking hunters wait at Sira's new well, but never touch one armoured grubber. Beat two Postosuchus and tame a Desmatosuchus in Redbed Flats, then return to Sira.",
+        reminder: "Two of the upright hunters, and one armoured grubber to bring back.",
+        complete: [
+          "Look at these. Spikes as long as my forearm, growing out of its shoulders, sideways and forward.",
+          "A hunter that wants it has to go for the neck from the side, and that's exactly where the spikes are. The back is all plates. There's nowhere left to bite.",
+          "It doesn't fight. It just stands there being hard to eat. I could learn something from that.",
+        ],
+      },
+      fr: {
+        title: "Des pointes aux épaules",
+        offer: [
+          "À mon nouveau puits, il y a un chasseur qui marche comme un trois-doigts, les pattes bien droites sous lui, mais avec une tête de crocodile. Chaque soir, il attend ceux qui viennent boire.",
+          "Et chaque soir, la même bête cuirassée vient fouiller, boit et repart, et le chasseur n'y touche jamais. Il s'en prend à tout le reste.",
+          "Chasse les chasseurs, deux d'entre eux, que je puisse remplir une outre tranquille. Puis apprivoise-moi une des bêtes cuirassées. Je veux savoir ce qui fait peur au chasseur.",
+        ],
+        accepted:
+          "Les chasseurs viennent au crépuscule. La bête cuirassée renifle le sol ; tu l'entendras avant de la voir.",
+        summary:
+          "Des chasseurs qui marchent debout guettent au nouveau puits de Sira, mais ne touchent jamais une certaine bête cuirassée. Bats deux Postosuchus et apprivoise un Desmatosuchus à Redbed Flats, puis retourne voir Sira.",
+        reminder: "Deux des chasseurs debout, et une bête cuirassée à ramener.",
+        complete: [
+          "Regarde-moi ça. Des pointes aussi longues que mon avant-bras, qui sortent des épaules, sur les côtés et vers l'avant.",
+          "Un chasseur qui la veut doit attaquer le cou par le côté, et c'est justement là que sont les pointes. Le dos, ce ne sont que des plaques. Il ne reste nulle part où mordre.",
+          "Elle ne se bat pas. Elle reste là, à être difficile à manger. J'aurais des choses à apprendre d'elle.",
         ],
       },
     },

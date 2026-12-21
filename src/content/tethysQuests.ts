@@ -274,4 +274,123 @@ export const TETHYS_QUESTS: readonly QuestContent[] = [
       },
     },
   },
+  {
+    id: "five-points-to-a-tooth",
+    giverId: "pesa",
+    turnInId: "pesa",
+    requires: ["under-the-stilts"],
+    level: 50,
+    objectives: [
+      {
+        kind: "catch",
+        speciesId: "eudimorphodon",
+        mapId: "tethys-shallows",
+        count: 1,
+      },
+    ],
+    reward: {
+      xp: 4200,
+      money: 900,
+      items: {
+        "disc-lure": 1,
+      },
+    },
+    text: {
+      en: {
+        title: "Five Points to a Tooth",
+        offer: [
+          "Every time I come up the ladder with a basket of fish, the little fliers drop on it. One snatch and they're gone, fish and all.",
+          "I've never seen a flier hold on to a wet fish like that. Most of them drop half of what they grab.",
+          "Catch me one from over the beds. I want to look in its mouth before I lose another basket.",
+        ],
+        accepted:
+          "They wheel over the inner beds at low tide, waiting for baskets. Hold up a fish; they'll come.",
+        summary:
+          "Small fliers snatch the fish from Pesa's baskets and never drop them. Tame a Eudimorphodon over the Inner Beds in Tethys Shallows and bring it to Pesa.",
+        reminder: "One of the basket thieves, from over the inner beds.",
+        complete: [
+          "Careful, it nips. ...Look at the teeth. Every one has points on it, three, four, five, like a little comb.",
+          "A fish can't slip off that. However it wriggles, there's always a point in it.",
+          "I'll put a net over the baskets on the way up. And I'll stop calling them thieves: they just fish better than we do.",
+        ],
+      },
+      fr: {
+        title: "Cinq pointes par dent",
+        offer: [
+          "Chaque fois que je remonte l'échelle avec un panier de poissons, les petits volants plongent dessus. Un coup de bec et ils sont partis, poisson compris.",
+          "Je n'ai jamais vu un volant tenir un poisson mouillé comme ça. La plupart lâchent la moitié de ce qu'ils attrapent.",
+          "Attrape-m'en un au-dessus des bancs. Je veux regarder dans sa bouche avant de perdre un autre panier.",
+        ],
+        accepted:
+          "Ils tournent au-dessus des bancs intérieurs à marée basse, en attendant les paniers. Lève un poisson ; ils viendront.",
+        summary:
+          "De petits volants arrachent les poissons des paniers de Pesa et ne les lâchent jamais. Apprivoise un Eudimorphodon au-dessus des Inner Beds, à Tethys Shallows, et amène-le à Pesa.",
+        reminder: "Un des voleurs de paniers, au-dessus des bancs intérieurs.",
+        complete: [
+          "Attention, il pince. ...Regarde ses dents. Chacune a des pointes, trois, quatre, cinq, comme un petit peigne.",
+          "Un poisson ne peut pas glisser de là. Il a beau se tortiller, il y a toujours une pointe dedans.",
+          "Je mettrai un filet sur les paniers en montant. Et j'arrêterai de les traiter de voleurs : ils pêchent mieux que nous, voilà tout.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-basking-rocks",
+    giverId: "lomi",
+    turnInId: "lomi",
+    requires: ["stripes-on-the-stilts"],
+    level: 52,
+    objectives: [
+      {
+        kind: "defeat",
+        speciesId: "nothosaurus",
+        mapId: "tethys-shallows",
+        count: 3,
+      },
+    ],
+    reward: {
+      xp: 4600,
+      money: 1000,
+      items: {
+        "cone-flower-nectar": 2,
+      },
+    },
+    text: {
+      en: {
+        title: "The Basking Rocks",
+        offer: [
+          "When I bring the boat in at midday, there's one flat rock I tie up to. It's mine. It's been mine for years.",
+          "Now it's covered in long-necked swimmers lying in the sun with their eyes shut, and when I come close they snap at the boat.",
+          "Clear them off. Three should do it. I'm too old to tie up somewhere new.",
+        ],
+        accepted: "Out by the outer beds. They'll be on the rocks in the hottest part of the day.",
+        summary:
+          "Long-necked swimmers have taken over the flat rocks where Lomi ties up the boat. Beat three Nothosaurus in Tethys Shallows, then return to Lomi.",
+        reminder: "Three of the baskers, off my rock by the outer beds.",
+        complete: [
+          "Did you see their teeth? Long and curved, and when the jaws close they cross over each other, like the fingers of two hands.",
+          "Nothing gets out of that. A fish goes in, the water runs out between the teeth, and the fish stays.",
+          "They fish all morning, then come up on the rocks to warm up and sleep it off. I suppose I do the same. I'll share the rock: my end, their end.",
+        ],
+      },
+      fr: {
+        title: "Les rochers au soleil",
+        offer: [
+          "Quand je ramène la barque à midi, il y a un rocher plat où je l'amarre. C'est le mien. Ça fait des années que c'est le mien.",
+          "Maintenant, il est couvert de nageurs à long cou couchés au soleil, les yeux fermés, et quand j'approche ils claquent des mâchoires contre la barque.",
+          "Chasse-les. Trois devraient suffire. J'ai passé l'âge de m'amarrer ailleurs.",
+        ],
+        accepted:
+          "Du côté des bancs extérieurs. Ils seront sur les rochers au plus chaud de la journée.",
+        summary:
+          "Des nageurs à long cou ont pris les rochers plats où Lomi amarre sa barque. Bats trois Nothosaurus à Tethys Shallows, puis retourne voir Lomi.",
+        reminder: "Trois des dormeurs, hors de mon rocher près des bancs extérieurs.",
+        complete: [
+          "Tu as vu leurs dents ? Longues et courbes, et quand les mâchoires se ferment, elles se croisent, comme les doigts de deux mains.",
+          "Rien ne s'échappe de là. Le poisson entre, l'eau ressort entre les dents, et le poisson reste.",
+          "Ils pêchent toute la matinée, puis montent sur les rochers se réchauffer et dormir. Au fond, je fais pareil. Je partagerai le rocher : mon bout, leur bout.",
+        ],
+      },
+    },
+  },
 ];

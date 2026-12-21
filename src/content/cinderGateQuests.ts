@@ -1,8 +1,10 @@
 import type { QuestContent } from "./questContent";
 
 /**
- * A side road in Stonefire: Garo the ash-tracker finds the giant's three-toed tracks every morning,
+ * Side roads in Stonefire: Garo the ash-tracker finds the giant's three-toed tracks every morning,
  * no longer than a hand, and sees that here the three-toed hunters are the few, not the kings.
+ * Tesh the digger clears the slender hunters of eating their young, and finds the smallest
+ * three-toe of all in the lowest floor of ash.
  */
 export const CINDER_GATE_QUESTS: readonly QuestContent[] = [
   {
@@ -89,6 +91,124 @@ export const CINDER_GATE_QUESTS: readonly QuestContent[] = [
           "Dix pour un, hein ? Je compte la même chose à chaque saison.",
           "Alors ici, les trois-doigts sont les rares. Petits, vifs, et ils s'écartent du chemin de tout le monde. Chez toi, tu dis que ce sont les géants, et que c'est tout le reste qui s'écarte du leur.",
           "Quelque part entre ici et là-bas, le monde s'est retourné. Je donnerais cher pour savoir ce qui l'a retourné.",
+        ],
+      },
+    },
+  },
+  {
+    id: "bones-in-the-belly",
+    giverId: "tesh",
+    turnInId: "tesh",
+    requires: ["what-the-ash-covers"],
+    level: 42,
+    objectives: [
+      {
+        kind: "catch",
+        speciesId: "coelophysis",
+        mapId: "cinder-gate",
+        count: 1,
+      },
+    ],
+    reward: {
+      xp: 3200,
+      money: 700,
+      items: {
+        "horsetail-poultice": 2,
+      },
+    },
+    text: {
+      en: {
+        title: "Bones in the Belly",
+        offer: [
+          "I've found a slender three-toe in the ash, whole, lying the way it fell. And inside its ribs, little bones. A small one, swallowed.",
+          "Half of Stonefire is already saying it: the slender ones eat their own young. Garo won't let the children near them now.",
+          "Before that story sets hard, I want a living one to lay beside the stone one. Tame me a Coelophysis.",
+        ],
+        accepted: "They run in loose bands all over Cinder Gate. Quick, and all neck.",
+        summary:
+          "Tesh dug a Coelophysis out of the ash with small bones in its belly, and Stonefire says they eat their young. Tame a Coelophysis in Cinder Gate and bring it to Tesh.",
+        reminder: "A living Coelophysis, to lay beside the one in the ash.",
+        complete: [
+          "Now look at its feet, then at the little bones. Not the same. The swallowed one has a row of armour down its back, and ankles like a crocodile's.",
+          "It isn't its young at all. It's a little crocodile-cousin, the kind that runs on long legs through the ash beds.",
+          "A meal, not a child. I'll tell Garo. Stories grow fast in ash country; you have to dig faster.",
+        ],
+      },
+      fr: {
+        title: "Des os dans le ventre",
+        offer: [
+          "J'ai trouvé un trois-doigts élancé dans la cendre, entier, couché comme il est tombé. Et dans ses côtes, de petits os. Un petit, avalé.",
+          "La moitié de Stonefire le répète déjà : les élancés mangent leurs propres petits. Garo ne laisse plus les enfants les approcher.",
+          "Avant que cette histoire ne durcisse, je veux un vivant à poser à côté de celui de pierre. Apprivoise-moi un Coelophysis.",
+        ],
+        accepted: "Ils courent en petites bandes dans tout Cinder Gate. Rapides, et tout en cou.",
+        summary:
+          "Tesh a sorti de la cendre un Coelophysis avec de petits os dans le ventre, et Stonefire dit qu'ils mangent leurs petits. Apprivoise un Coelophysis à Cinder Gate et amène-le à Tesh.",
+        reminder: "Un Coelophysis vivant, à poser à côté de celui de la cendre.",
+        complete: [
+          "Maintenant, regarde ses pieds, puis les petits os. Ce n'est pas pareil. Celui qui a été avalé a une rangée de cuirasse le long du dos, et des chevilles de crocodile.",
+          "Ce n'est pas du tout son petit. C'est un petit cousin des crocodiles, de ceux qui courent sur leurs longues pattes dans les bancs de cendre.",
+          "Un repas, pas un enfant. Je vais le dire à Garo. Les histoires poussent vite au pays de la cendre ; il faut creuser plus vite qu'elles.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-lowest-floor",
+    giverId: "tesh",
+    turnInId: "tesh",
+    requires: ["bones-in-the-belly"],
+    level: 43,
+    objectives: [
+      {
+        kind: "catch",
+        speciesId: "eoraptor",
+        mapId: "cinder-gate",
+        count: 1,
+      },
+    ],
+    reward: {
+      xp: 3300,
+      money: 700,
+      items: {
+        "emberroot-tonic": 1,
+      },
+    },
+    text: {
+      en: {
+        title: "The Lowest Floor",
+        offer: [
+          "Every fall of ash lays a floor, and I've been digging down through them for a week, under the big hunters, under the beaked grubbers. Today I reached the lowest floor I've ever found.",
+          "Almost nothing down there. A few bones of a three-toe no longer than my arm, with hands that could grip, and teeth for meat at the back and for leaves at the front.",
+          "I think its kind still runs about the Gate. Small, quick, eats anything. Tame one and bring it here, and I'll know whether the floor is telling the truth.",
+        ],
+        accepted: "Try the ash beds and the black flows. It won't stand and fight; it'll run.",
+        summary:
+          "In the lowest floor of ash Tesh has ever reached, she found a small three-toe with gripping hands. Tame an Eoraptor in Cinder Gate and bring it to Tesh.",
+        reminder: "A small three-toe with gripping hands, from the ash beds or the black flows.",
+        complete: [
+          "Same hands, same teeth. It's the one from the lowest floor.",
+          "So under everything, before the big ones, a three-toe was this: a little runner that ate what it found and kept out of the way.",
+          "Every giant on the Smoke Road, every hunter in Ysa's painting, starts down there with something this size. I'll need a longer spade.",
+        ],
+      },
+      fr: {
+        title: "Le sol le plus bas",
+        offer: [
+          "Chaque chute de cendre pose un sol, et ça fait une semaine que je les traverse en creusant, sous les grands chasseurs, sous les fouilleurs à bec. Aujourd'hui, j'ai atteint le sol le plus bas que j'aie jamais trouvé.",
+          "Presque rien, là-dessous. Quelques os d'un trois-doigts pas plus long que mon bras, avec des mains qui savaient saisir, et des dents pour la viande au fond et pour les feuilles devant.",
+          "Je crois que son espèce court encore dans Cinder Gate. Petite, rapide, elle mange de tout. Apprivoises-en un et amène-le ici : je saurai si le sol dit vrai.",
+        ],
+        accepted:
+          "Essaie les bancs de cendre et les coulées noires. Il ne restera pas à se battre ; il filera.",
+        summary:
+          "Dans le sol de cendre le plus bas qu'elle ait jamais atteint, Tesh a trouvé un petit trois-doigts aux mains qui saisissent. Apprivoise un Eoraptor à Cinder Gate et amène-le à Tesh.",
+        reminder:
+          "Un petit trois-doigts aux mains qui saisissent, des bancs de cendre ou des coulées noires.",
+        complete: [
+          "Mêmes mains, mêmes dents. C'est celui du sol le plus bas.",
+          "Alors sous tout le reste, avant les grands, un trois-doigts, c'était ça : un petit coureur qui mangeait ce qu'il trouvait et se tenait à l'écart.",
+          "Chaque géant de la Smoke Road, chaque chasseur de la peinture d'Ysa, commence là-dessous avec quelque chose de cette taille. Il va me falloir une bêche plus longue.",
         ],
       },
     },
