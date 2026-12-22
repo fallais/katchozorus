@@ -20,6 +20,7 @@
 | Marsh (Mirefen)                           | [Thunderbird](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600017), Kevin MacLeod                              | CC-BY 4.0 | Bass flute and drones. Ends at 5:56, before its silence     |
 | Shore (Saltreef, Tidewalk)                | [Healing](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200048), Kevin MacLeod                                  | CC-BY 4.0 | Flute, guitar and strings                                   |
 | Badlands (Redcrag)                        | [River Fire](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700055), Kevin MacLeod                               | CC-BY 4.0 | Flute and hand drums                                        |
+| Tundra (Mammoth Steppe)                   | [Permafrost](https://www.scottbuckley.com.au/library/permafrost/), Scott Buckley                                                   | CC-BY 4.0 | Ambient strings and solo violin, ebbing. Silent ends cut    |
 | Every battle                              | [Battle Loop](https://creatorchords.com/music/battle-loop/), Alexander Nakarada                                                    | CC-BY 4.0 | A 57 s loop, 134 BPM, heavy percussion                      |
 
 Credit lines asked by the artists:
@@ -28,7 +29,7 @@ Credit lines asked by the artists:
 - `"Thunderbird" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/`
 - `"Healing"` and `"River Fire"`: the same form as Thunderbird.
 - `Music: Tranquil Fields (Peaceful - Loop Ready) by Alexander Nakarada (https://creatorchords.com) Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0) https://creativecommons.org/licenses/by/4.0/`
-- `'Borealis' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au` (same form for Invocation)
+- `'Borealis' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au` (same form for Invocation and Permafrost)
 
 ## Sound effects
 
@@ -52,7 +53,7 @@ Chosen by name and length, not yet by ear: open to swapping, including the steel
 - [The Sky of our Ancestors](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700056), Kevin MacLeod: CC-BY 4.0. Flute and drums, 54 BPM, with a quiet middle section (3:30–5:10).
 - [Ascending the Vale](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600064), Kevin MacLeod: CC-BY 4.0. Harp, flute, choir, pastoral, ships with a loop.
 - [The Forest Whispers](https://mysticflute.itch.io/free-music-pack), Nathan David McWilliams: free for commercial use with credit, no AI. Live flutes and hand percussion, looped OGG.
-- [Permafrost](https://www.scottbuckley.com.au/library/permafrost/) and [First Snow](https://www.scottbuckley.com.au/library/first-snow/), Scott Buckley: CC-BY 4.0. Ashmere's grey snow, or night.
+- [First Snow](https://www.scottbuckley.com.au/library/first-snow/), Scott Buckley: CC-BY 4.0. Ashmere's grey snow, or night.
 - [Cicadas](https://www.scottbuckley.com.au/library/cicadas/), Scott Buckley: CC-BY 4.0. Strings over real cicada recordings.
 - [African Desert](https://ende.app/en/song/12885-african-desert), Sascha Ende: ethnic flute, atmospheric. Check the page for AI use and license first.
 - [Free Wild Music Pack](https://tomfeldmann.itch.io/free-wild-music-pack), Tom Feldmann: CC-BY 4.0. Calm nature music, mostly piano, made to fade rather than loop.
@@ -67,7 +68,7 @@ Kevin MacLeod's three dinosaur-inspired percussion pieces, all CC-BY 4.0 on inco
 
 ## Still to find
 
-- Music for the desert and tundra themes, silent for now. Permafrost and First Snow, above, could suit the tundra.
+- Music for the desert theme, silent for now.
 - Sound effects: steps, a sound per move type, creature cries, doors and caves.
 
 ## Sources

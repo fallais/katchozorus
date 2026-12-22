@@ -25,7 +25,7 @@ export const ABOUT_CAPACITY = {
   chars: Math.floor((PAGE.width - 2 * ABOUT_LAYOUT.padding) / FONT_LAYOUT.cellWidth),
 } as const;
 
-/** The music credits, one track per line, as its CC BY licence asks, then the sound packs'. */
+/** The music credits, one track per line, as the CC BY licence below them asks, then the sound packs'. */
 export function aboutCredits(text: AboutMessages): readonly string[] {
   const tracks = MUSIC_TRACKS.map(
     (track) =>
@@ -37,5 +37,5 @@ export function aboutCredits(text: AboutMessages): readonly string[] {
     titlesBy.set(by, [...(titlesBy.get(by) ?? []), pack.title]);
   }
   const packs = [...titlesBy].map(([by, titles]) => `${titles.join(", ")} – ${by}`);
-  return [text.music, ...tracks, "", text.sounds, ...packs, "", text.licence];
+  return [text.music, ...tracks, text.licence, "", text.sounds, ...packs];
 }

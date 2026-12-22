@@ -82,7 +82,7 @@ Beringia is a grid of 4 × 3 cells with three regions and four wilds (column, ro
 - Wilds: the ice sheet (0,0) 2×1, the far woods (0,1) 1×1, the dust hills (3,1) 1×1, the whale sea (2,2) 2×1.
 - Trails: Coalwater to the Longgrass; the Longgrass to the Mammoth Steppe.
 - River: one river runs from the ice through all three regions to the sea.
-- Tundra is a new theme (tiles, battle background) for the Mammoth Steppe; its music is still to choose.
+- Tundra is a new theme (tiles, battle background, music) for the Mammoth Steppe.
 - Its 16 species are the later ones already in the dex. Those older than the Permian are still only dug up in stone, or wait for a continent of their own.
 
 Built: all of Beringia, with two interiors, the Grey Band and the Cave of Hands.

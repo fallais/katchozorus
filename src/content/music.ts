@@ -71,6 +71,14 @@ export const MUSIC_TRACKS = [
     excerpt: false,
   }),
   track({
+    id: "permafrost",
+    title: "Permafrost",
+    artist: "Scott Buckley",
+    license: "CC BY 4.0",
+    source: "https://www.scottbuckley.com.au/library/permafrost/",
+    excerpt: false,
+  }),
+  track({
     id: "battle-loop",
     title: "Battle Loop",
     artist: "Alexander Nakarada",
@@ -94,6 +102,7 @@ const THEME_MUSIC: Readonly<Partial<Record<Theme, MusicTrackId>>> = {
   badlands: "river-fire",
   plains: "invocation",
   highland: "borealis",
+  tundra: "permafrost",
 };
 
 export function musicOfTheme(theme: Theme): MusicTrackId | null {

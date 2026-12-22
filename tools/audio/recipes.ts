@@ -59,6 +59,13 @@ export const MUSIC_RECIPES: Readonly<Record<MusicTrackId, MusicRecipe>> = {
     start: 2.2,
     end: 396.5,
   },
+  // Opens and closes on silence too.
+  permafrost: {
+    download: "https://www.scottbuckley.com.au/library/wp-content/uploads/2022/08/Permafrost.mp3",
+    sha256: "9585b9825339e7bd421db06368695bab7bc726e98611c7e15cd7d4dfc0c539ab",
+    start: 1.3,
+    end: 445.8,
+  },
   // Published as a seamless loop: no cut.
   "battle-loop": {
     download: "https://d19p7hqu4j8vx0.cloudfront.net/media/media/Battle_Loop.mp3",
