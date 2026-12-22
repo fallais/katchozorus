@@ -1,7 +1,8 @@
 import type { QuestContent } from "./questContent";
 
 /**
- * Peatlight's errands: the beast behind a skull with no body, and a shark that leaves only its teeth.
+ * Peatlight's errands: the beast behind a skull with no body, a shark that leaves only its teeth, a
+ * queen that comes out in the heat, and a whale that still walks.
  */
 export const COALWATER_QUESTS: readonly QuestContent[] = [
   {
@@ -114,6 +115,129 @@ export const COALWATER_QUESTS: readonly QuestContent[] = [
           "Neuf cents dents et pas d'os. Alors il n'en avait pas, mon enfant. Touche ton oreille. Vas-y, plie-la. Un requin est bâti avec ça. Ça pourrit avant que la boue puisse le garder.",
           "Et il perd ses dents toute sa vie, rangée après rangée, par milliers. Alors le fond de la mer ne se souvient que de sa morsure.",
           "Dis à ton amie qu'il ne lui manque rien. Elle a tout ce qu'on peut avoir du requin.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-queen-in-the-steam",
+    giverId: "noor",
+    turnInId: "noor",
+    requires: ["the-big-beak"],
+    level: 82,
+    objectives: [
+      {
+        kind: "catch",
+        speciesId: "titanomyrma",
+        mapId: "coalwater",
+        count: 1,
+      },
+    ],
+    reward: {
+      xp: 12100,
+      money: 2750,
+      items: {
+        "bloom-tonic": 1,
+      },
+    },
+    text: {
+      en: {
+        title: "The Queen in the Steam",
+        offer: [
+          "On the hottest day of the year, the young ones won't go outside. Birds, they say. Little red birds with no feathers. One landed on the soup pot.",
+          "I looked at it. It had six legs, and it cleaned its face like a cat. That's no bird.",
+          "I'm too old to be afraid of something I haven't been introduced to. Fetch me one, would you? I'll keep the lid on the soup.",
+        ],
+        accepted: "In the reeds, and the thicket most of all. They like it hot. So you won't.",
+        summary:
+          "On hot days, winged red creatures as big as small birds come out around Peatlight. Tame a Titanomyrma in Coalwater and bring it to Noor.",
+        reminder: "One of the red ones with six legs. Try the thicket.",
+        complete: [
+          "An ant. Well, I never. An ant the size of my thumb! And look at the belly on her. She's a queen, and she's looking for a house.",
+          "My sister Halla has never seen one. She always thought I made them up. It's too cold up on the grass, that's all. They only go as far as the heat goes.",
+          "If they ever turn up at her gate, we'll know the summers have changed. Put her down by the woodpile. Every house should have a queen.",
+        ],
+      },
+      fr: {
+        title: "La reine dans la vapeur",
+        offer: [
+          "Le jour le plus chaud de l'année, les petits refusent de sortir. Des oiseaux, qu'ils disent. De petits oiseaux rouges sans plumes. Il y en a un qui s'est posé sur la marmite.",
+          "Je l'ai regardé. Il avait six pattes, et il se lavait la figure comme un chat. Ce n'est pas un oiseau.",
+          "À mon âge, on n'a plus peur de quelqu'un qu'on ne nous a pas présenté. Va m'en chercher un, tu veux ? Je garde le couvercle sur la soupe.",
+        ],
+        accepted:
+          "Dans les roseaux, et surtout dans les fourrés. Ils aiment la chaleur. Toi, tu l'aimeras moins.",
+        summary:
+          "Les jours de chaleur, des bêtes rouges et ailées, grosses comme de petits oiseaux, sortent autour de Peatlight. Apprivoise une Titanomyrma à Coalwater et amène-la à Noor.",
+        reminder: "Une des rouges à six pattes. Essaie les fourrés.",
+        complete: [
+          "Une fourmi. Ça alors. Une fourmi grosse comme mon pouce ! Et regarde-moi ce ventre. C'est une reine, et elle cherche une maison.",
+          "Ma sœur Halla n'en a jamais vu. Elle a toujours cru que je les inventais. Il fait trop froid là-haut, dans l'herbe, voilà tout. Elles ne vont pas plus loin que la chaleur.",
+          "Si un jour elles arrivent à sa porte, on saura que les étés ont changé. Pose-la près du tas de bois. Toute maison devrait avoir une reine.",
+        ],
+      },
+    },
+  },
+  {
+    id: "down-the-beach",
+    giverId: "cass",
+    turnInId: "cass",
+    requires: ["legs-on-a-whale"],
+    level: 83,
+    objectives: [
+      {
+        kind: "show",
+        speciesId: "ambulocetus",
+        count: 1,
+      },
+      {
+        kind: "show",
+        speciesId: "basilosaurus",
+        count: 1,
+      },
+    ],
+    reward: {
+      xp: 12900,
+      money: 2900,
+      items: {
+        "rainbow-lure": 2,
+      },
+    },
+    text: {
+      en: {
+        title: "Down the Beach",
+        offer: [
+          "You remember what I said about the whale with the knee? That its great-grandmothers walked down this beach? I've been thinking. I said it as if I'd seen it. I hadn't.",
+          "But there's a thing in the coal pools, lying in the brown water with its eyes out. Jaws like a crocodile. And fur. And feet you could row with.",
+          "Bring it here, and bring the long one from the bay too. I want them side by side.",
+        ],
+        accepted:
+          "The coal pools, or the old bank by the river. It lies very still. It's not a log.",
+        summary:
+          "Cass thinks a furred swimmer in the pools is kin to the whales' ancestors. Bring an Ambulocetus and a Basilosaurus in your team, and show them to Cass on the beach in Coalwater.",
+        reminder: "Both together, mind. The walker from the pools and the long one from the bay.",
+        complete: [
+          "There. Same teeth: pegs in front, blades behind. Same long jaw. Put your hand on it and hum. See? They both feel you through the bone.",
+          "So here's one that walks, badly, and swims well. And here's one that only swims, and still has the knees. If I had one more, from in between, I could lay them out like a string of beads.",
+          "People ask me what I'm looking for, all day, with my head down. I never had an answer. It's this. It's the ones in between.",
+        ],
+      },
+      fr: {
+        title: "En descendant la plage",
+        offer: [
+          "Tu te souviens de ce que j'ai dit sur la baleine au genou ? Que ses arrière-grands-mères avaient descendu cette plage ? J'y ai repensé. J'en ai parlé comme si je l'avais vu. Je ne l'ai pas vu.",
+          "Mais il y a une bête dans les mares à charbon, couchée dans l'eau brune, les yeux dehors. Des mâchoires de crocodile. Et des poils. Et des pieds à ramer.",
+          "Amène-la, et amène aussi la longue, de la baie. Je les veux côte à côte.",
+        ],
+        accepted:
+          "Les mares à charbon, ou l'Old Bank, près de la rivière. Elle ne bouge pas du tout. Ce n'est pas une bûche.",
+        summary:
+          "Cass pense qu'un nageur à poils des mares est parent des ancêtres des baleines. Prends un Ambulocetus et un Basilosaurus dans ton équipe et montre-les à Cass, sur la plage de Coalwater.",
+        reminder: "Les deux ensemble, hein. Le marcheur des mares et la longue de la baie.",
+        complete: [
+          "Voilà. Les mêmes dents : des pointes devant, des lames derrière. La même longue mâchoire. Pose ta main dessus et fredonne. Tu vois ? Ils te sentent tous les deux à travers l'os.",
+          "Alors en voici un qui marche, mal, et qui nage bien. Et en voici une qui ne fait que nager, et qui a encore les genoux. S'il m'en fallait encore un, ce serait entre les deux, et je les alignerais comme des perles sur un fil.",
+          "On me demande ce que je cherche, toute la journée, la tête baissée. Je n'ai jamais su répondre. C'est ça. Ce sont ceux d'entre les deux.",
         ],
       },
     },

@@ -3,7 +3,7 @@ import type { QuestContent } from "./questContent";
 /**
  * Chalkmouth's errands, round the white cliffs, which give up something new every storm: a fish
  * that died of its last meal, a turtle that lost a flipper to something below, and a flier that
- * hunts on foot, and the fliers that rob the racks and leave no bones.
+ * hunts on foot, the fliers that rob the racks and leave no bones, and a bird that gave up the sky.
  */
 export const CHALK_COAST_QUESTS: readonly QuestContent[] = [
   {
@@ -191,6 +191,67 @@ export const CHALK_COAST_QUESTS: readonly QuestContent[] = [
           "Ouvre-lui... Pas de dents. Aucune. Juste un long bec, tranchant sur les bords, et une poche de peau en dessous.",
           "Il ne déchire pas le poisson. Il l'avale entier, la tête la première, avec les arêtes. Voilà pourquoi il ne reste rien.",
           "Et tu vois ceux des falaises, avec des crêtes deux fois plus longues ? Ce sont les mâles. Ceux à petite crête sont les femelles. Toute ma vie, j'en ai fait deux espèces.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-bird-that-stayed-down",
+    giverId: "ama",
+    turnInId: "ama",
+    requires: ["the-missing-flipper"],
+    level: 63,
+    objectives: [
+      {
+        kind: "catch",
+        speciesId: "hesperornis",
+        mapId: "chalk-coast",
+        count: 1,
+      },
+    ],
+    reward: {
+      xp: 7300,
+      money: 1600,
+      items: {
+        "rainbow-lure": 1,
+        "lily-root-broth": 1,
+      },
+    },
+    text: {
+      en: {
+        title: "The Bird That Stayed Down",
+        offer: [
+          "Haru says there's a duck out there as long as I am tall. Haru says a lot of things. But this morning it came up next to the raft with a fish crosswise in its beak, and I saw teeth.",
+          "A bird. With teeth! And when I ran at it, it didn't fly off. It just went under, and came up again by the cliff.",
+          "Everything with feathers flies away from me. Why didn't that one? Bring it here.",
+        ],
+        accepted:
+          "The river mouth, or the shallows under the cliffs. Watch for a neck sticking out of the swell.",
+        summary:
+          "Ama saw a bird with teeth that dives instead of flying away. Tame a Hesperornis on the Chalk Coast and bring it to Ama at Chalkmouth.",
+        reminder: "The diver with the teeth. The river mouth is a good place to wait.",
+        complete: [
+          "Let me lift the wing... oh. That's all there is? One thin little bone, like a twig. It couldn't fly if the cliff fell out from under it.",
+          "But look at the feet. Out at the sides like paddles. And watch it try to walk! It can't even stand up properly.",
+          "It had the whole sky, and it swapped it for fish. Well. I live at Chalkmouth. I'm in no position to laugh.",
+        ],
+      },
+      fr: {
+        title: "L'oiseau resté en bas",
+        offer: [
+          "Haru dit qu'il y a là-bas un canard de ma taille. Haru dit beaucoup de choses. Mais ce matin, la bête est remontée à côté du radeau, un poisson en travers du bec, et j'ai vu des dents.",
+          "Un oiseau. Avec des dents ! Et quand j'ai couru vers lui, il ne s'est pas envolé. Il a plongé, et il est ressorti près de la falaise.",
+          "Tout ce qui porte des plumes s'envole devant moi. Pourquoi pas celui-là ? Amène-le-moi.",
+        ],
+        accepted:
+          "À l'embouchure, ou dans les hauts-fonds sous les falaises. Cherche un cou qui dépasse de la houle.",
+        summary:
+          "Ama a vu un oiseau à dents qui plonge au lieu de s'envoler. Apprivoise un Hesperornis sur la Chalk Coast et amène-le à Ama, à Chalkmouth.",
+        reminder: "Le plongeur à dents. L'embouchure est un bon endroit pour l'attendre.",
+        complete: [
+          "Laisse-moi soulever l'aile... oh. C'est tout ? Un petit os tout fin, comme une brindille. Il ne volerait pas même si la falaise s'écroulait sous lui.",
+          "Mais regarde ses pattes. Sur les côtés, comme des pagaies. Et regarde-le essayer de marcher ! Il ne tient même pas debout.",
+          "Il avait tout le ciel, et il l'a échangé contre du poisson. Bon. Moi, j'habite Chalkmouth. Ce n'est pas à moi de rire.",
         ],
       },
     },
