@@ -28,6 +28,7 @@ Decided:
 1. **Laurasia** (Jurassic, Lv 2–40), the home continent. Built, with only Jurassic wildlife. The older animals that once lived in Mirefen, Saltreef and Redcrag moved to Pangaea (Lystrosaurus, Diplocaulus, Eryops, Eoraptor, Coelurosauravus) or are only dug up in stone (Tiktaalik, Acanthostega, Meganeura, Pulmonoscorpius) until a continent for the older eras.
 2. **Pangaea** (Permian and Triassic, Lv 40–60), next. The way in is the Smoke Road from the Smoking Rift in Redcrag, opened by a quest once Emberstrand is done (see [the Smoke Road](stories/smoke-road.md)).
 3. **Laramidia** (Cretaceous, Lv 60–80), the finale, with the most famous animals. The way in is the Stepping Isles, a chain of reefs west of Panthalassa Reach that the year's lowest tide uncovers, along the First Wall's second line of giants (see [the Second Line](stories/second-line.md)).
+4. **Beringia** (Paleocene to Pleistocene, Lv 81–90), what came after. The way in is the Grey Band, a pass through the mesa behind the Titan Plains' last heap (see [the Grey Band](stories/grey-band.md)).
 
 Pangaea is a grid of 8 × 3 cells with seven regions and three wilds (column, row, width × height):
 
@@ -65,10 +66,26 @@ Laramidia is a grid of 8 × 3 cells with seven regions and three wilds (column, 
 - Wilds: the Northern Seaway (6,0) 2×1, the Southern Seaway (4,2) 4×1, the Sand Sea (0,2) 2×1.
 - Trails: Chalk Coast to Wealdwood; Wealdwood to Longnight Forest and Greatriver; Longnight Forest to Hornfield; Hornfield to Flaming Cliffs; Flaming Cliffs to Greatriver; Greatriver to Titan Plains.
 - Rivers: one great river runs from Greatriver through Wealdwood to the sea at Chalkmouth; a cold river comes down from the Longnight Forest to join it.
-- Its 35 species are the Cretaceous ones already in the dex. The later species (Paleocene to Pleistocene) wait for an Ice Age continent.
+- Its 35 species are the Cretaceous ones already in the dex. The later species (Paleocene to Pleistocene) live in Beringia.
 - The giants of the second line are gone from the north, as sauropods really vanished from Late Cretaceous North America for millions of years; only their stone heaps are left, and the living giants are found at the end of the road, on the Titan Plains (Argentinosaurus).
 
 Built: all of Laramidia, and the way in: the Stepping Isles, an interior of Panthalassa Reach, with The Other Line and The Lowest Tide. The Chalk Coast is built: Chalkmouth on the river mouth's bank, white cliffs banded with flint over the shallows, the downs above them, Turtle Beach on the dunes, and habitats for each. So is the Wealdwood: Firstbloom, Laramidia's capital, round its flowering tree, with a trader and a longhouse, the flower meadow, the grazers' glade, the canopy, the hunters' wood and the river's far bank over a ford. And the Longnight Forest: Longhearth's fire in a clearing of pines, the cold river south to the Greatriver country with the Drowned Ford on the road west, the herds' valley, the dark pines and the heaps under the moss. And Hornfield: Hornwatch's palisade on its rise, the horned herds' plain, the dome-heads' rocks, the club-tails' thicket and the lake where the old tyrant waits. And the Flaming Cliffs: Duneholm's fence on the road down from the grass, the cliff foot where two fighters lie in the sandstone, the nesting dunes, the giants' round eggs and the one oasis. And Greatriver: Reedraft's raft bridge, the only way to the far bank, the reed beds, the crocodiles' bend where the cold river comes in, the hunters' wood and the sail-backs' shallows. And the Titan Plains: Stonestep's palisade on the first rise past the river, the giants' walk, their field of nests, the mesa rim and the last heap at the line's end.
+
+Beringia is a grid of 4 × 3 cells with three regions and four wilds (column, row, width × height). The real Beringia was the land between Asia and North America when the sea was low; here it also hosts the giants of the ages before the ice, oldest in the south.
+
+| Region         | Cells     | Theme  | Lv    | Settlement                                        |
+| -------------- | --------- | ------ | ----- | ------------------------------------------------- |
+| Coalwater      | (0,2) 2×1 | marsh  | 81–84 | Hamlet of peat-cutters (Peatlight)                |
+| The Longgrass  | (1,1) 2×1 | plains | 84–87 | Village with a gate for tall visitors (Tallgate)  |
+| Mammoth Steppe | (2,0) 2×1 | tundra | 87–90 | Hamlet of huts built from mammoth bone (Bonehall) |
+
+- Wilds: the ice sheet (0,0) 2×1, the far woods (0,1) 1×1, the dust hills (3,1) 1×1, the whale sea (2,2) 2×1.
+- Trails: Coalwater to the Longgrass; the Longgrass to the Mammoth Steppe.
+- River: one river runs from the ice through all three regions to the sea.
+- Tundra is a new theme (tiles, battle background) for the Mammoth Steppe; its music is still to choose.
+- Its 16 species are the later ones already in the dex. Those older than the Permian are still only dug up in stone, or wait for a continent of their own.
+
+Built: all of Beringia, with two interiors, the Grey Band and the Cave of Hands.
 
 ## Settlements
 

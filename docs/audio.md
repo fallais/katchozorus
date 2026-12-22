@@ -67,6 +67,7 @@ Kevin MacLeod's three dinosaur-inspired percussion pieces, all CC-BY 4.0 on inco
 
 ## Still to find
 
+- Music for the desert and tundra themes, silent for now. Permafrost and First Snow, above, could suit the tundra.
 - Sound effects: steps, a sound per move type, creature cries, doors and caves.
 
 ## Sources

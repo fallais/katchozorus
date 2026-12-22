@@ -63,11 +63,11 @@ export const LANDING_TEXT: Localized<LandingText> = {
     features: ({ species, continents, regions }) => [
       {
         title: "Real animals",
-        body: `${species} real species to tame or dig out of the stone, from the Cambrian seas to the last dinosaurs, each with its true period, size and a fact from the fossils.`,
+        body: `${species} real species to tame or dig out of the stone, from the Cambrian seas to the mammoths, each with its true period, size and a fact from the fossils.`,
       },
       {
         title: "Lost worlds",
-        body: `${continents} continents and ${regions} regions: the Jurassic of Laurasia, the Permian and Triassic of Pangaea, the Cretaceous of Laramidia.`,
+        body: `${continents} continents and ${regions} regions: the Jurassic of Laurasia, the Permian and Triassic of Pangaea, the Cretaceous of Laramidia, the Ice Age of Beringia.`,
       },
       {
         title: "A story to follow",
@@ -107,11 +107,11 @@ export const LANDING_TEXT: Localized<LandingText> = {
     features: ({ species, continents, regions }) => [
       {
         title: "De vrais animaux",
-        body: `${species} espèces réelles à apprivoiser ou à extraire de la pierre, des mers du Cambrien aux derniers dinosaures, chacune avec sa vraie période, sa taille et un fait tiré des fossiles.`,
+        body: `${species} espèces réelles à apprivoiser ou à extraire de la pierre, des mers du Cambrien aux mammouths, chacune avec sa vraie période, sa taille et un fait tiré des fossiles.`,
       },
       {
         title: "Des mondes disparus",
-        body: `${continents} continents et ${regions} régions : le Jurassique de la Laurasia, le Permien et le Trias de la Pangée, le Crétacé de la Laramidia.`,
+        body: `${continents} continents et ${regions} régions : le Jurassique de la Laurasia, le Permien et le Trias de la Pangée, le Crétacé de la Laramidia, l'âge de glace de la Béringie.`,
       },
       {
         title: "Une histoire à suivre",
