@@ -3,6 +3,9 @@ import type { EvalWorld } from "../world";
 
 const LURES_TO_CARRY = 10;
 const LURES_TO_RESTOCK_AT = 3;
+const SALVES_TO_CARRY = 5;
+/** Share of the purse a player spends on better lures than the cheapest in one visit. */
+const LURE_BUDGET = 0.1;
 
 /** Gathers once from the spots that yield the item, practising the profession first if needed. */
 export function obtainByGathering(bot: Bot, world: EvalWorld, itemId: string): void {
@@ -82,7 +85,10 @@ export function stockLures(bot: Bot, world: EvalWorld): void {
   const cheapest = [...new Set(lures)].sort(
     (a, b) => catalog.item(a).price - catalog.item(b).price,
   );
-  for (const itemId of cheapest) {
+  const wanted = LURES_TO_CARRY - bot.lures();
+  const budget = bot.session.data.money * LURE_BUDGET;
+  const comfortable = cheapest.filter((itemId) => catalog.item(itemId).price * wanted <= budget);
+  for (const itemId of [...comfortable.reverse(), ...cheapest]) {
     if (bot.buy(itemId, LURES_TO_CARRY - bot.lures()) > 0) return;
   }
   const recipe = catalog.allRecipes
@@ -92,5 +98,18 @@ export function stockLures(bot: Bot, world: EvalWorld): void {
   while (bot.lures() < LURES_TO_RESTOCK_AT) {
     bot.madeLures += recipe.output.count;
     craftOnce(bot, world, recipe.output.itemId);
+  }
+}
+
+/** Tops the bag up with the strongest salve on sale, as far as the purse allows. */
+export function stockSalves(bot: Bot, world: EvalWorld): void {
+  const salves = [...new Set(bot.waresOnSale())].flatMap((itemId) => {
+    const { effect } = world.catalog.item(itemId);
+    return effect.kind === "restoreHp" ? [{ itemId, amount: effect.amount }] : [];
+  });
+  salves.sort((a, b) => b.amount - a.amount);
+  for (const { itemId } of salves) {
+    const missing = SALVES_TO_CARRY - bot.count(itemId);
+    if (missing <= 0 || bot.buy(itemId, missing) > 0) return;
   }
 }

@@ -1,6 +1,7 @@
 import { startSetBattle } from "@/domain/battle/battle";
 import type { SetBattle } from "@/domain/battle/setBattle";
 import type { Catalog } from "@/domain/catalog";
+import { MAX_LEVEL } from "@/domain/creature/stats";
 import type { Rng } from "@/domain/shared/random";
 import { FIGHTER, leadWith } from "./battlePolicy";
 import { fight } from "./fight";
@@ -55,7 +56,8 @@ export function setBattleCurve(
 ): WinCurve {
   const points: WinPoint[] = [];
   const lowest = Math.max(1, setBattle.level - LEVELS_BELOW);
-  for (let level = lowest; level <= setBattle.level + LEVELS_ABOVE; level += 1) {
+  const highest = Math.min(MAX_LEVEL, setBattle.level + LEVELS_ABOVE);
+  for (let level = lowest; level <= highest; level += 1) {
     let wins = 0;
     let turns = 0;
     for (let run = 0; run < runs; run += 1) {
