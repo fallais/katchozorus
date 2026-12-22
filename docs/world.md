@@ -66,7 +66,7 @@ Laramidia is a grid of 8 × 3 cells with seven regions and three wilds (column, 
 - Wilds: the Northern Seaway (6,0) 2×1, the Southern Seaway (4,2) 4×1, the Sand Sea (0,2) 2×1.
 - Trails: Chalk Coast to Wealdwood; Wealdwood to Longnight Forest and Greatriver; Longnight Forest to Hornfield; Hornfield to Flaming Cliffs; Flaming Cliffs to Greatriver; Greatriver to Titan Plains.
 - Rivers: one great river runs from Greatriver through Wealdwood to the sea at Chalkmouth; a cold river comes down from the Longnight Forest to join it.
-- Its 35 species are the Cretaceous ones already in the dex. The later species (Paleocene to Pleistocene) live in Beringia.
+- Its 42 species are all Cretaceous. Seven were added to fill its thinner regions: Hesperornis, Repenomamus, Tupandactylus, Leaellynasaura, Nanuqsaurus, Mononykus and Amargasaurus. The later species (Paleocene to Pleistocene) live in Beringia.
 - The giants of the second line are gone from the north, as sauropods really vanished from Late Cretaceous North America for millions of years; only their stone heaps are left, and the living giants are found at the end of the road, on the Titan Plains (Argentinosaurus).
 
 Built: all of Laramidia, and the way in: the Stepping Isles, an interior of Panthalassa Reach, with The Other Line and The Lowest Tide. The Chalk Coast is built: Chalkmouth on the river mouth's bank, white cliffs banded with flint over the shallows, the downs above them, Turtle Beach on the dunes, and habitats for each. So is the Wealdwood: Firstbloom, Laramidia's capital, round its flowering tree, with a trader and a longhouse, the flower meadow, the grazers' glade, the canopy, the hunters' wood and the river's far bank over a ford. And the Longnight Forest: Longhearth's fire in a clearing of pines, the cold river south to the Greatriver country with the Drowned Ford on the road west, the herds' valley, the dark pines and the heaps under the moss. And Hornfield: Hornwatch's palisade on its rise, the horned herds' plain, the dome-heads' rocks, the club-tails' thicket and the lake where the old tyrant waits. And the Flaming Cliffs: Duneholm's fence on the road down from the grass, the cliff foot where two fighters lie in the sandstone, the nesting dunes, the giants' round eggs and the one oasis. And Greatriver: Reedraft's raft bridge, the only way to the far bank, the reed beds, the crocodiles' bend where the cold river comes in, the hunters' wood and the sail-backs' shallows. And the Titan Plains: Stonestep's palisade on the first rise past the river, the giants' walk, their field of nests, the mesa rim and the last heap at the line's end.
@@ -83,7 +83,7 @@ Beringia is a grid of 4 × 3 cells with three regions and four wilds (column, ro
 - Trails: Coalwater to the Longgrass; the Longgrass to the Mammoth Steppe.
 - River: one river runs from the ice through all three regions to the sea.
 - Tundra is a new theme (tiles, battle background, music) for the Mammoth Steppe.
-- Its 16 species are the later ones already in the dex. Those older than the Permian are still only dug up in stone, or wait for a continent of their own.
+- Its 21 species are the later ones. Five were added to fill it out: Titanomyrma, Ambulocetus, Argentavis, Castoroides and Panthera, the cave lion. Those older than the Permian are still only dug up in stone, or wait for a continent of their own.
 
 Built: all of Beringia, with two interiors, the Grey Band and the Cave of Hands.
 

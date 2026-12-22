@@ -91,6 +91,18 @@ import { riojasaurus } from "./riojasaurus";
 import { erythrosuchus } from "./erythrosuchus";
 import { preondactylus } from "./preondactylus";
 import { sharovipteryx } from "./sharovipteryx";
+import { leaellynasaura } from "./leaellynasaura";
+import { nanuqsaurus } from "./nanuqsaurus";
+import { repenomamus } from "./repenomamus";
+import { tupandactylus } from "./tupandactylus";
+import { mononykus } from "./mononykus";
+import { amargasaurus } from "./amargasaurus";
+import { hesperornis } from "./hesperornis";
+import { ambulocetus } from "./ambulocetus";
+import { titanomyrma } from "./titanomyrma";
+import { argentavis } from "./argentavis";
+import { castoroides } from "./castoroides";
+import { panthera } from "./panthera";
 import { mamenchisaurus } from "./mamenchisaurus";
 import { mammuthus } from "./mammuthus";
 import { mastodonsaurus } from "./mastodonsaurus";
@@ -311,4 +323,16 @@ export const CREATURE_ART: Readonly<Record<SpeciesId, CreatureArt>> = {
   erythrosuchus,
   preondactylus,
   sharovipteryx,
+  leaellynasaura,
+  nanuqsaurus,
+  repenomamus,
+  tupandactylus,
+  mononykus,
+  amargasaurus,
+  hesperornis,
+  ambulocetus,
+  titanomyrma,
+  argentavis,
+  castoroides,
+  panthera,
 };

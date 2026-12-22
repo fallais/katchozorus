@@ -470,6 +470,7 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "pteranodon", minLevel: 60, maxLevel: 62, weight: 60 },
       { speciesId: "xiphactinus", minLevel: 60, maxLevel: 62, weight: 25 },
       { speciesId: "archelon", minLevel: 60, maxLevel: 62, weight: 15 },
+      { speciesId: "hesperornis", minLevel: 60, maxLevel: 62, weight: 12 },
     ],
     habitats: {
       "Cliff Downs": [
@@ -481,12 +482,14 @@ export const ENCOUNTER_TABLES = {
         { speciesId: "elasmosaurus", minLevel: 61, maxLevel: 63, weight: 30 },
         { speciesId: "archelon", minLevel: 60, maxLevel: 62, weight: 20 },
         { speciesId: "pteranodon", minLevel: 60, maxLevel: 62, weight: 10 },
+        { speciesId: "hesperornis", minLevel: 60, maxLevel: 62, weight: 20 },
       ],
       "River Mouth": [
         { speciesId: "xiphactinus", minLevel: 60, maxLevel: 62, weight: 45 },
         { speciesId: "elasmosaurus", minLevel: 61, maxLevel: 63, weight: 25 },
         { speciesId: "pteranodon", minLevel: 60, maxLevel: 62, weight: 25 },
         { speciesId: "mosasaurus", minLevel: 62, maxLevel: 63, weight: 5 },
+        { speciesId: "hesperornis", minLevel: 60, maxLevel: 62, weight: 30 },
       ],
       "Turtle Beach": [
         { speciesId: "archelon", minLevel: 60, maxLevel: 62, weight: 55 },
@@ -503,23 +506,28 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "iguanodon", minLevel: 63, maxLevel: 65, weight: 25 },
       { speciesId: "microraptor", minLevel: 62, maxLevel: 64, weight: 20 },
       { speciesId: "deinonychus", minLevel: 63, maxLevel: 65, weight: 15 },
+      { speciesId: "repenomamus", minLevel: 62, maxLevel: 64, weight: 18 },
+      { speciesId: "tupandactylus", minLevel: 63, maxLevel: 65, weight: 8 },
     ],
     habitats: {
       "Iguanodon Glade": [
         { speciesId: "iguanodon", minLevel: 63, maxLevel: 65, weight: 55 },
         { speciesId: "psittacosaurus", minLevel: 62, maxLevel: 64, weight: 30 },
         { speciesId: "deinonychus", minLevel: 63, maxLevel: 65, weight: 15 },
+        { speciesId: "repenomamus", minLevel: 62, maxLevel: 64, weight: 20 },
       ],
       "Feather Canopy": [
         { speciesId: "microraptor", minLevel: 62, maxLevel: 64, weight: 60 },
         { speciesId: "psittacosaurus", minLevel: 62, maxLevel: 64, weight: 25 },
         { speciesId: "deinonychus", minLevel: 63, maxLevel: 65, weight: 15 },
+        { speciesId: "tupandactylus", minLevel: 63, maxLevel: 65, weight: 35 },
       ],
       "Sickle Wood": [
         { speciesId: "deinonychus", minLevel: 63, maxLevel: 65, weight: 50 },
         { speciesId: "psittacosaurus", minLevel: 62, maxLevel: 64, weight: 25 },
         { speciesId: "microraptor", minLevel: 62, maxLevel: 64, weight: 15 },
         { speciesId: "iguanodon", minLevel: 63, maxLevel: 65, weight: 10 },
+        { speciesId: "repenomamus", minLevel: 62, maxLevel: 64, weight: 15 },
       ],
       "Fishing Banks": [
         { speciesId: "baryonyx", minLevel: 64, maxLevel: 66, weight: 45 },
@@ -538,17 +546,21 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "troodon", minLevel: 65, maxLevel: 67, weight: 25 },
       { speciesId: "pachyrhinosaurus", minLevel: 66, maxLevel: 68, weight: 20 },
       { speciesId: "borealopelta", minLevel: 66, maxLevel: 68, weight: 15 },
+      { speciesId: "leaellynasaura", minLevel: 65, maxLevel: 67, weight: 20 },
     ],
     habitats: {
       "Herd Valley": [
         { speciesId: "edmontosaurus", minLevel: 65, maxLevel: 67, weight: 60 },
         { speciesId: "pachyrhinosaurus", minLevel: 66, maxLevel: 68, weight: 25 },
         { speciesId: "troodon", minLevel: 65, maxLevel: 67, weight: 15 },
+        { speciesId: "nanuqsaurus", minLevel: 67, maxLevel: 68, weight: 6 },
       ],
       "Dark Pines": [
         { speciesId: "troodon", minLevel: 65, maxLevel: 67, weight: 55 },
         { speciesId: "borealopelta", minLevel: 66, maxLevel: 68, weight: 25 },
         { speciesId: "edmontosaurus", minLevel: 65, maxLevel: 67, weight: 20 },
+        { speciesId: "leaellynasaura", minLevel: 65, maxLevel: 67, weight: 20 },
+        { speciesId: "nanuqsaurus", minLevel: 67, maxLevel: 68, weight: 12 },
       ],
       "Drowned Ford": [
         { speciesId: "pachyrhinosaurus", minLevel: 66, maxLevel: 68, weight: 55 },
@@ -559,6 +571,7 @@ export const ENCOUNTER_TABLES = {
         { speciesId: "borealopelta", minLevel: 66, maxLevel: 68, weight: 45 },
         { speciesId: "troodon", minLevel: 65, maxLevel: 67, weight: 30 },
         { speciesId: "edmontosaurus", minLevel: 65, maxLevel: 67, weight: 25 },
+        { speciesId: "leaellynasaura", minLevel: 65, maxLevel: 67, weight: 40 },
       ],
     },
   },
@@ -605,17 +618,20 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "velociraptor", minLevel: 72, maxLevel: 74, weight: 30 },
       { speciesId: "oviraptor", minLevel: 72, maxLevel: 74, weight: 25 },
       { speciesId: "deinocheirus", minLevel: 73, maxLevel: 75, weight: 10 },
+      { speciesId: "mononykus", minLevel: 72, maxLevel: 74, weight: 20 },
     ],
     habitats: {
       "Red Cliffs": [
         { speciesId: "velociraptor", minLevel: 72, maxLevel: 74, weight: 50 },
         { speciesId: "protoceratops", minLevel: 72, maxLevel: 74, weight: 35 },
         { speciesId: "oviraptor", minLevel: 72, maxLevel: 74, weight: 15 },
+        { speciesId: "mononykus", minLevel: 72, maxLevel: 74, weight: 25 },
       ],
       "Egg Dunes": [
         { speciesId: "oviraptor", minLevel: 72, maxLevel: 74, weight: 55 },
         { speciesId: "protoceratops", minLevel: 72, maxLevel: 74, weight: 30 },
         { speciesId: "velociraptor", minLevel: 72, maxLevel: 74, weight: 15 },
+        { speciesId: "mononykus", minLevel: 72, maxLevel: 74, weight: 15 },
       ],
       "The Oasis": [
         { speciesId: "deinocheirus", minLevel: 73, maxLevel: 75, weight: 40 },
@@ -675,6 +691,7 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "euoplocephalus", minLevel: 78, maxLevel: 80, weight: 25 },
       { speciesId: "quetzalcoatlus", minLevel: 78, maxLevel: 80, weight: 20 },
       { speciesId: "carcharodontosaurus", minLevel: 79, maxLevel: 80, weight: 5 },
+      { speciesId: "amargasaurus", minLevel: 78, maxLevel: 80, weight: 18 },
     ],
     habitats: {
       "Giants' Walk": [
@@ -691,11 +708,13 @@ export const ENCOUNTER_TABLES = {
         { speciesId: "quetzalcoatlus", minLevel: 78, maxLevel: 80, weight: 55 },
         { speciesId: "euoplocephalus", minLevel: 78, maxLevel: 80, weight: 35 },
         { speciesId: "carnotaurus", minLevel: 78, maxLevel: 80, weight: 10 },
+        { speciesId: "amargasaurus", minLevel: 78, maxLevel: 80, weight: 30 },
       ],
       "Line's End": [
         { speciesId: "argentinosaurus", minLevel: 78, maxLevel: 80, weight: 40 },
         { speciesId: "quetzalcoatlus", minLevel: 78, maxLevel: 80, weight: 30 },
         { speciesId: "euoplocephalus", minLevel: 78, maxLevel: 80, weight: 30 },
+        { speciesId: "amargasaurus", minLevel: 78, maxLevel: 80, weight: 20 },
       ],
     },
   },
@@ -706,19 +725,23 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "gastornis", minLevel: 81, maxLevel: 83, weight: 45 },
       { speciesId: "titanoboa", minLevel: 81, maxLevel: 83, weight: 35 },
       { speciesId: "andrewsarchus", minLevel: 82, maxLevel: 84, weight: 20 },
+      { speciesId: "titanomyrma", minLevel: 81, maxLevel: 83, weight: 20 },
     ],
     habitats: {
       "Coal Pools": [
         { speciesId: "titanoboa", minLevel: 81, maxLevel: 83, weight: 70 },
         { speciesId: "gastornis", minLevel: 81, maxLevel: 83, weight: 30 },
+        { speciesId: "ambulocetus", minLevel: 81, maxLevel: 83, weight: 30 },
       ],
       "Beak Thicket": [
         { speciesId: "gastornis", minLevel: 81, maxLevel: 83, weight: 75 },
         { speciesId: "titanoboa", minLevel: 81, maxLevel: 83, weight: 25 },
+        { speciesId: "titanomyrma", minLevel: 81, maxLevel: 83, weight: 30 },
       ],
       "Old Bank": [
         { speciesId: "andrewsarchus", minLevel: 82, maxLevel: 84, weight: 55 },
         { speciesId: "gastornis", minLevel: 81, maxLevel: 83, weight: 45 },
+        { speciesId: "ambulocetus", minLevel: 82, maxLevel: 84, weight: 20 },
       ],
       "Tooth Bay": [
         { speciesId: "basilosaurus", minLevel: 82, maxLevel: 84, weight: 92 },
@@ -734,6 +757,7 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "glyptodon", minLevel: 84, maxLevel: 86, weight: 30 },
       { speciesId: "paraceratherium", minLevel: 85, maxLevel: 87, weight: 20 },
       { speciesId: "thylacoleo", minLevel: 84, maxLevel: 86, weight: 20 },
+      { speciesId: "argentavis", minLevel: 84, maxLevel: 86, weight: 12 },
     ],
     habitats: {
       "Browse Wood": [
@@ -745,6 +769,7 @@ export const ENCOUNTER_TABLES = {
         { speciesId: "phorusrhacos", minLevel: 84, maxLevel: 86, weight: 55 },
         { speciesId: "thylacoleo", minLevel: 84, maxLevel: 86, weight: 30 },
         { speciesId: "glyptodon", minLevel: 84, maxLevel: 86, weight: 15 },
+        { speciesId: "argentavis", minLevel: 84, maxLevel: 86, weight: 25 },
       ],
       "Burrow Banks": [
         { speciesId: "glyptodon", minLevel: 84, maxLevel: 86, weight: 50 },
@@ -760,16 +785,20 @@ export const ENCOUNTER_TABLES = {
       { speciesId: "coelodonta", minLevel: 87, maxLevel: 89, weight: 40 },
       { speciesId: "megaloceros", minLevel: 87, maxLevel: 89, weight: 35 },
       { speciesId: "mammuthus", minLevel: 88, maxLevel: 90, weight: 25 },
+      { speciesId: "panthera", minLevel: 87, maxLevel: 89, weight: 12 },
+      { speciesId: "castoroides", minLevel: 87, maxLevel: 89, weight: 10 },
     ],
     habitats: {
       "Mammoth Walk": [
         { speciesId: "mammuthus", minLevel: 88, maxLevel: 90, weight: 55 },
-        { speciesId: "coelodonta", minLevel: 87, maxLevel: 89, weight: 30 },
-        { speciesId: "smilodon", minLevel: 87, maxLevel: 89, weight: 15 },
+        { speciesId: "coelodonta", minLevel: 87, maxLevel: 89, weight: 20 },
+        { speciesId: "panthera", minLevel: 87, maxLevel: 89, weight: 15 },
+        { speciesId: "smilodon", minLevel: 87, maxLevel: 89, weight: 10 },
       ],
       "Antler Flats": [
         { speciesId: "megaloceros", minLevel: 87, maxLevel: 89, weight: 65 },
         { speciesId: "coelodonta", minLevel: 87, maxLevel: 89, weight: 35 },
+        { speciesId: "castoroides", minLevel: 87, maxLevel: 89, weight: 30 },
       ],
       "Sabre Rocks": [
         { speciesId: "smilodon", minLevel: 87, maxLevel: 89, weight: 65 },
