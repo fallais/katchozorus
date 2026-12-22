@@ -1,0 +1,21 @@
+name: Translation mistake
+description: A text is wrong, unclear or sounds strange
+title: "Translation: "
+body:
+  - type: input
+    id: language
+    attributes:
+      label: Language
+    validations:
+      required: true
+  - type: textarea
+    id: text
+    attributes:
+      label: Which text is wrong?
+      description: Copy it here or add a screenshot, and tell us where you saw it.
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: What should it say?
