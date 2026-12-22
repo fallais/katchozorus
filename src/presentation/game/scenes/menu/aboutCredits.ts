@@ -15,7 +15,7 @@ const PAGE = MENU_LAYOUT.page;
 export const ABOUT_LAYOUT = {
   padding: 18,
   titleScale: 2,
-  creditsY: PAGE.y + 70,
+  creditsY: PAGE.y + 58,
   hintY: PAGE.y + PAGE.height - 24,
 } as const;
 

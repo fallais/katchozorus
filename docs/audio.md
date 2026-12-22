@@ -11,24 +11,25 @@
 
 ## Chosen
 
-| Use                                       | Track                                                                                                                              | License   | Notes                                                       |
-| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | --------- | ----------------------------------------------------------- |
-| Main theme, menus                         | [Bumba Crossing](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500031), Kevin MacLeod                           | CC-BY 4.0 | First 2:27 only, faded out; it turns energetic after        |
-| Jungle (Verdant Hollow, the start region) | [Tranquil Fields (Peaceful, Loop Ready)](https://creatorchords.com/music/tranquil-fields-peaceful-loop-ready/), Alexander Nakarada | CC-BY 4.0 | Ready to loop. A paid license ($20) only removes the credit |
-| Highland                                  | [Borealis](https://www.scottbuckley.com.au/library/borealis/), Scott Buckley                                                       | CC-BY 4.0 |                                                             |
-| Plains (Longneck Plains, Lastwater Basin) | [Invocation](https://www.scottbuckley.com.au/library/invocation/), Scott Buckley                                                   | CC-BY 4.0 | Solemn. A gentle swell from 1:20 to 2:16, no cut needed     |
-| Marsh (Mirefen)                           | [Thunderbird](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600017), Kevin MacLeod                              | CC-BY 4.0 | Bass flute and drones. Ends at 5:56, before its silence     |
-| Shore (Saltreef, Tidewalk)                | [Healing](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200048), Kevin MacLeod                                  | CC-BY 4.0 | Flute, guitar and strings                                   |
-| Badlands (Redcrag)                        | [River Fire](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700055), Kevin MacLeod                               | CC-BY 4.0 | Flute and hand drums                                        |
-| Tundra (Mammoth Steppe)                   | [Permafrost](https://www.scottbuckley.com.au/library/permafrost/), Scott Buckley                                                   | CC-BY 4.0 | Ambient strings and solo violin, ebbing. Silent ends cut    |
-| Every battle                              | [Battle Loop](https://creatorchords.com/music/battle-loop/), Alexander Nakarada                                                    | CC-BY 4.0 | A 57 s loop, 134 BPM, heavy percussion                      |
+| Use                                       | Track                                                                                                                              | License   | Notes                                                           |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | --------- | --------------------------------------------------------------- |
+| Main theme, menus                         | [Bumba Crossing](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500031), Kevin MacLeod                           | CC-BY 4.0 | First 2:27 only, faded out; it turns energetic after            |
+| Jungle (Verdant Hollow, the start region) | [Tranquil Fields (Peaceful, Loop Ready)](https://creatorchords.com/music/tranquil-fields-peaceful-loop-ready/), Alexander Nakarada | CC-BY 4.0 | Ready to loop. A paid license ($20) only removes the credit     |
+| Highland                                  | [Borealis](https://www.scottbuckley.com.au/library/borealis/), Scott Buckley                                                       | CC-BY 4.0 |                                                                 |
+| Plains (Longneck Plains, Lastwater Basin) | [Invocation](https://www.scottbuckley.com.au/library/invocation/), Scott Buckley                                                   | CC-BY 4.0 | Solemn. A gentle swell from 1:20 to 2:16, no cut needed         |
+| Marsh (Mirefen)                           | [Thunderbird](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600017), Kevin MacLeod                              | CC-BY 4.0 | Bass flute and drones. Ends at 5:56, before its silence         |
+| Shore (Saltreef, Tidewalk)                | [Healing](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200048), Kevin MacLeod                                  | CC-BY 4.0 | Flute, guitar and strings                                       |
+| Badlands (Redcrag)                        | [River Fire](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700055), Kevin MacLeod                               | CC-BY 4.0 | Flute and hand drums                                            |
+| Desert (The Dry Heart, Flaming Cliffs)    | [Tranquil Fields (Eastern, Loop Ready)](https://creatorchords.com/music/tranquil-fields-eastern-loop-ready/), Alexander Nakarada   | CC-BY 4.0 | Ready to loop. A Middle Eastern arrangement of the jungle track |
+| Tundra (Mammoth Steppe)                   | [Permafrost](https://www.scottbuckley.com.au/library/permafrost/), Scott Buckley                                                   | CC-BY 4.0 | Ambient strings and solo violin, ebbing. Silent ends cut        |
+| Every battle                              | [Battle Loop](https://creatorchords.com/music/battle-loop/), Alexander Nakarada                                                    | CC-BY 4.0 | A 57 s loop, 134 BPM, heavy percussion                          |
 
 Credit lines asked by the artists:
 
 - `"Bumba Crossing" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/`
 - `"Thunderbird" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/`
 - `"Healing"` and `"River Fire"`: the same form as Thunderbird.
-- `Music: Tranquil Fields (Peaceful - Loop Ready) by Alexander Nakarada (https://creatorchords.com) Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0) https://creativecommons.org/licenses/by/4.0/`
+- `Music: Tranquil Fields (Peaceful - Loop Ready) by Alexander Nakarada (https://creatorchords.com) Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0) https://creativecommons.org/licenses/by/4.0/` (same form for the Eastern version)
 - `'Borealis' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au` (same form for Invocation and Permafrost)
 
 ## Sound effects
@@ -68,7 +69,6 @@ Kevin MacLeod's three dinosaur-inspired percussion pieces, all CC-BY 4.0 on inco
 
 ## Still to find
 
-- Music for the desert theme, silent for now.
 - Sound effects: steps, a sound per move type, creature cries, doors and caves.
 
 ## Sources

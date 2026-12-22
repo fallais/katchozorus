@@ -79,6 +79,14 @@ export const MUSIC_TRACKS = [
     excerpt: false,
   }),
   track({
+    id: "tranquil-fields-eastern",
+    title: "Tranquil Fields (Eastern - Loop Ready)",
+    artist: "Alexander Nakarada",
+    license: "CC BY 4.0",
+    source: "https://creatorchords.com/music/tranquil-fields-eastern-loop-ready/",
+    excerpt: false,
+  }),
+  track({
     id: "battle-loop",
     title: "Battle Loop",
     artist: "Alexander Nakarada",
@@ -102,6 +110,7 @@ const THEME_MUSIC: Readonly<Partial<Record<Theme, MusicTrackId>>> = {
   badlands: "river-fire",
   plains: "invocation",
   highland: "borealis",
+  desert: "tranquil-fields-eastern",
   tundra: "permafrost",
 };
 

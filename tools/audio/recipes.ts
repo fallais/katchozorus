@@ -66,6 +66,13 @@ export const MUSIC_RECIPES: Readonly<Record<MusicTrackId, MusicRecipe>> = {
     start: 1.3,
     end: 445.8,
   },
+  // Published as a seamless loop too; the same pads as the peaceful version, so the same trim.
+  "tranquil-fields-eastern": {
+    trimDb: -3,
+    download:
+      "https://d19p7hqu4j8vx0.cloudfront.net/media/media/data/mp3s/Tranquil_Fields_Eastern_-_Loop_Ready.mp3",
+    sha256: "6544c90f083f5a2d2b8b247a99db99d7c1ad206698116328c25b6bafd224bf1a",
+  },
   // Published as a seamless loop: no cut.
   "battle-loop": {
     download: "https://d19p7hqu4j8vx0.cloudfront.net/media/media/Battle_Loop.mp3",
