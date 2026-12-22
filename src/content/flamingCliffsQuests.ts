@@ -2,7 +2,7 @@ import type { QuestContent } from "./questContent";
 
 /**
  * Duneholm's errands: a traders' tale of a beaked gold guardian traced to the frill-faces' skulls,
- * and the rest of a beast a digger's grandfather knew only by its arms.
+ * the rest of a beast a digger's grandfather knew only by its arms, and a runner with one finger.
  */
 export const FLAMING_CLIFFS_QUESTS: readonly QuestContent[] = [
   {
@@ -85,6 +85,66 @@ export const FLAMING_CLIFFS_QUESTS: readonly QuestContent[] = [
           "Alors voilà le reste. Une bosse comme une voile, un bec de canard pour filtrer l'eau, des pieds comme des plateaux pour marcher dans la boue. Rien à voir avec ce que dessinait grand-père.",
           "Et écoute : ça cliquette quand il bouge. Des pierres, dans son ventre, des centaines, pour broyer ce qu'il mange.",
           "Il a dessiné un monstre tout l'hiver. Je graverai le vrai sur sa pierre.",
+        ],
+      },
+    },
+  },
+  {
+    id: "one-finger",
+    giverId: "ilo",
+    turnInId: "ilo",
+    requires: ["a-beak-and-four-legs"],
+    level: 74,
+    objectives: [
+      {
+        kind: "catch",
+        speciesId: "mononykus",
+        mapId: "flaming-cliffs",
+        count: 1,
+      },
+    ],
+    reward: {
+      xp: 9200,
+      money: 2050,
+      items: {
+        "eggshell-grit": 2,
+      },
+    },
+    text: {
+      en: {
+        title: "One Finger",
+        offer: [
+          "I've got a new one, and it's not a story this time. Look at this track. Two feet, two feet, two feet, then it stops at a termite mound, and there's a hole. One round hole. As if somebody poked it.",
+          "I tried it with my finger. The mound is as hard as a pot! I hurt my finger.",
+          "So who's got a finger like that? Catch it. And I want to see it do it.",
+        ],
+        accepted:
+          "They run between the mounds, by the red cliffs and out in the scrub. You won't catch it by running.",
+        summary:
+          "Something in the Flaming Cliffs opens termite mounds with a single round hole. Tame a Mononykus there and bring it to Ilo at Duneholm.",
+        reminder: "The one that pokes holes. Look for a mound with a hole in it.",
+        complete: [
+          "That's its whole arm? It's shorter than my hand! And there's just the one big claw on the end, like a... like a thumb that ate the others.",
+          "Now show me. Lean in, chest right up against it... crack! Oh, it's strong! And now it's just licking them up.",
+          "Everyone here says a hunter needs long arms and lots of claws. This one kept one claw and got very good at it. I'm going to tell that story. It's even true.",
+        ],
+      },
+      fr: {
+        title: "Un seul doigt",
+        offer: [
+          "J'en ai une nouvelle, et ce n'est pas une légende, cette fois. Regarde cette piste. Deux pattes, deux pattes, deux pattes, puis ça s'arrête à une termitière, et il y a un trou. Un seul trou, tout rond. Comme si quelqu'un avait mis le doigt dedans.",
+          "J'ai essayé avec le mien. La termitière est dure comme un pot ! Je me suis fait mal au doigt.",
+          "Alors qui a un doigt pareil ? Attrape-le. Et je veux le voir faire.",
+        ],
+        accepted:
+          "Ils courent d'une termitière à l'autre, près des falaises rouges et dans les broussailles. Tu ne l'auras pas à la course.",
+        summary:
+          "Dans les Flaming Cliffs, quelque chose ouvre les termitières d'un seul trou rond. Apprivoise un Mononykus là-bas et amène-le à Ilo, à Duneholm.",
+        reminder: "Celui qui fait des trous. Cherche une termitière percée.",
+        complete: [
+          "C'est tout son bras ? Il est plus court que ma main ! Et il y a juste une grosse griffe au bout, comme... comme un pouce qui aurait mangé les autres.",
+          "Maintenant, montre-moi. Il se penche, la poitrine tout contre... crac ! Oh, il est fort ! Et maintenant, il n'a plus qu'à lécher.",
+          "Tout le monde ici dit qu'un chasseur a besoin de longs bras et de plein de griffes. Lui, il en a gardé une seule, et il s'en sert très bien. Je vais raconter cette histoire-là. En plus, elle est vraie.",
         ],
       },
     },

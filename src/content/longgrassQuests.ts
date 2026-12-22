@@ -2,7 +2,7 @@ import type { QuestContent } from "./questContent";
 
 /**
  * Tallgate's errands: a shell taken for a hut, a tunnel with claw marks, a climbing hunter with a pouch,
- * and the grass that grows its own sand.
+ * the grass that grows its own sand, and a shadow that never flaps.
  */
 export const LONGGRASS_QUESTS: readonly QuestContent[] = [
   {
@@ -239,6 +239,67 @@ export const LONGGRASS_QUESTS: readonly QuestContent[] = [
           "Crac. Crac. Crac... et crac. Les quatre.",
           "Alors l'herbe se défend. Elle fabrique son propre sable, pour user ceux qui la mangent. Et les brouteurs répondent avec des dents plus hautes. Et c'est quand même l'herbe qui gagne, parce qu'elle pousse par le bas : on lui coupe la tête et ça lui est égal.",
           "J'aime cette herbe. C'est une plante de marchand. Chacun croit avoir fait la bonne affaire.",
+        ],
+      },
+    },
+  },
+  {
+    id: "something-to-report",
+    giverId: "joss",
+    turnInId: "joss",
+    requires: ["the-thumb-and-the-pouch"],
+    level: 87,
+    objectives: [
+      {
+        kind: "catch",
+        speciesId: "argentavis",
+        mapId: "longgrass",
+        count: 1,
+      },
+    ],
+    reward: {
+      xp: 14100,
+      money: 3150,
+      items: {
+        "feather-amber-lure": 1,
+      },
+    },
+    text: {
+      en: {
+        title: "Something to Report",
+        offer: [
+          "Something to report. First time in eleven years. A shadow crossed the gate at noon. It went over me, then the hut, then the other hut. One shadow.",
+          "I looked up and there was a bird. I counted to a hundred. It didn't flap. Not once. I don't trust anything that big that isn't working for it.",
+          "I watch the ground. That's the job. Nobody told me about the sky. Get me one of those.",
+        ],
+        accepted: "The flats over the river. Look for where the others are looking up.",
+        summary:
+          "A bird with a shadow as long as two huts keeps circling Tallgate without flapping. Tame an Argentavis in the Longgrass and bring it to Joss at the east gate.",
+        reminder:
+          "The big glider, from the flats. I'm watching up as well now. It's hard on the neck.",
+        complete: [
+          "Arms out. No, wider. I'd need four of me, end to end. And it weighs what I weigh! How does that get off the ground?",
+          "Oh. It's waiting for the wind. There it goes, down the slope, running... running... and it's just stopped running. It's up. It never lifted a wing, it let the hill do it.",
+          "It isn't after us, either. It looks for what's already dead. So if it circles over my gate, all it means is that I've been standing too still. I'll walk about a bit.",
+        ],
+      },
+      fr: {
+        title: "Quelque chose à signaler",
+        offer: [
+          "Quelque chose à signaler. La première fois en onze ans. Une ombre a traversé la porte à midi. Elle est passée sur moi, puis sur la hutte, puis sur l'autre hutte. Une seule ombre.",
+          "J'ai levé les yeux, et c'était un oiseau. J'ai compté jusqu'à cent. Pas un battement d'ailes. Pas un. Je me méfie d'une bête aussi grosse qui ne se fatigue pas.",
+          "Moi, je surveille le sol. C'est le métier. Personne ne m'a parlé du ciel. Attrape-m'en un.",
+        ],
+        accepted:
+          "La plaine, de l'autre côté de la rivière. Cherche l'endroit où les autres bêtes lèvent la tête.",
+        summary:
+          "Un oiseau à l'ombre longue comme deux huttes tourne au-dessus de Tallgate sans battre des ailes. Apprivoise un Argentavis dans le Longgrass et amène-le à Joss, à la porte est.",
+        reminder:
+          "Le grand planeur, de la plaine. Maintenant, je surveille aussi en haut. C'est dur pour la nuque.",
+        complete: [
+          "Les bras écartés. Non, plus que ça. Il m'en faudrait quatre comme moi, bout à bout. Et il pèse autant que moi ! Comment ça décolle, un truc pareil ?",
+          "Oh. Il attend le vent. Le voilà parti dans la pente, il court... il court... et il ne court plus. Il est en l'air. Il n'a pas donné un coup d'aile, c'est la colline qui a fait le travail.",
+          "Et il n'en a pas après nous. Il cherche ce qui est déjà mort. S'il tourne au-dessus de ma porte, ça veut juste dire que je ne bouge plus assez. Je vais marcher un peu.",
         ],
       },
     },

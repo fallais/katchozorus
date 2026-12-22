@@ -2,7 +2,7 @@ import { crop, noise, outline, Painter, speckle, type Point } from "../painter";
 import { INK, PALETTE, WHITE } from "../palette";
 import { hex, mix, PixelImage, type Rgba } from "../pixelImage";
 import { S, twoTiles, type Draw } from "./common";
-import { ashenNeedles, clay, grass, needles, sand, snow } from "./ground";
+import { ashenNeedles, clay, grass, needles, redEarth, sand, snow } from "./ground";
 
 const H = S * 2;
 
@@ -450,4 +450,157 @@ export function bloomTree(): readonly (readonly Draw[])[] {
       };
     }),
   );
+}
+
+/** The first tree: a straight woody trunk under tiers of flat branches leaved like ferns. */
+export const FIRST_TREE = twoTiles(redEarth, (canvas) => {
+  groundShadow(canvas, PALETTE.redEarth, 10);
+  const tree = new PixelImage(S, H);
+  const p = new Painter(tree);
+  p.polygon(
+    [
+      [11, 60],
+      [21, 60],
+      [18, 12],
+      [15, 12],
+    ],
+    PALETTE.trunk,
+  );
+  p.rect(17, 24, 2, 34, PALETTE.trunkDark);
+  const colors = {
+    frond: PALETTE.horsetail,
+    dark: PALETTE.horsetailDark,
+    light: PALETTE.reedLight,
+  };
+  for (const [y, reach] of [
+    [38, 13],
+    [27, 14],
+    [17, 11],
+    [9, 7],
+  ] as const) {
+    frondCrown(
+      tree,
+      [16, y],
+      [
+        [16 - reach, y + 6],
+        [16 + reach, y + 6],
+      ],
+      colors,
+    );
+  }
+  outline(tree);
+  canvas.blit(tree, 0, 0);
+});
+
+const SCALE_BARK = hex("#7c7a5c");
+const SCALE_BARK_DARK = hex("#4e4c38");
+const SCALE_BARK_LIGHT = hex("#a09c76");
+
+/** The diamond scars old leaves leave behind, cut into whatever bark is already drawn. */
+function leafScars(image: PixelImage): void {
+  for (let y = 0; y < image.height; y += 1) {
+    for (let x = 0; x < image.width; x += 1) {
+      if (!image.get(x, y)) continue;
+      const rising = (x + y) % 6 === 0;
+      const falling = (((x - y) % 6) + 6) % 6 === 0;
+      if (rising || falling) image.set(x, y, SCALE_BARK_DARK);
+      else if ((x + y) % 6 === 3 && (((x - y) % 6) + 6) % 6 === 3) {
+        image.set(x, y, SCALE_BARK_LIGHT);
+      }
+    }
+  }
+}
+
+/** A scale tree: one bare trunk patterned like a lizard, forking only at the top into grassy tufts. */
+export const SCALE_TREE = twoTiles(needles, (canvas) => {
+  groundShadow(canvas, PALETTE.needles, 11);
+  const trunk = new PixelImage(S, H);
+  const t = new Painter(trunk);
+  t.polygon(
+    [
+      [8, 60],
+      [24, 60],
+      [20, 50],
+      [19, 18],
+      [13, 18],
+      [12, 50],
+    ],
+    SCALE_BARK,
+  );
+  leafScars(trunk);
+  t.line([15, 20], [8, 12], 3, SCALE_BARK);
+  t.line([17, 20], [24, 11], 3, SCALE_BARK);
+  outline(trunk);
+  canvas.blit(trunk, 0, 0);
+
+  const crown = new PixelImage(S, H);
+  const p = new Painter(crown);
+  for (const [cx, cy] of [
+    [7, 11],
+    [25, 10],
+    [16, 8],
+  ] as const) {
+    for (const [dx, dy] of [
+      [-7, 4],
+      [-6, -2],
+      [-3, -6],
+      [0, -8],
+      [3, -6],
+      [6, -2],
+      [7, 4],
+    ] as const) {
+      p.line([cx, cy], [cx + dx, cy + dy], 2, PALETTE.conifer);
+      p.line([cx, cy - 1], [cx + dx * 0.8, cy + dy * 0.8 - 1], 1, PALETTE.fernLight);
+    }
+  }
+  outline(crown);
+  canvas.blit(crown, 0, 0);
+});
+
+/** A length of fallen scale tree lying across the forest floor. */
+export function scaleLog(tile: PixelImage): void {
+  needles(tile);
+  new Painter(tile).ellipse([16, 26], 16, 3, mix(PALETTE.needles, INK, 0.35));
+  const log = new PixelImage(S, S);
+  new Painter(log).line([6, 17], [26, 17], 14, SCALE_BARK);
+  leafScars(log);
+  const p = new Painter(log);
+  p.ellipse([26, 17], 4, 7, SCALE_BARK_LIGHT);
+  p.ellipse([26, 17], 2.5, 5, mix(PALETTE.trunkDark, INK, 0.4));
+  outline(log);
+  tile.blit(log, 0, 0);
+}
+
+/** The middle of a fallen scale tree, so long trunks can be laid end to end before their broken end. */
+export function scaleTrunk(tile: PixelImage): void {
+  needles(tile);
+  new Painter(tile).rect(0, 23, S, 6, mix(PALETTE.needles, INK, 0.35));
+  const log = new PixelImage(S, S);
+  new Painter(log).rect(0, 10, S, 14, SCALE_BARK);
+  leafScars(log);
+  outline(log);
+  tile.blit(log, 0, 0);
+}
+
+/** The stump of a scale tree, rotted hollow, with a dry floor inside. */
+export function scaleStump(tile: PixelImage): void {
+  needles(tile);
+  new Painter(tile).ellipse([16, 28], 13, 3, mix(PALETTE.needles, INK, 0.35));
+  const stump = new PixelImage(S, S);
+  new Painter(stump).polygon(
+    [
+      [6, 9],
+      [26, 9],
+      [29, 29],
+      [3, 29],
+    ],
+    SCALE_BARK,
+  );
+  leafScars(stump);
+  const p = new Painter(stump);
+  p.ellipse([16, 9], 10, 4.5, SCALE_BARK_LIGHT);
+  p.ellipse([16, 9], 7.5, 3, mix(PALETTE.trunkDark, INK, 0.4));
+  p.ellipse([15, 10], 2, 1.2, PALETTE.bone);
+  outline(stump);
+  tile.blit(stump, 0, 0);
 }

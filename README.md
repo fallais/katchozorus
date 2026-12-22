@@ -23,10 +23,10 @@
   <img src=".github/screenshots/battle.png" alt="A battle against a wild Pteranodon" width="49%">
 </p>
 
-Tame and train more than 150 real species, from Cambrian sea creatures to the last dinosaurs and the mammoths that came after. Cross the Jurassic forests of Laurasia, the Permian and Triassic deserts of Pangaea, the Cretaceous plains of Laramidia and the Ice Age steppe of Beringia, follow an Allosaurus from village to village, and learn something true from the fossils with every animal you meet.
+Tame and train more than 150 real species, from Cambrian sea creatures to the last dinosaurs and the mammoths that came after. Cross the Jurassic forests of Laurasia, the Permian and Triassic deserts of Pangaea, the Cretaceous plains of Laramidia and the Ice Age steppe of Beringia, climb down to the first seas and coal forests of Laurussia, follow an Allosaurus from village to village, and learn something true from the fossils with every animal you meet.
 
 - **Real animals**: each one with its true period, size and a fact from the fossil record.
-- **Four lost worlds**: 28 regions, each with its own wildlife, villages and story.
+- **Five lost worlds**: 31 regions, each with its own wildlife, villages and story.
 - **Trades**: gather herbs, mine flint and amber, dig up fossils, and find the masters who teach you more.
 - **Plays anywhere**: keyboard or touch controls, on a phone, a tablet or a computer, in English or French.
 - **Your save stays yours**: kept in your browser, or backed up online with a sign-in link sent by email.

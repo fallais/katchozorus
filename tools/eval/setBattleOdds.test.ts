@@ -46,4 +46,9 @@ describe("setBattleCurve", () => {
     expect(first[0]?.winRate).toBe(0);
     expect(first.at(-1)?.winRate).toBe(1);
   });
+
+  it("stops at the highest level a team can reach", () => {
+    const late = setBattleCurve({ ...setBattle, level: 98 }, setup, 1, catalog, createSeededRng(7));
+    expect(late.at(-1)?.level).toBe(100);
+  });
 });

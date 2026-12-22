@@ -143,4 +143,53 @@ export const PANTHALASSA_QUESTS: readonly QuestContent[] = [
       },
     },
   },
+  {
+    id: "the-curl-of-teeth",
+    giverId: "imke",
+    turnInId: "imke",
+    requires: ["little-swimmers"],
+    level: 55,
+    objectives: [
+      { kind: "defeat", speciesId: "helicoprion", mapId: "panthalassa-reach", count: 1 },
+    ],
+    reward: { xp: 5100, money: 1050, items: { "disc-lure": 1 } },
+    text: {
+      en: {
+        title: "The Curl of Teeth",
+        offer: [
+          "This fell out of the cliff at the last storm. It's a spiral, like the shells some people string. Only run your finger along it. Careful!",
+          "They're teeth. A hundred or more, the big ones on the outside, and they get smaller and smaller the further in they go, until they're like sand. Nobody can tell me where on a fish you'd put a thing like that. On its nose? On its tail?",
+          "The fishers say there's one at the mouth of the bay. If it comes at you, try to look at its face.",
+        ],
+        accepted:
+          "The Bay Mouth, out where the big swimmers go. Look at the bottom jaw. No, look at everything.",
+        summary:
+          "Imke has a spiral made of teeth and can't guess where it goes on a fish. Defeat a Helicoprion at the Bay Mouth in Panthalassa Reach, then tell Imke what you saw.",
+        reminder: "The fish with the spiral, at the mouth of the bay.",
+        complete: [
+          "In the bottom jaw? In the middle, standing up, like a wheel in a slot? And none on top at all?",
+          "Then I see it. It never drops a tooth. New ones come up behind and push the old ones forward and under, round and round, and it keeps them all. The little ones in the middle are its baby teeth!",
+          "Every tooth it ever had, in order. I wish I'd kept mine like that.",
+        ],
+      },
+      fr: {
+        title: "La spirale de dents",
+        offer: [
+          "C'est tombé de la falaise à la dernière tempête. Une spirale, comme les coquilles que certains enfilent. Mais passe ton doigt dessus. Attention !",
+          "Ce sont des dents. Une centaine ou plus, les grandes à l'extérieur, et plus on va vers le centre, plus elles sont petites, jusqu'à ressembler à du sable. Personne ne sait me dire où on mettrait ça sur un poisson. Sur le nez ? Sur la queue ?",
+          "D'après les pêcheurs, il y en a un à l'entrée de la baie. S'il vient sur toi, essaie de regarder sa tête.",
+        ],
+        accepted:
+          "La Bay Mouth, là où vont les grands nageurs. Regarde la mâchoire du bas. Non, regarde tout.",
+        summary:
+          "Imke a une spirale faite de dents et ne devine pas où elle va sur un poisson. Bats un Helicoprion à la Bay Mouth, dans Panthalassa Reach, puis raconte à Imke ce que tu as vu.",
+        reminder: "Le poisson à la spirale, à l'entrée de la baie.",
+        complete: [
+          "Dans la mâchoire du bas ? Au milieu, debout, comme une roue dans une fente ? Et rien du tout en haut ?",
+          "Alors je vois. Il ne perd jamais une dent. Les nouvelles poussent derrière et repoussent les vieilles vers l'avant et en dessous, en rond, encore et encore, et il les garde toutes. Les petites du milieu, ce sont ses dents de lait !",
+          "Toutes les dents qu'il a jamais eues, dans l'ordre. J'aurais aimé garder les miennes comme ça.",
+        ],
+      },
+    },
+  },
 ];

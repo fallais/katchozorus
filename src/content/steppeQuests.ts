@@ -1,7 +1,8 @@
 import type { QuestContent } from "./questContent";
 
 /**
- * Bonehall's errands: a horn worn flat by snow, antlers dropped like leaves, and red for the painted wall.
+ * Bonehall's errands: a horn worn flat by snow, antlers dropped like leaves, red for the painted wall,
+ * a giant beaver that fells no trees, and lions painted without a mane.
  */
 export const STEPPE_QUESTS: readonly QuestContent[] = [
   {
@@ -177,6 +178,127 @@ export const STEPPE_QUESTS: readonly QuestContent[] = [
           "Regarde, un troupeau, ça se fait comme ça. Tu en dessines un en entier, et après seulement les dos, l'un derrière l'autre, et on dirait qu'ils marchent.",
           "Celui-là, j'ai mis ses pattes deux fois. Tiens la lampe et bouge-la. Tu vois ? Il court !",
           "Un jour, quelqu'un entrera ici avec une lampe, et il n'aura jamais vu de mammouth. Je veux qu'il sache comment ils bougeaient.",
+        ],
+      },
+    },
+  },
+  {
+    id: "no-stumps",
+    giverId: "vigg",
+    turnInId: "vigg",
+    requires: ["the-worn-horn"],
+    level: 88,
+    objectives: [
+      {
+        kind: "show",
+        speciesId: "castoroides",
+        count: 1,
+      },
+    ],
+    reward: {
+      xp: 14700,
+      money: 3300,
+      items: {
+        "new-grass-wrap": 1,
+      },
+    },
+    text: {
+      en: {
+        title: "No Stumps",
+        offer: [
+          "Come and see this tooth. I found it in the river gravel. As long as my hand, and curved, and ridged all down the front. You know what has teeth like that? A beaver.",
+          "Now think how big the beaver is. And think how much wood I burn in a winter, and how far I walk for it. A beast like that could drop me a tree a day!",
+          "I've been up and down that river looking for its stumps. I can't find one. Bring me the beaver, and I'll ask it.",
+        ],
+        accepted:
+          "The river, by the Antler Flats. It sounds like somebody slapping the water with a plank.",
+        summary:
+          "Vigg found a giant beaver's tooth and hopes its owner can fell trees for him. Tame a Castoroides in the Mammoth Steppe and show it to Vigg at Bonehall.",
+        reminder:
+          "The big swimmer, from the river by the Antler Flats. I've cleared a space for the wood.",
+        complete: [
+          "All right, friend. Here's a log. A good one... It sniffed it. It's walked round it. It's gone back in the water, and it's eating weeds.",
+          "And look at the end of that tooth. Round and blunt. A little beaver's is like a chisel. You couldn't cut kindling with this one.",
+          "So it's as big as a bear, it's got teeth like axes, and all it wants is salad. I had the woodpile all planned out, too. Go on, sit down. We'll burn the log.",
+        ],
+      },
+      fr: {
+        title: "Pas une souche",
+        offer: [
+          "Viens voir cette dent. Je l'ai trouvée dans le gravier de la rivière. Longue comme ma main, courbe, et striée sur tout le devant. Tu sais qui a des dents comme ça ? Un castor.",
+          "Maintenant, imagine la taille du castor. Et pense à tout le bois que je brûle en un hiver, et au chemin que je fais pour le trouver. Une bête pareille m'abattrait un arbre par jour !",
+          "J'ai longé toute la rivière pour chercher ses souches. Je n'en trouve pas une. Amène-moi le castor, je lui demanderai.",
+        ],
+        accepted:
+          "La rivière, près des Antler Flats. On dirait quelqu'un qui frappe l'eau avec une planche.",
+        summary:
+          "Vigg a trouvé une dent de castor géant et espère que son propriétaire abattra des arbres pour lui. Apprivoise un Castoroides dans la Mammoth Steppe et montre-le à Vigg, à Bonehall.",
+        reminder:
+          "Le gros nageur, de la rivière, près des Antler Flats. J'ai fait de la place pour le bois.",
+        complete: [
+          "Bon, l'ami. Voilà une bûche. Une belle... Il l'a reniflée. Il en a fait le tour. Il est retourné dans l'eau, et il mange des herbes.",
+          "Et regarde le bout de cette dent. Rond et émoussé. Celle d'un petit castor, c'est un ciseau. Avec celle-là, on ne couperait pas du petit bois.",
+          "Alors il est gros comme un ours, il a des dents comme des haches, et tout ce qu'il veut, c'est de la salade. Moi qui avais déjà prévu le tas de bois. Allez, assieds-toi. On va brûler la bûche.",
+        ],
+      },
+    },
+  },
+  {
+    id: "no-mane",
+    giverId: "etta",
+    turnInId: "etta",
+    requires: ["the-bear-at-the-cave"],
+    level: 89,
+    objectives: [
+      {
+        kind: "catch",
+        speciesId: "panthera",
+        mapId: "mammoth-steppe",
+        count: 1,
+      },
+    ],
+    reward: {
+      xp: 15300,
+      money: 3500,
+      items: {
+        "nest-stone": 1,
+      },
+    },
+    text: {
+      en: {
+        title: "No Mane",
+        offer: [
+          "I did a lion. There, by the crack, see? I made him look fierce. I gave him a big collar of hair all round his head, because a trader told me lions have that.",
+          "Then I found an old one. Behind the bear's bed, where nobody's been for ages. Somebody painted lions there, a whole row, all looking the same way. And no hair. Not on any of them.",
+          "One of us got it wrong. I have to see a real one. It's all right, I'll hold the lamp very still.",
+        ],
+        accepted: "The mammoth walk. They're the colour of the snow. If you see eyes, that's one.",
+        summary:
+          "Etta painted a lion with a mane, but the old paintings in the cave show none. Tame a cave lion, Panthera, in the Mammoth Steppe and bring it to Etta in the Cave of Hands.",
+        reminder: "A lion, please. From the mammoth walk. A he-one, if you can tell.",
+        complete: [
+          "He's a he, and there's no mane. Only a bit of fluff. The old painter was right.",
+          "Look at the dark line from his eye to his mouth. That's in the old one too! And the spots where the whiskers go. Whoever it was, they sat this close. They weren't guessing.",
+          "I don't know their name, and I know what they saw. I'm going to rub out the collar and put him on the end of their row. So it's their lions, and then mine.",
+        ],
+      },
+      fr: {
+        title: "Pas de crinière",
+        offer: [
+          "J'ai fait un lion. Là, près de la fente, tu vois ? Je lui ai donné l'air féroce. Je lui ai mis un gros collier de poils autour de la tête, parce qu'un marchand m'a dit que les lions en avaient un.",
+          "Et puis j'en ai trouvé un vieux. Derrière la couche de l'ours, là où personne n'est allé depuis très longtemps. Quelqu'un y a peint des lions, toute une rangée, qui regardent tous du même côté. Et pas de poils. Sur aucun.",
+          "L'un de nous deux s'est trompé. Il faut que j'en voie un vrai. Ne t'inquiète pas, je tiendrai la lampe sans bouger.",
+        ],
+        accepted:
+          "La Mammoth Walk. Ils ont la couleur de la neige. Si tu vois des yeux, c'en est un.",
+        summary:
+          "Etta a peint un lion à crinière, mais les vieilles peintures de la grotte n'en montrent aucune. Apprivoise un lion des cavernes, Panthera, dans la Mammoth Steppe et amène-le à Etta, dans la Cave of Hands.",
+        reminder:
+          "Un lion, s'il te plaît. De la Mammoth Walk. Un mâle, si tu sais les reconnaître.",
+        complete: [
+          "C'est un mâle, et il n'a pas de crinière. Juste un peu de duvet. C'est l'autre qui avait raison.",
+          "Regarde le trait sombre, de l'œil à la bouche. Il y est aussi, sur le vieux ! Et les points où poussent les moustaches. Celui qui a fait ça s'est assis aussi près que nous. Il n'inventait pas.",
+          "Je ne connais pas son nom, et je sais ce qu'il a vu. Je vais effacer le collier et mettre le mien au bout de sa rangée. Comme ça, il y aura ses lions, et puis le mien.",
         ],
       },
     },

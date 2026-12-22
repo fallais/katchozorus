@@ -497,6 +497,72 @@ export const SET_BATTLES = [
       },
     },
   },
+  {
+    id: "lily-cameroceras",
+    speciesId: "cameroceras",
+    level: 91,
+    questId: "the-long-shell",
+    text: {
+      en: {
+        challenge: [
+          "A log lies across the lilies. Then you remember that nothing here has ever grown a log.",
+          "It's a shell, straight as a spear and longer than a hut. At the near end an eye opens, as big as your fist.",
+          "A ring of arms unfolds under the eye, feels along the sand, and finds your ankle.",
+        ],
+      },
+      fr: {
+        challenge: [
+          "Un tronc est couché en travers des lis. Puis tu te souviens qu'ici, aucun arbre n'a jamais poussé.",
+          "C'est une coquille, droite comme une lance et plus longue qu'une hutte. À l'extrémité la plus proche, un œil s'ouvre, gros comme ton poing.",
+          "Une couronne de bras se déplie sous l'œil, tâtonne sur le sable, et trouve ta cheville.",
+        ],
+      },
+    },
+  },
+  {
+    id: "bay-dunkleosteus",
+    speciesId: "dunkleosteus",
+    level: 95,
+    questId: "the-shears",
+    text: {
+      en: {
+        challenge: [
+          "Half of a shark floats in to the shore. The cut is perfectly clean.",
+          "Behind it comes a head like a boulder, plated in bone. It has no teeth at all. The jaw itself ends in two blades.",
+          "They close with a clack that you feel in your knees. Then they open again, and the water rushes in, and you with it.",
+        ],
+      },
+      fr: {
+        challenge: [
+          "La moitié d'un requin dérive jusqu'au rivage. La coupe est parfaitement nette.",
+          "Derrière vient une tête comme un rocher, cuirassée d'os. Elle n'a pas une seule dent. C'est la mâchoire elle-même qui finit en deux lames.",
+          "Elles se referment avec un claquement que tu sens jusque dans les genoux. Puis elles se rouvrent, l'eau s'y engouffre, et toi avec.",
+        ],
+      },
+    },
+  },
+  {
+    id: "track-arthropleura",
+    speciesId: "arthropleura",
+    level: 98,
+    questId: "the-road-maker",
+    text: {
+      en: {
+        challenge: [
+          "The path you're following is made of footprints: two long rows, each print no bigger than a thumb. There are hundreds.",
+          "They stop at a fallen trunk as wide as a doorway. The trunk has edges like roof slates, and it's breathing.",
+          "It lifts its front third off the ground, higher than your head, and all the legs on it start to move at once.",
+        ],
+      },
+      fr: {
+        challenge: [
+          "Le sentier que tu suis est fait d'empreintes : deux longues rangées, chacune pas plus grande qu'un pouce. Il y en a des centaines.",
+          "Elles s'arrêtent à un tronc couché, large comme une porte. Le tronc a des bords comme des ardoises, et il respire.",
+          "Il soulève le premier tiers de son corps, plus haut que ta tête, et toutes les pattes qu'il porte se mettent à bouger en même temps.",
+        ],
+      },
+    },
+  },
 ] as const satisfies readonly SetBattleContent[];
 
 export type SetBattleId = (typeof SET_BATTLES)[number]["id"];

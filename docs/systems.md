@@ -32,7 +32,7 @@ Ideas still open:
 
 Built: creatures found kept in stone go on the Fossils page of the menu ("Kept in Stone"), oldest first, drawn the colour of rock. Maren the Stone-Reader, at Stillwater, reads every new find to the player in a line; the page then shows her reading.
 
-Decided: fossils are for collection and lore. No creature is brought back from stone.
+Decided: fossils are for collection and lore. No creature is brought back from stone; the species of the older eras live in Laurussia.
 
 ## Traders
 
@@ -40,7 +40,7 @@ Built: Duna at Greatroot sells lures, salves and nuts at each item's price. Trad
 
 Built: every battle won pays a small prize, 10 plus 2 per level of the beaten creature, so the lure on sale costs about a dozen wins at any stage and a player who spent their quest money can always earn more. Verdant Hollow has two amber seams among its pines, by Sapwell and near the Fern Pool, so the first lures can be made before reaching Mirefen.
 
-Built: a trader's stock can grow as the camp's quests are done.
+Built: a trader's stock can grow as the camp's quests are done. Dov, at Tallgate, ends up selling the strongest salve and the strongest lure: New Grass Wraps once the cave bear is gone, and Feather Amber Lures once the last story is told.
 
 Ideas still open: one trader per capital with its own stock.
 

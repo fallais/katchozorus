@@ -5,16 +5,17 @@ import {
   type QuestObjective,
 } from "@/domain/quest/quest";
 import type { Creature } from "@/domain/creature/creature";
+import { MAX_LEVEL, MIN_LEVEL } from "@/domain/creature/stats";
 import { MAX_PARTY_SIZE } from "@/domain/save/saveData";
 import { levelRange } from "@/domain/world/encounter";
 import { areaAt, type Area } from "@/domain/world/worldMap";
 import { huntingGround, trainingGround } from "../story";
 import { bestGroundFor, shareOf } from "../wildlife";
 import { Stuck, type Bot } from "./bot";
-import { craftOnce, digFor, obtain, obtainByGathering, stockLures } from "./supplies";
+import { craftOnce, digFor, obtain, obtainByGathering, stockLures, stockSalves } from "./supplies";
 import type { Approach } from "./navigation";
 import type { EvalWorld } from "../world";
-import { FIGHTER } from "../battlePolicy";
+import { FIGHTER, matchupScore } from "../battlePolicy";
 import { makeCreature } from "../teams";
 
 /** Steps a hunt may take before the bot gives up on it. */
@@ -23,6 +24,8 @@ const MAX_HUNT_STEPS = 20_000;
 const MAX_SET_BATTLE_TRIES = 8;
 /** Levels gained by training after losing a set battle. */
 const LEVELS_PER_TRY = 2;
+/** Share of a ground's encounters below which a player would not go looking for a species to recruit. */
+const MIN_RECRUIT_SHARE = 0.2;
 /** Rounds of work on one quest's objectives before the bot calls it stuck. */
 const MAX_ROUNDS = 200;
 
@@ -189,13 +192,51 @@ function fightSetBattle(
     const started = bot.session.startSetBattle(setBattleId);
     if (!started.ok) throw new Stuck(`Set battle ${setBattleId} would not start: ${started.error}`);
     if (bot.settle(started.value, FIGHTER).outcome === "won") return;
+    if (attempt === 0) recruitAgainst(bot, world, mapId, opponent);
+    stockSalves(bot, world);
     const lead = bot.session.data.party[0];
-    const target = (lead?.level ?? 1) + LEVELS_PER_TRY;
+    const target = Math.min(MAX_LEVEL, (lead?.level ?? 1) + LEVELS_PER_TRY);
     const ground = trainingGround(world, mapId, setBattle.level);
     const trained = () => (bot.session.data.party[0]?.level ?? 0) >= target;
     bot.hunt(ground, null, trained, MAX_HUNT_STEPS, () => undefined);
   }
   if (!done()) throw new Stuck(`Lost to ${setBattleId} ${MAX_SET_BATTLE_TRIES} times`);
+}
+
+/**
+ * After a first loss, tames the creature living nearby that is best placed against the opponent, if
+ * it is better placed than everyone in the team. Training alone cannot mend a bad type matchup.
+ */
+function recruitAgainst(bot: Bot, world: EvalWorld, mapId: string, opponent: Creature): void {
+  const { catalog } = world;
+  const table = world.tableOf(mapId);
+  if (table === undefined) return;
+  let bestScore = Math.max(
+    ...bot.session.data.party.map((member) =>
+      matchupScore(
+        makeCreature(member.speciesId, member.level, catalog, "preview"),
+        opponent,
+        catalog,
+      ),
+    ),
+  );
+  let recruit: { readonly speciesId: string; readonly minLevel: number } | null = null;
+  for (const slots of [table.slots, ...Object.values(table.habitats ?? {})]) {
+    for (const { speciesId, minLevel } of slots) {
+      if (shareOf(slots, speciesId) < MIN_RECRUIT_SHARE) continue;
+      const candidate = makeCreature(speciesId, minLevel, catalog, "preview");
+      const score = matchupScore(candidate, opponent, catalog);
+      if (score <= bestScore) continue;
+      bestScore = score;
+      recruit = { speciesId, minLevel };
+    }
+  }
+  if (recruit !== null) {
+    tameFor(bot, world, recruit.speciesId, new Set(), {
+      mapIds: [mapId],
+      minLevel: recruit.minLevel,
+    });
+  }
 }
 
 function approachesAround(
@@ -223,9 +264,13 @@ function tameFor(
   world: EvalWorld,
   speciesId: string,
   keep: ReadonlySet<string>,
+  from: { readonly mapIds: Iterable<string>; readonly minLevel: number } = {
+    mapIds: world.maps.keys(),
+    minLevel: MIN_LEVEL,
+  },
 ): Loan | null {
   let best: { mapId: string; area: string | null; share: number } | null = null;
-  for (const mapId of world.maps.keys()) {
+  for (const mapId of from.mapIds) {
     const table = world.tableOf(mapId);
     const ground = table === undefined ? null : bestGroundFor(table, speciesId);
     if (table === undefined || ground === null || levelRange(table) === null) continue;
@@ -233,7 +278,8 @@ function tameFor(
     if (best === null || share > best.share) best = { mapId, area: ground.area, share };
   }
   if (best === null) throw new Stuck(`${speciesId} lives nowhere`);
-  const isWanted = (creature: Creature) => creature.speciesId === speciesId;
+  const isWanted = (creature: Creature) =>
+    creature.speciesId === speciesId && creature.level >= from.minLevel;
   const inTeam = () => bot.session.data.party.some(isWanted);
   const held = () => inTeam() || bot.session.data.storage.some(isWanted);
   bot.hunt(

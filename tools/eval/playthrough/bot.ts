@@ -335,19 +335,26 @@ export class Bot {
       .reduce((sum, [, count]) => sum + count, 0);
   }
 
-  /** Buys from whichever trader sells the item; returns how many it could afford. */
+  /** Buys from a trader within reach who sells the item; returns how many it could afford. */
   buy(itemId: string, wanted: number): number {
-    const keeper = this.context.shopKeepers.find(
-      (id) => this.session.shopOf(id)?.wares.includes(itemId) === true,
-    );
-    if (keeper === undefined) return 0;
     const count = Math.min(wanted, this.session.mostAffordable(itemId));
     if (count < 1) return 0;
+    const keeper = this.context.shopKeepers.find(
+      (id) =>
+        this.session.shopOf(id)?.wares.includes(itemId) === true &&
+        this.canReach(this.characterApproaches(id)),
+    );
+    if (keeper === undefined) return 0;
     this.goTo(this.characterApproaches(keeper), `buy ${itemId}`);
     const bought = this.session.buy(keeper, itemId, count);
     if (!bought.ok) throw new Error(`Buying ${itemId} failed: ${bought.error}`);
     this.spend("shopping", SHOPPING_MS);
     return count;
+  }
+
+  /** Whether the story so far leaves a way there: traders beyond a closed path sell nothing yet. */
+  private canReach(approaches: readonly Approach[]): boolean {
+    return this.context.navigator.walkTo(this.place, approaches, this.obstacles()) !== null;
   }
 
   /** Every item the traders sell right now. */

@@ -34,6 +34,10 @@ import { GREY_BAND_QUESTS } from "./greyBandQuests";
 import { COALWATER_QUESTS } from "./coalwaterQuests";
 import { LONGGRASS_QUESTS } from "./longgrassQuests";
 import { STEPPE_QUESTS } from "./steppeQuests";
+import { FIRST_HAND_QUESTS } from "./firstHandQuests";
+import { FIRST_SEA_QUESTS } from "./firstSeaQuests";
+import { OLD_RED_SHORE_QUESTS } from "./oldRedShoreQuests";
+import { SCALE_FOREST_QUESTS } from "./scaleForestQuests";
 
 export type { QuestContent, QuestText } from "./questContent";
 
@@ -1115,6 +1119,10 @@ export const QUEST_CHAINS: readonly QuestChain[] = [
   { id: "coalwater", kind: "side", quests: COALWATER_QUESTS },
   { id: "longgrass", kind: "side", quests: LONGGRASS_QUESTS },
   { id: "mammoth-steppe", kind: "side", quests: STEPPE_QUESTS },
+  { id: "first-hand", kind: "story", quests: FIRST_HAND_QUESTS },
+  { id: "first-sea", kind: "side", quests: FIRST_SEA_QUESTS },
+  { id: "old-red-shore", kind: "side", quests: OLD_RED_SHORE_QUESTS },
+  { id: "scale-forest", kind: "side", quests: SCALE_FOREST_QUESTS },
 ];
 
 /** Every quest, each chain in story order; a quest only ever requires quests listed before it. */

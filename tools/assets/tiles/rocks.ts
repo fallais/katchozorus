@@ -646,3 +646,44 @@ export function crag(): readonly (readonly Draw[])[] {
     }),
   );
 }
+
+const PAGE_STONE = { face: hex("#666a72"), dark: hex("#42464e"), light: hex("#8a8f96") } as const;
+
+/** The oldest stone of all: dark shale in beds as thin as pages. */
+export function pageStone(tile: PixelImage): void {
+  const turn = (value: number) => (2 * Math.PI * value) / S;
+  const PAGE = 4;
+  for (let y = 0; y < S; y += 1) {
+    for (let x = 0; x < S; x += 1) {
+      const shifted = y + Math.round(Math.sin(turn(x)));
+      const inPage = ((shifted % PAGE) + PAGE) % PAGE;
+      const page = Math.floor(shifted / PAGE);
+      const broken = noise(Math.floor(x / 5), page, 337) < 0.18;
+      tile.set(
+        x,
+        y,
+        inPage === 0
+          ? PAGE_STONE.light
+          : inPage === PAGE - 1 || (broken && inPage === 2)
+            ? PAGE_STONE.dark
+            : PAGE_STONE.face,
+      );
+    }
+  }
+}
+
+/** Page stone split open on a crawler with a ribbed shield, pale against the dark. */
+export function pageFossil(tile: PixelImage): void {
+  pageStone(tile);
+  const p = new Painter(tile);
+  p.ellipse([16, 16], 12, 13, mix(PAGE_STONE.dark, INK, 0.3));
+  p.ellipse([16, 16], 11, 12, PAGE_STONE.face);
+  p.ellipse([16, 17], 5.5, 8, PALETTE.boneDark);
+  p.ellipse([16, 10], 6.5, 3.5, PALETTE.bone);
+  for (const side of [-1, 1]) {
+    p.line([16 + side * 6, 10], [16 + side * 8, 18], 1, PALETTE.bone);
+    tile.set(16 + side * 3, 10, INK);
+  }
+  for (let y = 14; y <= 23; y += 2) p.line([12, y], [20, y], 1, PALETTE.bone);
+  p.line([16, 13], [16, 24], 1, mix(PALETTE.boneDark, INK, 0.3));
+}

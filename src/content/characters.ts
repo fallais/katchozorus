@@ -1315,6 +1315,115 @@ export const CHARACTERS = [
       },
     },
   },
+  {
+    id: "rusk",
+    look: "minekeeper",
+    text: {
+      en: {
+        name: "Rusk",
+        idle: "I started digging for flint. Then the walls started looking back at me, and I couldn't stop.",
+      },
+      fr: {
+        name: "Rusk",
+        idle: "Au début, je creusais pour du silex. Puis les murs se sont mis à me regarder, et je n'ai plus pu m'arrêter.",
+      },
+    },
+  },
+  {
+    id: "corin",
+    look: "tidereader",
+    text: {
+      en: {
+        name: "Corin of Stairfoot",
+        idle: "Count the days down here. They're shorter. The world used to spin faster, and nobody told it to slow down.",
+      },
+      fr: {
+        name: "Corin de Stairfoot",
+        idle: "Compte les jours, ici. Ils sont plus courts. Le monde tournait plus vite, avant, et personne ne lui a demandé de ralentir.",
+      },
+    },
+  },
+  {
+    id: "skerry",
+    look: "nightfisher",
+    text: {
+      en: {
+        name: "Skerry",
+        idle: "I fish with my feet. If it tickles, it's supper. If it pinches, I run.",
+      },
+      fr: {
+        name: "Skerry",
+        idle: "Je pêche avec les pieds. Si ça chatouille, c'est le dîner. Si ça pince, je cours.",
+      },
+    },
+  },
+  {
+    id: "marl",
+    look: "chief",
+    text: {
+      en: {
+        name: "Marl of Landfall",
+        idle: "We built above the tide line. Lately I'm not sure the tide is all that comes up the beach.",
+      },
+      fr: {
+        name: "Marl de Landfall",
+        idle: "On a bâti au-dessus de la marée. Ces temps-ci, je me demande si la marée est la seule à remonter la plage.",
+      },
+    },
+  },
+  {
+    id: "reva",
+    look: "huntress",
+    text: {
+      en: { name: "Reva", idle: "Never dangle anything in red water that you'd like to keep." },
+      fr: {
+        name: "Reva",
+        idle: "Ne laisse jamais pendre dans l'eau rouge quelque chose à quoi tu tiens.",
+      },
+    },
+  },
+  {
+    id: "bram",
+    look: "trader",
+    text: {
+      en: {
+        name: "Bram the trader",
+        idle: "Everything I sell, I carried down that stair on my back. Remember that when you look at the price.",
+      },
+      fr: {
+        name: "Bram, qui tient l'étal",
+        idle: "Tout ce que je vends, je l'ai descendu par cet escalier sur mon dos. Penses-y en regardant le prix.",
+      },
+    },
+  },
+  {
+    id: "oona",
+    look: "elder",
+    text: {
+      en: {
+        name: "Oona of Hollowlog",
+        idle: "No birds. That's what's wrong with the quiet here. It took me a year to work it out.",
+      },
+      fr: {
+        name: "Oona de Hollowlog",
+        idle: "Pas d'oiseaux. C'est ça qui cloche dans ce silence. J'ai mis un an à trouver.",
+      },
+    },
+  },
+  {
+    id: "lorn",
+    look: "scout",
+    text: {
+      en: {
+        name: "Lorn",
+        idle: "Breathe slowly. There's more in the air here than you're used to, and it makes you brave.",
+      },
+      fr: {
+        name: "Lorn",
+        idle: "Respire doucement. L'air est plus riche ici que chez toi, et ça rend téméraire.",
+      },
+    },
+  },
 ] as const satisfies readonly CharacterContent[];
 
 export type CharacterId = (typeof CHARACTERS)[number]["id"];

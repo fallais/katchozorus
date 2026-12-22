@@ -109,6 +109,35 @@ export const en = {
       knownFossil: (species: string): string => `Another ${species}, kept in stone.`,
     },
     signs: {
+      "page-stair.page":
+        "The wall is made of pages, and somebody lies on nearly every one. A ribbed shield. A row of spikes. Something with too many eyes, looking back.",
+      "stairfoot.camp":
+        "STAIRFOOT\nTwo huts on the last dry sand. Every straw of the thatch was carried down the stair.",
+      "stairfoot.fire":
+        "A small fire, and every stick of it came down on someone's back. There's no wood here. There has never been any wood here.",
+      "stairfoot.hut": "Skerry's hut. Six basket handles hang by the door, with no baskets.",
+      "stairfoot.shelter":
+        "Corin's hut. Outside there's only the sea: no crickets, no birds, no leaves. You've never slept so well. You rest a while.",
+      "landfall.camp":
+        "LANDFALL\nBuilt above the tide line. The tide line is marked. So are the places where something has crossed it.",
+      "landfall.fire":
+        "The first firewood in the world, cut from the first trees. It burns badly. It isn't used to it.",
+      "landfall.hut": "Reva's hut. Half a net hangs on the wall, cut as straight as cloth.",
+      "landfall.trader": "Bram's hut. One boot stands by the door, the right one.",
+      "landfall.shelter":
+        "Marl's hut. Eight pebbles are laid out in a row on the sill, counted and counted again. You rest a while.",
+      "hollowlog.camp":
+        "HOLLOWLOG\nTwo huts in the gap one great tree left when it fell. The tree is still here. Nothing has come to eat it.",
+      "hollowlog.fire":
+        "The flames stand tall and very bright, and the wet wood burns as if it were dry. There's a stone ring round it three deep.",
+      "hollowlog.hut":
+        "Lorn's hut. Maps on bark cover the wall. On every one of them, the paths are in a different place.",
+      "hollowlog.log":
+        "The fallen tree. Its bark is all diamonds, one for every leaf it ever dropped.",
+      "hollowlog.shelter":
+        "Oona's hut. The rain drips off scales instead of leaves, and it makes a different sound. You rest a while.",
+      "scale-forest.stump":
+        "A hollow stump, dry inside. A lizard no longer than your hand is curled at the bottom, round a few pale eggs. The eggs are dry too.",
       "peatlight.camp":
         "PEATLIGHT\nTwo huts on the only dry bank in the swamp. Bricks of cut peat are stacked under the eaves.",
       "peatlight.fire":

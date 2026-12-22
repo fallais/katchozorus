@@ -11,7 +11,7 @@ Several continents, each with its own regions and camps, like the zones of a lar
 
 Decided:
 
-- Each continent belongs to one geological period, or to two neighbouring ones. The Jurassic continent comes first. Other candidates: Ice Age, and one for the older eras (Cambrian to Carboniferous) so every species has a home.
+- Each continent belongs to one geological period, or to two neighbouring ones. The Jurassic continent comes first. The older eras (Cambrian to Carboniferous) share one, so every species has a home.
 - A continent has several regions. Each region keeps roughly the same creature level band throughout, so its level range can be shown ("Mirefen · Lv 5–9").
 - Each region has a theme that sets its look (tiles, battle background) and its music. Themes are shared between regions and continents: sand and bones, jungle, marsh, shore, and so on. There is one theme per kind of land, not one per region.
 
@@ -25,10 +25,11 @@ Open:
 
 Decided:
 
-1. **Laurasia** (Jurassic, Lv 2–40), the home continent. Built, with only Jurassic wildlife. The older animals that once lived in Mirefen, Saltreef and Redcrag moved to Pangaea (Lystrosaurus, Diplocaulus, Eryops, Eoraptor, Coelurosauravus) or are only dug up in stone (Tiktaalik, Acanthostega, Meganeura, Pulmonoscorpius) until a continent for the older eras.
+1. **Laurasia** (Jurassic, Lv 2–40), the home continent. Built, with only Jurassic wildlife. The older animals that once lived in Mirefen, Saltreef and Redcrag moved to Pangaea (Lystrosaurus, Diplocaulus, Eryops, Eoraptor, Coelurosauravus) or to Laurussia (Tiktaalik, Acanthostega, Meganeura, Pulmonoscorpius).
 2. **Pangaea** (Permian and Triassic, Lv 40–60), next. The way in is the Smoke Road from the Smoking Rift in Redcrag, opened by a quest once Emberstrand is done (see [the Smoke Road](stories/smoke-road.md)).
 3. **Laramidia** (Cretaceous, Lv 60–80), the finale, with the most famous animals. The way in is the Stepping Isles, a chain of reefs west of Panthalassa Reach that the year's lowest tide uncovers, along the First Wall's second line of giants (see [the Second Line](stories/second-line.md)).
 4. **Beringia** (Paleocene to Pleistocene, Lv 81–90), what came after. The way in is the Grey Band, a pass through the mesa behind the Titan Plains' last heap (see [the Grey Band](stories/grey-band.md)).
+5. **Laurussia** (Cambrian to Carboniferous, Lv 90–99), what came before everything. The way in is the Page Stair, cut down through the page stone at the foot of Stillwater's reef (see [the First Hand](stories/first-hand.md)).
 
 Pangaea is a grid of 8 × 3 cells with seven regions and three wilds (column, row, width × height):
 
@@ -46,7 +47,7 @@ Pangaea is a grid of 8 × 3 cells with seven regions and three wilds (column, ro
 - Trails: Cinder Gate to Redbed Flats, Panthalassa Reach and The Dry Heart; Redbed Flats to Monsoon Fens; Monsoon Fens to Tethys Shallows; The Dry Heart to Fernwall Highlands; Fernwall Highlands to Panthalassa Reach.
 - Rivers: Redbed Flats into the Salt Pans, Panthalassa Reach into Panthalassa.
 - Desert is a new theme (tiles, battle background, music) for The Dry Heart.
-- Nineteen new species, all real: Saurosuchus, Hyperodapedon, Placerias, Kannemeyeria, Cynognathus, Metoposaurus, Gerrothorax, Longisquama, Henodus, Mixosaurus, Cymbospondylus, Atopodentatus, Preondactylus, Riojasaurus, Mussaurus, Sharovipteryx and Erythrosuchus from the Triassic; Inostrancevia and Estemmenosuchus from the Permian.
+- Nineteen new species, all real: Saurosuchus, Hyperodapedon, Placerias, Kannemeyeria, Cynognathus, Metoposaurus, Gerrothorax, Longisquama, Henodus, Mixosaurus, Cymbospondylus, Atopodentatus, Preondactylus, Riojasaurus, Mussaurus, Sharovipteryx and Erythrosuchus from the Triassic; Inostrancevia and Estemmenosuchus from the Permian. Helicoprion, Permian too, swims at Panthalassa Reach's Bay Mouth.
 - Expected length: about 2.5–3 h of bot time for the story (Laurasia's is about 4 h). The finished game aims for a 12–15 h story and 25–30 h for everything.
 
 Built: the desert theme's tiles, battle background and music, Pangaea on its grid, the Smoke Road from Redcrag's Smoking Rift, Cinder Gate in full round its capital, Stonefire, Redbed Flats round Ebba's village, Redfold, Monsoon Fens round Kiri's village, Rainmark, Tethys Shallows round Pesa's stilt village, Stilthaven, Panthalassa Reach round Wenna's clifftop hamlet, Spraycliff, The Dry Heart round Sabu's warm spring, Warmwell, and Fernwall Highlands round Teru's village, Highnest, with the giants' two nesting slopes and the First Wall, the cave of the oldest painting. Pangaea is built in full.
@@ -66,7 +67,7 @@ Laramidia is a grid of 8 × 3 cells with seven regions and three wilds (column, 
 - Wilds: the Northern Seaway (6,0) 2×1, the Southern Seaway (4,2) 4×1, the Sand Sea (0,2) 2×1.
 - Trails: Chalk Coast to Wealdwood; Wealdwood to Longnight Forest and Greatriver; Longnight Forest to Hornfield; Hornfield to Flaming Cliffs; Flaming Cliffs to Greatriver; Greatriver to Titan Plains.
 - Rivers: one great river runs from Greatriver through Wealdwood to the sea at Chalkmouth; a cold river comes down from the Longnight Forest to join it.
-- Its 35 species are the Cretaceous ones already in the dex. The later species (Paleocene to Pleistocene) live in Beringia.
+- Its 42 species are all Cretaceous. Seven were added to fill its thinner regions: Hesperornis, Repenomamus, Tupandactylus, Leaellynasaura, Nanuqsaurus, Mononykus and Amargasaurus. The later species (Paleocene to Pleistocene) live in Beringia.
 - The giants of the second line are gone from the north, as sauropods really vanished from Late Cretaceous North America for millions of years; only their stone heaps are left, and the living giants are found at the end of the road, on the Titan Plains (Argentinosaurus).
 
 Built: all of Laramidia, and the way in: the Stepping Isles, an interior of Panthalassa Reach, with The Other Line and The Lowest Tide. The Chalk Coast is built: Chalkmouth on the river mouth's bank, white cliffs banded with flint over the shallows, the downs above them, Turtle Beach on the dunes, and habitats for each. So is the Wealdwood: Firstbloom, Laramidia's capital, round its flowering tree, with a trader and a longhouse, the flower meadow, the grazers' glade, the canopy, the hunters' wood and the river's far bank over a ford. And the Longnight Forest: Longhearth's fire in a clearing of pines, the cold river south to the Greatriver country with the Drowned Ford on the road west, the herds' valley, the dark pines and the heaps under the moss. And Hornfield: Hornwatch's palisade on its rise, the horned herds' plain, the dome-heads' rocks, the club-tails' thicket and the lake where the old tyrant waits. And the Flaming Cliffs: Duneholm's fence on the road down from the grass, the cliff foot where two fighters lie in the sandstone, the nesting dunes, the giants' round eggs and the one oasis. And Greatriver: Reedraft's raft bridge, the only way to the far bank, the reed beds, the crocodiles' bend where the cold river comes in, the hunters' wood and the sail-backs' shallows. And the Titan Plains: Stonestep's palisade on the first rise past the river, the giants' walk, their field of nests, the mesa rim and the last heap at the line's end.
@@ -83,9 +84,23 @@ Beringia is a grid of 4 × 3 cells with three regions and four wilds (column, ro
 - Trails: Coalwater to the Longgrass; the Longgrass to the Mammoth Steppe.
 - River: one river runs from the ice through all three regions to the sea.
 - Tundra is a new theme (tiles, battle background, music) for the Mammoth Steppe.
-- Its 16 species are the later ones already in the dex. Those older than the Permian are still only dug up in stone, or wait for a continent of their own.
+- Its 21 species are the later ones. Five were added to fill it out: Titanomyrma, Ambulocetus, Argentavis, Castoroides and Panthera, the cave lion.
+  Built: all of Beringia, with two interiors, the Grey Band and the Cave of Hands.
 
-Built: all of Beringia, with two interiors, the Grey Band and the Cave of Hands.
+Laurussia is a grid of 4 × 2 cells with three regions and one wild (column, row, width × height). The real Laurussia was the Old Red Continent, whose red river sands kept the first four-legged animals; here its shore also hosts the seas from before it. Walking east and then south is walking forward in time: bare rock, then ankle-high shoots, then the coal forest.
+
+| Region           | Cells     | Theme    | Lv    | Settlement                                     |
+| ---------------- | --------- | -------- | ----- | ---------------------------------------------- |
+| The First Sea    | (0,0) 2×1 | shore    | 90–93 | Hamlet at the foot of the stair (Stairfoot)    |
+| Old Red Shore    | (2,0) 2×1 | badlands | 93–96 | Village on the first green there is (Landfall) |
+| The Scale Forest | (2,1) 2×1 | marsh    | 96–99 | Hamlet among fallen trunks (Hollowlog)         |
+
+- Wild: the Iapetus Sea (0,1) 2×1.
+- Trails: the First Sea to Old Red Shore; Old Red Shore to the Scale Forest.
+- Its 19 species are the seventeen that could only be dug up before, and two added for the Scale Forest: Hylonomus, the oldest reptile known from bones, and Crassigyrinus.
+- The three great beasts wear plates, which mud gets through: a team with a swamp creature from the same region has a much easier time of it, and the quest givers say so.
+
+Built: all of Laurussia, with the Page Stair, an interior of Stillwater Lagoon.
 
 ## Settlements
 

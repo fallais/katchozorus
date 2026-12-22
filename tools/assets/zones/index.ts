@@ -33,6 +33,10 @@ import { coalwater } from "./coalwater";
 import { longgrass } from "./longgrass";
 import { mammothSteppe } from "./mammothSteppe";
 import { caveOfHands } from "./caveOfHands";
+import { pageStair } from "./pageStair";
+import { firstSea } from "./firstSea";
+import { oldRedShore } from "./oldRedShore";
+import { scaleForest } from "./scaleForest";
 import type { ZoneBlueprint } from "./zone";
 
 export const ZONES: readonly ZoneBlueprint[] = [
@@ -61,6 +65,10 @@ export const ZONES: readonly ZoneBlueprint[] = [
   longgrass(),
   mammothSteppe(),
   caveOfHands(),
+  pageStair(),
+  firstSea(),
+  oldRedShore(),
+  scaleForest(),
   dryHeart(),
   fernwallHighlands(),
   firstWall(),

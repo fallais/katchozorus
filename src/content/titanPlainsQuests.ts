@@ -1,8 +1,9 @@
 import type { QuestContent } from "./questContent";
 
 /**
- * Stonestep's errands: a wing-beast as tall as a hut that vaults into the air, and the looping nose
- * inside an armoured grazer's skull, and a giant that started as small as anything on the plains.
+ * Stonestep's errands: a wing-beast as tall as a hut that vaults into the air, the looping nose
+ * inside an armoured grazer's skull, a giant that started as small as anything on the plains, and a
+ * long-neck that bluffs with its spines.
  */
 export const TITAN_PLAINS_QUESTS: readonly QuestContent[] = [
   {
@@ -147,6 +148,64 @@ export const TITAN_PLAINS_QUESTS: readonly QuestContent[] = [
           "Son genou au-dessus de ta tête ? Tiens. Prends celui-ci. Maintenant, pense à ce genou.",
           "Un œuf ne peut pas être grand. La coquille devrait être trop épaisse pour que le petit respire à travers, ou pour qu'il la casse. Alors la plus grande bête qui marche commence pas plus grosse qu'un lézard, et fait tout le reste de sa croissance ici, dans la poussière, seule.",
           "Je continuerai à compter. Chacun de ceux que je compte fera peut-être un jour trembler le sol.",
+        ],
+      },
+    },
+  },
+  {
+    id: "the-neck-of-spears",
+    giverId: "kai",
+    turnInId: "kai",
+    requires: ["the-nose-in-the-armour"],
+    level: 80,
+    objectives: [
+      {
+        kind: "catch",
+        speciesId: "amargasaurus",
+        mapId: "titan-plains",
+        count: 1,
+      },
+    ],
+    reward: {
+      xp: 11200,
+      money: 2550,
+      items: {
+        "frill-splint": 2,
+      },
+    },
+    text: {
+      en: {
+        title: "The Neck of Spears",
+        offer: [
+          "I followed a horned one yesterday. It was stalking a long-neck, a small one, on its own by the mesa. Easy meat. I'd have bet my knife on it.",
+          "Then the long-neck put its head down, and there were spears all along its neck. Two rows. The horned one looked at that, and it turned round and left.",
+          "I've never seen one of those walk away hungry from anything. Bring me the one with the spears.",
+        ],
+        accepted: "Up by the mesa rim. Come at it from the side. You'll see why.",
+        summary:
+          "Kai saw a small long-neck turn away a Carnotaurus with two rows of spines on its neck. Tame an Amargasaurus on the Titan Plains and bring it to Kai at Stonestep.",
+        reminder: "The long-neck with the spears, by the mesa rim.",
+        complete: [
+          "Easy, easy. Let me touch one. Huh. It bends! It's thin as a reed. You couldn't stab a lizard with that.",
+          "So it never fought at all. It bowed, and the horned one saw a wall of spears, and that was enough.",
+          "My father used to stand on a rock and hold his cloak open when a hunter came. He was a small man. Nothing ever tried him. I should have known this trick when I saw it.",
+        ],
+      },
+      fr: {
+        title: "Le cou aux lances",
+        offer: [
+          "Hier, j'ai suivi un cornu. Il traquait un long-cou, un petit, seul près de la mesa. Une proie facile. J'aurais parié mon couteau.",
+          "Et puis le long-cou a baissé la tête, et il y avait des lances tout le long de son cou. Deux rangées. Le cornu a regardé ça, il a fait demi-tour et il est parti.",
+          "Je n'en ai jamais vu un renoncer à un repas. Amène-moi celui qui porte les lances.",
+        ],
+        accepted: "Là-haut, près du bord de la mesa. Approche-le par le côté. Tu verras pourquoi.",
+        summary:
+          "Kai a vu un petit long-cou faire fuir un Carnotaurus avec les deux rangées d'épines de son cou. Apprivoise un Amargasaurus dans les Titan Plains et amène-le à Kai, à Stonestep.",
+        reminder: "Le long-cou aux lances, près du bord de la mesa.",
+        complete: [
+          "Doucement, doucement. Laisse-moi en toucher une. Tiens. Ça plie ! C'est fin comme un roseau. On ne percerait pas un lézard avec ça.",
+          "Alors il ne s'est pas battu du tout. Il s'est incliné, le cornu a vu un mur de lances, et ça a suffi.",
+          "Mon père montait sur un rocher et ouvrait grand son manteau quand un chasseur approchait. C'était un petit homme. Rien ne s'est jamais frotté à lui. J'aurais dû reconnaître le truc.",
         ],
       },
     },
