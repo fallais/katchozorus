@@ -67,7 +67,7 @@ export const LANDING_TEXT: Localized<LandingText> = {
       },
       {
         title: "Lost worlds",
-        body: `${continents} continents and ${regions} regions: the Jurassic of Laurasia, the Permian and Triassic of Pangaea, the Cretaceous of Laramidia, the Ice Age of Beringia.`,
+        body: `${continents} continents and ${regions} regions: the Jurassic of Laurasia, the Permian and Triassic of Pangaea, the Cretaceous of Laramidia, the Ice Age of Beringia, the first seas of Laurussia.`,
       },
       {
         title: "A story to follow",
@@ -111,7 +111,7 @@ export const LANDING_TEXT: Localized<LandingText> = {
       },
       {
         title: "Des mondes disparus",
-        body: `${continents} continents et ${regions} régions : le Jurassique de la Laurasia, le Permien et le Trias de la Pangée, le Crétacé de la Laramidia, l'âge de glace de la Béringie.`,
+        body: `${continents} continents et ${regions} régions : le Jurassique de la Laurasia, le Permien et le Trias de la Pangée, le Crétacé de la Laramidia, l'âge de glace de la Béringie, les premières mers de la Laurussia.`,
       },
       {
         title: "Une histoire à suivre",

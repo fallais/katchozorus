@@ -430,7 +430,7 @@ export const FIRST_HAND_QUESTS: readonly QuestContent[] = [
         complete: [
           "Slowly. You're breathing as if you were still on the shore. The air's thicker here, and it goes to your head.",
           "Marl's question? \"How did they let go of the water.\" That's a good one. Most people ask me how big the spiders are.",
-          "There's an answer in this forest. I've seen it. It's about as long as my thumb. But it's at the dry end, and between here and there everything has too many legs.",
+          "There's an answer in this forest. I've seen it. It's about as long as my hand. But it's at the dry end, and between here and there everything has too many legs.",
         ],
       },
       fr: {
@@ -448,7 +448,7 @@ export const FIRST_HAND_QUESTS: readonly QuestContent[] = [
         complete: [
           "Doucement. Tu respires comme si tu étais encore sur le rivage. L'air est plus épais, ici, et il monte à la tête.",
           "La question de Marl ? « Comment ils ont lâché l'eau. » Elle est bonne. D'habitude, on me demande la taille des araignées.",
-          "Il y a une réponse dans cette forêt. Je l'ai vue. Elle est à peu près longue comme mon pouce. Mais elle est du côté sec, et entre ici et là-bas, tout a trop de pattes.",
+          "Il y a une réponse dans cette forêt. Je l'ai vue. Elle est à peu près longue comme ma main. Mais elle est du côté sec, et entre ici et là-bas, tout a trop de pattes.",
         ],
       },
     },

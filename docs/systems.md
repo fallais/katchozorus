@@ -32,7 +32,7 @@ Ideas still open:
 
 Built: creatures found kept in stone go on the Fossils page of the menu ("Kept in Stone"), oldest first, drawn the colour of rock. Maren the Stone-Reader, at Stillwater, reads every new find to the player in a line; the page then shows her reading.
 
-Decided: fossils are for collection and lore. No creature is brought back from stone.
+Decided: fossils are for collection and lore. No creature is brought back from stone; the species of the older eras live in Laurussia.
 
 ## Traders
 
