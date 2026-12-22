@@ -5,7 +5,7 @@ export const megalodon = defineSpecies({
   dexNumber: 101,
   name: "Megalodon",
   types: ["aquatic", "predator"],
-  adultStats: { hp: 120, attack: 130, defense: 85, speed: 95, stamina: 110 },
+  adultStats: { hp: 130, attack: 122, defense: 85, speed: 65, stamina: 110 },
   growsAt: [28, 50],
   catchRate: 0.02,
   xpYield: 180,
