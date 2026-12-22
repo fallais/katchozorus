@@ -71,6 +71,8 @@ export const SHOPS: readonly ShopContent[] = [
       always("rainbow-lure"),
       { itemId: "lily-root-broth", afterQuest: "the-running-axe" },
       { itemId: "bloom-tonic", afterQuest: "the-bull-at-the-ford" },
+      { itemId: "new-grass-wrap", afterQuest: "the-bear-at-the-cave" },
+      { itemId: "feather-amber-lure", afterQuest: "the-empty-place" },
     ],
   },
 ];
