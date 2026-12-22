@@ -74,6 +74,9 @@ const TILE_FRAMES = {
   "shell-bed": 161,
   "steppe-grass": 248,
   "snow-cave-exit": 274,
+  "sea-lilies": 278,
+  "first-shoots": 282,
+  "first-shoots-front": 283,
 } as const;
 
 export type TileFrameName = keyof typeof TILE_FRAMES;
@@ -96,5 +99,7 @@ export const TILESET = {
     { ground: "desert-scrub", cover: "desert-scrub-front" },
     { ground: "shell-bed", cover: "shallows-front" },
     { ground: "steppe-grass", cover: "dry-grass-front" },
+    { ground: "sea-lilies", cover: "shallows-front" },
+    { ground: "first-shoots", cover: "first-shoots-front" },
   ] satisfies readonly { ground: TileFrameName; cover: TileFrameName }[],
 } as const;

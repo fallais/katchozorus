@@ -79,6 +79,8 @@ import {
   fernThicket,
   fernThicketGround,
   fiddleheads,
+  firstShoots,
+  firstShootsGround,
   horsetails,
   marramTufts,
   reedsGround,
@@ -103,6 +105,8 @@ import {
   seaCliff,
   chalkCliff,
   mesa,
+  pageFossil,
+  pageStone,
   RED_STONE,
   ribs,
   rockWall,
@@ -119,6 +123,7 @@ import {
   ASHEN_PINE,
   CONIFER,
   DEAD_TREE,
+  FIRST_TREE,
   GREAT_TREE_SIZE,
   BLOOM_TREE_SIZE,
   bloomTree,
@@ -126,10 +131,23 @@ import {
   JUNGLE_TREE,
   PALM,
   PINE,
+  SCALE_TREE,
+  scaleLog,
+  scaleStump,
+  scaleTrunk,
   SNOW_PINE,
   TREE_FERN,
 } from "./tiles/trees";
-import { lava, shallows, shallowsFront, shellBed, water, waterfall } from "./tiles/water";
+import {
+  lava,
+  seaLilies,
+  shallows,
+  shallowsFront,
+  shellBed,
+  sponges,
+  water,
+  waterfall,
+} from "./tiles/water";
 
 export const TILE_SIZE = TILESET.tileSize;
 export const TILESET_COLUMNS = TILESET.columns;
@@ -432,6 +450,22 @@ export const TILES = [
   { name: "cave-hands", collides: true, draw: caveHands },
   { name: "cave-herd", collides: true, draw: caveHerd },
   { name: "snow-cave-exit", draw: snowCaveExit },
+  { name: "page-stone", collides: true, draw: pageStone },
+  { name: "page-fossil", collides: true, draw: pageFossil },
+  { name: "sponges", collides: true, draw: sponges },
+  { name: "sea-lilies", encounter: true, draw: seaLilies },
+  { name: "sand-sign", collides: true, draw: sign(sand, PALETTE.sand) },
+  { name: "sand-campfire", collides: true, draw: campfire(sand, PALETTE.sand) },
+  { name: "red-campfire", collides: true, draw: campfire(redEarth, PALETTE.redEarth) },
+  { name: "first-shoots", encounter: true, draw: firstShootsGround },
+  { name: "first-shoots-front", draw: (tile) => firstShoots(tile, ["front"]) },
+  { name: "first-tree-top", draw: FIRST_TREE.top },
+  { name: "first-tree-base", collides: true, draw: FIRST_TREE.base },
+  { name: "scale-tree-top", draw: SCALE_TREE.top },
+  { name: "scale-tree-base", collides: true, draw: SCALE_TREE.base },
+  { name: "scale-log", collides: true, draw: scaleLog },
+  { name: "scale-stump", collides: true, draw: scaleStump },
+  { name: "scale-trunk", collides: true, draw: scaleTrunk },
 ] as const satisfies readonly TileDefinition[];
 
 export type TileName = (typeof TILES)[number]["name"];

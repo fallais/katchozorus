@@ -11,7 +11,7 @@
   "tileheight": 32,
   "compressionlevel": -1,
   "nextlayerid": 4,
-  "nextobjectid": 23,
+  "nextobjectid": 26,
   "properties": [
     {
       "name": "name",
@@ -311,7 +311,7 @@
         49,
         1,
         72,
-        72,
+        62,
         72,
         72,
         1,
@@ -3941,6 +3941,25 @@
         },
         {
           "id": 2,
+          "name": "from-page-stair",
+          "type": "spawn",
+          "point": true,
+          "x": 368,
+          "y": 144,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ]
+        },
+        {
+          "id": 3,
           "name": "",
           "type": "sign",
           "point": true,
@@ -3959,7 +3978,7 @@
           ]
         },
         {
-          "id": 3,
+          "id": 4,
           "name": "",
           "type": "sign",
           "point": true,
@@ -3978,7 +3997,7 @@
           ]
         },
         {
-          "id": 4,
+          "id": 5,
           "name": "",
           "type": "sign",
           "point": true,
@@ -3997,7 +4016,7 @@
           ]
         },
         {
-          "id": 5,
+          "id": 6,
           "name": "",
           "type": "sign",
           "point": true,
@@ -4016,7 +4035,7 @@
           ]
         },
         {
-          "id": 6,
+          "id": 7,
           "name": "",
           "type": "sign",
           "point": true,
@@ -4035,7 +4054,7 @@
           ]
         },
         {
-          "id": 7,
+          "id": 8,
           "name": "",
           "type": "sign",
           "point": true,
@@ -4054,7 +4073,7 @@
           ]
         },
         {
-          "id": 8,
+          "id": 9,
           "name": "",
           "type": "sign",
           "point": true,
@@ -4073,7 +4092,7 @@
           ]
         },
         {
-          "id": 9,
+          "id": 10,
           "name": "",
           "type": "sign",
           "point": true,
@@ -4092,7 +4111,7 @@
           ]
         },
         {
-          "id": 10,
+          "id": 11,
           "name": "",
           "type": "rest",
           "point": true,
@@ -4111,7 +4130,7 @@
           ]
         },
         {
-          "id": 11,
+          "id": 12,
           "name": "",
           "type": "character",
           "point": true,
@@ -4135,7 +4154,36 @@
           ]
         },
         {
-          "id": 12,
+          "id": 13,
+          "name": "",
+          "type": "character",
+          "point": true,
+          "x": 368,
+          "y": 144,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "character",
+              "type": "string",
+              "value": "rusk"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "leavesAfter",
+              "type": "string",
+              "value": "the-first-hand"
+            }
+          ]
+        },
+        {
+          "id": 14,
           "x": 1472,
           "y": 224,
           "width": 64,
@@ -4158,7 +4206,7 @@
           ]
         },
         {
-          "id": 13,
+          "id": 15,
           "name": "horsetail-bed-1",
           "type": "gather",
           "point": true,
@@ -4177,7 +4225,7 @@
           ]
         },
         {
-          "id": 14,
+          "id": 16,
           "name": "horsetail-bed-2",
           "type": "gather",
           "point": true,
@@ -4196,7 +4244,7 @@
           ]
         },
         {
-          "id": 15,
+          "id": 17,
           "name": "cone-flower-1",
           "type": "gather",
           "point": true,
@@ -4215,7 +4263,7 @@
           ]
         },
         {
-          "id": 16,
+          "id": 18,
           "name": "page-stone-ledge-1",
           "type": "gather",
           "point": true,
@@ -4234,7 +4282,7 @@
           ]
         },
         {
-          "id": 17,
+          "id": 19,
           "name": "page-stone-ledge-2",
           "type": "gather",
           "point": true,
@@ -4253,7 +4301,7 @@
           ]
         },
         {
-          "id": 18,
+          "id": 20,
           "name": "page-stone-ledge-3",
           "type": "gather",
           "point": true,
@@ -4272,7 +4320,7 @@
           ]
         },
         {
-          "id": 19,
+          "id": 21,
           "x": 512,
           "y": 800,
           "width": 672,
@@ -4284,7 +4332,7 @@
           "properties": []
         },
         {
-          "id": 20,
+          "id": 22,
           "x": 1216,
           "y": 64,
           "width": 608,
@@ -4296,7 +4344,7 @@
           "properties": []
         },
         {
-          "id": 21,
+          "id": 23,
           "x": 1728,
           "y": 384,
           "width": 352,
@@ -4308,7 +4356,7 @@
           "properties": []
         },
         {
-          "id": 22,
+          "id": 24,
           "x": 1440,
           "y": 1376,
           "width": 32,
@@ -4322,6 +4370,29 @@
               "name": "targetMap",
               "type": "string",
               "value": "greypine-heights"
+            },
+            {
+              "name": "targetSpawn",
+              "type": "string",
+              "value": "from-stillwater-lagoon"
+            }
+          ]
+        },
+        {
+          "id": 25,
+          "x": 352,
+          "y": 96,
+          "width": 32,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "name": "",
+          "type": "warp",
+          "properties": [
+            {
+              "name": "targetMap",
+              "type": "string",
+              "value": "page-stair"
             },
             {
               "name": "targetSpawn",
@@ -8231,10 +8302,10 @@
       "name": "overworld",
       "image": "../tilesets/overworld.png",
       "imagewidth": 256,
-      "imageheight": 1120,
+      "imageheight": 1184,
       "tilewidth": 32,
       "tileheight": 32,
-      "tilecount": 275,
+      "tilecount": 291,
       "columns": 8,
       "margin": 0,
       "spacing": 0,
@@ -9873,6 +9944,136 @@
         },
         {
           "id": 273,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 275,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 276,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 277,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 278,
+          "properties": [
+            {
+              "name": "encounter",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 279,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 280,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 281,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 282,
+          "properties": [
+            {
+              "name": "encounter",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 285,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 287,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 288,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 289,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 290,
           "properties": [
             {
               "name": "collides",

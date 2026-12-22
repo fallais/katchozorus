@@ -358,6 +358,7 @@ const STORY_GATES = [
   { mapId: "stepping-isles", to: "chalk-coast", opensAfter: "the-other-line" },
   { mapId: "greatriver", to: "titan-plains", opensAfter: "the-crossing" },
   { mapId: "titan-plains", to: "grey-band", opensAfter: "the-grey-band" },
+  { mapId: "stillwater-lagoon", to: "page-stair", opensAfter: "the-first-hand" },
 ] as const;
 
 const isGated = (mapId: string, warp: Warp, quests: QuestLog): boolean =>

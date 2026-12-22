@@ -1,4 +1,5 @@
 import type { TileName } from "../tileset";
+import { PAGE_STAIR_ID } from "./pageStair";
 import { HUT, PREFAB_LEGEND } from "./prefabs";
 import {
   canvasOf,
@@ -49,6 +50,10 @@ const GATE_X = 33;
 
 /** A flat rock on the east shore, over the stillest water, where the dead lie whole. */
 const BITTER_ROCK: Point = [44, 17];
+
+/** Where a digger has cut into the page stone, at the reef's north-west foot. */
+const STAIR_MOUTH: Point = [-3, 3];
+const STAIR_FOOT: Point = [STAIR_MOUTH[0], STAIR_MOUTH[1] + 1];
 
 /** The tiles of row `y` from `from` to `to`, inclusive. */
 const span = (from: number, to: number, y: number): Point[] =>
@@ -153,6 +158,9 @@ export function stillwaterLagoon(): ZoneBlueprint {
       { node: "page-stone-ledge", near: [49, 6], on: ["grass"], beside: ["limestone"] },
     ],
   );
+  // Cut into the reef once everything else is placed, so nothing on the shore moves for it.
+  zone.put("cave-mouth", STAIR_MOUTH);
+
   return placeBlueprint(
     {
       id: ID,
@@ -160,8 +168,21 @@ export function stillwaterLagoon(): ZoneBlueprint {
       encounterTable: "stillwater-lagoon",
       ground: "slabs",
       tiles: zone.rows(),
-      spawns: [south.spawn],
-      warps: [south.warp],
+      spawns: [
+        south.spawn,
+        { name: `from-${PAGE_STAIR_ID}`, x: STAIR_FOOT[0], y: STAIR_FOOT[1], facing: "down" },
+      ],
+      warps: [
+        south.warp,
+        {
+          x: STAIR_MOUTH[0],
+          y: STAIR_MOUTH[1],
+          width: 1,
+          height: 1,
+          targetMap: PAGE_STAIR_ID,
+          targetSpawn: `from-${ID}`,
+        },
+      ],
       signs: [
         { x: 22, y: 28, textKey: "flatstone.camp" },
         { x: at(10, 3)[0], y: at(10, 3)[1], textKey: "flatstone.maren" },
@@ -171,7 +192,16 @@ export function stillwaterLagoon(): ZoneBlueprint {
         { x: BITTER_ROCK[0], y: BITTER_ROCK[1], textKey: "stillwater.bitter" },
       ],
       rests: [{ x: at(4, 3)[0], y: at(4, 3)[1], textKey: "flatstone.hut" }],
-      characters: [{ character: "maren", x: at(10, 6)[0], y: at(10, 6)[1], facing: "down" }],
+      characters: [
+        { character: "maren", x: at(10, 6)[0], y: at(10, 6)[1], facing: "down" },
+        {
+          character: "rusk",
+          x: STAIR_FOOT[0],
+          y: STAIR_FOOT[1],
+          facing: "down",
+          leavesAfter: "the-first-hand",
+        },
+      ],
       setBattles: [
         {
           setBattle: "trapped-liopleurodon",

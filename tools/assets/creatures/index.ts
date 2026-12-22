@@ -103,6 +103,8 @@ import { titanomyrma } from "./titanomyrma";
 import { argentavis } from "./argentavis";
 import { castoroides } from "./castoroides";
 import { panthera } from "./panthera";
+import { hylonomus } from "./hylonomus";
+import { crassigyrinus } from "./crassigyrinus";
 import { mamenchisaurus } from "./mamenchisaurus";
 import { mammuthus } from "./mammuthus";
 import { mastodonsaurus } from "./mastodonsaurus";
@@ -335,4 +337,6 @@ export const CREATURE_ART: Readonly<Record<SpeciesId, CreatureArt>> = {
   argentavis,
   castoroides,
   panthera,
+  hylonomus,
+  crassigyrinus,
 };

@@ -102,6 +102,37 @@ export const fr: Messages = {
       knownFossil: (species) => `Encore un ${species}, gardé dans la pierre.`,
     },
     signs: {
+      "page-stair.page":
+        "Le mur est fait de pages, et il y a quelqu'un sur presque chacune. Un bouclier à côtes. Une rangée de piquants. Quelque chose qui a trop d'yeux, et qui te regarde.",
+      "stairfoot.camp":
+        "STAIRFOOT\nDeux huttes sur le dernier sable sec. Chaque brin de chaume a été descendu par l'escalier.",
+      "stairfoot.fire":
+        "Un petit feu, et chaque branche est descendue sur le dos de quelqu'un. Il n'y a pas de bois ici. Il n'y en a jamais eu.",
+      "stairfoot.hut":
+        "La hutte de Skerry. Six anses de panier pendent près de la porte, sans les paniers.",
+      "stairfoot.shelter":
+        "La hutte de Corin. Dehors, il n'y a que la mer : ni grillons, ni oiseaux, ni feuilles. Tu n'as jamais aussi bien dormi. Tu te reposes un moment.",
+      "landfall.camp":
+        "LANDFALL\nBâti au-dessus de la marée. La limite de la marée est marquée. Les endroits où quelque chose l'a franchie aussi.",
+      "landfall.fire":
+        "Le premier bois de chauffage du monde, coupé sur les premiers arbres. Il brûle mal. Il n'a pas l'habitude.",
+      "landfall.hut":
+        "La hutte de Reva. La moitié d'un filet pend au mur, coupée aussi droit qu'un tissu.",
+      "landfall.trader": "La hutte de Bram. Une botte attend près de la porte, la droite.",
+      "landfall.shelter":
+        "La hutte de Marl. Huit cailloux sont alignés sur le rebord, comptés et recomptés. Tu te reposes un moment.",
+      "hollowlog.camp":
+        "HOLLOWLOG\nDeux huttes dans le vide qu'un grand arbre a laissé en tombant. L'arbre est toujours là. Rien n'est venu le manger.",
+      "hollowlog.fire":
+        "Les flammes montent haut, très claires, et le bois mouillé brûle comme s'il était sec. Autour, un cercle de pierres sur trois rangs.",
+      "hollowlog.hut":
+        "La hutte de Lorn. Des cartes sur écorce couvrent le mur. Sur chacune, les sentiers sont à un endroit différent.",
+      "hollowlog.log":
+        "L'arbre tombé. Son écorce est couverte de losanges, un pour chaque feuille qu'il a perdue.",
+      "hollowlog.shelter":
+        "La hutte d'Oona. La pluie goutte sur des écailles au lieu de feuilles, et ça ne fait pas le même bruit. Tu te reposes un moment.",
+      "scale-forest.stump":
+        "Une souche creuse, sèche à l'intérieur. Un lézard pas plus long que ta main est enroulé au fond, autour de quelques œufs pâles. Les œufs sont secs, eux aussi.",
       "peatlight.camp":
         "PEATLIGHT\nDeux huttes sur la seule berge sèche du marais. Des briques de tourbe s'empilent sous les toits.",
       "peatlight.fire":

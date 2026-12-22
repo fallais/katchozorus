@@ -1,4 +1,4 @@
-import { crop, noise, Painter } from "../painter";
+import { crop, noise, outline, Painter, speckle } from "../painter";
 import { INK, PALETTE, WHITE } from "../palette";
 import { mix, PixelImage } from "../pixelImage";
 import { arcs, S, wrapOffset } from "./common";
@@ -158,4 +158,57 @@ export function waterfall(phase: number) {
       }
     }
   };
+}
+
+/** Sea lilies: animals on stalks, anchored in the shallows with their feathered arms spread. */
+export function seaLilies(tile: PixelImage): void {
+  shallows(tile);
+  const lilies = new PixelImage(S, S);
+  const p = new Painter(lilies);
+  for (const [x, foot, height, lean, arms] of [
+    [6, 17, 11, 1, PALETTE.shell],
+    [23, 15, 10, -1, PALETTE.ochre],
+    [14, 30, 14, -1, PALETTE.straw],
+    [27, 30, 11, 1, PALETTE.shell],
+  ] as const) {
+    const [cx, cy] = [x + lean * 2, foot - height];
+    p.line([x, foot], [cx, cy], 1, PALETTE.boneDark);
+    for (const reach of [-4, -2, 0, 2, 4]) {
+      p.line([cx, cy], [cx + reach, cy - 5 + Math.abs(reach) / 2], 1, arms);
+      lilies.set(cx + reach, cy - 6 + Math.floor(Math.abs(reach) / 2), mix(arms, WHITE, 0.45));
+    }
+  }
+  outline(lilies, mix(PALETTE.waterDeep, INK, 0.45));
+  tile.blit(lilies, 0, 0);
+}
+
+/** A clump of vase and tube sponges, the first animals to build a reef. */
+export function sponges(tile: PixelImage): void {
+  shallows(tile);
+  new Painter(tile).ellipse([16, 28], 13, 3, PALETTE.shallowsDark);
+  const clump = new PixelImage(S, S);
+  const p = new Painter(clump);
+  for (const [x, foot, top, radius, color] of [
+    [9, 25, 8, 3, PALETTE.straw],
+    [23, 26, 5, 3.5, PALETTE.ochre],
+    [16, 28, 12, 4, PALETTE.sandstone],
+    [27, 28, 18, 2.5, PALETTE.straw],
+    [5, 28, 19, 2.5, PALETTE.ochre],
+  ] as const) {
+    p.polygon(
+      [
+        [x - radius, top],
+        [x + radius, top],
+        [x + radius * 0.6, foot],
+        [x - radius * 0.6, foot],
+      ],
+      color,
+    );
+    p.line([x - radius + 1.5, top + 2], [x - radius * 0.4, foot - 2], 1, mix(color, WHITE, 0.3));
+    p.ellipse([x, top], radius, 1.8, mix(color, WHITE, 0.25));
+    p.ellipse([x, top], radius - 1.4, 0.9, mix(color, INK, 0.6));
+  }
+  speckle(clump, 331, 0.12, 0.25);
+  outline(clump);
+  tile.blit(clump, 0, 0);
 }

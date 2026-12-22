@@ -53,7 +53,7 @@ const LAURASIA = createContinent({
       mapId: "stillwater-lagoon",
       name: "Stillwater Lagoon",
       theme: "shore",
-      interiors: [],
+      interiors: [{ mapId: "page-stair", entrance: { x: 11, y: 3 } }],
       ...cells(6, 0, 2, 1),
     }),
     region({
@@ -335,7 +335,46 @@ const BERINGIA = createContinent({
   ],
 });
 
-export const WORLD = createWorld([LAURASIA, PANGAEA, LARAMIDIA, BERINGIA]);
+/**
+ * The oldest continent, under all the others: four cells by two, reached down through the page stone
+ * below Stillwater's reef. The player walks it from the sea where animals began to the first forests.
+ */
+const LAURUSSIA = createContinent({
+  id: "laurussia",
+  name: "Laurussia",
+  periods: ["cambrian", "ordovician", "silurian", "devonian", "carboniferous"],
+  cellSize: CELL,
+  regions: [
+    region({
+      mapId: "first-sea",
+      name: "The First Sea",
+      theme: "shore",
+      interiors: [],
+      ...cells(0, 0, 2, 1),
+    }),
+    region({
+      mapId: "old-red-shore",
+      name: "Old Red Shore",
+      theme: "badlands",
+      interiors: [],
+      ...cells(2, 0, 2, 1),
+    }),
+    region({
+      mapId: "scale-forest",
+      name: "The Scale Forest",
+      theme: "marsh",
+      interiors: [],
+      ...cells(2, 1, 2, 1),
+    }),
+  ],
+  wilds: [{ id: "iapetus-sea", ...cells(0, 1, 2, 1) }],
+  crossings: [
+    { kind: "trail", maps: ["first-sea", "old-red-shore"], at: 22 },
+    { kind: "trail", maps: ["old-red-shore", "scale-forest"], at: 148 },
+  ],
+});
+
+export const WORLD = createWorld([LAURASIA, PANGAEA, LARAMIDIA, BERINGIA, LAURUSSIA]);
 
 export const REGIONS: readonly ContentRegion[] = WORLD.continents.flatMap(
   (continent) => continent.regions,

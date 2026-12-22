@@ -75,6 +75,22 @@ export const SHOPS: readonly ShopContent[] = [
       { itemId: "feather-amber-lure", afterQuest: "the-empty-place" },
     ],
   },
+  {
+    keeperId: "bram",
+    stock: [
+      always("amber-lure"),
+      always("black-glass-lure"),
+      always("forkfern-wrap"),
+      always("magnolia-salve"),
+      always("old-sea-salt"),
+      always("emberroot-tonic"),
+      always("rainbow-lure"),
+      always("lily-root-broth"),
+      always("bloom-tonic"),
+      { itemId: "new-grass-wrap", afterQuest: "a-fish-on-its-elbows" },
+      { itemId: "feather-amber-lure", afterQuest: "the-shears" },
+    ],
+  },
 ];
 
 const byKeeper: ReadonlyMap<string, ShopContent> = new Map(

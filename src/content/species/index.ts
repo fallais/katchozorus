@@ -164,6 +164,8 @@ import { titanomyrma } from "./titanomyrma";
 import { argentavis } from "./argentavis";
 import { castoroides } from "./castoroides";
 import { panthera } from "./panthera";
+import { hylonomus } from "./hylonomus";
+import { crassigyrinus } from "./crassigyrinus";
 
 /** Every species in dex order. Each one lives in its own file next to this one. */
 export const SPECIES = [
@@ -333,6 +335,8 @@ export const SPECIES = [
   argentavis,
   castoroides,
   panthera,
+  hylonomus,
+  crassigyrinus,
 ] as const;
 
 export type SpeciesId = (typeof SPECIES)[number]["id"];

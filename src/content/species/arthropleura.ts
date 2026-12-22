@@ -5,7 +5,7 @@ export const arthropleura = defineSpecies({
   dexNumber: 25,
   name: "Arthropleura",
   types: ["armored", "swamp"],
-  adultStats: { hp: 105, attack: 75, defense: 125, speed: 50, stamina: 115 },
+  adultStats: { hp: 105, attack: 70, defense: 110, speed: 50, stamina: 115 },
   growsAt: [22, 41],
   catchRate: 0.09,
   xpYield: 110,

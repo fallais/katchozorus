@@ -395,6 +395,7 @@ export const ENCOUNTER_TABLES = {
         { speciesId: "cymbospondylus", minLevel: 53, maxLevel: 56, weight: 45 },
         { speciesId: "mixosaurus", minLevel: 52, maxLevel: 54, weight: 30 },
         { speciesId: "nothosaurus", minLevel: 53, maxLevel: 55, weight: 25 },
+        { speciesId: "helicoprion", minLevel: 54, maxLevel: 56, weight: 12 },
       ],
     },
   },
@@ -804,6 +805,81 @@ export const ENCOUNTER_TABLES = {
         { speciesId: "smilodon", minLevel: 87, maxLevel: 89, weight: 65 },
         { speciesId: "megaloceros", minLevel: 87, maxLevel: 89, weight: 25 },
         { speciesId: "arctodus", minLevel: 89, maxLevel: 90, weight: 10 },
+      ],
+    },
+  },
+  // The oldest water: crawlers and swimmers in the open, builders among the sponges, hunters where it deepens.
+  "first-sea": {
+    rate: 0.12,
+    slots: [
+      { speciesId: "paradoxides", minLevel: 90, maxLevel: 92, weight: 35 },
+      { speciesId: "pikaia", minLevel: 90, maxLevel: 92, weight: 35 },
+      { speciesId: "opabinia", minLevel: 90, maxLevel: 92, weight: 20 },
+      { speciesId: "anomalocaris", minLevel: 91, maxLevel: 93, weight: 10 },
+    ],
+    habitats: {
+      "Sponge Garden": [
+        { speciesId: "hallucigenia", minLevel: 90, maxLevel: 92, weight: 45 },
+        { speciesId: "opabinia", minLevel: 90, maxLevel: 92, weight: 35 },
+        { speciesId: "paradoxides", minLevel: 90, maxLevel: 92, weight: 20 },
+      ],
+      "Hunter's Water": [
+        { speciesId: "anomalocaris", minLevel: 91, maxLevel: 93, weight: 60 },
+        { speciesId: "pikaia", minLevel: 90, maxLevel: 92, weight: 40 },
+      ],
+      "Lily Beds": [
+        { speciesId: "pterygotus", minLevel: 91, maxLevel: 93, weight: 70 },
+        { speciesId: "cameroceras", minLevel: 92, maxLevel: 93, weight: 30 },
+      ],
+    },
+  },
+  // The red river's mouth: four feet in the shoots and on the flats, jaws and claws in the deeper water.
+  "old-red-shore": {
+    rate: 0.12,
+    slots: [
+      { speciesId: "ichthyostega", minLevel: 93, maxLevel: 95, weight: 45 },
+      { speciesId: "acanthostega", minLevel: 93, maxLevel: 95, weight: 35 },
+      { speciesId: "tiktaalik", minLevel: 93, maxLevel: 95, weight: 20 },
+    ],
+    habitats: {
+      "Shear Water": [
+        { speciesId: "cladoselache", minLevel: 93, maxLevel: 95, weight: 88 },
+        { speciesId: "dunkleosteus", minLevel: 95, maxLevel: 96, weight: 12 },
+      ],
+      "Elbow Flats": [
+        { speciesId: "tiktaalik", minLevel: 93, maxLevel: 95, weight: 65 },
+        { speciesId: "ichthyostega", minLevel: 93, maxLevel: 95, weight: 35 },
+      ],
+      "Drowned Roots": [
+        { speciesId: "acanthostega", minLevel: 93, maxLevel: 95, weight: 60 },
+        { speciesId: "hyneria", minLevel: 94, maxLevel: 96, weight: 40 },
+      ],
+      "Claw Pools": [
+        { speciesId: "hyneria", minLevel: 94, maxLevel: 96, weight: 60 },
+        { speciesId: "jaekelopterus", minLevel: 94, maxLevel: 96, weight: 40 },
+      ],
+    },
+  },
+  // The coal forest, where everything with many legs or wings has grown out of all proportion.
+  "scale-forest": {
+    rate: 0.12,
+    slots: [
+      { speciesId: "pulmonoscorpius", minLevel: 96, maxLevel: 98, weight: 50 },
+      { speciesId: "meganeura", minLevel: 96, maxLevel: 98, weight: 30 },
+      { speciesId: "arthropleura", minLevel: 97, maxLevel: 99, weight: 20 },
+    ],
+    habitats: {
+      "Wing Pools": [
+        { speciesId: "meganeura", minLevel: 96, maxLevel: 98, weight: 55 },
+        { speciesId: "crassigyrinus", minLevel: 96, maxLevel: 98, weight: 45 },
+      ],
+      "Dry Rise": [
+        { speciesId: "hylonomus", minLevel: 96, maxLevel: 98, weight: 70 },
+        { speciesId: "meganeura", minLevel: 96, maxLevel: 98, weight: 30 },
+      ],
+      "Fallen Giants": [
+        { speciesId: "arthropleura", minLevel: 97, maxLevel: 99, weight: 50 },
+        { speciesId: "pulmonoscorpius", minLevel: 96, maxLevel: 98, weight: 50 },
       ],
     },
   },

@@ -378,3 +378,35 @@ export function blackSandTufts(tile: PixelImage): void {
     tile.fillRect(x - 3, y + 1, 7, 1, PALETTE.blackSandDark);
   }
 }
+
+/** The first plants on land: bare green stalks that fork and fork again, each tip a spore case. */
+export function firstShoots(tile: PixelImage, rows: readonly PlantRow[]): void {
+  const shoots = new PixelImage(S, S);
+  const p = new Painter(shoots);
+  for (const row of rows) {
+    const base = ROW_BASELINES[row];
+    const offset = row === "back" ? 3 : 7;
+    const shoot = wrapped(S, (x) => {
+      p.line([x, base], [x, base - 7], 1, PALETTE.horsetailDark);
+      for (const side of [-1, 1]) {
+        const fork = [x + side * 2, base - 11] as const;
+        p.line([x, base - 7], fork, 1, PALETTE.reed);
+        for (const twig of [-1, 1]) {
+          const tip = [fork[0] + twig, base - 14] as const;
+          p.line(fork, tip, 1, PALETTE.reedLight);
+          shoots.set(tip[0], tip[1] - 1, PALETTE.cattail);
+        }
+      }
+    });
+    for (let x = offset; x < S; x += 8) shoot(x);
+  }
+  tile.blit(shoots, 0, 0);
+}
+
+export function firstShootsGround(tile: PixelImage): void {
+  const silt = mix(PALETTE.redEarthDark, PALETTE.mud, 0.5);
+  for (let y = 0; y < S; y += 1) {
+    tile.fillRect(0, y, S, 1, y % 8 < 4 ? silt : mix(silt, INK, 0.06));
+  }
+  firstShoots(tile, ["back", "front"]);
+}
