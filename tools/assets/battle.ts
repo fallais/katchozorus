@@ -435,6 +435,66 @@ function desert(image: PixelImage): void {
   pads(image, { base: PALETTE.duneLight, light: PALETTE.sandstonePale }, PALETTE.duneDark);
 }
 
+/** A mammoth seen far off: a high domed head, a back that slopes away, tusks sweeping forward. */
+function mammoth(image: PixelImage, at: Point, size: number, color: Rgba): void {
+  const p = stagePainter(image);
+  const [x, y] = at;
+  p.ellipse([x + size * 0.1, y - size * 0.55], size * 0.55, size * 0.36, color);
+  p.ellipse([x - size * 0.2, y - size * 0.75], size * 0.26, size * 0.24, color);
+  p.ellipse([x - size * 0.5, y - size * 0.8], size * 0.2, size * 0.26, color);
+  for (const dx of [-0.35, -0.1, 0.25, 0.48]) {
+    p.rect(x + dx * size, y - size * 0.4, size * 0.13, size * 0.4, color);
+  }
+  p.line([x - size * 0.64, y - size * 0.7], [x - size * 0.7, y - size * 0.15], size * 0.09, color);
+  const tusk = hex("#d8d2c4");
+  p.line([x - size * 0.6, y - size * 0.55], [x - size * 0.86, y - size * 0.3], 2, tusk);
+  p.line([x - size * 0.86, y - size * 0.3], [x - size * 1.02, y - size * 0.5], 2, tusk);
+}
+
+function tundra(image: PixelImage): void {
+  sky(image, hex("#8fa8c8"), hex("#f2dcc8"));
+  const p = stagePainter(image);
+  // The front of the ice sheet, all along the horizon.
+  across(-40, 90, (x) => {
+    const top = 74 + noise(x, 3, 37) * 22;
+    p.polygon(
+      [
+        [x - 4, HORIZON],
+        [x + 6, top],
+        [x + 80, top + 6],
+        [x + 94, HORIZON],
+      ],
+      PALETTE.ice,
+    );
+    p.rect(x + 8, top + 2, 72, 3, PALETTE.iceLight);
+    p.rect(x + 10, top + 18, 74, 2, PALETTE.iceDark);
+  });
+  p.rect(LEFT, HORIZON - 6, RIGHT - LEFT, GROUND_TOP - HORIZON + 6, hex("#cfd8e2"));
+  for (const [x, size] of [
+    [290, 34],
+    [340, 26],
+    [376, 20],
+    [-140, 30],
+    [770, 28],
+  ] as const) {
+    mammoth(image, [x, HORIZON + 8], size, hex("#6c6470"));
+  }
+  ground(
+    image,
+    GROUND_TOP,
+    { base: PALETTE.snow, dark: PALETTE.snowDark, light: PALETTE.snowLight },
+    131,
+  );
+  across(0, 9, (x) => {
+    const h = 5 + noise(x, 5, 41) * 8;
+    p.line([x, GROUND_TOP + 2], [x - 2, GROUND_TOP + 2 - h], 1, PALETTE.straw);
+  });
+  pineSilhouette(image, [16, 226], 150, hex("#2c4450"));
+  pineSilhouette(image, [-190, 268], 200, hex("#2c4450"));
+  pineSilhouette(image, [834, 256], 180, hex("#2c4450"));
+  pads(image, { base: PALETTE.snowDark, light: PALETTE.snowLight }, PALETTE.iceDark);
+}
+
 const PAINTERS: Readonly<Record<Theme, (image: PixelImage) => void>> = {
   jungle,
   marsh,
@@ -443,6 +503,7 @@ const PAINTERS: Readonly<Record<Theme, (image: PixelImage) => void>> = {
   plains,
   highland,
   desert,
+  tundra,
 };
 
 export function drawBattleBackdrop(theme: Theme): PixelImage {

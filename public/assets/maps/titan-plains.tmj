@@ -11,7 +11,7 @@
   "tileheight": 32,
   "compressionlevel": -1,
   "nextlayerid": 4,
-  "nextobjectid": 26,
+  "nextobjectid": 29,
   "properties": [
     {
       "name": "name",
@@ -3200,7 +3200,7 @@
         80,
         80,
         39,
-        39,
+        62,
         39,
         39,
         39,
@@ -3287,8 +3287,8 @@
         80,
         80,
         80,
-        39,
-        39,
+        51,
+        51,
         39,
         39,
         39,
@@ -3941,6 +3941,25 @@
         },
         {
           "id": 2,
+          "name": "from-grey-band",
+          "type": "spawn",
+          "point": true,
+          "x": 2704,
+          "y": 1168,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ]
+        },
+        {
+          "id": 3,
           "name": "",
           "type": "sign",
           "point": true,
@@ -3959,7 +3978,7 @@
           ]
         },
         {
-          "id": 3,
+          "id": 4,
           "name": "",
           "type": "sign",
           "point": true,
@@ -3978,7 +3997,7 @@
           ]
         },
         {
-          "id": 4,
+          "id": 5,
           "name": "",
           "type": "sign",
           "point": true,
@@ -3997,7 +4016,7 @@
           ]
         },
         {
-          "id": 5,
+          "id": 6,
           "name": "",
           "type": "sign",
           "point": true,
@@ -4016,7 +4035,7 @@
           ]
         },
         {
-          "id": 6,
+          "id": 7,
           "name": "",
           "type": "sign",
           "point": true,
@@ -4035,7 +4054,7 @@
           ]
         },
         {
-          "id": 7,
+          "id": 8,
           "name": "",
           "type": "sign",
           "point": true,
@@ -4054,7 +4073,7 @@
           ]
         },
         {
-          "id": 8,
+          "id": 9,
           "name": "",
           "type": "rest",
           "point": true,
@@ -4073,7 +4092,7 @@
           ]
         },
         {
-          "id": 9,
+          "id": 10,
           "name": "",
           "type": "character",
           "point": true,
@@ -4097,7 +4116,7 @@
           ]
         },
         {
-          "id": 10,
+          "id": 11,
           "name": "",
           "type": "character",
           "point": true,
@@ -4121,7 +4140,7 @@
           ]
         },
         {
-          "id": 11,
+          "id": 12,
           "name": "",
           "type": "character",
           "point": true,
@@ -4145,7 +4164,7 @@
           ]
         },
         {
-          "id": 12,
+          "id": 13,
           "name": "",
           "type": "character",
           "point": true,
@@ -4169,7 +4188,36 @@
           ]
         },
         {
-          "id": 13,
+          "id": 14,
+          "name": "",
+          "type": "character",
+          "point": true,
+          "x": 2672,
+          "y": 1168,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "character",
+              "type": "string",
+              "value": "bero"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            },
+            {
+              "name": "leavesAfter",
+              "type": "string",
+              "value": "the-grey-band"
+            }
+          ]
+        },
+        {
+          "id": 15,
           "x": 1824,
           "y": 1056,
           "width": 32,
@@ -4192,7 +4240,7 @@
           ]
         },
         {
-          "id": 14,
+          "id": 16,
           "name": "flint-nodule-1",
           "type": "gather",
           "point": true,
@@ -4211,7 +4259,7 @@
           ]
         },
         {
-          "id": 15,
+          "id": 17,
           "name": "flint-nodule-2",
           "type": "gather",
           "point": true,
@@ -4230,7 +4278,7 @@
           ]
         },
         {
-          "id": 16,
+          "id": 18,
           "name": "cycad-cone-1",
           "type": "gather",
           "point": true,
@@ -4249,7 +4297,7 @@
           ]
         },
         {
-          "id": 17,
+          "id": 19,
           "name": "cone-flower-1",
           "type": "gather",
           "point": true,
@@ -4268,7 +4316,7 @@
           ]
         },
         {
-          "id": 18,
+          "id": 20,
           "name": "new-grass-tuft-1",
           "type": "gather",
           "point": true,
@@ -4287,7 +4335,7 @@
           ]
         },
         {
-          "id": 19,
+          "id": 21,
           "name": "new-grass-tuft-2",
           "type": "gather",
           "point": true,
@@ -4306,7 +4354,7 @@
           ]
         },
         {
-          "id": 20,
+          "id": 22,
           "x": 1312,
           "y": 96,
           "width": 736,
@@ -4318,7 +4366,7 @@
           "properties": []
         },
         {
-          "id": 21,
+          "id": 23,
           "x": 128,
           "y": 384,
           "width": 960,
@@ -4330,7 +4378,7 @@
           "properties": []
         },
         {
-          "id": 22,
+          "id": 24,
           "x": 1024,
           "y": 960,
           "width": 768,
@@ -4342,7 +4390,7 @@
           "properties": []
         },
         {
-          "id": 23,
+          "id": 25,
           "x": 1984,
           "y": 96,
           "width": 768,
@@ -4354,10 +4402,10 @@
           "properties": []
         },
         {
-          "id": 24,
+          "id": 26,
           "x": 2048,
           "y": 896,
-          "width": 704,
+          "width": 640,
           "height": 416,
           "rotation": 0,
           "visible": true,
@@ -4366,7 +4414,7 @@
           "properties": []
         },
         {
-          "id": 25,
+          "id": 27,
           "x": 1152,
           "y": 0,
           "width": 32,
@@ -4380,6 +4428,29 @@
               "name": "targetMap",
               "type": "string",
               "value": "greatriver"
+            },
+            {
+              "name": "targetSpawn",
+              "type": "string",
+              "value": "from-titan-plains"
+            }
+          ]
+        },
+        {
+          "id": 28,
+          "x": 2688,
+          "y": 1120,
+          "width": 32,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "name": "",
+          "type": "warp",
+          "properties": [
+            {
+              "name": "targetMap",
+              "type": "string",
+              "value": "grey-band"
             },
             {
               "name": "targetSpawn",
@@ -8289,10 +8360,10 @@
       "name": "overworld",
       "image": "../tilesets/overworld.png",
       "imagewidth": 256,
-      "imageheight": 992,
+      "imageheight": 1120,
       "tilewidth": 32,
       "tileheight": 32,
-      "tilecount": 245,
+      "tilecount": 275,
       "columns": 8,
       "margin": 0,
       "spacing": 0,
@@ -9691,6 +9762,246 @@
         },
         {
           "id": 243,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 245,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 248,
+          "properties": [
+            {
+              "name": "encounter",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 250,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 251,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 252,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 253,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 254,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 255,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 256,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 258,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 259,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 260,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 262,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 263,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 264,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 265,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 266,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 267,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 268,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 269,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 270,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 271,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 272,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 273,
           "properties": [
             {
               "name": "collides",

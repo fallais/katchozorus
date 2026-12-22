@@ -109,6 +109,47 @@ export const en = {
       knownFossil: (species: string): string => `Another ${species}, kept in stone.`,
     },
     signs: {
+      "peatlight.camp":
+        "PEATLIGHT\nTwo huts on the only dry bank in the swamp. Bricks of cut peat are stacked under the eaves.",
+      "peatlight.fire":
+        "A slow fire of cut peat. It gives more smoke than flame, and it has been burning for years.",
+      "peatlight.hut":
+        "Fenn's hut. A huge skull, all jaw, hangs over the door. It has worn a dent in the thatch.",
+      "peatlight.shelter":
+        "Noor's hut. Rain drums on the leaves, and the peat glows all night. You rest a while.",
+      "grey-band.skull":
+        "A giant's skull, sunk in the red rock just under the grey line. It is the last one. You have looked, and there are none above it.",
+      "grey-band.clay":
+        "A line of grey clay no thicker than a finger, black with soot along its foot. It runs through the rock as far as you can see on both sides.",
+      "grey-band.ferns":
+        "Young ferns, curled tight, coming up through the ash. Nothing else grows here yet.",
+      "tallgate.camp":
+        "TALLGATE\nThe palisade is ordinary. The gateposts are twice as high as they need to be, for people.",
+      "tallgate.fire":
+        "A fire of dry dung and grass. It burns hot and quick, and smells better than you'd expect.",
+      "tallgate.trader":
+        "Dov's hut. Jawbones hang along the wall in order, from short teeth to tall.",
+      "tallgate.hut":
+        "Joss's hut. A tally is cut into the doorpost: one notch for each quiet night. There are a great many.",
+      "tallgate.shelter":
+        "Halla's hut. Part of the thatch has been eaten, very neatly, from above. You rest a while.",
+      "longgrass.burrow":
+        "A tunnel dug straight into the bank, high enough to stand in. Claw marks run along the walls, three by three. Something warm is asleep at the back.",
+      "bonehall.camp":
+        "BONEHALL\nThree round huts of mammoth bone and hide, close under the front of the ice.",
+      "bonehall.fire":
+        "There is little wood here, so they burn bone. It takes a while to catch, and then it lasts the night.",
+      "bonehall.hut":
+        "Vigg's hut. Two tusks cross over the door, polished where hands have touched them going in.",
+      "bonehall.store":
+        "The store hut, dug down to the frozen ground, where meat keeps until spring. An enormous pair of antlers lies across the roof.",
+      "bonehall.shelter":
+        "Anouk's hut. It is dark, warm and quiet inside, like being held. You rest a while.",
+      "cave-of-hands.beasts":
+        "A herd in black and red, one whole beast and then only backs, one behind the other. In the moving light they seem to walk.",
+      "cave-of-hands.hands":
+        "Hands, dozens of them, large and small, each one ringed in red. You hold yours up beside one. It almost fits.",
+      "cave-of-hands.place": "The middle of the wall, where the hands leave room for one more.",
       "stonestep.camp":
         "STONESTEP\nA palisade on the first rise past the river. The giants walk past it every day.",
       "stonestep.fire":

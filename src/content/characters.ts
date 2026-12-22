@@ -31,6 +31,7 @@ export const CHARACTER_LOOKS = [
   "nestwarden",
   "leafcutter",
   "minekeeper",
+  "furcloak",
 ] as const;
 export type CharacterLook = (typeof CHARACTER_LOOKS)[number];
 
@@ -1163,6 +1164,154 @@ export const CHARACTERS = [
       fr: {
         name: "Lio",
         idle: "La source ne gèle jamais et ne tarit jamais. Sapwell y boit, et tout le Creux avec.",
+      },
+    },
+  },
+  {
+    id: "bero",
+    look: "minekeeper",
+    text: {
+      en: {
+        name: "Bero",
+        idle: "Below the line, thirty years of bones. Above it, ferns. I keep looking anyway.",
+      },
+      fr: {
+        name: "Bero",
+        idle: "Sous la ligne, trente ans d'os. Au-dessus, des fougères. Je continue à chercher quand même.",
+      },
+    },
+  },
+  {
+    id: "noor",
+    look: "elder",
+    text: {
+      en: {
+        name: "Noor of Peatlight",
+        idle: "It rains, it steams, it rains. You stop noticing. Your boots don't.",
+      },
+      fr: {
+        name: "Noor de Peatlight",
+        idle: "Il pleut, ça fume, il pleut. On finit par ne plus y penser. Tes bottes, si.",
+      },
+    },
+  },
+  {
+    id: "fenn",
+    look: "reedcutter",
+    text: {
+      en: {
+        name: "Fenn the peat-cutter",
+        idle: "Peat's only old swamp. You burn it, and last century's summer comes out.",
+      },
+      fr: {
+        name: "Fenn, coupeur de tourbe",
+        idle: "La tourbe, ce n'est que du vieux marais. Tu la brûles, et il en sort un été du temps de nos anciens.",
+      },
+    },
+  },
+  {
+    id: "cass",
+    look: "beachcomber",
+    text: {
+      en: {
+        name: "Cass",
+        idle: "The sea keeps nothing for long. It all comes to me in the end, one bone at a time.",
+      },
+      fr: {
+        name: "Cass",
+        idle: "La mer ne garde rien longtemps. Tout finit par venir à moi, un os à la fois.",
+      },
+    },
+  },
+  {
+    id: "halla",
+    look: "chief",
+    text: {
+      en: {
+        name: "Halla of Tallgate",
+        idle: "Build the gate for the tallest thing that might come through it. Then add a hand.",
+      },
+      fr: {
+        name: "Halla de Tallgate",
+        idle: "Bâtis ta porte pour la plus grande bête qui puisse y passer. Puis ajoute une main.",
+      },
+    },
+  },
+  {
+    id: "dov",
+    look: "trader",
+    text: {
+      en: {
+        name: "Dov the trader",
+        idle: "Everything here came a long way, and so did you. Have a look.",
+      },
+      fr: {
+        name: "Dov le marchand",
+        idle: "Tout ce que j'ai vient de loin, et toi aussi. Jette un œil.",
+      },
+    },
+  },
+  {
+    id: "joss",
+    look: "veteran",
+    text: {
+      en: {
+        name: "Joss",
+        idle: "East gate. Eleven years. Nothing to report, which is how I like it.",
+      },
+      fr: {
+        name: "Joss",
+        idle: "Porte est. Onze ans. Rien à signaler, et c'est très bien comme ça.",
+      },
+    },
+  },
+  {
+    id: "iben",
+    look: "apprentice",
+    text: {
+      en: { name: "Iben", idle: "I know every hole in the bank. Some of them are somebody's." },
+      fr: {
+        name: "Iben",
+        idle: "Je connais tous les trous de la berge. Il y en a qui sont à quelqu'un.",
+      },
+    },
+  },
+  {
+    id: "anouk",
+    look: "furcloak",
+    text: {
+      en: {
+        name: "Anouk of Bonehall",
+        idle: "Listen. Hear it creak? That's the ice saying good evening.",
+      },
+      fr: {
+        name: "Anouk de Bonehall",
+        idle: "Écoute. Tu l'entends grincer ? C'est la glace qui dit bonsoir.",
+      },
+    },
+  },
+  {
+    id: "vigg",
+    look: "furcloak",
+    text: {
+      en: {
+        name: "Vigg",
+        idle: "Two things keep you alive up here. A fire, and somebody to sit at it with.",
+      },
+      fr: {
+        name: "Vigg",
+        idle: "Deux choses te gardent en vie, ici. Un feu, et quelqu'un avec qui s'y asseoir.",
+      },
+    },
+  },
+  {
+    id: "etta",
+    look: "apprentice",
+    text: {
+      en: { name: "Etta", idle: "You have to paint them moving. They never stood still for me." },
+      fr: {
+        name: "Etta",
+        idle: "Il faut les peindre en mouvement. Ils ne sont jamais restés tranquilles pour moi.",
       },
     },
   },

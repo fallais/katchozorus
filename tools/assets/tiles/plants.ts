@@ -2,7 +2,7 @@ import { outline, Painter, shadeVolume, speckle } from "../painter";
 import { INK, PALETTE, WHITE } from "../palette";
 import { mix, PixelImage, type Rgba } from "../pixelImage";
 import { ROW_BASELINES, S, wrapped, type PlantRow } from "./common";
-import { blackSand, clay, grass, greyfall } from "./ground";
+import { blackSand, clay, grass, greyfall, snow } from "./ground";
 
 interface FrondColors {
   readonly stem: Rgba;
@@ -187,6 +187,12 @@ export function strawTufts(tile: PixelImage, rows: readonly PlantRow[]): void {
   }
   outline(blades, PALETTE.strawDark);
   tile.blit(blades, 0, 0);
+}
+
+/** Last summer's grass, dried where it stood and still showing through the snow. */
+export function steppeGround(tile: PixelImage): void {
+  snow(tile);
+  strawTufts(tile, ["back", "front"]);
 }
 
 export function strawGround(tile: PixelImage): void {

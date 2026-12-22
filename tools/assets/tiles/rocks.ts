@@ -72,6 +72,21 @@ const SANDSTONE_STRATA: Strata = {
   dark: PALETTE.sandstoneDark,
 };
 
+const ICE_STRATA: Strata = {
+  bands: [
+    PALETTE.iceLight,
+    PALETTE.ice,
+    PALETTE.ice,
+    PALETTE.iceDark,
+    PALETTE.iceLight,
+    PALETTE.ice,
+    mix(PALETTE.ice, PALETTE.iceDark, 0.5),
+    PALETTE.iceDark,
+  ],
+  pale: PALETTE.snowLight,
+  dark: PALETTE.iceDark,
+};
+
 /** Chalky sea-cliff limestone, greyed by the spray, so the face stands out from the pale clifftop. */
 const SEA_CLIFF_STRATA: Strata = {
   bands: [
@@ -119,6 +134,32 @@ export function sandstone(tile: PixelImage): void {
 /** The face of the sea cliffs above the world ocean. */
 export function seaCliff(tile: PixelImage): void {
   layeredCliff(tile, SEA_CLIFF_STRATA);
+}
+
+/** The front of the ice sheet: old blue ice in pressed layers, white where it has just broken. */
+export function iceCliff(tile: PixelImage): void {
+  layeredCliff(tile, ICE_STRATA);
+}
+
+/**
+ * The red rock with one line of grey clay through it, a finger wide and dark with soot at its foot:
+ * the giants' bones all lie below that line.
+ */
+export function greyBand(tile: PixelImage): void {
+  mesa(tile);
+  const turn = (value: number) => (2 * Math.PI * value) / S;
+  for (let x = 0; x < S; x += 1) {
+    const top = 14 + Math.round(Math.sin(turn(x)));
+    tile.fillRect(x, top, 1, 1, PALETTE.greyfallLight);
+    tile.fillRect(
+      x,
+      top + 1,
+      1,
+      3,
+      noise(x, 1, 311) < 0.2 ? PALETTE.greyfallDark : PALETTE.greyfall,
+    );
+    tile.fillRect(x, top + 4, 1, 2, INK);
+  }
 }
 
 /** Chalk sea cliffs: soft white rock in thick beds, each parted by a row of black flint nodules. */

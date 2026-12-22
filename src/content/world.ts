@@ -265,7 +265,7 @@ const LARAMIDIA = createContinent({
       mapId: "titan-plains",
       name: "Titan Plains",
       theme: "plains",
-      interiors: [],
+      interiors: [{ mapId: "grey-band", entrance: { x: 84, y: 35 } }],
       ...cells(2, 2, 2, 1),
     }),
   ],
@@ -288,7 +288,54 @@ const LARAMIDIA = createContinent({
   ],
 });
 
-export const WORLD = createWorld([LAURASIA, PANGAEA, LARAMIDIA]);
+/**
+ * The land after the giants, past the band of grey clay that lies over the last of their bones:
+ * from the hot swamps the first big beasts grew up in, north over the grass, to the edge of the ice.
+ */
+const BERINGIA = createContinent({
+  id: "beringia",
+  name: "Beringia",
+  periods: ["paleocene", "eocene", "oligocene", "miocene", "pliocene", "pleistocene"],
+  cellSize: CELL,
+  regions: [
+    region({
+      mapId: "mammoth-steppe",
+      name: "Mammoth Steppe",
+      theme: "tundra",
+      interiors: [{ mapId: "cave-of-hands", entrance: { x: 74, y: 7 } }],
+      ...cells(2, 0, 2, 1),
+    }),
+    region({
+      mapId: "longgrass",
+      name: "The Longgrass",
+      theme: "plains",
+      interiors: [],
+      ...cells(1, 1, 2, 1),
+    }),
+    region({
+      mapId: "coalwater",
+      name: "Coalwater",
+      theme: "marsh",
+      interiors: [],
+      ...cells(0, 2, 2, 1),
+    }),
+  ],
+  wilds: [
+    { id: "ice-sheet", ...cells(0, 0, 2, 1) },
+    { id: "far-woods", ...cells(0, 1, 1, 1) },
+    { id: "dust-hills", ...cells(3, 1, 1, 1) },
+    { id: "whale-sea", ...cells(2, 2, 2, 1) },
+  ],
+  crossings: [
+    { kind: "trail", maps: ["coalwater", "longgrass"], at: 60 },
+    { kind: "trail", maps: ["longgrass", "mammoth-steppe"], at: 116 },
+    { kind: "river", maps: ["mammoth-steppe", "longgrass"], at: 96 },
+    { kind: "river", maps: ["longgrass", "coalwater"], at: 78 },
+    { kind: "river", maps: ["coalwater", "whale-sea"], at: 118 },
+  ],
+});
+
+export const WORLD = createWorld([LAURASIA, PANGAEA, LARAMIDIA, BERINGIA]);
 
 export const REGIONS: readonly ContentRegion[] = WORLD.continents.flatMap(
   (continent) => continent.regions,

@@ -1,7 +1,8 @@
-import { noise, outline, Painter, shadeVolume } from "../painter";
+import { crop, noise, outline, Painter, shadeVolume, type Point } from "../painter";
 import { INK, PALETTE } from "../palette";
 import { hex, mix, PixelImage, type Rgba } from "../pixelImage";
 import { box, S, type Draw } from "./common";
+import { snow } from "./ground";
 
 /** One tier of a thatched roof; stacked tiers overlap like real thatch. */
 export function thatch(edge: "left" | "middle" | "right"): Draw {
@@ -326,4 +327,81 @@ export function stilts(drawWater: Draw): Draw {
     const ripples = new Painter(tile);
     for (const x of [6.5, 25.5]) ripples.ellipse([x, 27], 5, 1.5, PALETTE.waterLight);
   };
+}
+
+export const BONE_HUT_SIZE = { columns: 5, rows: 3 } as const;
+
+/**
+ * A winter hut of the steppe, five tiles wide and three tall: hides stretched over a frame of
+ * mammoth bone, weighed down with jaws, two tusks crossed over the door. The door is in the middle
+ * of the bottom row.
+ */
+export function boneHut(): readonly (readonly Draw[])[] {
+  const { columns, rows } = BONE_HUT_SIZE;
+  const width = columns * S;
+  const height = rows * S;
+  const middle = width / 2;
+  const floor = height - 6;
+  const canvas = new PixelImage(width, height);
+  new Painter(canvas).ellipse([middle, floor], 76, 6, mix(PALETTE.snowDark, INK, 0.3));
+
+  const dome = new PixelImage(width, height);
+  const d = new Painter(dome);
+  const arch: readonly Point[] = Array.from({ length: 25 }, (_, i): Point => {
+    const angle = Math.PI + (Math.PI * i) / 24;
+    return [middle + Math.cos(angle) * 68, floor + Math.sin(angle) * 80];
+  });
+  d.polygon(arch, PALETTE.hide);
+  for (const dx of [-44, -22, 22, 44]) {
+    d.line([middle + dx, floor], [middle + dx * 0.45, 14], 1, PALETTE.hideDark);
+  }
+  for (let i = 0; i < 9; i += 1) {
+    const x = middle - 36 + i * 9;
+    d.ellipse([x, 14 + Math.abs(i - 4) ** 2 * 0.7], 7, 3.5, PALETTE.snowLight);
+  }
+  shadeVolume(dome, { highlightDepth: 2, shadowDepth: 6 });
+  outline(dome);
+  canvas.blit(dome, 0, 0);
+
+  const bones = new PixelImage(width, height);
+  const b = new Painter(bones);
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < 4; i += 1) {
+      const x = middle + side * (24 + i * 13);
+      b.ellipse([x, floor - 5], 7, 5, PALETTE.bone);
+      b.ellipse([x, floor - 7], 3.5, 2, PALETTE.boneDark);
+      if (i < 3) b.ellipse([x + side * 5, floor - 14], 6, 4.5, PALETTE.bone);
+    }
+  }
+  outline(bones);
+  canvas.blit(bones, 0, 0);
+
+  const door = new PixelImage(width, height);
+  const o = new Painter(door);
+  o.ellipse([middle, floor - 14], 12, 18, mix(PALETTE.hideDark, INK, 0.7));
+  o.rect(middle - 12, floor - 14, 24, 14, mix(PALETTE.hideDark, INK, 0.7));
+  for (const side of [-1, 1]) {
+    const tusk: readonly Point[] = [
+      [middle + side * 15, floor],
+      [middle + side * 19, floor - 16],
+      [middle + side * 13, floor - 32],
+      [middle - side * 5, floor - 41],
+    ];
+    tusk.slice(1).forEach((to, i) => {
+      const from = tusk[i];
+      if (from !== undefined) o.line(from, to, 4 - i, PALETTE.bone);
+    });
+  }
+  outline(door);
+  canvas.blit(door, 0, 0);
+
+  return Array.from({ length: rows }, (_, row) =>
+    Array.from({ length: columns }, (_, column): Draw => {
+      const piece = crop(canvas, column * S, row * S, S, S);
+      return (tile) => {
+        snow(tile);
+        tile.blit(piece, 0, 0);
+      };
+    }),
+  );
 }

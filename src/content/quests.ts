@@ -30,6 +30,10 @@ import { FLAMING_CLIFFS_QUESTS } from "./flamingCliffsQuests";
 import { GREATRIVER_QUESTS } from "./greatriverQuests";
 import { TITAN_PLAINS_QUESTS } from "./titanPlainsQuests";
 import { MASTERS_QUESTS } from "./mastersQuests";
+import { GREY_BAND_QUESTS } from "./greyBandQuests";
+import { COALWATER_QUESTS } from "./coalwaterQuests";
+import { LONGGRASS_QUESTS } from "./longgrassQuests";
+import { STEPPE_QUESTS } from "./steppeQuests";
 
 export type { QuestContent, QuestText } from "./questContent";
 
@@ -1107,6 +1111,10 @@ export const QUEST_CHAINS: readonly QuestChain[] = [
   { id: "greatriver", kind: "side", quests: GREATRIVER_QUESTS },
   { id: "titan-plains", kind: "side", quests: TITAN_PLAINS_QUESTS },
   { id: "masters", kind: "side", quests: MASTERS_QUESTS },
+  { id: "grey-band", kind: "story", quests: GREY_BAND_QUESTS },
+  { id: "coalwater", kind: "side", quests: COALWATER_QUESTS },
+  { id: "longgrass", kind: "side", quests: LONGGRASS_QUESTS },
+  { id: "mammoth-steppe", kind: "side", quests: STEPPE_QUESTS },
 ];
 
 /** Every quest, each chain in story order; a quest only ever requires quests listed before it. */

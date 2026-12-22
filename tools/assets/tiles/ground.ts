@@ -221,6 +221,29 @@ export function flowers(tile: PixelImage): void {
   }
 }
 
+/** Snow packed by the wind into low drifts, blue in their lee. */
+export function snow(tile: PixelImage): void {
+  speckledGround(tile, 293, PALETTE.snow, PALETTE.snowDark, PALETTE.snowLight);
+  arcs(
+    tile,
+    [
+      [4, 6],
+      [20, 11],
+      [9, 20],
+      [23, 27],
+    ],
+    8,
+    PALETTE.snowDark,
+  );
+}
+
+/** A trail trodden through the snow to the frozen earth. */
+export function snowTrail(tile: PixelImage): void {
+  const earth = mix(PALETTE.path, PALETTE.snowDark, 0.5);
+  speckledGround(tile, 307, earth, mix(earth, INK, 0.18), PALETTE.snow);
+  pebbles(tile, TRAIL_PEBBLES, mix(earth, INK, 0.25), PALETTE.snowLight);
+}
+
 /** A track worn white through the turf of the chalk downs, with flints turned up in it. */
 export function chalkTrail(tile: PixelImage): void {
   speckledGround(tile, 241, PALETTE.chalk, PALETTE.chalkDark, PALETTE.chalkLight);

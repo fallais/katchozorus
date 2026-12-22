@@ -7,6 +7,7 @@ export const THEMES = [
   "plains",
   "highland",
   "desert",
+  "tundra",
 ] as const;
 
 export type Theme = (typeof THEMES)[number];

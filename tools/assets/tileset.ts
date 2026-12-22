@@ -7,8 +7,11 @@ import {
   caveCeiling,
   caveExit,
   caveFloor,
+  caveHands,
+  caveHerd,
   caveMouth,
   caveWall,
+  snowCaveExit,
   torch,
 } from "./tiles/cave";
 import {
@@ -16,6 +19,8 @@ import {
   driftwoodLog,
   driftwoodWall,
   boardwalk,
+  BONE_HUT_SIZE,
+  boneHut,
   hutDoor,
   hutWindow,
   logWall,
@@ -54,6 +59,8 @@ import {
   sandTufts,
   shells,
   slabs,
+  snow,
+  snowTrail,
   tracks,
   redTracks,
   turtleTracks,
@@ -77,6 +84,7 @@ import {
   reedsGround,
   reedStalks,
   shrubs,
+  steppeGround,
   strawGround,
   strawTufts,
 } from "./tiles/plants";
@@ -88,7 +96,9 @@ import {
   fossilSlab,
   granite,
   GRANITE_STONE,
+  greyBand,
   GREY_STONE,
+  iceCliff,
   limestone,
   seaCliff,
   chalkCliff,
@@ -116,6 +126,7 @@ import {
   JUNGLE_TREE,
   PALM,
   PINE,
+  SNOW_PINE,
   TREE_FERN,
 } from "./tiles/trees";
 import { lava, shallows, shallowsFront, shellBed, water, waterfall } from "./tiles/water";
@@ -136,6 +147,7 @@ interface TileDefinition {
 type GreatTreeTile = `great-tree-${0 | 1 | 2 | 3 | 4 | 5}-${0 | 1 | 2 | 3 | 4}`;
 type BloomTreeTile = `bloom-tree-${0 | 1 | 2 | 3 | 4}-${0 | 1 | 2 | 3 | 4}`;
 type CragTile = `crag-${0 | 1 | 2 | 3 | 4 | 5}-${0 | 1 | 2 | 3 | 4}`;
+type BoneHutTile = `bone-hut-${0 | 1 | 2}-${0 | 1 | 2 | 3 | 4}`;
 
 /** Only the middle of its bottom row, roots and trunk, stands in the way; the rest is overhead. */
 const GREAT_TREE_TILES = greatTree().flatMap((cells, row) =>
@@ -163,6 +175,15 @@ const CRAG_TILES = crag().flatMap((cells, row) =>
     const name = `crag-${row}-${column}` as CragTile;
     const blocks = column > 0 && column < CRAG_SIZE.columns - 1;
     return blocks ? { name, collides: true as const, draw } : { name, draw };
+  }),
+);
+
+/** Stands in the way whole, but for the corners the dome leaves open. */
+const BONE_HUT_TILES = boneHut().flatMap((cells, row) =>
+  cells.map((draw, column) => {
+    const name = `bone-hut-${row}-${column}` as BoneHutTile;
+    const corner = row === 0 && (column === 0 || column === BONE_HUT_SIZE.columns - 1);
+    return corner ? { name, draw } : { name, collides: true as const, draw };
   }),
 );
 
@@ -395,6 +416,22 @@ export const TILES = [
   { name: "giant-eggs", collides: true, draw: giantEggs(dune, PALETTE.dune, PALETTE.duneDark) },
   { name: "clay-eggs", collides: true, draw: giantEggs(clay, PALETTE.clay, PALETTE.clayDark) },
   ...CRAG_TILES,
+  { name: "grey-band", collides: true, draw: greyBand },
+  { name: "snow", draw: snow },
+  { name: "snow-trail", draw: snowTrail },
+  { name: "steppe-grass", encounter: true, draw: steppeGround },
+  { name: "snow-pine-top", draw: SNOW_PINE.top },
+  { name: "snow-pine-base", collides: true, draw: SNOW_PINE.base },
+  { name: "ice-cliff", collides: true, draw: iceCliff },
+  { name: "snow-boulder", collides: true, draw: boulder(snow, PALETTE.snowDark, GREY_STONE) },
+  { name: "snow-campfire", collides: true, draw: campfire(snow, PALETTE.snowDark) },
+  { name: "snow-sign", collides: true, draw: sign(snow, PALETTE.snowDark) },
+  { name: "snow-skull", collides: true, draw: skull(snow, PALETTE.snowDark) },
+  { name: "snow-ribs", collides: true, draw: ribs(snow, PALETTE.snowDark) },
+  ...BONE_HUT_TILES,
+  { name: "cave-hands", collides: true, draw: caveHands },
+  { name: "cave-herd", collides: true, draw: caveHerd },
+  { name: "snow-cave-exit", draw: snowCaveExit },
 ] as const satisfies readonly TileDefinition[];
 
 export type TileName = (typeof TILES)[number]["name"];
@@ -414,6 +451,13 @@ export function bloomTreeTile(row: number, column: number): TileName {
 export function cragTile(row: number, column: number): TileName {
   const name = `crag-${row}-${column}`;
   if (!isTileName(name)) throw new Error(`The Crag has no tile at ${row},${column}`);
+  return name;
+}
+
+/** The tile of a bone hut at `row` and `column`, counted from its top-left corner. */
+export function boneHutTile(row: number, column: number): TileName {
+  const name = `bone-hut-${row}-${column}`;
+  if (!isTileName(name)) throw new Error(`A bone hut has no tile at ${row},${column}`);
   return name;
 }
 

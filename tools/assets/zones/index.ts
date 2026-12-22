@@ -28,6 +28,11 @@ import { stillwaterLagoon } from "./stillwaterLagoon";
 import { tidewalkIsle } from "./tidewalkIsle";
 import { verdantHollow } from "./verdantHollow";
 import { wealdwood } from "./wealdwood";
+import { greyBand } from "./greyBand";
+import { coalwater } from "./coalwater";
+import { longgrass } from "./longgrass";
+import { mammothSteppe } from "./mammothSteppe";
+import { caveOfHands } from "./caveOfHands";
 import type { ZoneBlueprint } from "./zone";
 
 export const ZONES: readonly ZoneBlueprint[] = [
@@ -51,6 +56,11 @@ export const ZONES: readonly ZoneBlueprint[] = [
   flamingCliffs(),
   greatriver(),
   titanPlains(),
+  greyBand(),
+  coalwater(),
+  longgrass(),
+  mammothSteppe(),
+  caveOfHands(),
   dryHeart(),
   fernwallHighlands(),
   firstWall(),

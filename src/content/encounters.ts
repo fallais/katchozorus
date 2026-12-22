@@ -699,6 +699,85 @@ export const ENCOUNTER_TABLES = {
       ],
     },
   },
+  // The reeds and thickets everywhere else; the pools, the thicket, the old bank and the bay each have their own.
+  coalwater: {
+    rate: 0.12,
+    slots: [
+      { speciesId: "gastornis", minLevel: 81, maxLevel: 83, weight: 45 },
+      { speciesId: "titanoboa", minLevel: 81, maxLevel: 83, weight: 35 },
+      { speciesId: "andrewsarchus", minLevel: 82, maxLevel: 84, weight: 20 },
+    ],
+    habitats: {
+      "Coal Pools": [
+        { speciesId: "titanoboa", minLevel: 81, maxLevel: 83, weight: 70 },
+        { speciesId: "gastornis", minLevel: 81, maxLevel: 83, weight: 30 },
+      ],
+      "Beak Thicket": [
+        { speciesId: "gastornis", minLevel: 81, maxLevel: 83, weight: 75 },
+        { speciesId: "titanoboa", minLevel: 81, maxLevel: 83, weight: 25 },
+      ],
+      "Old Bank": [
+        { speciesId: "andrewsarchus", minLevel: 82, maxLevel: 84, weight: 55 },
+        { speciesId: "gastornis", minLevel: 81, maxLevel: 83, weight: 45 },
+      ],
+      "Tooth Bay": [
+        { speciesId: "basilosaurus", minLevel: 82, maxLevel: 84, weight: 92 },
+        { speciesId: "megalodon", minLevel: 83, maxLevel: 84, weight: 8 },
+      ],
+    },
+  },
+  // The open grass; the tall browsers keep to the wood, the hunters to the flats and the diggers to the banks.
+  longgrass: {
+    rate: 0.12,
+    slots: [
+      { speciesId: "phorusrhacos", minLevel: 84, maxLevel: 86, weight: 30 },
+      { speciesId: "glyptodon", minLevel: 84, maxLevel: 86, weight: 30 },
+      { speciesId: "paraceratherium", minLevel: 85, maxLevel: 87, weight: 20 },
+      { speciesId: "thylacoleo", minLevel: 84, maxLevel: 86, weight: 20 },
+    ],
+    habitats: {
+      "Browse Wood": [
+        { speciesId: "paraceratherium", minLevel: 85, maxLevel: 87, weight: 60 },
+        { speciesId: "deinotherium", minLevel: 85, maxLevel: 87, weight: 25 },
+        { speciesId: "glyptodon", minLevel: 84, maxLevel: 86, weight: 15 },
+      ],
+      "Axe Flats": [
+        { speciesId: "phorusrhacos", minLevel: 84, maxLevel: 86, weight: 55 },
+        { speciesId: "thylacoleo", minLevel: 84, maxLevel: 86, weight: 30 },
+        { speciesId: "glyptodon", minLevel: 84, maxLevel: 86, weight: 15 },
+      ],
+      "Burrow Banks": [
+        { speciesId: "glyptodon", minLevel: 84, maxLevel: 86, weight: 50 },
+        { speciesId: "megatherium", minLevel: 85, maxLevel: 87, weight: 40 },
+        { speciesId: "thylacoleo", minLevel: 84, maxLevel: 86, weight: 10 },
+      ],
+    },
+  },
+  // The cold grass; the herds, the great deer and the long-toothed cats each have their own ground.
+  "mammoth-steppe": {
+    rate: 0.12,
+    slots: [
+      { speciesId: "coelodonta", minLevel: 87, maxLevel: 89, weight: 40 },
+      { speciesId: "megaloceros", minLevel: 87, maxLevel: 89, weight: 35 },
+      { speciesId: "mammuthus", minLevel: 88, maxLevel: 90, weight: 25 },
+    ],
+    habitats: {
+      "Mammoth Walk": [
+        { speciesId: "mammuthus", minLevel: 88, maxLevel: 90, weight: 55 },
+        { speciesId: "coelodonta", minLevel: 87, maxLevel: 89, weight: 30 },
+        { speciesId: "smilodon", minLevel: 87, maxLevel: 89, weight: 15 },
+      ],
+      "Antler Flats": [
+        { speciesId: "megaloceros", minLevel: 87, maxLevel: 89, weight: 65 },
+        { speciesId: "coelodonta", minLevel: 87, maxLevel: 89, weight: 35 },
+      ],
+      "Sabre Rocks": [
+        { speciesId: "smilodon", minLevel: 87, maxLevel: 89, weight: 65 },
+        { speciesId: "megaloceros", minLevel: 87, maxLevel: 89, weight: 25 },
+        { speciesId: "arctodus", minLevel: 89, maxLevel: 90, weight: 10 },
+      ],
+    },
+  },
 } as const satisfies Readonly<Record<string, ContentEncounterTable>>;
 
 export type EncounterTableId = keyof typeof ENCOUNTER_TABLES;

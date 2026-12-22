@@ -1,6 +1,6 @@
 import { noise, outline, Painter, shadeVolume, type Point } from "../painter";
 import { INK, PALETTE } from "../palette";
-import { mix, PixelImage } from "../pixelImage";
+import { mix, PixelImage, type Rgba } from "../pixelImage";
 import { cellsAt, S, speckledGround, type Draw } from "./common";
 import { grass } from "./ground";
 
@@ -62,6 +62,100 @@ export function caveWall(tile: PixelImage): void {
   }
   tile.fillRect(0, 0, S, 1, INK);
   tile.fillRect(0, 1, S, 1, PALETTE.caveRockLight);
+}
+
+/** A left hand held flat, fingers spread. */
+const HAND = [
+  "....#.....",
+  "..#.#.#...",
+  "..#.#.#.#.",
+  "..#.#.#.#.",
+  "..#.#.#.#.",
+  "#.#######.",
+  "#.#######.",
+  "#########.",
+  ".########.",
+  "..######..",
+  "...#####..",
+  "...####...",
+] as const;
+
+/** A mammoth seen from the side, walking left. */
+const MAMMOTH = [
+  "...####.........",
+  "..######..###...",
+  ".##############.",
+  ".###############",
+  "################",
+  "#.##############",
+  "#.##############",
+  "#..#############",
+  "##..###....###.#",
+  ".#..###....###..",
+  "....##......##..",
+  "....##......##..",
+] as const;
+
+function daub(
+  tile: PixelImage,
+  shape: readonly string[],
+  [left, top]: Point,
+  color: (x: number, y: number) => Rgba | null,
+  mirrored = false,
+): void {
+  shape.forEach((row, y) => {
+    [...row].forEach((char, x) => {
+      if (char !== "#") return;
+      const at: Point = [left + (mirrored ? row.length - 1 - x : x), top + y];
+      const paint = color(...at);
+      if (paint !== null) tile.set(at[0], at[1], paint);
+    });
+  });
+}
+
+/** A cave wall where hands were held flat while someone blew ochre over them. */
+export function caveHands(tile: PixelImage): void {
+  caveWall(tile);
+  const bare = new PixelImage(S, S);
+  caveWall(bare);
+  for (const { at, mirrored } of [
+    { at: [3, 4], mirrored: false },
+    { at: [19, 13], mirrored: true },
+  ] as const) {
+    const [left, top] = at;
+    for (let y = 2; y < S; y += 1) {
+      for (let x = 0; x < S; x += 1) {
+        const dx = (x + 0.5 - left - 5) / 8;
+        const dy = (y + 0.5 - top - 6) / 9;
+        // Blown paint thins out towards its rim.
+        if (dx * dx + dy * dy < 1 - noise(x, y, 211) * 0.45) tile.set(x, y, PALETTE.ochre);
+      }
+    }
+    daub(
+      tile,
+      HAND,
+      at,
+      (x, y) => mix(bare.get(x, y) ?? PALETTE.caveRock, PALETTE.caveRockLight, 0.6),
+      mirrored,
+    );
+  }
+}
+
+/** A cave wall with a herd on it: one whole mammoth, and only the backs of those behind. */
+export function caveHerd(tile: PixelImage): void {
+  caveWall(tile);
+  const worn = (x: number, y: number) => (noise(x, y, 223) < 0.1 ? null : PALETTE.ochre);
+  const p = new Painter(tile);
+  for (const [left, top] of [
+    [15, 7],
+    [9, 10],
+  ] as const) {
+    p.line([left, top + 3], [left + 3, top], 1, INK);
+    p.line([left + 3, top], [left + 6, top], 1, INK);
+    p.line([left + 6, top], [left + 9, top + 2], 1, INK);
+    p.line([left + 9, top + 2], [left + 14, top + 3], 1, INK);
+  }
+  daub(tile, MAMMOTH, [2, 15], worn);
 }
 
 const FLAMES: Readonly<
@@ -143,19 +237,24 @@ export function bedroll(tile: PixelImage): void {
   tile.blit(bed, 0, 0);
 }
 
-/** The way out: floor lit by daylight from the cave mouth, greener towards the outside. */
-export function caveExit(tile: PixelImage): void {
-  caveFloor(tile);
-  for (let y = 0; y < S; y += 1) {
-    for (let x = 0; x < S; x += 1) {
-      const pixel = tile.get(x, y);
-      if (pixel === null) continue;
-      const daylight = 0.25 + (y / S) * 0.45;
-      const lit = mix(pixel, PALETTE.pathLight, daylight);
-      tile.set(x, y, y > S - 6 && noise(x, y, 199) < 0.5 ? mix(lit, PALETTE.grassLight, 0.5) : lit);
+/** The way out: floor lit by daylight from the cave mouth, with the land outside showing at its edge. */
+function daylitFloor(outside: Rgba): Draw {
+  return (tile) => {
+    caveFloor(tile);
+    for (let y = 0; y < S; y += 1) {
+      for (let x = 0; x < S; x += 1) {
+        const pixel = tile.get(x, y);
+        if (pixel === null) continue;
+        const daylight = 0.25 + (y / S) * 0.45;
+        const lit = mix(pixel, PALETTE.pathLight, daylight);
+        tile.set(x, y, y > S - 6 && noise(x, y, 199) < 0.5 ? mix(lit, outside, 0.5) : lit);
+      }
     }
-  }
+  };
 }
+
+export const caveExit = daylitFloor(PALETTE.grassLight);
+export const snowCaveExit = daylitFloor(PALETTE.snowLight);
 
 /** A dark opening at the foot of a rock face, entered by walking up into it. */
 export function caveMouth(tile: PixelImage): void {

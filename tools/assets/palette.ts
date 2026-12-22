@@ -150,6 +150,13 @@ export const PALETTE = {
   sandstoneDark: hex("#9e6634"),
   sandstoneLight: hex("#e8b878"),
   sandstonePale: hex("#f0d4a0"),
+  snow: hex("#e6ecf2"),
+  snowDark: hex("#c4d0de"),
+  snowLight: hex("#fafcfe"),
+  ice: hex("#a4c8de"),
+  iceDark: hex("#6c98b8"),
+  iceLight: hex("#d8eef8"),
+  ochre: hex("#a8442c"),
   sage: hex("#999a64"),
   sageDark: hex("#62653c"),
 } as const;

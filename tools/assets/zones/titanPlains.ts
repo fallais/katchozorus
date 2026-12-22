@@ -1,3 +1,4 @@
+import { GREY_BAND_ID } from "./greyBand";
 import { HUT, PREFAB_LEGEND } from "./prefabs";
 import { canvasOf, crossing, crossTo, placeGatherSpots, type ZoneBlueprint } from "./zone";
 import { ZoneBuilder, type Point } from "./ZoneBuilder";
@@ -48,6 +49,10 @@ const NESTS: readonly Point[] = [
 const HUNTER: Point = [57, 33];
 /** The last heap, where the second line ends and the giants still walk. */
 const LAST_HEAP: Point = [77, 35];
+/** A cleft in the mesa behind the heap, and the way up through it. */
+const CLEFT: Point = [83, 36];
+const CLEFT_END: Point = [84, 36];
+const PASS_MOUTH: Point = [84, 35];
 
 /** The end of the second line: red plains where the giants nest together and still walk. */
 export function titanPlains(): ZoneBlueprint {
@@ -139,6 +144,9 @@ export function titanPlains(): ZoneBlueprint {
     ],
   );
 
+  // Cut into solid rock once everything else is placed, so nothing on the plain moves for it.
+  zone.put("red-trail", CLEFT, CLEFT_END).put("cave-mouth", PASS_MOUTH);
+
   const point = ([x, y]: Point) => ({ x, y });
   const sign = (spot: Point, textKey: string) => ({ ...point(spot), textKey });
   const [firstNest] = NESTS;
@@ -149,8 +157,17 @@ export function titanPlains(): ZoneBlueprint {
     encounterTable: ID,
     ground: "clay",
     tiles: zone.rows(),
-    spawns: [north.spawn],
-    warps: [north.warp],
+    spawns: [north.spawn, { name: `from-${GREY_BAND_ID}`, ...point(CLEFT_END), facing: "left" }],
+    warps: [
+      north.warp,
+      {
+        ...point(PASS_MOUTH),
+        width: 1,
+        height: 1,
+        targetMap: GREY_BAND_ID,
+        targetSpawn: `from-${ID}`,
+      },
+    ],
     signs: [
       sign(STONESTEP_SIGN, "stonestep.camp"),
       sign(FIRE, "stonestep.fire"),
@@ -169,6 +186,7 @@ export function titanPlains(): ZoneBlueprint {
         ...point([hutDoor(OLUS_HUT)[0], hutDoor(OLUS_HUT)[1] + 2]),
         facing: "down",
       },
+      { character: "bero", ...point(CLEFT), facing: "left", leavesAfter: "the-grey-band" },
     ],
     setBattles: [
       {
@@ -192,7 +210,7 @@ export function titanPlains(): ZoneBlueprint {
       { name: "Giants' Walk", x: 4, y: 12, width: 30, height: 16 },
       { name: "Nesting Grounds", x: 32, y: 30, width: 24, height: 11 },
       { name: "Mesa Rim", x: 62, y: 3, width: 24, height: 19 },
-      { name: "Line's End", x: 64, y: 28, width: 22, height: 13 },
+      { name: "Line's End", x: 64, y: 28, width: CLEFT_END[0] - 64, height: 13 },
     ],
   };
 }

@@ -431,6 +431,72 @@ export const SET_BATTLES = [
       },
     },
   },
+  {
+    id: "tooth-bay-megalodon",
+    speciesId: "megalodon",
+    level: 83,
+    questId: "the-tooth-in-the-bay",
+    text: {
+      en: {
+        challenge: [
+          "The small fish are gone. The water is as still as a held breath.",
+          "A fin cuts the surface, as tall as you are. A long way behind it, the tip of a tail goes from side to side. All of that is one animal.",
+          "It turns in the shallows, pushing a wave ahead of it, and comes straight at your legs.",
+        ],
+      },
+      fr: {
+        challenge: [
+          "Les petits poissons ont disparu. L'eau est immobile, comme un souffle retenu.",
+          "Un aileron fend la surface, aussi haut que toi. Loin derrière, le bout d'une queue bat d'un côté à l'autre. Tout ça, c'est une seule bête.",
+          "Elle tourne dans les hauts-fonds en poussant une vague devant elle, et vient droit sur tes jambes.",
+        ],
+      },
+    },
+  },
+  {
+    id: "ford-deinotherium",
+    speciesId: "deinotherium",
+    level: 86,
+    questId: "the-bull-at-the-ford",
+    text: {
+      en: {
+        challenge: [
+          "The old bull stands on the bank with his back to the water. Long curls of bark hang from the tusks under his chin.",
+          "He has heard you. He flaps his ears once, slowly, and gives you time to change your mind.",
+          "Then he drops his head until the tusks touch the mud, and walks forward.",
+        ],
+      },
+      fr: {
+        challenge: [
+          "Le vieux mâle est debout sur la berge, dos à l'eau. De longs copeaux d'écorce pendent aux défenses, sous son menton.",
+          "Il t'a entendu. Il bat des oreilles une fois, lentement, et te laisse le temps de changer d'avis.",
+          "Puis il baisse la tête jusqu'à ce que ses défenses touchent la boue, et il avance.",
+        ],
+      },
+    },
+  },
+  {
+    id: "cave-arctodus",
+    speciesId: "arctodus",
+    level: 90,
+    questId: "the-bear-at-the-cave",
+    text: {
+      en: {
+        challenge: [
+          "Beside the cave mouth, what you took for a snowed-over boulder breathes out a cloud.",
+          "It gets up in stages: long legs, high shoulders, a short broad face. On all fours it looks you in the eye.",
+          "Behind it, deep in the rock, a small lamp is burning. The bear rises onto its hind legs and blots out the sky.",
+        ],
+      },
+      fr: {
+        challenge: [
+          "Près de l'entrée de la grotte, ce que tu prenais pour un rocher enneigé souffle un nuage.",
+          "Il se lève par étapes : de longues pattes, de hautes épaules, une face large et courte. À quatre pattes, il te regarde dans les yeux.",
+          "Derrière lui, au fond de la roche, brûle une petite lampe. L'ours se dresse sur ses pattes arrière et cache le ciel.",
+        ],
+      },
+    },
+  },
 ] as const satisfies readonly SetBattleContent[];
 
 export type SetBattleId = (typeof SET_BATTLES)[number]["id"];

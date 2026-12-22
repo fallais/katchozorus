@@ -102,6 +102,48 @@ export const fr: Messages = {
       knownFossil: (species) => `Encore un ${species}, gardé dans la pierre.`,
     },
     signs: {
+      "peatlight.camp":
+        "PEATLIGHT\nDeux huttes sur la seule berge sèche du marais. Des briques de tourbe s'empilent sous les toits.",
+      "peatlight.fire":
+        "Un feu lent de tourbe coupée. Il donne plus de fumée que de flammes, et il brûle depuis des années.",
+      "peatlight.hut":
+        "La hutte de Fenn. Un crâne énorme, tout en mâchoires, pend au-dessus de la porte. Il a creusé le chaume.",
+      "peatlight.shelter":
+        "La hutte de Noor. La pluie tambourine sur les feuilles, et la tourbe rougeoie toute la nuit. Tu te reposes un moment.",
+      "grey-band.skull":
+        "Un crâne de géant, pris dans la roche rouge juste sous la ligne grise. C'est le dernier. Tu as cherché, et il n'y en a aucun au-dessus.",
+      "grey-band.clay":
+        "Une ligne d'argile grise, pas plus épaisse qu'un doigt, noire de suie à sa base. Elle traverse la roche aussi loin que tu peux voir, des deux côtés.",
+      "grey-band.ferns":
+        "De jeunes fougères, bien enroulées, qui percent la cendre. Rien d'autre ne pousse encore ici.",
+      "tallgate.camp":
+        "TALLGATE\nLa palissade est ordinaire. Les poteaux de la porte sont deux fois plus hauts qu'il ne faut, pour des gens.",
+      "tallgate.fire":
+        "Un feu de bouse sèche et d'herbe. Il brûle vite et fort, et sent meilleur qu'on ne croirait.",
+      "tallgate.trader":
+        "La hutte de Dov. Des mâchoires pendent au mur, rangées des dents basses aux dents hautes.",
+      "tallgate.hut":
+        "La hutte de Joss. Le montant de la porte porte des encoches : une par nuit tranquille. Il y en a énormément.",
+      "tallgate.shelter":
+        "La hutte de Halla. Une partie du chaume a été mangée, très proprement, par le haut. Tu te reposes un moment.",
+      "longgrass.burrow":
+        "Un tunnel creusé droit dans la berge, assez haut pour s'y tenir debout. Des traces de griffes courent sur les murs, trois par trois. Au fond, quelque chose de chaud dort.",
+      "bonehall.camp":
+        "BONEHALL\nTrois huttes rondes en os et en peaux de mammouth, tout près du front de la glace.",
+      "bonehall.fire":
+        "Il y a peu de bois ici, alors on brûle des os. C'est long à prendre, puis ça dure toute la nuit.",
+      "bonehall.hut":
+        "La hutte de Vigg. Deux défenses se croisent au-dessus de la porte, polies là où les mains les touchent en entrant.",
+      "bonehall.store":
+        "La réserve, creusée jusqu'au sol gelé, où la viande se garde jusqu'au printemps. Une immense paire de bois est posée en travers du toit.",
+      "bonehall.shelter":
+        "La hutte d'Anouk. Il y fait sombre, chaud et calme, comme dans des bras. Tu te reposes un moment.",
+      "cave-of-hands.beasts":
+        "Un troupeau en noir et en rouge : une bête entière, puis seulement des dos, l'un derrière l'autre. Dans la lumière qui bouge, on dirait qu'ils marchent.",
+      "cave-of-hands.hands":
+        "Des mains, par dizaines, grandes et petites, chacune cernée de rouge. Tu lèves la tienne à côté d'une autre. Elle est presque à la bonne taille.",
+      "cave-of-hands.place":
+        "Le milieu du mur, là où les mains laissent la place pour une de plus.",
       "stonestep.camp":
         "STONESTEP\nUne palissade sur la première butte après le fleuve. Les géants passent devant chaque jour.",
       "stonestep.fire":

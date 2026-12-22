@@ -12,9 +12,10 @@ const LIGHT_KINDS: Readonly<Partial<Record<TileFrameName, LightKind>>> = {
   torch: { reach: 4, drop: 0.75 },
   campfire: { reach: 4.5, drop: 0 },
   "cave-exit": { reach: 3, drop: 0 },
+  "snow-cave-exit": { reach: 3, drop: 0 },
 };
 
-const LIGHT_TILES: readonly TileFrameName[] = ["torch", "campfire", "cave-exit"];
+const LIGHT_TILES: readonly TileFrameName[] = ["torch", "campfire", "cave-exit", "snow-cave-exit"];
 
 /** Light the player can always see by in the dark, in tiles. */
 export const PLAYER_LIGHT_REACH = 2.5;
