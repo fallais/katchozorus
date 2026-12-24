@@ -30,6 +30,7 @@ const save = (party: readonly Creature[], overrides: Partial<SaveData> = {}): Sa
   professionCaps: { herbalism: 10, mining: 10, digging: 10 },
   gathered: {},
   linkedRest: null,
+  daily: { day: 0, taken: {} },
   ...overrides,
 });
 

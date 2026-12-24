@@ -66,6 +66,7 @@ export const SAVE_MIGRATIONS: Readonly<Record<number, SaveMigration>> = {
   }),
   6: (payload) => ({ ...payload, continents: WORLD_7_CONTINENTS }),
   7: (payload) => ({ ...payload, linkedRest: null }),
+  8: (payload) => ({ ...payload, daily: { day: 0, taken: {} } }),
 };
 
 export function migrateSave(

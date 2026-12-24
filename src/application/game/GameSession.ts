@@ -16,6 +16,20 @@ import {
 import { resolveTurn } from "@/domain/battle/turn";
 import type { Catalog } from "@/domain/catalog";
 import {
+  boardTasks,
+  claimTask,
+  dayOf,
+  logFor,
+  recordDailyEvent,
+  takeTask,
+  taskKey,
+  taskReward,
+  taskStatus,
+  NO_DAILY_TASKS,
+  type DailyTask,
+  type DailyTaskStatus,
+} from "@/domain/quest/dailyTasks";
+import {
   createCreature,
   forgottenMoves,
   isFainted,
@@ -95,6 +109,15 @@ export interface GameSessionDependencies {
 export type SetBattleError = "notWaiting" | "teamWornOut";
 
 /** Why an item could not be played. */
+/** One line of a camp's board, as it stands for the player today. */
+export interface BoardLine {
+  readonly task: DailyTask;
+  readonly status: DailyTaskStatus;
+  readonly progress: number;
+  /** Money paid when the task is handed in. */
+  readonly reward: number;
+}
+
 export type PerformError = "notOwned" | "notAnInstrument";
 
 /** A gathering spot on the current map, as placed on it. */
@@ -171,6 +194,7 @@ export class GameSession {
       professionCaps: SELF_TAUGHT_CAPS,
       gathered: {},
       linkedRest: null,
+      daily: NO_DAILY_TASKS,
     });
   }
 
@@ -555,7 +579,56 @@ export class GameSession {
 
   private recordQuestEvent(event: QuestEvent): void {
     const quests = recordQuestEvent(this.current.quests, this.deps.catalog.allQuests, event);
-    if (quests !== this.current.quests) this.current = { ...this.current, quests };
+    const daily = recordDailyEvent(this.current.daily, this.today(), event);
+    if (quests !== this.current.quests || daily !== this.current.daily) {
+      this.current = { ...this.current, quests, daily };
+    }
+  }
+
+  private today(): number {
+    return dayOf(this.deps.clock.now());
+  }
+
+  /** What the board of a camp asks for today, and how far the player has got with each task. */
+  dailyBoard(mapId: string, encounterTableId: string): readonly BoardLine[] {
+    const table = this.deps.catalog.encounterTable(encounterTableId);
+    if (table === undefined) throw new Error(`Unknown encounter table: ${encounterTableId}`);
+    const day = this.today();
+    const { taken } = logFor(this.current.daily, day);
+    return boardTasks(mapId, table, day).map((offered, index) => {
+      const key = taskKey(mapId, index);
+      const task = taken[key]?.task ?? offered;
+      return {
+        task,
+        status: taskStatus(this.current.daily, day, key),
+        progress: taken[key]?.progress ?? 0,
+        reward: taskReward(task),
+      };
+    });
+  }
+
+  /** Takes on a line of a camp's board; only what is beaten or tamed from then on counts. */
+  takeDailyTask(mapId: string, encounterTableId: string, index: number): void {
+    const line = this.dailyBoard(mapId, encounterTableId)[index];
+    if (line === undefined) throw new RangeError(`No task ${index} on the board of ${mapId}`);
+    const daily = takeTask(this.current.daily, this.today(), taskKey(mapId, index), line.task);
+    this.current = { ...this.current, daily };
+  }
+
+  /** Hands in a finished task; returns the money that fitted in the purse. */
+  claimDailyTask(mapId: string, index: number): number {
+    const claimed = claimTask(
+      this.current.daily,
+      this.today(),
+      taskKey(mapId, index),
+      this.current.money,
+    );
+    this.current = {
+      ...this.current,
+      daily: claimed.log,
+      money: this.current.money + claimed.paid,
+    };
+    return claimed.paid;
   }
 
   restParty(): void {

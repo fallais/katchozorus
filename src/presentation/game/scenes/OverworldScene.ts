@@ -18,6 +18,7 @@ import {
   areaAt,
   warpAt,
   type Area,
+  type Interaction,
   type MapCharacter,
   type MapGatherSpot,
   type MapPresence,
@@ -64,6 +65,8 @@ import { START_MENU, type StartMenuData } from "./menu/StartMenuScene";
 import { addWindow } from "../ui/window";
 import type { BattleData, BattleReturn } from "./BattleScene";
 import type { ConversationData } from "./ConversationScene";
+import type { TaskBoardData } from "./TaskBoardScene";
+import { isTaskBoard } from "@/content/taskBoards";
 import { FADE_MS, MAX_FRAME_DELTA_MS, SCENE_KEYS } from "./sceneKeys";
 
 export type OverworldEntry =
@@ -229,9 +232,14 @@ export class OverworldScene extends Scene implements StepListener {
     }
     const interaction = facedInteraction(this.world, this.walker.position, this.walker.facing);
     if (!interaction) return;
+    const board = this.boardBehind(interaction);
     this.dialog.open(
       this.interactionText(interaction.textKey),
-      interaction.effect === "rest" ? () => this.rest() : undefined,
+      interaction.effect === "rest"
+        ? () => this.rest()
+        : board === null
+          ? undefined
+          : () => this.openTaskBoard(board),
     );
   }
 
@@ -424,6 +432,20 @@ export class OverworldScene extends Scene implements StepListener {
     // Crafting, using items or reordering the team can settle a quest that asks to bring something.
     this.events.once(Scenes.Events.RESUME, () => this.showWhoIsHere());
     this.scene.launch(SCENE_KEYS.menu, START_MENU);
+    this.scene.pause();
+  }
+
+  /** The day's tasks a sign also carries, when it is a camp's board and something lives nearby. */
+  private boardBehind(interaction: Interaction): TaskBoardData | null {
+    const { id: mapId, encounterTableId } = this.world;
+    if (encounterTableId === null || !isTaskBoard(interaction.textKey)) return null;
+    const tasks = this.sessions.current.dailyBoard(mapId, encounterTableId);
+    return tasks.length === 0 ? null : { mapId, encounterTableId, returnTo: SCENE_KEYS.overworld };
+  }
+
+  private openTaskBoard(data: TaskBoardData): void {
+    this.hideBanner();
+    this.scene.launch(SCENE_KEYS.taskBoard, data);
     this.scene.pause();
   }
 

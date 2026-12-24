@@ -766,6 +766,22 @@ export const fr: Messages = {
     mining: "Minage",
     digging: "Fouille",
   },
+  board: {
+    title: "DEMANDÉ AUX PASSANTS AUJOURD'HUI",
+    wiped: "Le panneau est effacé chaque jour.",
+    beat: (count, species) => `Battre ${count} ${species}`,
+    tame: (species) => `Apprivoiser un ${species}`,
+    states: { open: "Nouveau", active: "", ready: "Fait !", claimed: "Payé" },
+    hints: {
+      open: (pay) =>
+        `A : s'en charger. Rapporte ${pay}. Seules les créatures croisées dans cette région à partir de maintenant comptent.`,
+      active: "En cours. Seules les créatures croisées dans cette région comptent.",
+      ready: (pay) => `A : effacer la ligne et prendre tes ${pay}.`,
+      claimed: "Fait et payé. On demandera autre chose demain.",
+    },
+    taken: "Tu graves ta marque à côté de la ligne.",
+    done: "Tu effaces la ligne. La part du camp t'attend sous le panneau.",
+  },
   quests: {
     acceptPrompt: (title) => `Accepter « ${title} » ?`,
     accepted: (title) => `Nouvelle quête : ${title}`,

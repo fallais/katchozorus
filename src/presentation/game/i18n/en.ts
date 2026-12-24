@@ -758,6 +758,22 @@ export const en = {
     mining: "Mining",
     digging: "Digging",
   },
+  board: {
+    title: "ASKED OF PASSERS-BY TODAY",
+    wiped: "The board is wiped clean every day.",
+    beat: (count: number, species: string): string => `Beat ${count} ${species}`,
+    tame: (species: string): string => `Tame a ${species}`,
+    states: { open: "New", active: "", ready: "Done!", claimed: "Paid" },
+    hints: {
+      open: (pay: string): string =>
+        `A: take it on. Pays ${pay}. Only creatures met in this region from now on count.`,
+      active: "Under way. Only creatures met in this region count.",
+      ready: (pay: string): string => `A: rub the line out and take your ${pay}.`,
+      claimed: "Done and paid. Something else will be asked tomorrow.",
+    },
+    taken: "You scratch your mark beside the line.",
+    done: "You rub the line out. The camp's share is left under the board for you.",
+  },
   quests: {
     acceptPrompt: (title: string): string => `Take on "${title}"?`,
     accepted: (title: string): string => `New quest: ${title}`,

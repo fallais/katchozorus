@@ -33,6 +33,7 @@ const save: SaveData = {
   professionCaps: { herbalism: 10, mining: 10, digging: 10 },
   gathered: { "verdant-hollow/fern-1": 3_000_000 },
   linkedRest: null,
+  daily: { day: 0, taken: {} },
 };
 
 const roundTrip = (data: unknown) => decodeSave(JSON.parse(JSON.stringify(data)));
@@ -120,6 +121,32 @@ describe("save codec", () => {
     const { continents: _, ...rest } = encodeSave(save);
     const result = roundTrip({ ...rest, version: 6 });
     expect(result.ok && result.value.continents).toEqual(["laurasia"]);
+  });
+
+  it("gives version-8 saves an empty day of tasks", () => {
+    const { daily: _, ...rest } = encodeSave(save);
+    const result = roundTrip({ ...rest, version: 8 });
+    expect(result.ok && result.value.daily).toEqual({ day: 0, taken: {} });
+  });
+
+  it("keeps the day's tasks and rejects ones that cannot be", () => {
+    const task = {
+      kind: "defeat",
+      speciesId: save.party[0]?.speciesId,
+      mapId: "x",
+      count: 3,
+      level: 5,
+    };
+    const daily = { day: 20000, taken: { "x/0": { task, progress: 2, claimed: false } } };
+    const result = roundTrip({ ...encodeSave(save), daily });
+    expect(result.ok && result.value.daily).toEqual(daily);
+    const broken = (entry: object) => ({
+      ...encodeSave(save),
+      daily: { day: 20000, taken: { "x/0": { task, progress: 2, claimed: false, ...entry } } },
+    });
+    expectInvalid(broken({ progress: 4 }), "daily");
+    expectInvalid(broken({ task: { ...task, speciesId: "not-a-species" } }), "daily");
+    expectInvalid(broken({ task: { ...task, count: 99 } }), "daily");
   });
 
   it("links version-7 saves to no shelter, so they wake at home", () => {
