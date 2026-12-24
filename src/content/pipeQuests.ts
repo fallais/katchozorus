@@ -19,7 +19,7 @@ export const PIPE_QUESTS: readonly QuestContent[] = [
         title: "The Split Pipe",
         offer: [
           "You've come a long way to stand in Redfold's dust. Sit, if you like. I'm Mary. I'd play you something, but look.",
-          "My pipe. It split from end to end last dry season. My friend Sevan and I learned an old air on it when we were girls, and played it at the water holes every dusk, until the little fliers whistled back. She went north with the herd. I have the air in my head, and nothing to play it on.",
+          "My pipe. It split from end to end last dry season. My friend Sevan and I learned an old air on it when we were children, and played it at the water holes every dusk, until the little fliers whistled back. He went north with the herd. I have the air in my head, and nothing to play it on.",
           "A pipe like this is the long bone of a flier's wing, and I would never take one from the fliers that drink here. The reef-gatherers of Stilthaven find drowned ones under their stilts, though. Will you ask Pesa for a wing bone? A whole one, without a crack.",
         ],
         accepted:
@@ -38,7 +38,7 @@ export const PIPE_QUESTS: readonly QuestContent[] = [
         title: "La flûte fendue",
         offer: [
           "Tu as fait une longue route pour venir te tenir dans la poussière de Redfold. Assieds-toi, si tu veux. Je suis Mary. Je te jouerais bien quelque chose, mais regarde.",
-          "Ma flûte. Elle s'est fendue d'un bout à l'autre à la dernière saison sèche. Mon amie Sevan et moi, on a appris un vieil air dessus quand on était petites, et on le jouait aux points d'eau chaque soir, jusqu'à ce que les petits volants sifflent en retour. Elle est partie au nord avec le troupeau. J'ai l'air dans la tête, et rien pour le jouer.",
+          "Ma flûte. Elle s'est fendue d'un bout à l'autre à la dernière saison sèche. Mon ami Sevan et moi, on a appris un vieil air dessus quand on était petits, et on le jouait aux points d'eau chaque soir, jusqu'à ce que les petits volants sifflent en retour. Il est parti au nord avec le troupeau. J'ai l'air dans la tête, et rien pour le jouer.",
           "Une flûte comme celle-ci, c'est l'os long d'une aile de volant, et jamais je n'en prendrais un aux volants qui boivent ici. Mais ceux qui cueillent le récif, à Stilthaven, en trouvent des noyés sous leurs pilotis. Tu veux bien demander un os d'aile à Pesa ? Un os entier, sans fêlure.",
         ],
         accepted:
@@ -100,7 +100,7 @@ export const PIPE_QUESTS: readonly QuestContent[] = [
         reminder: "L'os d'aile, et deux morceaux de silex du pied des mesas.",
         complete: [
           "Du bon silex. Assieds-toi : ça prend le temps que ça prend.",
-          "Tourner, tourner encore, et souffler la poussière. Sept trous. Je mesure avec mes doigts, comme Sevan et moi la première fois. On s'était trompées deux fois.",
+          "Tourner, tourner encore, et souffler la poussière. Sept trous. Je mesure avec mes doigts, comme Sevan et moi la première fois. On s'était trompés deux fois.",
           "Le bouchon de l'embouchure, c'est un éclat de défense. Le troupeau aux défenses en casse en fouillant la boue des points d'eau, et je garde celui-ci depuis que je suis petite.",
           "Voilà. Écoute... Oui. C'est la voix. Un peu plus claire que l'ancienne, c'est tout.",
         ],
@@ -128,7 +128,7 @@ export const PIPE_QUESTS: readonly QuestContent[] = [
         title: "The Dusk Air",
         offer: [
           "I could play it here by the fire, and I will. But this air was never meant for a fire.",
-          "Sevan and I took turns. One played at the water holes, at dusk, and the other listened from the gate. Since she went north, I've only ever heard it from inside the playing. Will you play it there, so that I can listen?",
+          "Sevan and I took turns. One played at the water holes, at dusk, and the other listened from the gate. Since he went north, I've only ever heard it from inside the playing. Will you play it there, so that I can listen?",
           "It's easy to follow. Where the air climbs, go up. Where it falls, go down. Where it stays, hold. If your fingers slip, breathe, and start the line again.",
         ],
         accepted: "Take the pipe out of your bag when you stand at the water. I'll be at the gate.",
@@ -146,12 +146,12 @@ export const PIPE_QUESTS: readonly QuestContent[] = [
         title: "L'Air du soir",
         offer: [
           "Je pourrais le jouer ici, près du feu, et je le ferai. Mais cet air n'a jamais été fait pour un feu.",
-          "Sevan et moi, on jouait chacune notre tour. L'une jouait aux points d'eau, au crépuscule, et l'autre écoutait depuis la porte. Depuis qu'elle est partie au nord, je ne l'entends plus que de l'intérieur, en le jouant. Tu veux bien le jouer là-bas, pour que j'écoute ?",
+          "Sevan et moi, on jouait chacun notre tour. L'un jouait aux points d'eau, au crépuscule, et l'autre écoutait depuis la porte. Depuis qu'il est parti au nord, je ne l'entends plus que de l'intérieur, en le jouant. Tu veux bien le jouer là-bas, pour que j'écoute ?",
           "Il est facile à suivre. Là où l'air monte, monte. Là où il descend, descends. Là où il reste, tiens. Si tes doigts glissent, respire, et reprends la ligne.",
         ],
         accepted: "Sors la flûte de ton sac quand tu seras au bord de l'eau. Je serai à la porte.",
         summary:
-          "Mary veut entendre son air depuis la porte, comme quand son amie Sevan le jouait. Va aux Water Holes, au sud-est de Redfold, ouvre ton sac et joue de la flûte d'os jusqu'au bout. Puis retourne voir Mary.",
+          "Mary veut entendre son air depuis la porte, comme quand son ami Sevan le jouait. Va aux Water Holes, au sud-est de Redfold, ouvre ton sac et joue de la flûte d'os jusqu'au bout. Puis retourne voir Mary.",
         reminder: "Aux points d'eau. Ouvre ton sac et sors la flûte. J'écoute.",
         complete: [
           "Je l'ai entendu. Chaque ligne, portée par le vent comme autrefois.",
