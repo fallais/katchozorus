@@ -47,6 +47,12 @@ One mono Opus sprite (`public/assets/audio/effects.webm`, 64 kbps), built by `pn
 
 Chosen by name and length, not yet by ear: open to swapping, including the steel-drum jingles of the same pack.
 
+## Instruments
+
+Notes the player plays are synthesized in the browser (a soft triangle wave under two quiet overtones, with a slow vibrato), so they need no file and no license. They follow the sound effects' volume.
+
+- The Dusk Air, for Mary's Bone Pipe: an original air written for the game, in the manner of the slow pipe airs of the Armenian highlands. A seven-note mode on D with a lowered second and a raised third, four phrases, 66 BPM, about 30 s. Its notes are in `src/content/tunes.ts`.
+
 ## Candidates
 
 - [Peaceful Tribal Humble](https://freemusicarchive.org/music/lenny-pixels/the-noise-of-the-jungle/peaceful-tribal-humble/), Lenny Pixels: CC-BY 4.0, not AI. Tribal percussion, peaceful village feel, 1:39. Liked; a camp or village theme.

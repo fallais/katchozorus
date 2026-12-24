@@ -12,6 +12,7 @@ import { getCharacter, type CharacterText } from "@/content/characters";
 import type { ItemText } from "@/content/items";
 import type { QuestText } from "@/content/quests";
 import type { SetBattleText } from "@/content/setBattles";
+import { getTune, type TuneText } from "@/content/tunes";
 import type { SpeciesText } from "@/content/species/define";
 import type { CreatureType } from "@/domain/creature/creatureType";
 import type { GeologicSpan } from "@/domain/creature/geologicTime";
@@ -63,6 +64,8 @@ export function fossilReading(speciesId: string): string {
 }
 
 export const setBattleText = (id: string): SetBattleText => getSetBattle(id).text[current];
+
+export const tuneText = (id: string): TuneText => getTune(id).text[current];
 
 export const moveName = (moveId: string): string => getMove(moveId).name[current];
 

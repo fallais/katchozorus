@@ -1,6 +1,6 @@
 import { getSetBattle, getSpecies } from "@/content/catalog";
 import type { ObjectiveProgress, Quest, QuestObjective } from "@/domain/quest/quest";
-import { characterText, itemName, questText, t } from "../../i18n/language";
+import { characterText, itemName, questText, t, tuneText } from "../../i18n/language";
 import { FONT_LAYOUT } from "../../text/fontLayout";
 import { wrapText } from "../../text/wrap";
 
@@ -49,6 +49,8 @@ function objectiveLine(objective: QuestObjective, done: number): string {
     case "craft":
     case "deliver":
       return log[objective.kind](itemName(objective.itemId), done, objective.count);
+    case "perform":
+      return log.perform(tuneText(objective.tuneId).name, objective.area, done, objective.count);
     case "show":
       return log.show(getSpecies(objective.speciesId).name, done, objective.count);
     case "team":

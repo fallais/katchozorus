@@ -200,6 +200,31 @@ describe("recordQuestEvent for digs", () => {
   });
 });
 
+describe("recordQuestEvent for tunes", () => {
+  const recital = quest({
+    objectives: [{ kind: "perform", tuneId: "air", mapId: "flats", area: "Water Holes", count: 1 }],
+  });
+  const played = (mapId: string, area: string | null, tuneId = "air") =>
+    ({ kind: "perform", tuneId, mapId, area }) as const;
+
+  it("counts the tune played in its place", () => {
+    const log = recordQuestEvent(
+      acceptQuest({}, recital),
+      [recital],
+      played("flats", "Water Holes"),
+    );
+    expect(questStatus(log, recital, nothing)).toBe("ready");
+  });
+
+  it("ignores the tune played elsewhere, and other tunes", () => {
+    const log = acceptQuest({}, recital);
+    expect(recordQuestEvent(log, [recital], played("flats", null))).toBe(log);
+    expect(recordQuestEvent(log, [recital], played("flats", "Redfold"))).toBe(log);
+    expect(recordQuestEvent(log, [recital], played("fens", "Water Holes"))).toBe(log);
+    expect(recordQuestEvent(log, [recital], played("flats", "Water Holes", "jig"))).toBe(log);
+  });
+});
+
 describe("hand-in objectives", () => {
   const gift = quest({
     turnInId: "weaver",

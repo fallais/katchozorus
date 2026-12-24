@@ -1,4 +1,4 @@
-import type { GameObjects } from "phaser";
+import { Scenes, type GameObjects } from "phaser";
 import { ITEMS } from "@/content/items";
 import { countOf } from "@/domain/item/inventory";
 import type { Item, TendingEffect } from "@/domain/item/item";
@@ -9,12 +9,14 @@ import { Menu } from "../../ui/Menu";
 import { addWindow } from "../../ui/window";
 import { maxHpOf, prompt, say, type MenuContext } from "./MenuContext";
 import { MENU_DEPTH, MENU_LAYOUT } from "./menuLayout";
+import { SCENE_KEYS } from "../sceneKeys";
+import type { TuneData } from "../TuneScene";
 
 const MAIN = MENU_LAYOUT.main;
 const LIST = { x: MAIN.x, y: MAIN.y, width: 400, rowHeight: 26, rows: 9 } as const;
 const MONEY = { x: LIST.x + LIST.width + 6, y: MAIN.y, height: 44 } as const;
 
-/** Items the player carries. Restoring items can be used on the team from here. */
+/** Items the player carries. Restoring items can be used on the team from here, and instruments played. */
 export class BagScreen {
   private readonly container: GameObjects.Container;
   private readonly list: Menu;
@@ -101,6 +103,14 @@ export class BagScreen {
       await say(this.context, t().menu.bag.materialHint);
       return;
     }
+    if (effect.kind === "errand") {
+      await say(this.context, t().menu.bag.errandHint);
+      return;
+    }
+    if (effect.kind === "instrument") {
+      await this.play(item);
+      return;
+    }
     const { team, flow, session } = this.context;
     team.show(session.data.party, maxHpOf);
     team.menu.select(0);
@@ -133,6 +143,17 @@ export class BagScreen {
     } finally {
       team.container.setDepth(MENU_DEPTH.screens).setVisible(false);
     }
+  }
+
+  /** Hands over to the tune scene, which plays over this paused menu and resumes it when done. */
+  private play(item: Item): Promise<void> {
+    const { scene } = this.context;
+    return new Promise((resolve) => {
+      scene.events.once(Scenes.Events.RESUME, () => resolve());
+      const data: TuneData = { itemId: item.id, returnTo: SCENE_KEYS.menu };
+      scene.scene.launch(SCENE_KEYS.tune, data);
+      scene.scene.pause();
+    });
   }
 }
 

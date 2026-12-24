@@ -32,6 +32,7 @@ import { Menu } from "../ui/Menu";
 import { offerMove } from "../ui/offerMove";
 import { addMessageBox } from "../ui/MessageBox";
 import { PartyList } from "../ui/PartyList";
+import { isTending } from "@/domain/item/item";
 import { SceneFlow } from "../ui/SceneFlow";
 import type { Typewriter } from "../ui/Typewriter";
 import { addWindow } from "../ui/window";
@@ -251,7 +252,9 @@ export class BattleScene extends Scene {
 
   private async chooseItem(): Promise<BattleAction | null> {
     const owned = ITEMS.filter(
-      (item) => item.effect.kind !== "material" && (this.state.inventory[item.id] ?? 0) > 0,
+      (item) =>
+        (item.effect.kind === "lure" || isTending(item.effect)) &&
+        (this.state.inventory[item.id] ?? 0) > 0,
     );
     if (owned.length === 0) {
       await this.say(t().battle.bagEmpty);

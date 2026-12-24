@@ -703,6 +703,7 @@ export const en = {
       empty: "Your bag is empty.",
       lureHint: "Save it for when a wild creature shows up.",
       materialHint: "Something to craft with. Open Crafts from the menu.",
+      errandHint: "Somebody is waiting for this.",
       useOnWhom: (item: string): string => `Use the ${item} on whom?`,
       recovered: (name: string, amount: number, stat: string): string =>
         `${name} recovered ${amount} ${stat}.`,
@@ -772,8 +773,16 @@ export const en = {
         `Have ${count} creatures in your team: ${done}/${count}`,
       dig: (species: string | null, done: number, count: number): string =>
         `Dig ${species === null ? "creatures" : species} out of the stone: ${done}/${count}`,
+      perform: (tune: string, area: string, done: number, count: number): string =>
+        `Play ${tune} at ${area}: ${done}/${count}`,
       reportTo: (name: string): string => `Report to ${name}.`,
     },
+  },
+  tune: {
+    keys: "▲ higher   ▼ lower   ▶ the same\nB: put the pipe away",
+    lowered: "You lower the pipe.",
+    known: "Your fingers know the way now. You play it through, from the first note to the last.",
+    listening: "B: stop listening",
   },
   shop: {
     browse: "Have a look at my wares?",

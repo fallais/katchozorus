@@ -5,7 +5,11 @@ export type ItemEffect =
   /** Brings a worn-out creature back with this share of its maximum HP. */
   | { readonly kind: "revive"; readonly hpShare: number }
   /** Does nothing by itself; used up by recipes. */
-  | { readonly kind: "material" };
+  | { readonly kind: "material" }
+  /** Carried for somebody who asked for it; nothing can be done with it on the way. */
+  | { readonly kind: "errand" }
+  /** Kept, never used up: plays its tune from the bag, outside of battle. */
+  | { readonly kind: "instrument"; readonly tuneId: string };
 
 export interface Item {
   readonly id: string;

@@ -30,6 +30,7 @@ const catalog = makeCatalog({
     },
     { id: "frond", price: 0, effect: { kind: "material" } },
     { id: "lure", price: 100, effect: { kind: "lure", bonus: 1 } },
+    { id: "pipe", price: 0, effect: { kind: "instrument", tuneId: "air" } },
   ],
   gatherNodes: [
     makeGatherNode({
@@ -109,6 +110,15 @@ const catalog = makeCatalog({
       requires: [],
       level: 2,
       objectives: [{ kind: "dig", speciesId: "wildling", count: 1 }],
+      reward: { xp: 0, money: 5, items: {} },
+    },
+    {
+      id: "recital",
+      giverId: "piper",
+      turnInId: "piper",
+      requires: [],
+      level: 2,
+      objectives: [{ kind: "perform", tuneId: "air", mapId: "town", area: "Lookout", count: 1 }],
       reward: { xp: 0, money: 5, items: {} },
     },
     {
@@ -307,6 +317,37 @@ describe("GameSession", () => {
     game.acceptQuest("gift");
     expect(game.questTalk("weaver").pending.map((quest) => quest.id)).toEqual(["gift"]);
     expect(() => game.completeQuest("gift")).toThrow(/active/);
+  });
+
+  describe("playing an instrument", () => {
+    const withPipe = () =>
+      newGame(dependencies({ rules: { ...rules, startingInventory: { salve: 1, pipe: 1 } } }));
+
+    it("counts towards quests only in the place the tune is asked for", () => {
+      const game = withPipe();
+      game.acceptQuest("recital");
+      expect(game.perform("pipe")).toEqual(ok(false));
+      game.enterArea("Elsewhere");
+      expect(game.perform("pipe")).toEqual(ok(false));
+      game.standIn("Lookout");
+      expect(game.standingIn).toBe("Lookout");
+      expect(game.perform("pipe")).toEqual(ok(true));
+      expect(game.questTalk("piper").ready.map((quest) => quest.id)).toEqual(["recital"]);
+      expect(game.data.inventory.pipe).toBe(1);
+    });
+
+    it("forgets the place once the player walks out into the open", () => {
+      const game = withPipe();
+      game.acceptQuest("recital");
+      game.enterArea("Lookout");
+      game.standIn(null);
+      expect(game.perform("pipe")).toEqual(ok(false));
+    });
+
+    it("refuses items that are not owned or play nothing", () => {
+      expect(newGame().perform("pipe")).toEqual(err("notOwned"));
+      expect(withPipe().perform("salve")).toEqual(err("notAnInstrument"));
+    });
   });
 
   it("counts walking into a named place on the current map towards quests", () => {

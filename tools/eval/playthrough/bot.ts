@@ -189,6 +189,7 @@ export class Bot {
     const area = areaAt(map, target.x, target.y)?.name;
     if (area !== this.area) {
       this.area = area;
+      this.session.standIn(area ?? null);
       if (area !== undefined) this.session.enterArea(area);
     }
     const landing = this.context.navigator.landing(target);
@@ -211,6 +212,7 @@ export class Bot {
   private arrive(): void {
     const { mapId, x, y } = this.place;
     this.area = areaAt(this.map(mapId), x, y)?.name;
+    this.session.standIn(this.area ?? null);
   }
 
   private fightWild(battle: BattleState, tame: TameWanted | null): FightResult {

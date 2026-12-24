@@ -130,6 +130,7 @@ export class OverworldScene extends Scene implements StepListener {
     this.playRegionMusic();
     const start = this.resolveEntry(data);
     this.area = areaAt(this.world, start.x, start.y);
+    this.sessions.current.standIn(this.area?.name ?? null);
 
     const tilemap = this.make.tilemap({ key });
     const { legCovers, lights } = this.createLayers(tilemap);
@@ -509,6 +510,7 @@ export class OverworldScene extends Scene implements StepListener {
     const area = areaAt(this.world, position.x, position.y);
     if (area === this.area) return;
     this.area = area;
+    this.sessions.current.standIn(area?.name ?? null);
     if (area === undefined) return;
     const advanced = this.sessions.current.enterArea(area.name);
     this.showBanner(area.name, advanced ? t().quests.placeReached : null);

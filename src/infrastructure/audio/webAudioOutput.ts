@@ -1,5 +1,6 @@
 import type { SoundCue } from "@/content/soundEffects";
 import type { MusicOutput, MusicVoice } from "./musicPlayer";
+import type { ToneOutput } from "./instrument";
 import type { SoundOutput } from "./soundEffects";
 
 const FADE_IN_SECONDS = 2;
@@ -93,6 +94,77 @@ export function webSoundOutput(context: AudioContext): SoundOutput<AudioBuffer> 
       source.connect(master.node);
       source.onended = () => source.disconnect();
       source.start(context.currentTime, start, duration);
+    },
+    setVolume: master.setVolume,
+  };
+}
+
+/** A breathy pipe: a soft fundamental under two quieter overtones. */
+const PIPE_PARTIALS = [
+  { multiple: 1, type: "triangle", level: 0.5 },
+  { multiple: 2, type: "sine", level: 0.14 },
+  { multiple: 3, type: "sine", level: 0.05 },
+] as const satisfies readonly { multiple: number; type: OscillatorType; level: number }[];
+const PIPE_ATTACK_SECONDS = 0.07;
+const PIPE_RELEASE_SECONDS = 0.22;
+/** How fast a note gives way to the next one, as a time constant. */
+const PIPE_CUT_SECONDS = 0.03;
+const VIBRATO = { hertz: 5.2, depth: 0.006, delaySeconds: 0.25, swellSeconds: 0.4 } as const;
+
+export function webToneOutput(context: AudioContext): ToneOutput {
+  const master = masterGain(context);
+  let cutCurrent: (() => void) | null = null;
+  return {
+    sound(frequency, seconds) {
+      cutCurrent?.();
+      const now = context.currentTime;
+      const held = now + Math.max(seconds, PIPE_ATTACK_SECONDS);
+      const end = held + PIPE_RELEASE_SECONDS;
+
+      const envelope = context.createGain();
+      envelope.gain.setValueAtTime(0, now);
+      envelope.gain.linearRampToValueAtTime(1, now + PIPE_ATTACK_SECONDS);
+      envelope.gain.setValueAtTime(1, held);
+      envelope.gain.linearRampToValueAtTime(0, end);
+      envelope.connect(master.node);
+
+      const vibrato = context.createOscillator();
+      vibrato.frequency.value = VIBRATO.hertz;
+      const sway = context.createGain();
+      sway.gain.setValueAtTime(0, now + VIBRATO.delaySeconds);
+      sway.gain.linearRampToValueAtTime(
+        frequency * VIBRATO.depth,
+        now + VIBRATO.delaySeconds + VIBRATO.swellSeconds,
+      );
+      vibrato.connect(sway);
+
+      const sources: OscillatorNode[] = [vibrato];
+      for (const partial of PIPE_PARTIALS) {
+        const voice = context.createOscillator();
+        voice.type = partial.type;
+        voice.frequency.value = frequency * partial.multiple;
+        sway.connect(voice.frequency);
+        const level = context.createGain();
+        level.gain.value = partial.level;
+        voice.connect(level).connect(envelope);
+        sources.push(voice);
+      }
+      vibrato.onended = () => {
+        envelope.disconnect();
+        sway.disconnect();
+      };
+      for (const source of sources) {
+        source.start(now);
+        source.stop(end);
+      }
+
+      const cut = (): void => {
+        const at = context.currentTime;
+        envelope.gain.cancelScheduledValues(at);
+        envelope.gain.setTargetAtTime(0, at, PIPE_CUT_SECONDS);
+        for (const source of sources) source.stop(at + 6 * PIPE_CUT_SECONDS);
+      };
+      cutCurrent = cut;
     },
     setVolume: master.setVolume,
   };

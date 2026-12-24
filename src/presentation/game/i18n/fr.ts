@@ -708,6 +708,7 @@ export const fr: Messages = {
       empty: "Ton sac est vide.",
       lureHint: "Garde-le pour quand une créature sauvage se montrera.",
       materialHint: "De quoi fabriquer quelque chose. Ouvre Métiers depuis le menu.",
+      errandHint: "Quelqu'un attend ça.",
       useOnWhom: (item) => `Utiliser ${item} sur qui ?`,
       recovered: (name, amount, stat) => `${name} récupère ${amount} ${stat}.`,
       collapsed: (name) =>
@@ -771,8 +772,16 @@ export const fr: Messages = {
       team: (done, count) => `Avoir ${count} créatures dans l'équipe : ${done}/${count}`,
       dig: (species, done, count) =>
         `Dégager ${species === null ? "des créatures" : `un ${species}`} de la pierre : ${done}/${count}`,
+      perform: (tune, area, done, count) => `Jouer ${tune} à ${area} : ${done}/${count}`,
       reportTo: (name) => `Retourne voir ${name}.`,
     },
+  },
+  tune: {
+    keys: "▲ plus haut   ▼ plus bas   ▶ pareil\nB : ranger la flûte",
+    lowered: "Tu baisses la flûte.",
+    known:
+      "Tes doigts connaissent le chemin, maintenant. Tu le joues d'un trait, de la première note à la dernière.",
+    listening: "B : ne plus écouter",
   },
   shop: {
     browse: "Tu veux voir ce que j'ai ?",

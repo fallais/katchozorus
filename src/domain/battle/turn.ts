@@ -2,6 +2,7 @@ import type { Catalog } from "../catalog";
 import { gainExperience, isFainted, statsOf, type Creature } from "../creature/creature";
 import { scaledXp, xpReward } from "../creature/experience";
 import { consumeItem } from "../item/inventory";
+import { isTending } from "../item/item";
 import { applyRestore } from "../item/restore";
 import type { Stats } from "../creature/stats";
 import { err, ok, type Result } from "../shared/result";
@@ -288,7 +289,7 @@ class Turn {
       return;
     }
 
-    if (effect.kind === "material") throw new Error(`Item ${itemId} cannot be used in battle`);
+    if (!isTending(effect)) throw new Error(`Item ${itemId} cannot be used in battle`);
     if (targetIndex === null) throw new Error(`Item ${itemId} needs a target`);
     const target = this.state.party[targetIndex];
     if (target === undefined) throw new Error(`No party member at index ${targetIndex}`);

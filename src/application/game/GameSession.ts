@@ -54,7 +54,7 @@ import type { PlayerLocation } from "@/domain/world/location";
 import { charactersPresent } from "@/domain/world/presence";
 import type { MapCharacter, MapGatherSpot } from "@/domain/world/worldMap";
 import { applyFieldItem, type FieldItemError } from "@/domain/item/fieldItems";
-import { removeItems } from "@/domain/item/inventory";
+import { countOf, removeItems } from "@/domain/item/inventory";
 import { craft, craftError, type CraftError } from "@/domain/profession/crafting";
 import { gather, isSpotReady, spotKey, type GatherError } from "@/domain/profession/gathering";
 import { NO_PROFESSION_XP, SELF_TAUGHT_CAPS } from "@/domain/profession/profession";
@@ -87,6 +87,9 @@ export interface GameSessionDependencies {
 /** Why a set battle could not start. */
 export type SetBattleError = "notWaiting" | "teamWornOut";
 
+/** Why an item could not be played. */
+export type PerformError = "notOwned" | "notAnInstrument";
+
 /** A gathering spot on the current map, as placed on it. */
 export type MapSpot = Pick<MapGatherSpot, "id" | "nodeId">;
 
@@ -113,6 +116,8 @@ export interface NewGame {
 export class GameSession {
   /** Kept outside the immutable save data because it changes every frame. */
   private playtime: number;
+  /** The named place the player stands in, which the overworld says again on every arrival. */
+  private area: string | null = null;
 
   private constructor(
     private readonly deps: GameSessionDependencies,
@@ -331,8 +336,37 @@ export class GameSession {
     return conclusion;
   }
 
+  /** Notes the named place the player stands in, or `null` out in the open, without visiting it. */
+  standIn(area: string | null): void {
+    this.area = area;
+  }
+
+  /** The named place the player stands in, or `null` out in the open. */
+  get standingIn(): string | null {
+    return this.area;
+  }
+
+  /**
+   * A tune played to its end on an instrument from the bag counts towards quests where the player
+   * stands; returns whether any quest moved on.
+   */
+  perform(itemId: string): Result<boolean, PerformError> {
+    if (countOf(this.current.inventory, itemId) <= 0) return err("notOwned");
+    const { effect } = this.deps.catalog.item(itemId);
+    if (effect.kind !== "instrument") return err("notAnInstrument");
+    const before = this.current.quests;
+    this.recordQuestEvent({
+      kind: "perform",
+      tuneId: effect.tuneId,
+      mapId: this.current.player.mapId,
+      area: this.area,
+    });
+    return ok(this.current.quests !== before);
+  }
+
   /** Walking into a named place counts towards quests; returns whether any quest moved on. */
   enterArea(area: string): boolean {
+    this.area = area;
     const before = this.current.quests;
     this.recordQuestEvent({ kind: "visit", mapId: this.current.player.mapId, area });
     return this.current.quests !== before;
