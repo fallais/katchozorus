@@ -14,6 +14,7 @@ export const diplodocus = defineSpecies({
     [1, "mud-fling"],
     [10, "peat-toss"],
     [16, "herd-charge"],
+    [20, "whip-crack"],
     [24, "mire-grip"],
     [32, "stampede"],
     [44, "fen-deluge"],

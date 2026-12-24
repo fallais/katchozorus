@@ -4,6 +4,7 @@ import { scaledXp, xpReward } from "../creature/experience";
 import { consumeItem } from "../item/inventory";
 import { isTending } from "../item/item";
 import { applyRestore } from "../item/restore";
+import { isQuick, type Move } from "../creature/move";
 import type { Stats } from "../creature/stats";
 import { err, ok, type Result } from "../shared/result";
 import { chance, type Rng } from "../shared/random";
@@ -64,7 +65,8 @@ export function validateAction(
 
 /**
  * Plays one turn. Fleeing, switching and items always go before the wild creature acts;
- * when both sides attack, the faster one strikes first and speed ties are a coin flip.
+ * when both sides attack, a quick move goes before one that is not, then the faster creature
+ * strikes first and speed ties are a coin flip.
  */
 export function resolveTurn(
   state: BattleState,
@@ -130,7 +132,13 @@ class Turn {
     );
     const playerSpeed = this.stats(activeCreature(this.state)).speed;
     const wildSpeed = this.stats(this.state.wild).speed;
-    const playerFirst = playerSpeed === wildSpeed ? chance(this.rng, 0.5) : playerSpeed > wildSpeed;
+    const playerQuick = isQuick(this.catalog.move(playerMoveId));
+    const playerFirst =
+      playerQuick !== isQuick(this.catalog.move(wildMoveId))
+        ? playerQuick
+        : playerSpeed === wildSpeed
+          ? chance(this.rng, 0.5)
+          : playerSpeed > wildSpeed;
 
     if (playerFirst) {
       this.attack("player", playerMoveId);
@@ -179,6 +187,7 @@ class Turn {
         attack: this.stats(attacker).attack,
         defense: this.stats(defender).defense,
         defenderTypes: this.catalog.species(defender.speciesId).types,
+        attackerHpShare: attacker.hp / this.stats(attacker).hp,
       },
       this.rng,
     );
@@ -194,7 +203,50 @@ class Turn {
       effectiveness: result.effectiveness,
       critical: result.critical,
     });
+    this.afterBlow(side, move, defender.hp - hp);
     if (hp === 0) this.collapse(targetSide);
+  }
+
+  /** What a move's effect does once its blow has landed, before anyone collapses from it. */
+  private afterBlow(side: BattleSide, move: Move, dealt: number): void {
+    const { effect } = move;
+    if (effect === undefined || dealt === 0) return;
+    const attacker = this.creature(side);
+    switch (effect.kind) {
+      case "recoil": {
+        const hp = Math.max(1, attacker.hp - Math.max(1, Math.round(dealt * effect.share)));
+        if (hp === attacker.hp) return;
+        this.setCreature(side, { ...attacker, hp });
+        this.events.push({ kind: "recoiled", side, amount: attacker.hp - hp, hp });
+        return;
+      }
+      case "drain": {
+        const regained = Math.max(1, Math.round(dealt * effect.share));
+        const hp = Math.min(this.stats(attacker).hp, attacker.hp + regained);
+        if (hp === attacker.hp) return;
+        this.setCreature(side, { ...attacker, hp });
+        this.events.push({ kind: "drained", side, amount: hp - attacker.hp, hp });
+        return;
+      }
+      case "wind": {
+        const targetSide: BattleSide = side === "player" ? "wild" : "player";
+        const target = this.creature(targetSide);
+        const stamina = Math.max(0, target.stamina - effect.stamina);
+        if (isFainted(target) || stamina === target.stamina) return;
+        this.setCreature(targetSide, { ...target, stamina });
+        this.events.push({
+          kind: "winded",
+          side: targetSide,
+          amount: target.stamina - stamina,
+          stamina,
+        });
+        return;
+      }
+      case "quick":
+      case "keen":
+      case "lastStand":
+        return;
+    }
   }
 
   private collapse(side: BattleSide): void {

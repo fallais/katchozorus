@@ -12,6 +12,7 @@ export const protoceratops = defineSpecies({
   learnset: [
     [1, "horn-jab"],
     [6, "plate-bash"],
+    [10, "nest-guard"],
     [14, "herd-charge"],
     [30, "stampede"],
   ],

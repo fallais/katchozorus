@@ -15,6 +15,7 @@ export const mammuthus = defineSpecies({
     [10, "rime-bite"],
     [16, "hailstone-hurl"],
     [24, "tusk-sweep"],
+    [29, "matriarchs-stand"],
     [34, "glacier-crush"],
     [42, "stampede"],
     [50, "permafrost-crash"],

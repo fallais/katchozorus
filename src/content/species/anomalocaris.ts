@@ -13,6 +13,7 @@ export const anomalocaris = defineSpecies({
     [1, "fin-swipe"],
     [1, "snap-jaw"],
     [10, "brine-spray"],
+    [13, "grasping-arms"],
     [16, "rending-claw"],
     [24, "undertow"],
     [34, "pack-ambush"],

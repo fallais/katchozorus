@@ -434,6 +434,19 @@ describe("GameSession", () => {
     expect(() => game.teachMove(3, 0, "e")).toThrow(RangeError);
   });
 
+  it("lets a party member take up a move it has forgotten", () => {
+    const game = newGame();
+    const [first = "", second = ""] = game.data.party[0]?.moves ?? [];
+    expect(game.forgottenMoves(0)).not.toContain(first);
+    game.teachMove(0, 0, "e");
+    expect(game.forgottenMoves(0)).toContain(first);
+    game.recallMove(0, first, 1);
+    expect(game.data.party[0]?.moves.slice(0, 2)).toEqual(["e", first]);
+    expect(game.forgottenMoves(0)).toContain(second);
+    expect(() => game.recallMove(0, "never-met", 0)).toThrow();
+    expect(() => game.forgottenMoves(3)).toThrow(RangeError);
+  });
+
   it("rests the party", () => {
     const data = newGame().data;
     const hurt = GameSession.resume(dependencies(), {

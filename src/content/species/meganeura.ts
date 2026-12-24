@@ -13,6 +13,7 @@ export const meganeura = defineSpecies({
     [1, "swoop"],
     [1, "mud-fling"],
     [10, "talon-dive"],
+    [13, "hawking-dart"],
     [16, "updraft-strike"],
     [20, "reed-lash"],
     [25, "gale-wing"],

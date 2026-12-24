@@ -14,6 +14,7 @@ export const megaloceros = defineSpecies({
     [1, "horn-jab"],
     [10, "fern-whip"],
     [16, "hailstone-hurl"],
+    [20, "antler-clash"],
     [24, "tusk-sweep"],
     [34, "stampede"],
     [46, "permafrost-crash"],

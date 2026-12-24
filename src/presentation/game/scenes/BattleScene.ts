@@ -25,7 +25,7 @@ import { CreatureHud } from "../battle/CreatureHud";
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from "../display";
 import type { InputController } from "../input/InputController";
 import { creatureFrame, stageFrame } from "../sprites/creatureFrame";
-import { itemName, itemText, moveName, t, typeName } from "../i18n/language";
+import { itemName, itemText, moveEffectName, moveName, t, typeName } from "../i18n/language";
 import { creatureName } from "../text/names";
 import { addText } from "../text/pixelFont";
 import { Menu } from "../ui/Menu";
@@ -231,7 +231,13 @@ export class BattleScene extends Scene {
       const move = getMove(active.moves[this.moveMenu.index] ?? "");
       const type = move.type === null ? t().battle.typeless : typeName(move.type);
       this.moveInfo.setText(
-        t().battle.moveInfo(move.staminaCost, active.stamina, type, move.power),
+        t().battle.moveInfo(
+          move.staminaCost,
+          active.stamina,
+          type,
+          move.power,
+          moveEffectName(move.id),
+        ),
       );
     };
     describe();
@@ -351,6 +357,19 @@ export class BattleScene extends Scene {
           if (event.critical) await this.say(t().battle.critical);
           if (event.effectiveness > 1) await this.say(t().battle.superEffective);
           else if (event.effectiveness < 1) await this.say(t().battle.notVeryEffective);
+          break;
+        case "recoiled":
+          await this.blink(this.sprites[event.side]);
+          await this.drainHp(event.side, event.hp);
+          await this.say(t().battle.recoiled(this.nameOf(event.side)));
+          break;
+        case "drained":
+          await this.drainHp(event.side, event.hp);
+          await this.say(t().battle.drained(this.nameOf(event.side), event.amount));
+          break;
+        case "winded":
+          if (event.side === "player") this.huds.player.setStamina(event.stamina);
+          await this.say(t().battle.winded(this.nameOf(event.side)));
           break;
         case "collapsed":
           await this.flow.tween({

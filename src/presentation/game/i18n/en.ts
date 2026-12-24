@@ -518,8 +518,24 @@ export const en = {
     comeBack: (name: string): string => `Come back, ${name}!`,
     whatWillDo: (name: string): string => `What will ${name} do?`,
     tooTiredForMoves: (name: string): string => `${name} is too tired for any of its moves!`,
-    moveInfo: (cost: number, stamina: number, type: string, power: number): string =>
-      `SP ${cost}/${stamina}\n${type}\nPower ${power}`,
+    moveInfo: (
+      cost: number,
+      stamina: number,
+      type: string,
+      power: number,
+      effect: string,
+    ): string => `SP ${cost}/${stamina}\n${type}\nPower ${power}\n${effect}`,
+    effects: {
+      recoil: "Recoil",
+      drain: "Feeds",
+      quick: "Strikes first",
+      keen: "Lucky",
+      wind: "Winds",
+      lastStand: "Last stand",
+    },
+    recoiled: (name: string): string => `${name} is shaken by its own blow!`,
+    drained: (name: string, amount: number): string => `${name} took back ${amount} HP.`,
+    winded: (name: string): string => `${name} is left short of breath!`,
     typeless: "None",
     notEnoughStamina: "Not enough\nstamina!",
     bagEmpty: "Nothing in your bag can help here.",
@@ -614,7 +630,11 @@ export const en = {
     },
     team: {
       choose: "Choose a team member.",
-      options: { summary: "Summary", move: "Move", store: "Store", back: "Back" },
+      options: { summary: "Summary", recall: "Moves", move: "Move", store: "Store", back: "Back" },
+      nothingForgotten: (name: string): string => `${name} has forgotten none of its moves.`,
+      recallWhich: (name: string): string => `Which move should ${name} take up again?`,
+      insteadOf: (move: string): string => `Which move makes room for ${move}?`,
+      recalled: (name: string, move: string): string => `${name} took up ${move} again!`,
       whatAbout: (name: string): string => `What about ${name}?`,
       moveWhere: (name: string): string => `Move ${name} where?`,
     },
@@ -653,8 +673,8 @@ export const en = {
         ].join("\n"),
       growth: (xp: number, toNext: string): string => `Exp      ${xp}\nNext Lv  ${toNext}`,
       moves: "MOVES",
-      move: (name: string, type: string, power: number, cost: number): string =>
-        `${name.padEnd(20)}${type.padEnd(12)}Pow ${String(power).padEnd(5)}SP ${cost}`,
+      move: (name: string, type: string, power: number, cost: number, effect: string): string =>
+        `${name.padEnd(21)}${type.padEnd(12)}Pow ${String(power).padEnd(5)}SP ${String(cost).padEnd(4)}${effect}`.trimEnd(),
     },
     fossils: {
       title: "KEPT IN STONE",

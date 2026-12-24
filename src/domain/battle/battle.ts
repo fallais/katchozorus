@@ -70,6 +70,27 @@ export type BattleEvent =
       readonly effectiveness: number;
       readonly critical: boolean;
     }
+  /** The attacker hurt itself with its own blow. */
+  | {
+      readonly kind: "recoiled";
+      readonly side: BattleSide;
+      readonly amount: number;
+      readonly hp: number;
+    }
+  /** The attacker regained health from its own blow. */
+  | {
+      readonly kind: "drained";
+      readonly side: BattleSide;
+      readonly amount: number;
+      readonly hp: number;
+    }
+  /** The side that was hit lost stamina to the blow. */
+  | {
+      readonly kind: "winded";
+      readonly side: BattleSide;
+      readonly amount: number;
+      readonly stamina: number;
+    }
   | { readonly kind: "collapsed"; readonly side: BattleSide }
   | { readonly kind: "staminaRecovered"; readonly side: BattleSide; readonly stamina: number }
   | { readonly kind: "itemUsed"; readonly itemId: string; readonly targetIndex: number | null }

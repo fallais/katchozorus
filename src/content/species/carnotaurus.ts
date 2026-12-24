@@ -14,6 +14,7 @@ export const carnotaurus = defineSpecies({
     [6, "horn-jab"],
     [10, "raking-bite"],
     [16, "rending-claw"],
+    [20, "bull-rush"],
     [24, "lunging-bite"],
     [34, "pack-ambush"],
     [46, "apex-frenzy"],

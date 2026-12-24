@@ -13,6 +13,7 @@ export const pteranodon = defineSpecies({
     [1, "swoop"],
     [6, "fin-swipe"],
     [14, "updraft-strike"],
+    [18, "skimming-snatch"],
     [22, "riptide"],
     [34, "thermal-plunge"],
   ],

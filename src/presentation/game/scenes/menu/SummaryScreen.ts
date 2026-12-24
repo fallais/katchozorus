@@ -7,7 +7,7 @@ import { MAX_LEVEL } from "@/domain/creature/stats";
 import { creatureKey, PLACEHOLDER_TEXTURE } from "../../assets";
 import { creatureFrame } from "../../sprites/creatureFrame";
 import { controlHints } from "../../i18n/controlHints";
-import { moveName, t, typeName, typeNames } from "../../i18n/language";
+import { moveEffectName, moveName, t, typeName, typeNames } from "../../i18n/language";
 import { creatureName } from "../../text/names";
 import { addText } from "../../text/pixelFont";
 import { UI_COLORS } from "../../ui/colors";
@@ -123,7 +123,13 @@ export class SummaryScreen {
         .map((id) => {
           const move = getMove(id);
           const type = move.type === null ? "-" : typeName(move.type);
-          return t().menu.summary.move(moveName(id), type, move.power, move.staminaCost);
+          return t().menu.summary.move(
+            moveName(id),
+            type,
+            move.power,
+            move.staminaCost,
+            moveEffectName(id),
+          );
         })
         .join("\n"),
     );

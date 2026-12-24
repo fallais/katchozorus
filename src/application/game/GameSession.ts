@@ -15,7 +15,14 @@ import {
 } from "@/domain/battle/setBattle";
 import { resolveTurn } from "@/domain/battle/turn";
 import type { Catalog } from "@/domain/catalog";
-import { createCreature, isFainted, replaceMove } from "@/domain/creature/creature";
+import {
+  createCreature,
+  forgottenMoves,
+  isFainted,
+  recallMove,
+  replaceMove,
+  type Creature,
+} from "@/domain/creature/creature";
 import {
   acceptQuest,
   completeQuest,
@@ -428,6 +435,33 @@ export class GameSession {
       ...this.current,
       party: this.current.party.map((member, i) => (i === partyIndex ? taught : member)),
     };
+  }
+
+  /** Moves a party member once learned, or could have, and no longer knows. */
+  forgottenMoves(partyIndex: number): readonly string[] {
+    const creature = this.partyMember(partyIndex);
+    return forgottenMoves(creature, this.deps.catalog.species(creature.speciesId));
+  }
+
+  /** Has a party member take up a forgotten move, in a free slot (`null`) or in place of another. */
+  recallMove(partyIndex: number, moveId: string, slot: number | null): void {
+    const creature = this.partyMember(partyIndex);
+    const recalled = recallMove(
+      creature,
+      this.deps.catalog.species(creature.speciesId),
+      moveId,
+      slot,
+    );
+    this.current = {
+      ...this.current,
+      party: this.current.party.map((member, i) => (i === partyIndex ? recalled : member)),
+    };
+  }
+
+  private partyMember(partyIndex: number): Creature {
+    const creature = this.current.party[partyIndex];
+    if (creature === undefined) throw new RangeError(`No team member at ${partyIndex}`);
+    return creature;
   }
 
   /** The shop a character keeps, if any. */

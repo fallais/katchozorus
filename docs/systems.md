@@ -9,6 +9,16 @@ The catching item becomes an egg made of scales (écailles) instead of the Amber
 
 Built: the website's Guide page shows the type chart, each type's first creatures, and every lure's odds by health, so players can choose between amber and bone. In battle, a wild creature of a kind already tamed has a small amber mark by its name, and the first one of a kind tamed opens its Dino-Dex page.
 
+## Moves
+
+Each type has six plain moves, from a weak sure one to a strong costly one, and every creature learns from two or three types.
+
+Built: signature moves. 33 well-known species each learn one move of their own between levels 10 and 40, and each does something beyond its damage. Six effects, all played out within the blow so nothing has to be tracked from turn to turn: strikes first (Velociraptor's Sickle Leap, Diplodocus's Whip Crack), recoil on a heavy hit (Triceratops's Three-Horn Charge, Pachycephalosaurus's Dome Butt), lucky strikes far more often (Tyrannosaurus's Bone Crusher, Smilodon's Sabre Stab), feeding on the damage dealt (Spinosaurus's River Feast, Deinosuchus's Death Roll), winding the target so it loses stamina (Ankylosaurus's Shin Breaker, Titanoboa's Crushing Coil) and hitting harder the weaker its user gets (Lystrosaurus's Survivor's Grit, Mammuthus's Matriarch's Stand). The effect shows by the move in battle and on the summary page.
+
+Built: a creature can take up a move it has forgotten or passed on, from the Team screen, so nothing is lost by choosing and creatures raised before a move existed can still learn it.
+
+Ideas for later: a signature move for more species, effects that last (a guard that halves the next hit, a wound that bleeds), moves that change with the weather or the time of day.
+
 ## Professions and crafting
 
 Gathering and crafting professions, like the trades of a large online RPG.

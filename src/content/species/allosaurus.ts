@@ -15,6 +15,7 @@ export const allosaurus = defineSpecies({
     [10, "ash-lash"],
     [16, "rending-claw"],
     [24, "lava-rush"],
+    [29, "hatchet-bite"],
     [34, "pack-ambush"],
     [48, "apex-frenzy"],
   ],

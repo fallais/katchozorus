@@ -20,6 +20,7 @@ const base: DamageInput = {
   attack: 30,
   defense: 30,
   defenderTypes: ["aquatic"],
+  attackerHpShare: 1,
 };
 
 // 60 power × 0.5 ratio × (15 + 10) / 25 = 30 before multipliers and roll.
@@ -29,6 +30,29 @@ const damageOf = (input: DamageInput, critRoll = NO_CRIT, spreadRoll = MAX_ROLL)
   computeDamage(input, sequenceRng(critRoll, spreadRoll));
 
 describe("computeDamage", () => {
+  it("lets a keen move land critical hits at its own odds", () => {
+    const keen = makeMove({
+      type: "herbivore",
+      power: 60,
+      effect: { kind: "keen", criticalChance: 0.5 },
+    });
+    expect(damageOf({ ...base, move: keen }, 0.4).critical).toBe(true);
+    expect(damageOf(base, 0.4).critical).toBe(false);
+    expect(damageOf({ ...base, move: keen }, 0.6).critical).toBe(false);
+  });
+
+  it("strengthens a last-stand move as its user weakens", () => {
+    const move = makeMove({
+      type: "herbivore",
+      power: 60,
+      effect: { kind: "lastStand", maxBonus: 1 },
+    });
+    const at = (attackerHpShare: number) => damageOf({ ...base, move, attackerHpShare }).damage;
+    expect(at(1)).toBe(damageOf(base).damage);
+    expect(at(0.5)).toBe(Math.floor(NEUTRAL_MAX * 1.5 * MAX_ROLL));
+    expect(at(0)).toBe(Math.floor(NEUTRAL_MAX * 2 * MAX_ROLL));
+  });
+
   it("matches the formula for a neutral hit", () => {
     const result = damageOf(base);
     expect(result).toEqual({ damage: NEUTRAL_MAX - 1, effectiveness: 1, critical: false });

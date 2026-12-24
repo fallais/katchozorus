@@ -16,6 +16,7 @@ export const tyrannosaurus = defineSpecies({
     [17, "magma-spit"],
     [25, "lunging-bite"],
     [33, "pyroclast"],
+    [40, "bone-crusher"],
     [46, "apex-frenzy"],
     [54, "caldera-burst"],
   ],

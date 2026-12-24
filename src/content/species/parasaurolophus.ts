@@ -13,6 +13,7 @@ export const parasaurolophus = defineSpecies({
     [1, "horn-jab"],
     [1, "mud-fling"],
     [10, "reed-lash"],
+    [13, "crest-call"],
     [16, "herd-charge"],
     [28, "bog-surge"],
     [40, "stampede"],

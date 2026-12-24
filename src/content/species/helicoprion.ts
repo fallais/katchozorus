@@ -15,6 +15,7 @@ export const helicoprion = defineSpecies({
     [10, "brine-spray"],
     [16, "riptide"],
     [20, "rending-claw"],
+    [23, "whorl-saw"],
     [26, "undertow"],
     [34, "tidal-crush"],
     [48, "abyssal-maw"],

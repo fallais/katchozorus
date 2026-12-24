@@ -14,6 +14,7 @@ export const pachycephalosaurus = defineSpecies({
     [1, "horn-jab"],
     [10, "scute-ram"],
     [15, "herd-charge"],
+    [20, "dome-butt"],
     [24, "fortress-slam"],
     [34, "stampede"],
     [46, "bastion-quake"],

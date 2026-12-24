@@ -117,6 +117,34 @@ describe("moves", () => {
     expect(move.staminaCost).toBeGreaterThanOrEqual(0);
   });
 
+  it("gives every move with an effect to exactly one species, as its own", () => {
+    for (const move of MOVES) {
+      if (!("effect" in move)) continue;
+      const learners = SPECIES.filter((species) =>
+        species.learnset.some((entry) => entry.moveId === move.id),
+      );
+      expect(learners.map((species) => species.id)).toHaveLength(1);
+    }
+  });
+
+  it("keeps move effects within sensible bounds and names short enough for the menus", () => {
+    for (const move of MOVES) {
+      for (const language of LANGUAGES) expect(move.name[language].length).toBeLessThanOrEqual(20);
+      if (!("effect" in move)) continue;
+      const { effect } = move;
+      if (effect.kind === "recoil" || effect.kind === "drain") {
+        expect(effect.share).toBeGreaterThan(0);
+        expect(effect.share).toBeLessThanOrEqual(0.5);
+      }
+      if (effect.kind === "keen") {
+        expect(effect.criticalChance).toBeGreaterThan(0);
+        expect(effect.criticalChance).toBeLessThanOrEqual(0.5);
+      }
+      if (effect.kind === "wind") expect(effect.stamina).toBeGreaterThan(0);
+      if (effect.kind === "lastStand") expect(effect.maxBonus).toBeGreaterThan(0);
+    }
+  });
+
   it("has a free fallback move for exhausted creatures", () => {
     expect(MOVES.find((m) => m.id === EXHAUSTED_MOVE_ID)?.staminaCost).toBe(0);
   });

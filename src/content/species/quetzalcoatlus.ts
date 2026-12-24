@@ -14,6 +14,7 @@ export const quetzalcoatlus = defineSpecies({
     [10, "talon-dive"],
     [18, "updraft-strike"],
     [26, "gale-wing"],
+    [30, "stalking-jab"],
     [34, "thermal-plunge"],
     [40, "lunging-bite"],
     [50, "skyfall-strike"],

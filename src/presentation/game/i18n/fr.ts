@@ -539,7 +539,19 @@ export const fr: Messages = {
     comeBack: (name) => `Reviens, ${name} !`,
     whatWillDo: (name) => `Que doit faire ${name} ?`,
     tooTiredForMoves: (name) => `${name} est trop fatigué pour ses capacités !`,
-    moveInfo: (cost, stamina, type, power) => `EN ${cost}/${stamina}\n${type}\nPuissance ${power}`,
+    moveInfo: (cost, stamina, type, power, effect) =>
+      `EN ${cost}/${stamina}\n${type}\nPuissance ${power}\n${effect}`,
+    effects: {
+      recoil: "Contrecoup",
+      drain: "Nourrit",
+      quick: "Frappe d'abord",
+      keen: "Chanceux",
+      wind: "Essouffle",
+      lastStand: "Dos au mur",
+    },
+    recoiled: (name) => `${name} encaisse le contrecoup !`,
+    drained: (name, amount) => `${name} reprend ${amount} PV.`,
+    winded: (name) => `${name} a le souffle coupé !`,
     typeless: "Aucun",
     notEnoughStamina: "Pas assez\nd'endurance !",
     bagEmpty: "Rien dans ton sac ne peut aider ici.",
@@ -633,7 +645,17 @@ export const fr: Messages = {
     },
     team: {
       choose: "Choisis un membre de l'équipe.",
-      options: { summary: "Résumé", move: "Déplacer", store: "En réserve", back: "Retour" },
+      options: {
+        summary: "Résumé",
+        recall: "Capacités",
+        move: "Déplacer",
+        store: "En réserve",
+        back: "Retour",
+      },
+      nothingForgotten: (name) => `${name} n'a oublié aucune de ses capacités.`,
+      recallWhich: (name) => `Quelle capacité ${name} doit reprendre ?`,
+      insteadOf: (move) => `Quelle capacité laisse la place à ${move} ?`,
+      recalled: (name, move) => `${name} a repris ${move} !`,
       whatAbout: (name) => `Que faire avec ${name} ?`,
       moveWhere: (name) => `Déplacer ${name} où ?`,
     },
@@ -665,8 +687,8 @@ export const fr: Messages = {
         ].join("\n"),
       growth: (xp, toNext) => `Exp       ${xp}\nNiv. suiv ${toNext}`,
       moves: "CAPACITÉS",
-      move: (name, type, power, cost) =>
-        `${name.padEnd(20)}${type.padEnd(12)}Pui ${String(power).padEnd(5)}EN ${cost}`,
+      move: (name, type, power, cost, effect) =>
+        `${name.padEnd(21)}${type.padEnd(12)}Pui ${String(power).padEnd(5)}EN ${String(cost).padEnd(4)}${effect}`.trimEnd(),
     },
     fossils: {
       title: "GARDÉS DANS LA PIERRE",
