@@ -3,6 +3,8 @@ import type { Instrument } from "@/application/ports/Instrument";
 /** Where notes are made; one voice, so a new note takes over from the one before. */
 export interface ToneOutput {
   sound(frequency: number, seconds: number): void;
+  /** Holds a quiet note under the others until told another, or `null`. */
+  drone(frequency: number | null): void;
   setVolume(volume: number): void;
 }
 
@@ -33,6 +35,10 @@ export function createInstrument(dependencies: InstrumentDependencies): Instrume
     sound(pitch, seconds) {
       if (ready === null || volume === 0 || seconds <= 0) return;
       ready.sound(frequencyOf(pitch), seconds);
+    },
+    drone(pitch) {
+      if (ready === null) return;
+      ready.drone(pitch === null || volume === 0 ? null : frequencyOf(pitch));
     },
     setVolume(value) {
       volume = value;

@@ -49,7 +49,7 @@ Chosen by name and length, not yet by ear: open to swapping, including the steel
 
 ## Instruments
 
-Notes the player plays are synthesized in the browser (a soft triangle wave under two quiet overtones, with a slow vibrato), so they need no file and no license. They follow the sound effects' volume.
+Notes the player plays are synthesized in the browser (a reed voice in the manner of a duduk: square and saw waves darkened by a low-pass filter, breath noise, a slow attack, a small scoop into each note and a late vibrato; a quiet drone holds the tonic while a tune is played back), so they need no file and no license. They follow the sound effects' volume.
 
 - The Dusk Air, for Mary's Bone Pipe: an original air written for the game, in the manner of the slow pipe airs of the Armenian highlands. A seven-note mode on D with a lowered second and a raised third, four phrases, 66 BPM, about 30 s. Its notes are in `src/content/tunes.ts`.
 

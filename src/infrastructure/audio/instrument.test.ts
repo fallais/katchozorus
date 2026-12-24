@@ -4,6 +4,11 @@ import { createInstrument, frequencyOf, type ToneOutput } from "./instrument";
 class FakeOutput implements ToneOutput {
   readonly sounded: [frequency: number, seconds: number][] = [];
   volume: number | null = null;
+  readonly drones: (number | null)[] = [];
+
+  drone(frequency: number | null): void {
+    this.drones.push(frequency);
+  }
 
   sound(frequency: number, seconds: number): void {
     this.sounded.push([frequency, seconds]);
@@ -56,6 +61,20 @@ describe("createInstrument", () => {
     instrument.setVolume(1);
     instrument.sound(69, 1);
     expect(output.sounded).toEqual([[440, 1]]);
+  });
+
+  it("holds a drone at the note's frequency until told to stop, and none at zero volume", async () => {
+    const output = new FakeOutput();
+    const instrument = createInstrument({
+      output: Promise.resolve(output),
+      report: () => undefined,
+    });
+    await settle();
+    instrument.drone(57);
+    instrument.drone(null);
+    instrument.setVolume(0);
+    instrument.drone(57);
+    expect(output.drones).toEqual([220, null, null]);
   });
 
   it("reports audio that never becomes available and goes on silently", async () => {

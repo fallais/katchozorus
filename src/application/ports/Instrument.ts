@@ -5,6 +5,8 @@ export interface Instrument {
    * skipped. `pitch` is a MIDI note number.
    */
   sound(pitch: number, seconds: number): void;
+  /** Holds a quiet note under the tune until told another pitch, or `null` to let it fade. */
+  drone(pitch: number | null): void;
   /** From 0 (silent) to 1 (full). */
   setVolume(volume: number): void;
 }

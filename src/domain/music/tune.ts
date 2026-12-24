@@ -23,6 +23,8 @@ export interface Tune {
   /** Played one after the other; a slip sends the player back to the start of its phrase. */
   readonly phrases: readonly (readonly TuneNote[])[];
   readonly home: TuneHome | null;
+  /** A note held quietly under the tune when it is played back, as a MIDI note number. */
+  readonly drone: number | null;
 }
 
 /** Higher than the note before, lower, or the same; the very first note is held. */

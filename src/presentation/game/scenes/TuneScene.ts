@@ -205,13 +205,18 @@ export class TuneScene extends Scene {
   /** The whole tune in its own rhythm; resolves `false` if the player stops listening. */
   private async playBack(): Promise<boolean> {
     this.message.typewriter.showInstantly(t().tune.listening);
-    for (const timed of tuneTimeline(this.tune)) {
-      this.showPhrase({ phrase: timed.phrase, note: timed.note + 1 });
-      this.services.instrument.sound(timed.pitch, timed.seconds);
-      this.lightHole(timed.pitch);
-      if (!(await this.rest(timed.seconds * 1000))) return false;
+    this.services.instrument.drone(this.tune.drone);
+    try {
+      for (const timed of tuneTimeline(this.tune)) {
+        this.showPhrase({ phrase: timed.phrase, note: timed.note + 1 });
+        this.services.instrument.sound(timed.pitch, timed.seconds);
+        this.lightHole(timed.pitch);
+        if (!(await this.rest(timed.seconds * 1000))) return false;
+      }
+      return await this.rest(BREATH_MS);
+    } finally {
+      this.services.instrument.drone(null);
     }
-    return this.rest(BREATH_MS);
   }
 
   private async answer(): Promise<void> {

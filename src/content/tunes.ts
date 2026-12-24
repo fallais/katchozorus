@@ -16,6 +16,7 @@ export interface TuneContent extends Tune {
   readonly text: Localized<TuneText>;
 }
 
+const D3 = 50;
 const D4 = 62;
 const E_FLAT4 = 63;
 const F_SHARP4 = 66;
@@ -56,6 +57,7 @@ export const TUNES = [
       ],
     ],
     home: { mapId: "redbed-flats", area: "Water Holes" },
+    drone: D3,
     text: {
       en: {
         name: "the Dusk Air",

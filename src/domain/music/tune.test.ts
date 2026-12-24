@@ -26,6 +26,7 @@ const tune: Tune = {
     ],
   ],
   home: { mapId: "flats", area: "Water Holes" },
+  drone: 48,
 };
 
 describe("tuneKeys", () => {
