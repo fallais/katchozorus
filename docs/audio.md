@@ -49,9 +49,9 @@ Chosen by name and length, not yet by ear: open to swapping, including the steel
 
 ## Instruments
 
-Notes the player plays are synthesized in the browser (a reed voice in the manner of a duduk: square and saw waves darkened by a low-pass filter, breath noise, a slow attack, a small scoop into each note and a late vibrato; a quiet drone holds the tonic while a tune is played back), so they need no file and no license. They follow the sound effects' volume.
+Notes the player plays are synthesized in the browser (a reed voice in the manner of a duduk: a tone built on the odd overtones, darkened by a low-pass filter, with breath noise, a slow attack, notes slurred into one another, a late sway of pitch and loudness and a little room echo; a quiet drone holds the tonic while a tune is played back), so they need no file and no license. They follow the sound effects' volume.
 
-- The Dusk Air, for Mary's Bone Pipe: an original air written for the game, in the manner of the slow pipe airs of the Armenian highlands. A seven-note mode on D with a lowered second and a raised third, four phrases, 66 BPM, about 30 s. Its notes are in `src/content/tunes.ts`.
+- From Under the Cloud, for Mary's Bone Pipe: the first strain of "Ampi takits" (also written "Ambee Dageets"), a traditional Armenian song, so free to use. Taken from [John Chambers's transcription](http://trillian.mit.edu/~jc/music/abc/Armenia/AmbeeDageets_D.abc) of 2009. In D with a lowered second and a raised third, four phrases, 76 BPM, about 15 s. Its notes are in `src/content/tunes.ts`.
 
 ## Candidates
 

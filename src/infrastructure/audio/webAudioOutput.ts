@@ -100,67 +100,107 @@ export function webSoundOutput(context: AudioContext): SoundOutput<AudioBuffer> 
 }
 
 /**
- * A reed pipe in the manner of a duduk: mostly odd overtones, darkened by a low-pass filter, with
- * breath noise under the note, a slow attack and a small scoop up into the pitch.
+ * A reed pipe in the manner of a duduk. Its wide double reed on a straight bore gives a dark tone
+ * built on the odd overtones, with a hump of body near 1 kHz; notes are slurred into one another
+ * rather than struck, the lip sways pitch and loudness together, and it is heard in a room.
  */
 const REED = {
-  voices: [
-    { type: "square", level: 0.34 },
-    { type: "sawtooth", level: 0.1 },
-  ],
-  /** The filter opens with the note's pitch, within these bounds, in hertz. */
-  cutoff: { overFundamental: 4.5, min: 900, max: 7000, resonance: 1.2 },
-  breath: { hertz: 2600, width: 0.9, level: 0.035 },
-  attackSeconds: 0.11,
-  releaseSeconds: 0.26,
-  /** How fast a note gives way to the next one, as a time constant. */
-  cutSeconds: 0.035,
-  scoop: { from: 0.972, seconds: 0.09 },
-  vibrato: { hertz: 4.8, depth: 0.007, delaySeconds: 0.3, swellSeconds: 0.5 },
-  drone: { level: 0.3, fadeSeconds: 1.4 },
-} as const satisfies Record<string, unknown> & {
-  readonly voices: readonly { type: OscillatorType; level: number }[];
-};
+  /** Loudness of each overtone, from the fundamental up: the odd ones carry the sound. */
+  overtones: [1, 0.1, 0.52, 0.05, 0.24, 0.03, 0.1, 0.02, 0.04],
+  level: 0.42,
+  /** The low-pass opens only for notes too high to pass it, in hertz. */
+  cutoff: { hertz: 2100, overFundamental: 1.6, resonance: 0.7 },
+  body: { hertz: 1050, width: 1.4, decibels: 5 },
+  breath: { hertz: 1700, width: 0.7, level: 0.05 },
+  attackSeconds: 0.14,
+  releaseSeconds: 0.32,
+  /** A note that arrives while another sounds slides to its pitch and dips, instead of starting. */
+  slur: { glideSeconds: 0.07, dip: 0.72, tonguedDip: 0.3, dipSeconds: 0.03, riseSeconds: 0.06 },
+  sway: { hertz: 5, pitch: 0.006, loudness: 0.1, delaySeconds: 0.25, swellSeconds: 0.5 },
+  drone: { level: 0.28, fadeSeconds: 1.4 },
+  room: { seconds: 2.2, decay: 3.2, wet: 0.3 },
+} as const;
 const NOISE_SECONDS = 1;
 
-function breathNoise(context: AudioContext): AudioBuffer {
-  const buffer = context.createBuffer(1, context.sampleRate * NOISE_SECONDS, context.sampleRate);
+function whiteNoise(context: AudioContext, seconds: number): AudioBuffer {
+  const buffer = context.createBuffer(
+    1,
+    Math.ceil(context.sampleRate * seconds),
+    context.sampleRate,
+  );
   const samples = buffer.getChannelData(0);
   for (let i = 0; i < samples.length; i += 1) samples[i] = Math.random() * 2 - 1;
   return buffer;
 }
 
-interface ReedVoice {
-  /** Everything that sounds, already connected through the filter to `out`. */
-  readonly out: GainNode;
-  readonly sources: readonly AudioScheduledSourceNode[];
-  readonly pitched: readonly OscillatorNode[];
+/** A room's echo, made from noise that dies away: enough to set the pipe somewhere. */
+function roomEcho(context: AudioContext): AudioBuffer {
+  const buffer = whiteNoise(context, REED.room.seconds);
+  const samples = buffer.getChannelData(0);
+  for (let i = 0; i < samples.length; i += 1) {
+    samples[i] = (samples[i] ?? 0) * (1 - i / samples.length) ** REED.room.decay;
+  }
+  return buffer;
 }
 
-/** Builds one reed voice at a frequency; the caller shapes `out` and starts the sources. */
-function reedVoice(context: AudioContext, noise: AudioBuffer, frequency: number): ReedVoice {
-  const out = context.createGain();
-  const filter = context.createBiquadFilter();
-  filter.type = "lowpass";
-  filter.frequency.value = Math.min(
-    REED.cutoff.max,
-    Math.max(REED.cutoff.min, frequency * REED.cutoff.overFundamental),
-  );
-  filter.Q.value = REED.cutoff.resonance;
-  filter.connect(out);
+interface ReedVoice {
+  /** Shaped by the caller: the voice's loudness over time. */
+  readonly envelope: GainNode;
+  readonly reed: OscillatorNode;
+  /** How far the lip sways the pitch, in hertz. */
+  readonly pitchSway: GainNode;
+  readonly sources: readonly AudioScheduledSourceNode[];
+}
 
-  const pitched = REED.voices.map((voice) => {
-    const oscillator = context.createOscillator();
-    oscillator.type = voice.type;
-    oscillator.frequency.value = frequency;
-    const level = context.createGain();
-    level.gain.value = voice.level;
-    oscillator.connect(level).connect(filter);
-    return oscillator;
-  });
+interface ReedParts {
+  readonly wave: PeriodicWave;
+  readonly noise: AudioBuffer;
+  /** Where voices go: dry to the master, and through the room. */
+  readonly input: GainNode;
+}
+
+function reedParts(context: AudioContext, master: GainNode): ReedParts {
+  const imaginary = new Float32Array([0, ...REED.overtones]);
+  const wave = context.createPeriodicWave(new Float32Array(imaginary.length), imaginary);
+  const input = context.createGain();
+  input.connect(master);
+  const room = context.createConvolver();
+  room.buffer = roomEcho(context);
+  const wet = context.createGain();
+  wet.gain.value = REED.room.wet;
+  input.connect(room).connect(wet).connect(master);
+  return { wave, noise: whiteNoise(context, NOISE_SECONDS), input };
+}
+
+const cutoffFor = (frequency: number): number =>
+  Math.max(REED.cutoff.hertz, frequency * REED.cutoff.overFundamental);
+
+/** Builds one voice at a frequency, silent until the caller shapes its envelope and starts it. */
+function reedVoice(context: AudioContext, parts: ReedParts, frequency: number): ReedVoice {
+  const envelope = context.createGain();
+  envelope.gain.value = 0;
+  envelope.connect(parts.input);
+
+  const lowPass = context.createBiquadFilter();
+  lowPass.type = "lowpass";
+  lowPass.frequency.value = cutoffFor(frequency);
+  lowPass.Q.value = REED.cutoff.resonance;
+  const body = context.createBiquadFilter();
+  body.type = "peaking";
+  body.frequency.value = REED.body.hertz;
+  body.Q.value = REED.body.width;
+  body.gain.value = REED.body.decibels;
+  body.connect(lowPass).connect(envelope);
+
+  const reed = context.createOscillator();
+  reed.setPeriodicWave(parts.wave);
+  reed.frequency.value = frequency;
+  const level = context.createGain();
+  level.gain.value = REED.level;
+  reed.connect(level).connect(body);
 
   const breath = context.createBufferSource();
-  breath.buffer = noise;
+  breath.buffer = parts.noise;
   breath.loop = true;
   const band = context.createBiquadFilter();
   band.type = "bandpass";
@@ -168,79 +208,99 @@ function reedVoice(context: AudioContext, noise: AudioBuffer, frequency: number)
   band.Q.value = REED.breath.width;
   const breathLevel = context.createGain();
   breathLevel.gain.value = REED.breath.level;
-  breath.connect(band).connect(breathLevel).connect(out);
+  breath.connect(band).connect(breathLevel).connect(envelope);
 
-  return { out, sources: [...pitched, breath], pitched };
+  const lip = context.createOscillator();
+  lip.frequency.value = REED.sway.hertz;
+  const pitchSway = context.createGain();
+  pitchSway.gain.value = 0;
+  lip.connect(pitchSway).connect(reed.frequency);
+  const loudnessSway = context.createGain();
+  loudnessSway.gain.value = REED.sway.loudness * REED.level;
+  lip.connect(loudnessSway).connect(level.gain);
+
+  const sources = [reed, breath, lip];
+  reed.onended = () => {
+    envelope.disconnect();
+    pitchSway.disconnect();
+    loudnessSway.disconnect();
+  };
+  return { envelope, reed, pitchSway, sources };
+}
+
+/** Lets the lip's sway of the pitch come in a moment after a note settles. */
+function swell(voice: ReedVoice, frequency: number, from: number): void {
+  const { gain } = voice.pitchSway;
+  gain.cancelScheduledValues(from);
+  gain.setValueAtTime(0, from + REED.sway.delaySeconds);
+  gain.linearRampToValueAtTime(
+    frequency * REED.sway.pitch,
+    from + REED.sway.delaySeconds + REED.sway.swellSeconds,
+  );
 }
 
 export function webToneOutput(context: AudioContext): ToneOutput {
   const master = masterGain(context);
-  const noise = breathNoise(context);
-  let cutCurrent: (() => void) | null = null;
+  const parts = reedParts(context, master.node);
+  let sounding: { readonly voice: ReedVoice; frequency: number; endsAt: number } | null = null;
   let stopDrone: (() => void) | null = null;
+
+  /** Holds the note, then lets it die away; the voice stops for good once it has. */
+  const sustain = (voice: ReedVoice, from: number, seconds: number): number => {
+    const held = from + Math.max(seconds, REED.attackSeconds);
+    const end = held + REED.releaseSeconds;
+    voice.envelope.gain.setValueAtTime(1, held);
+    voice.envelope.gain.linearRampToValueAtTime(0, end);
+    for (const source of voice.sources) source.stop(end);
+    return end;
+  };
+
   return {
     sound(frequency, seconds) {
-      cutCurrent?.();
       const now = context.currentTime;
-      const held = now + Math.max(seconds, REED.attackSeconds);
-      const end = held + REED.releaseSeconds;
-      const voice = reedVoice(context, noise, frequency);
-
-      voice.out.gain.setValueAtTime(0, now);
-      voice.out.gain.linearRampToValueAtTime(1, now + REED.attackSeconds);
-      voice.out.gain.setValueAtTime(1, held);
-      voice.out.gain.linearRampToValueAtTime(0, end);
-      voice.out.connect(master.node);
-
-      const vibrato = context.createOscillator();
-      vibrato.frequency.value = REED.vibrato.hertz;
-      const sway = context.createGain();
-      sway.gain.setValueAtTime(0, now + REED.vibrato.delaySeconds);
-      sway.gain.linearRampToValueAtTime(
-        frequency * REED.vibrato.depth,
-        now + REED.vibrato.delaySeconds + REED.vibrato.swellSeconds,
-      );
-      vibrato.connect(sway);
-      for (const oscillator of voice.pitched) {
-        oscillator.frequency.setValueAtTime(frequency * REED.scoop.from, now);
-        oscillator.frequency.exponentialRampToValueAtTime(frequency, now + REED.scoop.seconds);
-        sway.connect(oscillator.frequency);
+      if (sounding !== null && now < sounding.endsAt - REED.releaseSeconds / 2) {
+        const { voice } = sounding;
+        const { slur } = REED;
+        const pitch = voice.reed.frequency;
+        pitch.cancelScheduledValues(now);
+        pitch.setValueAtTime(sounding.frequency, now);
+        pitch.exponentialRampToValueAtTime(frequency, now + slur.glideSeconds);
+        const loudness = voice.envelope.gain;
+        loudness.cancelScheduledValues(now);
+        loudness.setValueAtTime(loudness.value, now);
+        loudness.linearRampToValueAtTime(
+          frequency === sounding.frequency ? slur.tonguedDip : slur.dip,
+          now + slur.dipSeconds,
+        );
+        loudness.linearRampToValueAtTime(1, now + slur.dipSeconds + slur.riseSeconds);
+        swell(voice, frequency, now);
+        sounding.frequency = frequency;
+        sounding.endsAt = sustain(voice, now, seconds);
+        return;
       }
-
-      const sources = [...voice.sources, vibrato];
-      vibrato.onended = () => {
-        voice.out.disconnect();
-        sway.disconnect();
-      };
-      for (const source of sources) {
-        source.start(now);
-        source.stop(end);
-      }
-      cutCurrent = () => {
-        const at = context.currentTime;
-        voice.out.gain.cancelScheduledValues(at);
-        voice.out.gain.setTargetAtTime(0, at, REED.cutSeconds);
-        for (const source of sources) source.stop(at + 6 * REED.cutSeconds);
-      };
+      const voice = reedVoice(context, parts, frequency);
+      voice.envelope.gain.setValueAtTime(0, now);
+      voice.envelope.gain.linearRampToValueAtTime(1, now + REED.attackSeconds);
+      swell(voice, frequency, now);
+      for (const source of voice.sources) source.start(now);
+      sounding = { voice, frequency, endsAt: sustain(voice, now, seconds) };
     },
     drone(frequency) {
       stopDrone?.();
       stopDrone = null;
       if (frequency === null) return;
       const now = context.currentTime;
-      const voice = reedVoice(context, noise, frequency);
-      voice.out.gain.setValueAtTime(0, now);
-      voice.out.gain.linearRampToValueAtTime(REED.drone.level, now + REED.drone.fadeSeconds);
-      voice.out.connect(master.node);
-      const [first] = voice.sources;
-      if (first !== undefined) first.onended = () => voice.out.disconnect();
+      const voice = reedVoice(context, parts, frequency);
+      const { level, fadeSeconds } = REED.drone;
+      voice.envelope.gain.setValueAtTime(0, now);
+      voice.envelope.gain.linearRampToValueAtTime(level, now + fadeSeconds);
       for (const source of voice.sources) source.start(now);
       stopDrone = () => {
         const at = context.currentTime;
-        voice.out.gain.cancelScheduledValues(at);
-        voice.out.gain.setValueAtTime(voice.out.gain.value, at);
-        voice.out.gain.linearRampToValueAtTime(0, at + REED.drone.fadeSeconds);
-        for (const source of voice.sources) source.stop(at + REED.drone.fadeSeconds);
+        voice.envelope.gain.cancelScheduledValues(at);
+        voice.envelope.gain.setValueAtTime(voice.envelope.gain.value, at);
+        voice.envelope.gain.linearRampToValueAtTime(0, at + fadeSeconds);
+        for (const source of voice.sources) source.stop(at + fadeSeconds);
       };
     },
     setVolume: master.setVolume,

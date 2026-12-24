@@ -1,7 +1,7 @@
 import type { QuestContent } from "./questContent";
 
 /**
- * Mary of Redfold has an air in her head, made up with a friend who has gone north, and a split
+ * Mary of Redfold has an air in her head, learned with a friend who has gone north, and a split
  * pipe in her hands. A new one is bored from a flier's wing bone, and the air is played where it
  * always was: at the water holes, at dusk, where the little fliers whistle back.
  */
@@ -19,7 +19,7 @@ export const PIPE_QUESTS: readonly QuestContent[] = [
         title: "The Split Pipe",
         offer: [
           "You've come a long way to stand in Redfold's dust. Sit, if you like. I'm Mary. I'd play you something, but look.",
-          "My pipe. It split from end to end last dry season. My friend Sevan and I made up an air on it when we were girls, and played it at the water holes every dusk, until the little fliers whistled back. She went north with the herd. I have the air in my head, and nothing to play it on.",
+          "My pipe. It split from end to end last dry season. My friend Sevan and I learned an old air on it when we were girls, and played it at the water holes every dusk, until the little fliers whistled back. She went north with the herd. I have the air in my head, and nothing to play it on.",
           "A pipe like this is the long bone of a flier's wing, and I would never take one from the fliers that drink here. The reef-gatherers of Stilthaven find drowned ones under their stilts, though. Will you ask Pesa for a wing bone? A whole one, without a crack.",
         ],
         accepted:
@@ -38,7 +38,7 @@ export const PIPE_QUESTS: readonly QuestContent[] = [
         title: "La flûte fendue",
         offer: [
           "Tu as fait une longue route pour venir te tenir dans la poussière de Redfold. Assieds-toi, si tu veux. Je suis Mary. Je te jouerais bien quelque chose, mais regarde.",
-          "Ma flûte. Elle s'est fendue d'un bout à l'autre à la dernière saison sèche. Mon amie Sevan et moi, on a inventé un air dessus quand on était petites, et on le jouait aux points d'eau chaque soir, jusqu'à ce que les petits volants sifflent en retour. Elle est partie au nord avec le troupeau. J'ai l'air dans la tête, et rien pour le jouer.",
+          "Ma flûte. Elle s'est fendue d'un bout à l'autre à la dernière saison sèche. Mon amie Sevan et moi, on a appris un vieil air dessus quand on était petites, et on le jouait aux points d'eau chaque soir, jusqu'à ce que les petits volants sifflent en retour. Elle est partie au nord avec le troupeau. J'ai l'air dans la tête, et rien pour le jouer.",
           "Une flûte comme celle-ci, c'est l'os long d'une aile de volant, et jamais je n'en prendrais un aux volants qui boivent ici. Mais ceux qui cueillent le récif, à Stilthaven, en trouvent des noyés sous leurs pilotis. Tu veux bien demander un os d'aile à Pesa ? Un os entier, sans fêlure.",
         ],
         accepted:
