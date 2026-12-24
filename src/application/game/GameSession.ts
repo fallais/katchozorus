@@ -15,7 +15,28 @@ import {
 } from "@/domain/battle/setBattle";
 import { resolveTurn } from "@/domain/battle/turn";
 import type { Catalog } from "@/domain/catalog";
-import { createCreature, isFainted, replaceMove } from "@/domain/creature/creature";
+import {
+  boardTasks,
+  claimTask,
+  dayOf,
+  logFor,
+  recordDailyEvent,
+  takeTask,
+  taskKey,
+  taskReward,
+  taskStatus,
+  NO_DAILY_TASKS,
+  type DailyTask,
+  type DailyTaskStatus,
+} from "@/domain/quest/dailyTasks";
+import {
+  createCreature,
+  forgottenMoves,
+  isFainted,
+  recallMove,
+  replaceMove,
+  type Creature,
+} from "@/domain/creature/creature";
 import {
   acceptQuest,
   completeQuest,
@@ -54,7 +75,7 @@ import type { PlayerLocation } from "@/domain/world/location";
 import { charactersPresent } from "@/domain/world/presence";
 import type { MapCharacter, MapGatherSpot } from "@/domain/world/worldMap";
 import { applyFieldItem, type FieldItemError } from "@/domain/item/fieldItems";
-import { removeItems } from "@/domain/item/inventory";
+import { countOf, removeItems } from "@/domain/item/inventory";
 import { craft, craftError, type CraftError } from "@/domain/profession/crafting";
 import { gather, isSpotReady, spotKey, type GatherError } from "@/domain/profession/gathering";
 import { NO_PROFESSION_XP, SELF_TAUGHT_CAPS } from "@/domain/profession/profession";
@@ -87,6 +108,18 @@ export interface GameSessionDependencies {
 /** Why a set battle could not start. */
 export type SetBattleError = "notWaiting" | "teamWornOut";
 
+/** Why an item could not be played. */
+/** One line of a camp's board, as it stands for the player today. */
+export interface BoardLine {
+  readonly task: DailyTask;
+  readonly status: DailyTaskStatus;
+  readonly progress: number;
+  /** Money paid when the task is handed in. */
+  readonly reward: number;
+}
+
+export type PerformError = "notOwned" | "notAnInstrument";
+
 /** A gathering spot on the current map, as placed on it. */
 export type MapSpot = Pick<MapGatherSpot, "id" | "nodeId">;
 
@@ -113,6 +146,8 @@ export interface NewGame {
 export class GameSession {
   /** Kept outside the immutable save data because it changes every frame. */
   private playtime: number;
+  /** The named place the player stands in, which the overworld says again on every arrival. */
+  private area: string | null = null;
 
   private constructor(
     private readonly deps: GameSessionDependencies,
@@ -159,6 +194,7 @@ export class GameSession {
       professionCaps: SELF_TAUGHT_CAPS,
       gathered: {},
       linkedRest: null,
+      daily: NO_DAILY_TASKS,
     });
   }
 
@@ -331,8 +367,37 @@ export class GameSession {
     return conclusion;
   }
 
+  /** Notes the named place the player stands in, or `null` out in the open, without visiting it. */
+  standIn(area: string | null): void {
+    this.area = area;
+  }
+
+  /** The named place the player stands in, or `null` out in the open. */
+  get standingIn(): string | null {
+    return this.area;
+  }
+
+  /**
+   * A tune played to its end on an instrument from the bag counts towards quests where the player
+   * stands; returns whether any quest moved on.
+   */
+  perform(itemId: string): Result<boolean, PerformError> {
+    if (countOf(this.current.inventory, itemId) <= 0) return err("notOwned");
+    const { effect } = this.deps.catalog.item(itemId);
+    if (effect.kind !== "instrument") return err("notAnInstrument");
+    const before = this.current.quests;
+    this.recordQuestEvent({
+      kind: "perform",
+      tuneId: effect.tuneId,
+      mapId: this.current.player.mapId,
+      area: this.area,
+    });
+    return ok(this.current.quests !== before);
+  }
+
   /** Walking into a named place counts towards quests; returns whether any quest moved on. */
   enterArea(area: string): boolean {
+    this.area = area;
     const before = this.current.quests;
     this.recordQuestEvent({ kind: "visit", mapId: this.current.player.mapId, area });
     return this.current.quests !== before;
@@ -394,6 +459,33 @@ export class GameSession {
       ...this.current,
       party: this.current.party.map((member, i) => (i === partyIndex ? taught : member)),
     };
+  }
+
+  /** Moves a party member once learned, or could have, and no longer knows. */
+  forgottenMoves(partyIndex: number): readonly string[] {
+    const creature = this.partyMember(partyIndex);
+    return forgottenMoves(creature, this.deps.catalog.species(creature.speciesId));
+  }
+
+  /** Has a party member take up a forgotten move, in a free slot (`null`) or in place of another. */
+  recallMove(partyIndex: number, moveId: string, slot: number | null): void {
+    const creature = this.partyMember(partyIndex);
+    const recalled = recallMove(
+      creature,
+      this.deps.catalog.species(creature.speciesId),
+      moveId,
+      slot,
+    );
+    this.current = {
+      ...this.current,
+      party: this.current.party.map((member, i) => (i === partyIndex ? recalled : member)),
+    };
+  }
+
+  private partyMember(partyIndex: number): Creature {
+    const creature = this.current.party[partyIndex];
+    if (creature === undefined) throw new RangeError(`No team member at ${partyIndex}`);
+    return creature;
   }
 
   /** The shop a character keeps, if any. */
@@ -487,7 +579,56 @@ export class GameSession {
 
   private recordQuestEvent(event: QuestEvent): void {
     const quests = recordQuestEvent(this.current.quests, this.deps.catalog.allQuests, event);
-    if (quests !== this.current.quests) this.current = { ...this.current, quests };
+    const daily = recordDailyEvent(this.current.daily, this.today(), event);
+    if (quests !== this.current.quests || daily !== this.current.daily) {
+      this.current = { ...this.current, quests, daily };
+    }
+  }
+
+  private today(): number {
+    return dayOf(this.deps.clock.now());
+  }
+
+  /** What the board of a camp asks for today, and how far the player has got with each task. */
+  dailyBoard(mapId: string, encounterTableId: string): readonly BoardLine[] {
+    const table = this.deps.catalog.encounterTable(encounterTableId);
+    if (table === undefined) throw new Error(`Unknown encounter table: ${encounterTableId}`);
+    const day = this.today();
+    const { taken } = logFor(this.current.daily, day);
+    return boardTasks(mapId, table, day).map((offered, index) => {
+      const key = taskKey(mapId, index);
+      const task = taken[key]?.task ?? offered;
+      return {
+        task,
+        status: taskStatus(this.current.daily, day, key),
+        progress: taken[key]?.progress ?? 0,
+        reward: taskReward(task),
+      };
+    });
+  }
+
+  /** Takes on a line of a camp's board; only what is beaten or tamed from then on counts. */
+  takeDailyTask(mapId: string, encounterTableId: string, index: number): void {
+    const line = this.dailyBoard(mapId, encounterTableId)[index];
+    if (line === undefined) throw new RangeError(`No task ${index} on the board of ${mapId}`);
+    const daily = takeTask(this.current.daily, this.today(), taskKey(mapId, index), line.task);
+    this.current = { ...this.current, daily };
+  }
+
+  /** Hands in a finished task; returns the money that fitted in the purse. */
+  claimDailyTask(mapId: string, index: number): number {
+    const claimed = claimTask(
+      this.current.daily,
+      this.today(),
+      taskKey(mapId, index),
+      this.current.money,
+    );
+    this.current = {
+      ...this.current,
+      daily: claimed.log,
+      money: this.current.money + claimed.paid,
+    };
+    return claimed.paid;
   }
 
   restParty(): void {

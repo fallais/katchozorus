@@ -14,6 +14,7 @@ export const glyptodon = defineSpecies({
     [1, "frost-nip"],
     [10, "scute-ram"],
     [16, "hailstone-hurl"],
+    [19, "shell-stand"],
     [22, "fortress-slam"],
     [32, "spiked-roll"],
     [44, "bastion-quake"],

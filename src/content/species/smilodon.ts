@@ -15,6 +15,7 @@ export const smilodon = defineSpecies({
     [10, "rime-bite"],
     [16, "rending-claw"],
     [24, "lunging-bite"],
+    [29, "sabre-stab"],
     [34, "pack-ambush"],
     [46, "apex-frenzy"],
   ],

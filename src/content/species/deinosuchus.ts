@@ -16,6 +16,7 @@ export const deinosuchus = defineSpecies({
     [16, "reed-lash"],
     [24, "mire-grip"],
     [28, "lunging-bite"],
+    [32, "death-roll"],
     [36, "bog-surge"],
     [48, "fen-deluge"],
   ],

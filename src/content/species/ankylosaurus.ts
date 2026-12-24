@@ -13,6 +13,7 @@ export const ankylosaurus = defineSpecies({
     [1, "plate-bash"],
     [1, "horn-jab"],
     [12, "club-swing"],
+    [18, "shin-breaker"],
     [24, "herd-charge"],
     [40, "spiked-roll"],
   ],

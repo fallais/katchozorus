@@ -15,6 +15,7 @@ export const megalodon = defineSpecies({
     [10, "raking-bite"],
     [16, "riptide"],
     [24, "lunging-bite"],
+    [29, "feeding-frenzy"],
     [34, "tidal-crush"],
     [46, "abyssal-maw"],
     [54, "apex-frenzy"],

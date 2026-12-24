@@ -14,6 +14,7 @@ export const stegosaurus = defineSpecies({
     [1, "cinder-puff"],
     [10, "magma-spit"],
     [16, "club-swing"],
+    [22, "tail-spikes"],
     [28, "pyroclast"],
     [40, "spiked-roll"],
   ],

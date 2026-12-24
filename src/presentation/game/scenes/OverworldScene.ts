@@ -18,6 +18,7 @@ import {
   areaAt,
   warpAt,
   type Area,
+  type Interaction,
   type MapCharacter,
   type MapGatherSpot,
   type MapPresence,
@@ -64,6 +65,8 @@ import { START_MENU, type StartMenuData } from "./menu/StartMenuScene";
 import { addWindow } from "../ui/window";
 import type { BattleData, BattleReturn } from "./BattleScene";
 import type { ConversationData } from "./ConversationScene";
+import type { TaskBoardData } from "./TaskBoardScene";
+import { isTaskBoard } from "@/content/taskBoards";
 import { FADE_MS, MAX_FRAME_DELTA_MS, SCENE_KEYS } from "./sceneKeys";
 
 export type OverworldEntry =
@@ -130,6 +133,7 @@ export class OverworldScene extends Scene implements StepListener {
     this.playRegionMusic();
     const start = this.resolveEntry(data);
     this.area = areaAt(this.world, start.x, start.y);
+    this.sessions.current.standIn(this.area?.name ?? null);
 
     const tilemap = this.make.tilemap({ key });
     const { legCovers, lights } = this.createLayers(tilemap);
@@ -228,9 +232,14 @@ export class OverworldScene extends Scene implements StepListener {
     }
     const interaction = facedInteraction(this.world, this.walker.position, this.walker.facing);
     if (!interaction) return;
+    const board = this.boardBehind(interaction);
     this.dialog.open(
       this.interactionText(interaction.textKey),
-      interaction.effect === "rest" ? () => this.rest() : undefined,
+      interaction.effect === "rest"
+        ? () => this.rest()
+        : board === null
+          ? undefined
+          : () => this.openTaskBoard(board),
     );
   }
 
@@ -426,6 +435,20 @@ export class OverworldScene extends Scene implements StepListener {
     this.scene.pause();
   }
 
+  /** The day's tasks a sign also carries, when it is a camp's board and something lives nearby. */
+  private boardBehind(interaction: Interaction): TaskBoardData | null {
+    const { id: mapId, encounterTableId } = this.world;
+    if (encounterTableId === null || !isTaskBoard(interaction.textKey)) return null;
+    const tasks = this.sessions.current.dailyBoard(mapId, encounterTableId);
+    return tasks.length === 0 ? null : { mapId, encounterTableId, returnTo: SCENE_KEYS.overworld };
+  }
+
+  private openTaskBoard(data: TaskBoardData): void {
+    this.hideBanner();
+    this.scene.launch(SCENE_KEYS.taskBoard, data);
+    this.scene.pause();
+  }
+
   private openWorldMap(): void {
     this.hideBanner();
     const data: WorldMapData = { returnTo: "overworld" };
@@ -509,6 +532,7 @@ export class OverworldScene extends Scene implements StepListener {
     const area = areaAt(this.world, position.x, position.y);
     if (area === this.area) return;
     this.area = area;
+    this.sessions.current.standIn(area?.name ?? null);
     if (area === undefined) return;
     const advanced = this.sessions.current.enterArea(area.name);
     this.showBanner(area.name, advanced ? t().quests.placeReached : null);

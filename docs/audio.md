@@ -47,6 +47,12 @@ One mono Opus sprite (`public/assets/audio/effects.webm`, 64 kbps), built by `pn
 
 Chosen by name and length, not yet by ear: open to swapping, including the steel-drum jingles of the same pack.
 
+## Instruments
+
+Notes the player plays are synthesized in the browser (a reed voice in the manner of a duduk: a tone built on the odd overtones, darkened by a low-pass filter, with breath noise, a slow attack, notes slurred into one another, a late sway of pitch and loudness and a little room echo; a quiet drone holds the tonic while a tune is played back), so they need no file and no license. They follow the sound effects' volume.
+
+- From Under the Cloud, for Mary's Bone Pipe: the first strain of "Ampi takits" (also written "Ambee Dageets"), a traditional Armenian song, so free to use. Taken from [John Chambers's transcription](http://trillian.mit.edu/~jc/music/abc/Armenia/AmbeeDageets_D.abc) of 2009. In D with a lowered second and a raised third, four phrases, 76 BPM, about 15 s. Its notes are in `src/content/tunes.ts`.
+
 ## Candidates
 
 - [Peaceful Tribal Humble](https://freemusicarchive.org/music/lenny-pixels/the-noise-of-the-jungle/peaceful-tribal-humble/), Lenny Pixels: CC-BY 4.0, not AI. Tribal percussion, peaceful village feel, 1:39. Liked; a camp or village theme.

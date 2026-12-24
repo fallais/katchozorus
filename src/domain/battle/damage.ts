@@ -15,6 +15,8 @@ export interface DamageInput {
   readonly attack: number;
   readonly defense: number;
   readonly defenderTypes: readonly CreatureType[];
+  /** The attacker's health as a share of its maximum, from 0 to 1. */
+  readonly attackerHpShare: number;
 }
 
 export interface DamageResult {
@@ -26,6 +28,8 @@ export interface DamageResult {
 /**
  * damage = power × A/(A+D) × (level+10)/25 × type × affinity × critical × roll
  *
+ * A keen move rolls its own critical chance, and a last-stand move's power grows as its user weakens.
+ *
  * The A/(A+D) ratio is bounded in (0, 1), so lopsided stats shift damage smoothly
  * instead of exploding it.
  */
@@ -34,13 +38,19 @@ export function computeDamage(input: DamageInput, rng: Rng): DamageResult {
   const typeFactor = effectiveness(move.type, input.defenderTypes);
   if (move.power <= 0) return { damage: 0, effectiveness: typeFactor, critical: false };
 
-  const critical = chance(rng, CRITICAL_CHANCE);
+  const { effect } = move;
+  const critical = chance(rng, effect?.kind === "keen" ? effect.criticalChance : CRITICAL_CHANCE);
+  const resolve =
+    effect?.kind === "lastStand"
+      ? 1 + effect.maxBonus * (1 - Math.min(1, Math.max(0, input.attackerHpShare)))
+      : 1;
   const roll = MIN_DAMAGE_ROLL + rng.next() * (1 - MIN_DAMAGE_ROLL);
   const affinity =
     move.type !== null && input.attackerTypes.includes(move.type) ? AFFINITY_BONUS : 1;
 
   const raw =
     move.power *
+    resolve *
     (input.attack / (input.attack + input.defense)) *
     ((input.attackerLevel + 10) / 25) *
     typeFactor *

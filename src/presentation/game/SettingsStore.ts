@@ -25,5 +25,6 @@ export class SettingsStore {
   private apply(): void {
     this.services.music.setVolume(volumeOfStep(this.settings.musicVolume));
     this.services.sounds.setVolume(volumeOfStep(this.settings.effectsVolume));
+    this.services.instrument.setVolume(volumeOfStep(this.settings.effectsVolume));
   }
 }

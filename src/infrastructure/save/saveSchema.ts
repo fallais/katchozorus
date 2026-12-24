@@ -14,6 +14,7 @@ import {
   type ProfessionCaps,
   type ProfessionXp,
 } from "@/domain/profession/profession";
+import { HUNT_SIZE } from "@/domain/quest/dailyTasks";
 import type { QuestEntry } from "@/domain/quest/quest";
 import {
   MAX_MONEY,
@@ -24,11 +25,29 @@ import {
 } from "@/domain/save/saveData";
 import { DIRECTIONS } from "@/domain/world/direction";
 
-export const CURRENT_SAVE_VERSION = 8;
+export const CURRENT_SAVE_VERSION = 9;
 
 const id = z.string().min(1).max(64);
 const count = z.int().min(0);
 const speciesId = id.refine((value) => findSpecies(value) !== undefined, "Unknown species");
+
+const dailyTaskSchema = z.object({
+  kind: z.enum(["defeat", "catch"]),
+  speciesId,
+  mapId: id,
+  count: z.int().min(1).max(HUNT_SIZE.max),
+  level: z.int().min(MIN_LEVEL).max(MAX_LEVEL),
+});
+
+const dailyLogSchema = z.object({
+  day: count,
+  taken: z.record(
+    z.string().min(1).max(80),
+    z
+      .object({ task: dailyTaskSchema, progress: count, claimed: z.boolean() })
+      .refine((entry) => entry.progress <= entry.task.count, "Progress beyond the task"),
+  ),
+});
 
 const locationSchema = z.object({ mapId: id, x: count, y: count, facing: z.enum(DIRECTIONS) });
 
@@ -121,6 +140,7 @@ const saveDataSchema = z
     professionCaps: professionCapsSchema,
     gathered: z.record(z.string().min(1).max(129), count),
     linkedRest: locationSchema.nullable(),
+    daily: dailyLogSchema,
   })
   .superRefine((save, ctx) => {
     const uids = [...save.party, ...save.storage].map((creature) => creature.uid);

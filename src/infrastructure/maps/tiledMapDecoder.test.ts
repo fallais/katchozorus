@@ -467,7 +467,7 @@ describe("shipped maps", () => {
   it("has every place a quest sends the player to, reachable from the map's spawns", () => {
     for (const quest of QUESTS) {
       for (const objective of quest.objectives) {
-        if (objective.kind !== "visit") continue;
+        if (objective.kind !== "visit" && objective.kind !== "perform") continue;
         const map = maps.get(objective.mapId);
         expect(map, `${quest.id}: ${objective.mapId}`).toBeDefined();
         if (map === undefined) continue;

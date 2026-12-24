@@ -1,6 +1,7 @@
 import {
   objectiveProgress,
   questStatus,
+  type PerformObjective,
   type Quest,
   type QuestObjective,
 } from "@/domain/quest/quest";
@@ -140,7 +141,23 @@ function work(
     case "dig":
       digFor(bot, world, objective.speciesId);
       return;
+    case "perform":
+      perform(bot, world, objective);
+      return;
   }
+}
+
+/** Walks into the place a tune is asked for and plays it on the instrument that knows it. */
+function perform(bot: Bot, world: EvalWorld, objective: PerformObjective): void {
+  const { catalog } = world;
+  const instrument = Object.keys(bot.session.data.inventory).find((itemId) => {
+    const { effect } = catalog.item(itemId);
+    return effect.kind === "instrument" && effect.tuneId === objective.tuneId;
+  });
+  if (instrument === undefined) throw new Stuck(`Nothing to play ${objective.tuneId} on`);
+  visit(bot, world, objective.mapId, objective.area);
+  const played = bot.session.perform(instrument);
+  if (!played.ok) throw new Stuck(`Could not play ${instrument}: ${played.error}`);
 }
 
 function visit(bot: Bot, world: EvalWorld, mapId: string, areaName: string): void {

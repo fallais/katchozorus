@@ -44,6 +44,7 @@ function hitDamage(
       attack: statsOf(attacker, attackerSpecies).attack,
       defense: statsOf(defender, defenderSpecies).defense,
       defenderTypes: defenderSpecies.types,
+      attackerHpShare: attacker.hp / statsOf(attacker, attackerSpecies).hp,
     },
     roll,
   ).damage;

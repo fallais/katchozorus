@@ -14,6 +14,7 @@ export const therizinosaurus = defineSpecies({
     [1, "snap-jaw"],
     [10, "fern-whip"],
     [17, "rending-claw"],
+    [21, "scythe-claws"],
     [24, "crest-slam"],
     [32, "lunging-bite"],
     [38, "stampede"],

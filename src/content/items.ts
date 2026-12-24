@@ -823,6 +823,40 @@ export const ITEMS = [
       },
     },
   },
+  {
+    id: "hollow-wing-bone",
+    price: 0,
+    effect: { kind: "errand" },
+    text: {
+      en: {
+        name: "Hollow Wing Bone",
+        description:
+          "The long bone of a flier's wing finger. Hollow, thin as a shell, and braced inside with tiny struts.",
+      },
+      fr: {
+        name: "Os d'aile creux",
+        description:
+          "L'os long du doigt qui porte l'aile d'un volant. Creux, fin comme une coquille, et renforcé au-dedans par de minuscules étais.",
+      },
+    },
+  },
+  {
+    id: "bone-pipe",
+    price: 0,
+    effect: { kind: "instrument", tuneId: "dusk-air" },
+    text: {
+      en: {
+        name: "Bone Pipe",
+        description:
+          "Mary's pipe: a flier's wing bone with seven holes and a plug of tusk. It knows one air. Choose it to play.",
+      },
+      fr: {
+        name: "Flûte d'os",
+        description:
+          "La flûte de Mary : un os d'aile percé de sept trous, avec un bouchon de défense. Elle connaît un air. Choisis-la pour en jouer.",
+      },
+    },
+  },
 ] as const satisfies readonly ItemContent[];
 
 export type ItemId = (typeof ITEMS)[number]["id"];

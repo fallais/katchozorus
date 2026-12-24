@@ -11,7 +11,7 @@
   "tileheight": 32,
   "compressionlevel": -1,
   "nextlayerid": 4,
-  "nextobjectid": 33,
+  "nextobjectid": 34,
   "properties": [
     {
       "name": "name",
@@ -4184,6 +4184,30 @@
         },
         {
           "id": 14,
+          "name": "",
+          "type": "character",
+          "point": true,
+          "x": 688,
+          "y": 560,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "character",
+              "type": "string",
+              "value": "mary"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ]
+        },
+        {
+          "id": 15,
           "name": "flint-nodule-1",
           "type": "gather",
           "point": true,
@@ -4202,7 +4226,7 @@
           ]
         },
         {
-          "id": 15,
+          "id": 16,
           "name": "flint-nodule-2",
           "type": "gather",
           "point": true,
@@ -4221,7 +4245,7 @@
           ]
         },
         {
-          "id": 16,
+          "id": 17,
           "name": "flint-nodule-3",
           "type": "gather",
           "point": true,
@@ -4240,7 +4264,7 @@
           ]
         },
         {
-          "id": 17,
+          "id": 18,
           "name": "horsetail-bed-1",
           "type": "gather",
           "point": true,
@@ -4259,7 +4283,7 @@
           ]
         },
         {
-          "id": 18,
+          "id": 19,
           "name": "horsetail-bed-2",
           "type": "gather",
           "point": true,
@@ -4278,7 +4302,7 @@
           ]
         },
         {
-          "id": 19,
+          "id": 20,
           "name": "stonewood-log-1",
           "type": "gather",
           "point": true,
@@ -4297,7 +4321,7 @@
           ]
         },
         {
-          "id": 20,
+          "id": 21,
           "name": "stonewood-log-2",
           "type": "gather",
           "point": true,
@@ -4316,7 +4340,7 @@
           ]
         },
         {
-          "id": 21,
+          "id": 22,
           "name": "forkfern-bush-1",
           "type": "gather",
           "point": true,
@@ -4335,7 +4359,7 @@
           ]
         },
         {
-          "id": 22,
+          "id": 23,
           "name": "forkfern-bush-2",
           "type": "gather",
           "point": true,
@@ -4354,7 +4378,7 @@
           ]
         },
         {
-          "id": 23,
+          "id": 24,
           "name": "forkfern-bush-3",
           "type": "gather",
           "point": true,
@@ -4373,7 +4397,7 @@
           ]
         },
         {
-          "id": 24,
+          "id": 25,
           "name": "forkfern-bush-4",
           "type": "gather",
           "point": true,
@@ -4392,7 +4416,7 @@
           ]
         },
         {
-          "id": 25,
+          "id": 26,
           "x": 288,
           "y": 192,
           "width": 544,
@@ -4404,7 +4428,7 @@
           "properties": []
         },
         {
-          "id": 26,
+          "id": 27,
           "x": 832,
           "y": 832,
           "width": 576,
@@ -4416,7 +4440,7 @@
           "properties": []
         },
         {
-          "id": 27,
+          "id": 28,
           "x": 224,
           "y": 896,
           "width": 608,
@@ -4428,7 +4452,7 @@
           "properties": []
         },
         {
-          "id": 28,
+          "id": 29,
           "x": 1120,
           "y": 480,
           "width": 288,
@@ -4440,7 +4464,7 @@
           "properties": []
         },
         {
-          "id": 29,
+          "id": 30,
           "x": 1632,
           "y": 768,
           "width": 288,
@@ -4452,7 +4476,7 @@
           "properties": []
         },
         {
-          "id": 30,
+          "id": 31,
           "x": 1856,
           "y": 192,
           "width": 288,
@@ -4464,7 +4488,7 @@
           "properties": []
         },
         {
-          "id": 31,
+          "id": 32,
           "x": 0,
           "y": 832,
           "width": 32,
@@ -4487,7 +4511,7 @@
           ]
         },
         {
-          "id": 32,
+          "id": 33,
           "x": 1696,
           "y": 0,
           "width": 64,

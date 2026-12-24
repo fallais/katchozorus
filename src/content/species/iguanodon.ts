@@ -13,6 +13,7 @@ export const iguanodon = defineSpecies({
     [1, "horn-jab"],
     [1, "plate-bash"],
     [10, "fern-whip"],
+    [13, "thumb-spike"],
     [16, "herd-charge"],
     [22, "crest-slam"],
     [28, "fortress-slam"],

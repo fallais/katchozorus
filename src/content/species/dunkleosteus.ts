@@ -16,6 +16,7 @@ export const dunkleosteus = defineSpecies({
     [16, "riptide"],
     [24, "fortress-slam"],
     [28, "lunging-bite"],
+    [31, "shearing-jaws"],
     [36, "tidal-crush"],
     [48, "bastion-quake"],
   ],

@@ -5,6 +5,8 @@ import type { MenuContext } from "./MenuContext";
 import { MENU_DEPTH, MENU_LAYOUT } from "./menuLayout";
 
 const WIDTH = 160;
+/** Wide enough for the longest move name. */
+export const MOVE_POPUP_WIDTH = 190;
 const PADDING = 12;
 const ROW_HEIGHT = 22;
 /** The last row's text is shorter than a full row, so the bottom padding starts sooner. */
@@ -21,11 +23,12 @@ export class ChoicePopup {
   constructor(
     private readonly context: MenuContext,
     capacity: number,
+    width: number = WIDTH,
   ) {
     const { scene } = context;
     const box = MENU_LAYOUT.message;
     const height = Math.max(box.height, 2 * PADDING + (capacity - 1) * ROW_HEIGHT + TEXT_HEIGHT);
-    const x = box.x + box.width - WIDTH;
+    const x = box.x + box.width - width;
     const y = box.y + box.height - height;
     this.menu = new Menu(scene, {
       x: x + 22,
@@ -36,7 +39,7 @@ export class ChoicePopup {
       capacity,
     });
     this.panel = scene.add
-      .container(0, 0, [addWindow(scene, x, y, WIDTH, height), ...this.menu.objects])
+      .container(0, 0, [addWindow(scene, x, y, width, height), ...this.menu.objects])
       .setDepth(MENU_DEPTH.popups)
       .setVisible(false);
   }

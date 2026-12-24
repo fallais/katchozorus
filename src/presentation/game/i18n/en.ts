@@ -518,8 +518,24 @@ export const en = {
     comeBack: (name: string): string => `Come back, ${name}!`,
     whatWillDo: (name: string): string => `What will ${name} do?`,
     tooTiredForMoves: (name: string): string => `${name} is too tired for any of its moves!`,
-    moveInfo: (cost: number, stamina: number, type: string, power: number): string =>
-      `SP ${cost}/${stamina}\n${type}\nPower ${power}`,
+    moveInfo: (
+      cost: number,
+      stamina: number,
+      type: string,
+      power: number,
+      effect: string,
+    ): string => `SP ${cost}/${stamina}\n${type}\nPower ${power}\n${effect}`,
+    effects: {
+      recoil: "Recoil",
+      drain: "Feeds",
+      quick: "Strikes first",
+      keen: "Lucky",
+      wind: "Winds",
+      lastStand: "Last stand",
+    },
+    recoiled: (name: string): string => `${name} is shaken by its own blow!`,
+    drained: (name: string, amount: number): string => `${name} took back ${amount} HP.`,
+    winded: (name: string): string => `${name} is left short of breath!`,
     typeless: "None",
     notEnoughStamina: "Not enough\nstamina!",
     bagEmpty: "Nothing in your bag can help here.",
@@ -614,7 +630,11 @@ export const en = {
     },
     team: {
       choose: "Choose a team member.",
-      options: { summary: "Summary", move: "Move", store: "Store", back: "Back" },
+      options: { summary: "Summary", recall: "Moves", move: "Move", store: "Store", back: "Back" },
+      nothingForgotten: (name: string): string => `${name} has forgotten none of its moves.`,
+      recallWhich: (name: string): string => `Which move should ${name} take up again?`,
+      insteadOf: (move: string): string => `Which move makes room for ${move}?`,
+      recalled: (name: string, move: string): string => `${name} took up ${move} again!`,
       whatAbout: (name: string): string => `What about ${name}?`,
       moveWhere: (name: string): string => `Move ${name} where?`,
     },
@@ -653,8 +673,8 @@ export const en = {
         ].join("\n"),
       growth: (xp: number, toNext: string): string => `Exp      ${xp}\nNext Lv  ${toNext}`,
       moves: "MOVES",
-      move: (name: string, type: string, power: number, cost: number): string =>
-        `${name.padEnd(20)}${type.padEnd(12)}Pow ${String(power).padEnd(5)}SP ${cost}`,
+      move: (name: string, type: string, power: number, cost: number, effect: string): string =>
+        `${name.padEnd(21)}${type.padEnd(12)}Pow ${String(power).padEnd(5)}SP ${String(cost).padEnd(4)}${effect}`.trimEnd(),
     },
     fossils: {
       title: "KEPT IN STONE",
@@ -703,6 +723,7 @@ export const en = {
       empty: "Your bag is empty.",
       lureHint: "Save it for when a wild creature shows up.",
       materialHint: "Something to craft with. Open Crafts from the menu.",
+      errandHint: "Somebody is waiting for this.",
       useOnWhom: (item: string): string => `Use the ${item} on whom?`,
       recovered: (name: string, amount: number, stat: string): string =>
         `${name} recovered ${amount} ${stat}.`,
@@ -736,6 +757,22 @@ export const en = {
     herbalism: "Herbalism",
     mining: "Mining",
     digging: "Digging",
+  },
+  board: {
+    title: "ASKED OF PASSERS-BY TODAY",
+    wiped: "The board is wiped clean every day.",
+    beat: (count: number, species: string): string => `Beat ${count} ${species}`,
+    tame: (species: string): string => `Tame a ${species}`,
+    states: { open: "New", active: "", ready: "Done!", claimed: "Paid" },
+    hints: {
+      open: (pay: string): string =>
+        `A: take it on. Pays ${pay}. Only creatures met in this region from now on count.`,
+      active: "Under way. Only creatures met in this region count.",
+      ready: (pay: string): string => `A: rub the line out and take your ${pay}.`,
+      claimed: "Done and paid. Something else will be asked tomorrow.",
+    },
+    taken: "You scratch your mark beside the line.",
+    done: "You rub the line out. The camp's share is left under the board for you.",
   },
   quests: {
     acceptPrompt: (title: string): string => `Take on "${title}"?`,
@@ -772,8 +809,16 @@ export const en = {
         `Have ${count} creatures in your team: ${done}/${count}`,
       dig: (species: string | null, done: number, count: number): string =>
         `Dig ${species === null ? "creatures" : species} out of the stone: ${done}/${count}`,
+      perform: (tune: string, area: string, done: number, count: number): string =>
+        `Play ${tune} at ${area}: ${done}/${count}`,
       reportTo: (name: string): string => `Report to ${name}.`,
     },
+  },
+  tune: {
+    keys: "▲ higher   ▼ lower   ▶ the same\nB: put the pipe away",
+    lowered: "You lower the pipe.",
+    known: "Your fingers know the way now. You play it through, from the first note to the last.",
+    listening: "B: stop listening",
   },
   shop: {
     browse: "Have a look at my wares?",

@@ -32,6 +32,7 @@ export const CHARACTER_LOOKS = [
   "leafcutter",
   "minekeeper",
   "furcloak",
+  "piper",
 ] as const;
 export type CharacterLook = (typeof CHARACTER_LOOKS)[number];
 
@@ -1421,6 +1422,20 @@ export const CHARACTERS = [
       fr: {
         name: "Lorn",
         idle: "Respire doucement. L'air est plus riche ici que chez toi, et ça rend téméraire.",
+      },
+    },
+  },
+  {
+    id: "mary",
+    look: "piper",
+    text: {
+      en: {
+        name: "Mary",
+        idle: "An air isn't over when you stop playing. It's over when something answers.",
+      },
+      fr: {
+        name: "Mary",
+        idle: "Un air n'est pas fini quand on s'arrête de jouer. Il est fini quand quelque chose répond.",
       },
     },
   },

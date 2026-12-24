@@ -14,6 +14,8 @@ import { StartMenuScene } from "./scenes/menu/StartMenuScene";
 import { OverworldScene } from "./scenes/OverworldScene";
 import { StarterScene } from "./scenes/StarterScene";
 import { TitleScene } from "./scenes/TitleScene";
+import { TaskBoardScene } from "./scenes/TaskBoardScene";
+import { TuneScene } from "./scenes/TuneScene";
 import { WorldMapScene } from "./scenes/WorldMapScene";
 import { UI_COLORS } from "./ui/colors";
 import type { TextEntry } from "./ui/TextEntry";
@@ -57,6 +59,8 @@ export function createGame(
       new StartMenuScene(services, input, sessions, preferences, textEntry),
       new WorldMapScene(input, sessions),
       new ConversationScene(input, sessions, services.sounds),
+      new TuneScene(services, input, sessions),
+      new TaskBoardScene(services, input, sessions),
     ],
   });
 

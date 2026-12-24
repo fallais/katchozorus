@@ -1,6 +1,7 @@
 import type { Creature } from "../creature/creature";
 import type { GatheredSpots } from "../profession/gathering";
 import type { ProfessionCaps, ProfessionXp } from "../profession/profession";
+import type { DailyLog } from "../quest/dailyTasks";
 import type { QuestLog } from "../quest/quest";
 import type { PlayerLocation } from "../world/location";
 
@@ -39,6 +40,8 @@ export interface SaveData {
   readonly badges: readonly string[];
   readonly flags: Readonly<Record<string, boolean>>;
   readonly quests: QuestLog;
+  /** The tasks taken from the camps' boards today. */
+  readonly daily: DailyLog;
   readonly professions: ProfessionXp;
   /** How far each profession can grow until a master teaches more. */
   readonly professionCaps: ProfessionCaps;

@@ -13,6 +13,7 @@ export const velociraptor = defineSpecies({
     [1, "snap-jaw"],
     [9, "raking-bite"],
     [16, "rending-claw"],
+    [20, "sickle-leap"],
     [24, "lunging-bite"],
     [33, "pack-ambush"],
     [45, "apex-frenzy"],

@@ -15,6 +15,7 @@ export const deinonychus = defineSpecies({
     [10, "raking-bite"],
     [16, "rending-claw"],
     [20, "updraft-strike"],
+    [23, "pinning-leap"],
     [26, "lunging-bite"],
     [34, "pack-ambush"],
     [46, "apex-frenzy"],

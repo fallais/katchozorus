@@ -120,6 +120,34 @@ export function gainExperience(creature: Creature, species: Species, amount: num
   return { creature: current, events };
 }
 
+/** Moves the creature has been old enough to learn and does not know, in the order it met them. */
+export function forgottenMoves(creature: Creature, species: Species): readonly string[] {
+  const forgotten: string[] = [];
+  for (const entry of species.learnset) {
+    if (entry.level > creature.level || creature.moves.includes(entry.moveId)) continue;
+    if (!forgotten.includes(entry.moveId)) forgotten.push(entry.moveId);
+  }
+  return forgotten;
+}
+
+/**
+ * Takes up a forgotten move again: in a free slot when `slot` is `null`, otherwise in place of the
+ * move in that slot.
+ */
+export function recallMove(
+  creature: Creature,
+  species: Species,
+  moveId: string,
+  slot: number | null,
+): Creature {
+  if (!forgottenMoves(creature, species).includes(moveId)) {
+    throw new Error(`${moveId} is not a move ${creature.uid} has forgotten`);
+  }
+  if (slot !== null) return replaceMove(creature, slot, moveId);
+  if (creature.moves.length >= MAX_MOVES) throw new Error("No free move slot");
+  return { ...creature, moves: [...creature.moves, moveId] };
+}
+
 export function replaceMove(creature: Creature, slot: number, moveId: string): Creature {
   if (!Number.isInteger(slot) || slot < 0 || slot >= creature.moves.length) {
     throw new RangeError(`Invalid move slot: ${slot}`);

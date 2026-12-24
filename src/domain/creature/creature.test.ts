@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { makeSpecies } from "../testing/fixtures";
-import { createCreature, gainExperience, latestMovesAt, replaceMove, statsOf } from "./creature";
+import {
+  createCreature,
+  forgottenMoves,
+  gainExperience,
+  latestMovesAt,
+  recallMove,
+  replaceMove,
+  statsOf,
+} from "./creature";
 import {
   LEVEL_GAP_STEP,
   MAX_LEVEL_GAP_FACTOR,
@@ -127,5 +135,29 @@ describe("replaceMove", () => {
     const creature = create(6);
     expect(() => replaceMove(creature, 5, "e")).toThrow(RangeError);
     expect(() => replaceMove(creature, 0, "b")).toThrow();
+  });
+});
+
+describe("forgottenMoves", () => {
+  it("lists the moves a creature was old enough to learn and does not know", () => {
+    expect(forgottenMoves(create(12), species)).toEqual(["a"]);
+    expect(forgottenMoves(create(5), species)).toEqual([]);
+    expect(forgottenMoves({ ...create(8), moves: ["d"] }, species)).toEqual(["a", "b", "c"]);
+  });
+});
+
+describe("recallMove", () => {
+  it("takes a forgotten move up again in a free slot or in place of another", () => {
+    expect(recallMove({ ...create(8), moves: ["c", "d"] }, species, "a", null).moves).toEqual([
+      "c",
+      "d",
+      "a",
+    ]);
+    expect(recallMove(create(12), species, "a", 3).moves).toEqual(["b", "c", "d", "a"]);
+  });
+
+  it("refuses moves the creature never met, and a free slot when there is none", () => {
+    expect(() => recallMove(create(8), species, "e", 0)).toThrow();
+    expect(() => recallMove(create(12), species, "a", null)).toThrow();
   });
 });

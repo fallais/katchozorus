@@ -14,6 +14,7 @@ export const brachiosaurus = defineSpecies({
     [10, "fern-whip"],
     [18, "herd-charge"],
     [26, "crest-slam"],
+    [30, "towering-stomp"],
     [34, "stampede"],
     [40, "fortress-slam"],
     [50, "great-migration"],

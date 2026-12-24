@@ -143,6 +143,7 @@ export function makeSave(overrides: Partial<SaveData> = {}): SaveData {
     professionCaps: { herbalism: 10, mining: 10, digging: 10 },
     gathered: {},
     linkedRest: null,
+    daily: { day: 0, taken: {} },
     ...overrides,
   };
 }

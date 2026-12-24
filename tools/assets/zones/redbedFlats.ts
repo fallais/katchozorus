@@ -192,6 +192,7 @@ export function redbedFlats(): ZoneBlueprint {
       { character: "ebba", ...point(at(7, 9)), facing: "down" },
       { character: "sira", ...point(at(12, 5)), facing: "left" },
       { character: "odo", ...point(at(4, 5)), facing: "right" },
+      { character: "mary", ...point(at(11, 10)), facing: "left" },
     ],
     gatherSpots: gather,
     areas: [

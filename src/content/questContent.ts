@@ -2,6 +2,7 @@ import type {
   CreatureObjective,
   DeliverObjective,
   DigObjective,
+  PerformObjective,
   Quest,
   SetBattleObjective,
   ShowObjective,
@@ -14,6 +15,7 @@ import type { CharacterId } from "./characters";
 import type { ItemId } from "./items";
 import type { SetBattleId } from "./setBattles";
 import type { SpeciesId } from "./species";
+import type { TuneId } from "./tunes";
 
 export interface QuestText {
   readonly title: string;
@@ -36,6 +38,7 @@ type ContentObjective =
   | (SetBattleObjective & { readonly setBattleId: SetBattleId })
   | (WorkObjective & { readonly itemId: ItemId })
   | (DigObjective & { readonly speciesId: SpeciesId | null })
+  | (PerformObjective & { readonly tuneId: TuneId })
   | (DeliverObjective & { readonly itemId: ItemId })
   | (ShowObjective & { readonly speciesId: SpeciesId })
   | TeamObjective;

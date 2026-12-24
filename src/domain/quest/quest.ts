@@ -43,6 +43,15 @@ export interface DigObjective {
   readonly count: number;
 }
 
+/** Play a tune on an instrument while standing in a named area of a map. */
+export interface PerformObjective {
+  readonly kind: "perform";
+  readonly tuneId: string;
+  readonly mapId: string;
+  readonly area: string;
+  readonly count: 1;
+}
+
 /** Hand items over to the turn-in character, who takes them when the quest is handed in. */
 export interface DeliverObjective {
   readonly kind: "deliver";
@@ -73,6 +82,7 @@ export type QuestObjective =
   | SetBattleObjective
   | WorkObjective
   | DigObjective
+  | PerformObjective
   | HandInObjective;
 
 /** What the player carries, against which hand-in objectives are checked. */
@@ -121,7 +131,14 @@ export type QuestEvent =
   | { readonly kind: "visit"; readonly mapId: string; readonly area: string }
   | { readonly kind: "setBattle"; readonly setBattleId: string }
   | { readonly kind: WorkObjective["kind"]; readonly itemId: string; readonly amount: number }
-  | { readonly kind: "dig"; readonly speciesId: string };
+  | { readonly kind: "dig"; readonly speciesId: string }
+  | {
+      readonly kind: "perform";
+      readonly tuneId: string;
+      readonly mapId: string;
+      /** The named place the tune was played in, or `null` out in the open. */
+      readonly area: string | null;
+    };
 
 export const isCompleted = (log: QuestLog, questId: string): boolean =>
   log[questId]?.state === "completed";
@@ -202,6 +219,13 @@ function advance(objective: QuestObjective, event: QuestEvent): number {
     case "dig":
       return event.kind === "dig" &&
         (objective.speciesId === null || objective.speciesId === event.speciesId)
+        ? 1
+        : 0;
+    case "perform":
+      return event.kind === "perform" &&
+        objective.tuneId === event.tuneId &&
+        objective.mapId === event.mapId &&
+        objective.area === event.area
         ? 1
         : 0;
     case "defeat":

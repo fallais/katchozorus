@@ -15,6 +15,7 @@ export const lystrosaurus = defineSpecies({
     [9, "fern-whip"],
     [12, "peat-toss"],
     [17, "herd-charge"],
+    [20, "survivors-grit"],
     [24, "crest-slam"],
     [28, "mire-grip"],
     [35, "stampede"],

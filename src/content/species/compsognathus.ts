@@ -12,6 +12,7 @@ export const compsognathus = defineSpecies({
   learnset: [
     [1, "snap-jaw"],
     [7, "mud-fling"],
+    [10, "darting-nip"],
     [14, "rending-claw"],
     [30, "pack-ambush"],
   ],

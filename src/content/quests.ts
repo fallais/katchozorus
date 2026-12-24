@@ -5,6 +5,7 @@ import { EMBERSTRAND_QUESTS } from "./emberstrandQuests";
 import { SMOKE_ROAD_QUESTS } from "./smokeRoadQuests";
 import { TETHYS_QUESTS } from "./tethysQuests";
 import { REDBED_QUESTS } from "./redbedQuests";
+import { PIPE_QUESTS } from "./pipeQuests";
 import { MONSOON_QUESTS } from "./monsoonQuests";
 import { PANTHALASSA_QUESTS } from "./panthalassaQuests";
 import { FERNWALL_QUESTS } from "./fernwallQuests";
@@ -1093,6 +1094,7 @@ export const QUEST_CHAINS: readonly QuestChain[] = [
   { id: "smoke-road", kind: "story", quests: SMOKE_ROAD_QUESTS },
   { id: "tethys-shallows", kind: "side", quests: TETHYS_QUESTS },
   { id: "redbed-flats", kind: "side", quests: REDBED_QUESTS },
+  { id: "marys-pipe", kind: "side", quests: PIPE_QUESTS },
   { id: "trade", kind: "side", quests: TRADE_QUESTS },
   { id: "monsoon-fens", kind: "side", quests: MONSOON_QUESTS },
   { id: "panthalassa-reach", kind: "side", quests: PANTHALASSA_QUESTS },

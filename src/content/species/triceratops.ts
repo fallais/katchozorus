@@ -15,6 +15,7 @@ export const triceratops = defineSpecies({
     [10, "fern-whip"],
     [18, "herd-charge"],
     [24, "crest-slam"],
+    [28, "three-horn-charge"],
     [32, "stampede"],
     [38, "spiked-roll"],
     [50, "great-migration"],

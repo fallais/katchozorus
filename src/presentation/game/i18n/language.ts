@@ -12,6 +12,7 @@ import { getCharacter, type CharacterText } from "@/content/characters";
 import type { ItemText } from "@/content/items";
 import type { QuestText } from "@/content/quests";
 import type { SetBattleText } from "@/content/setBattles";
+import { getTune, type TuneText } from "@/content/tunes";
 import type { SpeciesText } from "@/content/species/define";
 import type { CreatureType } from "@/domain/creature/creatureType";
 import type { GeologicSpan } from "@/domain/creature/geologicTime";
@@ -64,7 +65,15 @@ export function fossilReading(speciesId: string): string {
 
 export const setBattleText = (id: string): SetBattleText => getSetBattle(id).text[current];
 
+export const tuneText = (id: string): TuneText => getTune(id).text[current];
+
 export const moveName = (moveId: string): string => getMove(moveId).name[current];
+
+/** A word or two for what a move does beyond its damage; empty for a plain move. */
+export const moveEffectName = (moveId: string): string => {
+  const { effect } = getMove(moveId);
+  return effect === undefined ? "" : t().battle.effects[effect.kind];
+};
 
 export const itemText = (itemId: string): ItemText => getItem(itemId).text[current];
 

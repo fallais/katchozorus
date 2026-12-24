@@ -14,6 +14,7 @@ import {
   createHttpMusicSource,
   createHttpSoundSprite,
 } from "@/infrastructure/audio/httpMusicSource";
+import { createInstrument } from "@/infrastructure/audio/instrument";
 import { createMusicPlayer } from "@/infrastructure/audio/musicPlayer";
 import { createSoundEffects } from "@/infrastructure/audio/soundEffects";
 import {
@@ -21,6 +22,7 @@ import {
   webAudioDecoder,
   webMusicOutput,
   webSoundOutput,
+  webToneOutput,
 } from "@/infrastructure/audio/webAudioOutput";
 import { readClientEnv } from "@/infrastructure/config/clientEnv";
 import { tiledMapDecoder } from "@/infrastructure/maps/tiledMapDecoder";
@@ -70,6 +72,10 @@ export function createGameServices(): GameServices {
     cues: SOUND_SPRITE,
     report: (error) => reportError(new Error("Sound effects could not play", { cause: error })),
   });
+  const instrument = createInstrument({
+    output: audio.then(webToneOutput),
+    report: (error) => reportError(new Error("The instrument could not play", { cause: error })),
+  });
   let signInFailed = online && takeSignInFailure(window.location, window.history);
   return {
     worldMaps: tiledMapDecoder,
@@ -78,6 +84,7 @@ export function createGameServices(): GameServices {
     account: online ? createBetterAuthAccountGateway() : null,
     music,
     sounds,
+    instrument,
     takeSignInFailure: () => {
       const failed = signInFailed;
       signInFailed = false;

@@ -16,6 +16,7 @@ export const coelodonta = defineSpecies({
     [16, "hailstone-hurl"],
     [20, "herd-charge"],
     [24, "fortress-slam"],
+    [29, "woolly-charge"],
     [34, "glacier-crush"],
     [46, "permafrost-crash"],
   ],

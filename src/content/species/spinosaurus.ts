@@ -15,6 +15,7 @@ export const spinosaurus = defineSpecies({
     [10, "brine-spray"],
     [16, "rending-claw"],
     [24, "undertow"],
+    [29, "river-feast"],
     [34, "tidal-crush"],
     [44, "apex-frenzy"],
     [52, "abyssal-maw"],

@@ -28,6 +28,7 @@ import { QUESTS } from "./quests";
 import { SET_BATTLES } from "./setBattles";
 import { SHOPS } from "./shops";
 import { SPECIES, STARTER_SPECIES_IDS } from "./species";
+import { findTune, TUNES } from "./tunes";
 import { WORLD } from "./world";
 
 const unique = (values: readonly unknown[]) => new Set(values).size === values.length;
@@ -114,6 +115,34 @@ describe("moves", () => {
     expect(move.accuracy).toBeLessThanOrEqual(100);
     expect(move.power).toBeGreaterThanOrEqual(0);
     expect(move.staminaCost).toBeGreaterThanOrEqual(0);
+  });
+
+  it("gives every move with an effect to exactly one species, as its own", () => {
+    for (const move of MOVES) {
+      if (!("effect" in move)) continue;
+      const learners = SPECIES.filter((species) =>
+        species.learnset.some((entry) => entry.moveId === move.id),
+      );
+      expect(learners.map((species) => species.id)).toHaveLength(1);
+    }
+  });
+
+  it("keeps move effects within sensible bounds and names short enough for the menus", () => {
+    for (const move of MOVES) {
+      for (const language of LANGUAGES) expect(move.name[language].length).toBeLessThanOrEqual(20);
+      if (!("effect" in move)) continue;
+      const { effect } = move;
+      if (effect.kind === "recoil" || effect.kind === "drain") {
+        expect(effect.share).toBeGreaterThan(0);
+        expect(effect.share).toBeLessThanOrEqual(0.5);
+      }
+      if (effect.kind === "keen") {
+        expect(effect.criticalChance).toBeGreaterThan(0);
+        expect(effect.criticalChance).toBeLessThanOrEqual(0.5);
+      }
+      if (effect.kind === "wind") expect(effect.stamina).toBeGreaterThan(0);
+      if (effect.kind === "lastStand") expect(effect.maxBonus).toBeGreaterThan(0);
+    }
   });
 
   it("has a free fallback move for exhausted creatures", () => {
@@ -414,6 +443,65 @@ describe("quests", () => {
     for (const quest of QUESTS) {
       expect(ids).toContain(quest.giverId);
       expect(ids).toContain(quest.turnInId);
+    }
+  });
+});
+
+describe("tunes", () => {
+  it("have unique ids, a playable shape and text in every language", () => {
+    expect(unique(TUNES.map((tune) => tune.id))).toBe(true);
+    for (const tune of TUNES) {
+      expect(tune.tempo, tune.id).toBeGreaterThanOrEqual(40);
+      expect(tune.tempo, tune.id).toBeLessThanOrEqual(160);
+      expect(tune.phrases.length, tune.id).toBeGreaterThan(0);
+      for (const phrase of tune.phrases) {
+        expect(phrase.length, tune.id).toBeGreaterThan(0);
+        for (const note of phrase) {
+          expect(Number.isInteger(note.pitch), tune.id).toBe(true);
+          expect(note.pitch, tune.id).toBeGreaterThanOrEqual(48);
+          expect(note.pitch, tune.id).toBeLessThanOrEqual(84);
+          expect(note.beats, tune.id).toBeGreaterThan(0);
+        }
+      }
+      for (const language of LANGUAGES) {
+        const text = tune.text[language];
+        expect(text.name.trim(), tune.id).not.toBe("");
+        expect(text.begin.trim(), tune.id).not.toBe("");
+        expect(text.answered.length, tune.id).toBeGreaterThan(0);
+        expect(text.unanswered.length, tune.id).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("are each played by an instrument, and every instrument plays a known tune", () => {
+    const played = ITEMS.flatMap((item) =>
+      item.effect.kind === "instrument" ? [item.effect.tuneId] : [],
+    );
+    for (const tuneId of played) expect(findTune(tuneId), tuneId).toBeDefined();
+    for (const tune of TUNES) expect(played, tune.id).toContain(tune.id);
+  });
+
+  it("are asked for by quests only where they are answered, once an instrument is in the bag", () => {
+    const byId = new Map(QUESTS.map((quest) => [quest.id, quest]));
+    const givenBy = (questId: string, seen = new Set<string>()): readonly string[] =>
+      (byId.get(questId)?.requires ?? []).flatMap((required) => {
+        if (seen.has(required)) return [];
+        seen.add(required);
+        return [...Object.keys(byId.get(required)?.reward.items ?? {}), ...givenBy(required, seen)];
+      });
+    for (const quest of QUESTS) {
+      for (const objective of quest.objectives) {
+        if (objective.kind !== "perform") continue;
+        const tune = findTune(objective.tuneId);
+        expect(tune?.home, quest.id).toEqual({ mapId: objective.mapId, area: objective.area });
+        const instruments = ITEMS.filter(
+          (item) => item.effect.kind === "instrument" && item.effect.tuneId === objective.tuneId,
+        ).map((item) => item.id);
+        expect(
+          givenBy(quest.id).some((itemId) => instruments.some((id) => id === itemId)),
+          quest.id,
+        ).toBe(true);
+      }
     }
   });
 });

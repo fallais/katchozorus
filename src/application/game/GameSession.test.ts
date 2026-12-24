@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { WILD_TRAINER_ID } from "@/domain/battle/battle";
 import { statsOf } from "@/domain/creature/creature";
+import { DAY_MS } from "@/domain/quest/dailyTasks";
 import type { SaveData } from "@/domain/save/saveData";
 import type { GeologicUnit } from "@/domain/creature/geologicTime";
 import { createContinent, createWorld } from "@/domain/world/continent";
@@ -30,6 +31,7 @@ const catalog = makeCatalog({
     },
     { id: "frond", price: 0, effect: { kind: "material" } },
     { id: "lure", price: 100, effect: { kind: "lure", bonus: 1 } },
+    { id: "pipe", price: 0, effect: { kind: "instrument", tuneId: "air" } },
   ],
   gatherNodes: [
     makeGatherNode({
@@ -109,6 +111,15 @@ const catalog = makeCatalog({
       requires: [],
       level: 2,
       objectives: [{ kind: "dig", speciesId: "wildling", count: 1 }],
+      reward: { xp: 0, money: 5, items: {} },
+    },
+    {
+      id: "recital",
+      giverId: "piper",
+      turnInId: "piper",
+      requires: [],
+      level: 2,
+      objectives: [{ kind: "perform", tuneId: "air", mapId: "town", area: "Lookout", count: 1 }],
       reward: { xp: 0, money: 5, items: {} },
     },
     {
@@ -309,6 +320,37 @@ describe("GameSession", () => {
     expect(() => game.completeQuest("gift")).toThrow(/active/);
   });
 
+  describe("playing an instrument", () => {
+    const withPipe = () =>
+      newGame(dependencies({ rules: { ...rules, startingInventory: { salve: 1, pipe: 1 } } }));
+
+    it("counts towards quests only in the place the tune is asked for", () => {
+      const game = withPipe();
+      game.acceptQuest("recital");
+      expect(game.perform("pipe")).toEqual(ok(false));
+      game.enterArea("Elsewhere");
+      expect(game.perform("pipe")).toEqual(ok(false));
+      game.standIn("Lookout");
+      expect(game.standingIn).toBe("Lookout");
+      expect(game.perform("pipe")).toEqual(ok(true));
+      expect(game.questTalk("piper").ready.map((quest) => quest.id)).toEqual(["recital"]);
+      expect(game.data.inventory.pipe).toBe(1);
+    });
+
+    it("forgets the place once the player walks out into the open", () => {
+      const game = withPipe();
+      game.acceptQuest("recital");
+      game.enterArea("Lookout");
+      game.standIn(null);
+      expect(game.perform("pipe")).toEqual(ok(false));
+    });
+
+    it("refuses items that are not owned or play nothing", () => {
+      expect(newGame().perform("pipe")).toEqual(err("notOwned"));
+      expect(withPipe().perform("salve")).toEqual(err("notAnInstrument"));
+    });
+  });
+
   it("counts walking into a named place on the current map towards quests", () => {
     const game = newGame();
     expect(game.enterArea("Lookout")).toBe(false);
@@ -391,6 +433,55 @@ describe("GameSession", () => {
     game.teachMove(0, 0, "e");
     expect(game.data.party[0]?.moves).toEqual(["e", ...known.slice(1)]);
     expect(() => game.teachMove(3, 0, "e")).toThrow(RangeError);
+  });
+
+  it("lets a party member take up a move it has forgotten", () => {
+    const game = newGame();
+    const [first = "", second = ""] = game.data.party[0]?.moves ?? [];
+    expect(game.forgottenMoves(0)).not.toContain(first);
+    game.teachMove(0, 0, "e");
+    expect(game.forgottenMoves(0)).toContain(first);
+    game.recallMove(0, first, 1);
+    expect(game.data.party[0]?.moves.slice(0, 2)).toEqual(["e", first]);
+    expect(game.forgottenMoves(0)).toContain(second);
+    expect(() => game.recallMove(0, "never-met", 0)).toThrow();
+    expect(() => game.forgottenMoves(3)).toThrow(RangeError);
+  });
+
+  it("runs a camp's daily task from its board to its pay, and wipes the board the next day", () => {
+    let now = 5 * DAY_MS;
+    const game = newGame(dependencies({ rng: constantRng(0), clock: { now: () => now } }));
+    const board = () => game.dailyBoard("town", "meadow");
+    const win = () => {
+      const battle = game.encounter("meadow", null);
+      if (battle === null) throw new Error("Expected an encounter");
+      game.finishBattle({ ...battle, phase: "ended", outcome: "won" });
+    };
+    const [offered] = board();
+    if (offered === undefined) throw new Error("Expected a task");
+    expect(offered).toMatchObject({
+      status: "open",
+      progress: 0,
+      task: { kind: "defeat", speciesId: "wildling", mapId: "town", level: 3 },
+    });
+
+    win();
+    expect(board()[0]?.progress).toBe(0);
+    game.takeDailyTask("town", "meadow", 0);
+    expect(board()[0]?.status).toBe("active");
+    for (let i = 0; i < offered.task.count; i += 1) win();
+    expect(board()[0]).toMatchObject({ status: "ready", progress: offered.task.count });
+
+    const purse = game.data.money;
+    expect(game.claimDailyTask("town", 0)).toBe(offered.reward);
+    expect(game.data.money).toBe(purse + offered.reward);
+    expect(board()[0]?.status).toBe("claimed");
+    expect(() => game.claimDailyTask("town", 0)).toThrow();
+
+    now += DAY_MS;
+    expect(board()[0]?.status).toBe("open");
+    expect(() => game.dailyBoard("town", "nowhere")).toThrow("Unknown encounter table");
+    expect(() => game.takeDailyTask("town", "meadow", 7)).toThrow(RangeError);
   });
 
   it("rests the party", () => {

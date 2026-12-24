@@ -13,6 +13,7 @@ export const dimetrodon = defineSpecies({
     [1, "cinder-puff"],
     [1, "snap-jaw"],
     [12, "magma-spit"],
+    [16, "sun-warmed-rush"],
     [20, "mud-fling"],
     [32, "pyroclast"],
   ],
