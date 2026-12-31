@@ -27,7 +27,7 @@
     "disposable-email-domains-js": "2.9.0",
     "drizzle-orm": "0.45.4",
     "next": "16.5.3",
-    "nodemailer": "10.6.10",
+    "nodemailer": "11.4.1",
     "phaser": "4.3.0",
     "postgres": "4.3.0",
     "react": "19.3.1",
